@@ -20,6 +20,10 @@ import Observability from "@/pages/Observability";
 import Applications from "@/pages/Applications";
 import FoundationArchitecture from "@/pages/FoundationArchitecture";
 import StrandsAgents from "@/pages/StrandsAgents";
+import AgentPlayground from "@/pages/AgentPlayground";
+import AgentBuilder from "@/pages/AgentBuilder";
+import ServicesCatalog from "@/pages/ServicesCatalog";
+import RAGTextToSQL from "@/pages/RAGTextToSQL";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -41,6 +45,10 @@ function Router() {
       <Route path="/advanced/memory" component={Memory} />
       <Route path="/advanced/knowledge-graphs" component={KnowledgeGraphs} />
       <Route path="/implementation/use-cases" component={UseCases} />
+      <Route path="/development/playground" component={AgentPlayground} />
+      <Route path="/development/builder" component={AgentBuilder} />
+      <Route path="/services/catalog" component={ServicesCatalog} />
+      <Route path="/advanced/rag" component={RAGTextToSQL} />
       <Route component={NotFound} />
     </Switch>
   );

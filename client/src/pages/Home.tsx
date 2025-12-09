@@ -35,12 +35,16 @@ const learningPaths = [
 const topics = [
   { title: "Amazon Bedrock", href: "/services/bedrock" },
   { title: "AgentCore", href: "/services/agentcore" },
-  { title: "Gateway Patterns", href: "/architecture/gateways" },
+  { title: "Strands Agents", href: "/services/strands" },
+  { title: "Services Catalog", href: "/services/catalog" },
+  { title: "Agent Playground", href: "/development/playground" },
+  { title: "Agent Builder", href: "/development/builder" },
+  { title: "RAG & Text-to-SQL", href: "/advanced/rag" },
   { title: "Memory Systems", href: "/advanced/memory" },
   { title: "Nova 2 Models", href: "/services/nova" },
   { title: "Multi-Agent Systems", href: "/architecture/multi-agent" },
+  { title: "Gateway Patterns", href: "/architecture/gateways" },
   { title: "Knowledge Graphs", href: "/advanced/knowledge-graphs" },
-  { title: "Use Cases", href: "/implementation/use-cases" },
 ];
 
 export default function Home() {
