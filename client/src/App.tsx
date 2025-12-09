@@ -16,6 +16,10 @@ import MultiAgent from "@/pages/MultiAgent";
 import KnowledgeGraphs from "@/pages/KnowledgeGraphs";
 import Nova from "@/pages/Nova";
 import UseCases from "@/pages/UseCases";
+import Observability from "@/pages/Observability";
+import Applications from "@/pages/Applications";
+import FoundationArchitecture from "@/pages/FoundationArchitecture";
+import StrandsAgents from "@/pages/StrandsAgents";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -28,8 +32,12 @@ function Router() {
       <Route path="/services/bedrock" component={Bedrock} />
       <Route path="/services/agentcore" component={AgentCore} />
       <Route path="/services/nova" component={Nova} />
+      <Route path="/services/strands" component={StrandsAgents} />
       <Route path="/architecture/gateways" component={Gateways} />
       <Route path="/architecture/multi-agent" component={MultiAgent} />
+      <Route path="/architecture/foundation" component={FoundationArchitecture} />
+      <Route path="/operations/observability" component={Observability} />
+      <Route path="/applications" component={Applications} />
       <Route path="/advanced/memory" component={Memory} />
       <Route path="/advanced/knowledge-graphs" component={KnowledgeGraphs} />
       <Route path="/implementation/use-cases" component={UseCases} />
