@@ -35,8 +35,16 @@ const services = [
         description: "Fully managed machine learning service for building, training, and deploying custom models at scale.",
         icon: Cpu,
         color: "orange",
-        link: "/services/sagemaker",
-        features: ["Custom model training", "Hyperparameter tuning", "Model registry", "MLOps pipelines"]
+        link: "/architecture/foundation",
+        features: ["Custom model training", "Hyperpod clusters", "Model registry", "MLOps pipelines"]
+      },
+      {
+        name: "Reinforcement Fine-tuning",
+        description: "Automated RLHF/RLAIF in Amazon Bedrock for 66% average accuracy gains over base models.",
+        icon: Zap,
+        color: "green",
+        link: "/advanced/customization",
+        features: ["RLHF automation", "Behavioral tuning", "Custom workflows", "Decision optimization"]
       }
     ]
   },
@@ -81,28 +89,12 @@ const services = [
         features: ["Automatic chunking", "Vector embeddings", "S3 integration", "Automatic citations"]
       },
       {
-        name: "Amazon Neptune",
-        description: "Fully managed graph database for building knowledge graphs and enabling GraphRAG patterns.",
+        name: "Knowledge Graphs (GraphRAG)",
+        description: "Graph-based retrieval for explainable AI with complex entity relationships and context engineering.",
         icon: Globe,
         color: "purple",
         link: "/advanced/knowledge-graphs",
-        features: ["Knowledge graphs", "GraphRAG", "Explainable AI", "Complex relationships"]
-      },
-      {
-        name: "Amazon Aurora",
-        description: "High-performance relational database with Serverless v2 for text-to-SQL agent capabilities.",
-        icon: Database,
-        color: "orange",
-        link: "/services/aurora",
-        features: ["PostgreSQL/MySQL compatible", "Serverless scaling", "RDS Data API", "Text-to-SQL agents"]
-      },
-      {
-        name: "Amazon OpenSearch",
-        description: "Managed search and analytics service for semantic search and vector-based retrieval.",
-        icon: Search,
-        color: "blue",
-        link: "/services/opensearch",
-        features: ["Vector search", "Semantic search", "Hybrid retrieval", "Real-time analytics"]
+        features: ["Context engineering", "GraphRAG patterns", "Explainable AI", "Complex relationships"]
       }
     ]
   },
@@ -130,7 +122,7 @@ const services = [
         description: "Secure storage and automatic rotation of API keys and credentials for external services.",
         icon: Key,
         color: "green",
-        link: "/services/secrets-manager",
+        link: "/architecture/foundation",
         features: ["Automatic rotation", "Encrypted storage", "Audit logging", "Cross-account access"]
       }
     ]
@@ -165,32 +157,8 @@ const services = [
     ]
   },
   {
-    category: "Enterprise Applications",
+    category: "Modernization & Applications",
     items: [
-      {
-        name: "Amazon Q Business",
-        description: "Generative AI assistant for enterprise knowledge work, connected to your company data.",
-        icon: MessageSquare,
-        color: "purple",
-        link: "/applications",
-        features: ["Enterprise search", "Document Q&A", "Workflow automation", "Connector library"]
-      },
-      {
-        name: "Amazon Q Developer",
-        description: "AI-powered coding assistant for developers with code generation and transformation.",
-        icon: Code,
-        color: "blue",
-        link: "/applications",
-        features: ["Code completion", "Code transformation", "Security scanning", "CLI integration"]
-      },
-      {
-        name: "Amazon Connect",
-        description: "Cloud contact center with AI-powered customer service agents and analytics.",
-        icon: Users,
-        color: "orange",
-        link: "/applications",
-        features: ["Voice & chat bots", "Agent assist", "Real-time analytics", "Workforce management"]
-      },
       {
         name: "AWS Transform",
         description: "AI-powered application modernization for legacy Windows and mainframe applications.",
@@ -222,7 +190,7 @@ export default function ServicesCatalog() {
               <div>
                 <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
                 <p className="text-muted-foreground">
-                  The AWS Agentic AI portfolio is designed as an integrated stack. Rather than evaluating services in isolation, focus on how they work together: Bedrock for models, AgentCore for runtime, Neptune for knowledge graphs, CloudWatch for observability. This integrated approach dramatically reduces operational overhead.
+                  The AWS Agentic AI portfolio is designed as an integrated stack. Rather than evaluating services in isolation, focus on how they work together: Bedrock for models, AgentCore for runtime, Knowledge Graphs for context engineering, CloudWatch for observability. This integrated approach dramatically reduces operational overhead.
                 </p>
               </div>
             </div>
@@ -328,17 +296,17 @@ export default function ServicesCatalog() {
             
             <Card className="border-border/50">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Knowledge Graph Stack</CardTitle>
+                <CardTitle className="text-lg">GraphRAG Stack</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Explainable AI with complex relationships
+                  Explainable AI with context engineering
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <Badge className="bg-purple-500/20 text-purple-300">Bedrock</Badge>
-                  <Badge className="bg-purple-500/20 text-purple-300">Neptune</Badge>
-                  <Badge className="bg-orange-500/20 text-orange-300">Aurora</Badge>
+                  <Badge className="bg-purple-500/20 text-purple-300">Knowledge Graph</Badge>
                   <Badge className="bg-cyan-500/20 text-cyan-300">Memory</Badge>
+                  <Badge className="bg-blue-500/20 text-blue-300">RAG</Badge>
                 </div>
               </CardContent>
             </Card>

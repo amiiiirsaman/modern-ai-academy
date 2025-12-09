@@ -3,11 +3,13 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider } from "@/contexts/SidebarContext";
 
 import Home from "@/pages/Home";
 import Vision from "@/pages/Vision";
 import Portfolio from "@/pages/Portfolio";
 import LearningPaths from "@/pages/LearningPaths";
+import LearningTracks from "@/pages/LearningTracks";
 import Bedrock from "@/pages/Bedrock";
 import AgentCore from "@/pages/AgentCore";
 import Memory from "@/pages/Memory";
@@ -24,6 +26,9 @@ import AgentPlayground from "@/pages/AgentPlayground";
 import AgentBuilder from "@/pages/AgentBuilder";
 import ServicesCatalog from "@/pages/ServicesCatalog";
 import RAGTextToSQL from "@/pages/RAGTextToSQL";
+import Customization from "@/pages/Customization";
+import GettingStarted from "@/pages/GettingStarted";
+import BestPractices from "@/pages/BestPractices";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -33,6 +38,7 @@ function Router() {
       <Route path="/platform/vision" component={Vision} />
       <Route path="/platform/portfolio" component={Portfolio} />
       <Route path="/platform/paths" component={LearningPaths} />
+      <Route path="/platform/learning-tracks" component={LearningTracks} />
       <Route path="/services/bedrock" component={Bedrock} />
       <Route path="/services/agentcore" component={AgentCore} />
       <Route path="/services/nova" component={Nova} />
@@ -44,11 +50,14 @@ function Router() {
       <Route path="/applications" component={Applications} />
       <Route path="/advanced/memory" component={Memory} />
       <Route path="/advanced/knowledge-graphs" component={KnowledgeGraphs} />
+      <Route path="/advanced/rag" component={RAGTextToSQL} />
+      <Route path="/advanced/customization" component={Customization} />
       <Route path="/implementation/use-cases" component={UseCases} />
+      <Route path="/implementation/getting-started" component={GettingStarted} />
+      <Route path="/implementation/best-practices" component={BestPractices} />
       <Route path="/development/playground" component={AgentPlayground} />
       <Route path="/development/builder" component={AgentBuilder} />
       <Route path="/services/catalog" component={ServicesCatalog} />
-      <Route path="/advanced/rag" component={RAGTextToSQL} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -58,8 +67,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <SidebarProvider>
+          <Toaster />
+          <Router />
+        </SidebarProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
