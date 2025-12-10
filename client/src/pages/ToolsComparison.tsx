@@ -399,6 +399,46 @@ export default function ToolsComparison() {
                   </div>
                 </CardContent>
               </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Define Clear Metrics Early</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Track actionable KPIs, not everything. Focus on response quality (accuracy, hallucination rate), 
+                      latency (p50, p95, p99), token usage and cost per query, and retrieval relevance for RAG systems.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Adopt OpenTelemetry Standards</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Use GenAI semantic conventions (gen_ai.system, gen_ai.request.model, gen_ai.usage.prompt_tokens). 
+                      Keep spans short and specific - nest spans for tool calls, retrieval, and generation separately.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Implement Layered Guardrails</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Map controls to OWASP Top 10 for LLMs 2025 (prompt injection, data leakage, toxicity). 
+                      Use confidence thresholds with fallbacks instead of binary blocking to prevent alert fatigue.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Log Smart, Not Everything</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Log prompt_template_version, model, temperature, token counts, and cost. 
+                      Avoid logging full raw documents - use hashes/snippets and store payloads in secure object storage. Enforce TTL for compaction.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
 
@@ -486,6 +526,46 @@ export default function ToolsComparison() {
                   </div>
                 </CardContent>
               </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-blue-300 mb-2">Start Simple, Add Complexity When Needed</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Begin with direct LLM API calls before frameworks - many patterns need just a few lines of code.
+                      Use workflows (predefined code paths) for predictable tasks; agents (dynamic decision-making) for flexibility.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-blue-300 mb-2">Implement Human-in-the-Loop</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Switch easily between fully autonomous and supervised systems. Allow human input during specific steps for critical decisions.
+                      Implement clear approval gates for high-stakes actions.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-blue-300 mb-2">Define Agent Governance</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Define agent autonomy levels and decision boundaries. Implement behavior monitoring and audit mechanisms.
+                      Prevent agent sprawl through formal deployment policies.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-blue-300 mb-2">Optimize for Cost and Speed</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Plan-and-execute agents are 15% faster and cheaper than ReAct-style. Use smaller, domain-specific models for sub-tasks.
+                      Force JSON mode outputs (23% smaller payloads vs text) and compress history with msgpack.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
 
@@ -563,6 +643,46 @@ export default function ToolsComparison() {
                   </div>
                 </CardContent>
               </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Enable Streaming Responses</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Token-by-token display dramatically improves UX. Use st.write_stream() for Streamlit, 
+                      built-in ChatInterface for Gradio, and cl.Message with stream_token for Chainlit.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Manage Session State Properly</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Streamlit: Use st.session_state to persist chat history across reruns.
+                      Gradio: ChatInterface auto-handles history. Chainlit: Built-in message history and streaming.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Quick Decision Tree</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Need multimedia widgets? Gradio. Building LangChain/RAG app? Chainlit. 
+                      Need dashboards + data viz? Streamlit. Fastest demo (less than 10 lines)? Gradio.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Never Hardcode API Keys</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Use .streamlit/secrets.toml for Streamlit, environment variables for Gradio,
+                      and proper secret management for production. Add rate limiting to prevent API abuse.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
 
@@ -684,6 +804,46 @@ export default function ToolsComparison() {
                   </div>
                 </CardContent>
               </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Start with Clear Requirements</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Write 4-6 lines describing your feature in natural language. Let Kiro expand them into detailed user stories with EARS notation 
+                      (WHEN user does X THEN system SHALL do Y). Review and refine specs before any coding.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Use Steering Files and Hooks</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Steering documents automatically guide all AI interactions with project-specific best practices. 
+                      Agent hooks automate repetitive tasks (run tests on save, add license headers, update docs).
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Break Down Complex Tasks</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Keep debugging and implementation tasks small and discrete. Maintain an issue-log.md file to track bugs with context 
+                      (what happened, expected behavior, stack trace). Address issues one at a time.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Use Autopilot Strategically</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Autopilot mode implements tasks autonomously without approval prompts. Use for trusted, well-defined tasks. 
+                      Avoid for critical security-sensitive code or exploratory work. Clear context (/clear) if AI gets confused.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
 
@@ -850,6 +1010,46 @@ export default function ToolsComparison() {
                   </div>
                 </CardContent>
               </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">QuickSight: Use SPICE for Performance</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      SPICE (Super-fast, Parallel, In-memory Calculation Engine) is faster than direct queries and reduces database load. 
+                      Move calculations to data prep stage to materialize in SPICE. Use incremental refresh (100x/24hrs vs 32 full/24hrs).
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Tableau: Leverage "Show Me" and What-If</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Use Show Me tab for rapid chart type selection. Leverage What-If feature for scenario modeling and forecasting.
+                      Pre-aggregate data when possible for faster dashboard loads.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Power BI: Deploy Within Azure</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Deploy within Azure ecosystem for seamless integration. Leverage Excel/SharePoint familiarity for faster adoption.
+                      Use natural language Q&A for executive dashboards. Keep datasets manageable for concurrency.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-cyan-300 mb-2">Security Best Practices</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Enable MFA for all users. Use row-level security (RLS) for data access control.
+                      Enable data encryption in transit and at rest. For embedded dashboards, use session tags for RLS with anonymous identity.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
         </Tabs>
