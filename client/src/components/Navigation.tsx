@@ -17,6 +17,7 @@ const navGroups: NavGroup[] = [
       { href: "/platform/portfolio", label: "Complete Portfolio" },
       { href: "/platform/paths", label: "Development Paths" },
       { href: "/platform/learning-tracks", label: "Learning Tracks" },
+      { href: "/platform/eli5", label: "AI for Executives" },
       { href: "/development/playground", label: "Agent Playground" },
       { href: "/development/builder", label: "Agent Builder" },
     ],
@@ -52,6 +53,7 @@ const navGroups: NavGroup[] = [
       { href: "/implementation/getting-started", label: "Getting Started" },
       { href: "/implementation/use-cases", label: "Use Cases" },
       { href: "/implementation/best-practices", label: "Best Practices" },
+      { href: "/tools-comparison", label: "Tools Comparison" },
     ],
   },
 ];

@@ -113,14 +113,44 @@ export async function registerRoutes(
       
       const modelId = config?.model || "gpt-5";
       
-      const response = await openai.chat.completions.create({
+      // Note: Some models (like GPT-5 via Replit AI Integrations) only support temperature=1
+      // For these models, we don't send the temperature parameter
+      const supportsCustomTemperature = !modelId.startsWith("gpt-5");
+      
+      // GPT-5/o1 models use "reasoning tokens" internally, so they need much higher
+      // max_completion_tokens to have enough left over for the actual response
+      const isReasoningModel = modelId.startsWith("gpt-5");
+      const effectiveMaxTokens = isReasoningModel 
+        ? Math.max(config?.maxTokens || 2048, 8192) // Minimum 8192 for reasoning models
+        : (config?.maxTokens || 2048);
+      
+      const requestOptions: any = {
         model: modelId,
         messages: allMessages.map(m => ({ role: m.role, content: m.content })),
-        max_completion_tokens: config?.maxTokens || 2048,
-        temperature: config?.temperature ?? 0.7,
-      });
+        max_completion_tokens: effectiveMaxTokens,
+      };
       
-      const assistantMessage = response.choices[0]?.message?.content || "I apologize, but I couldn't generate a response.";
+      // Only include temperature if the model supports custom values
+      if (supportsCustomTemperature && config?.temperature !== undefined) {
+        requestOptions.temperature = config.temperature;
+      }
+      
+      console.log("Making OpenAI request with options:", JSON.stringify(requestOptions, null, 2));
+      
+      const response = await openai.chat.completions.create(requestOptions);
+      
+      console.log("OpenAI response:", JSON.stringify(response, null, 2));
+      
+      const assistantMessage = response.choices[0]?.message?.content;
+      
+      if (!assistantMessage) {
+        console.warn("Empty response from OpenAI. Response object:", JSON.stringify(response, null, 2));
+        return res.json({ 
+          response: "The AI model returned an empty response. This might be a temporary issue - please try again.",
+          model: modelId,
+          usage: response.usage
+        });
+      }
       
       res.json({ 
         response: assistantMessage,
@@ -128,7 +158,8 @@ export async function registerRoutes(
         usage: response.usage
       });
     } catch (error: any) {
-      console.error("Chat error:", error);
+      console.error("Chat error:", error.message);
+      console.error("Full error:", JSON.stringify(error, null, 2));
       res.status(500).json({ error: error.message || "Failed to generate response" });
     }
   });
