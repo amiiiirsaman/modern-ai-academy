@@ -3,7 +3,8 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import CodeBlock from "@/components/CodeBlock";
-import { Lightbulb, Zap, Brain, Settings, Target } from "lucide-react";
+import { Zap, Brain, Settings, Target } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 export default function Customization() {
   return (
@@ -18,19 +19,12 @@ export default function Customization() {
           { label: "Customization", href: "/advanced/customization" },
         ]}
       >
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  Before investing in fine-tuning, exhaust prompt engineering and RAG approaches. Reinforcement Fine-tuning (RFT) is most valuable when you need to improve decision-making and reasoning, not just knowledge. Reserve it for complex, proprietary workflows where base models fall short.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "Exhaust prompt engineering and RAG before investing in fine-tuning",
+          "RFT delivers 66% average accuracy improvement over base models",
+          "Use RFT when you need better reasoning/decision-making, not just knowledge",
+          "Reserve fine-tuning for complex, proprietary workflows where base models fall short"
+        ]} />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">

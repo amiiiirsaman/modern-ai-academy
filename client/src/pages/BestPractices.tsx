@@ -2,7 +2,8 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Lightbulb, Shield, Zap, Eye, DollarSign, CheckCircle } from "lucide-react";
+import { Shield, Zap, Eye, DollarSign, CheckCircle } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const securityPractices = [
   {
@@ -74,19 +75,12 @@ export default function BestPractices() {
           { label: "Best Practices", href: "/implementation/best-practices" },
         ]}
       >
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  The gap between a working prototype and production-grade system is enormous. Focus on security, observability, and governance from day one. These are not afterthoughts—they are requirements for enterprise AI that delivers real business value.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "The gap between prototype and production is enormous - focus on security, observability, and governance from day one",
+          "Use IAM least privilege, VPC endpoints, and Secrets Manager for credentials",
+          "Implement schema caching, query caching, and prompt optimization to control costs",
+          "Build robust error handling with retry logic and circuit breakers"
+        ]} />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">

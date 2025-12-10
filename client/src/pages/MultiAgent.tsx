@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import FeatureList from "@/components/FeatureList";
-import { Bot, Brain, Wrench, Database, FileText, Users, ArrowRight, Network, Lightbulb, Code, Zap, MessageSquare } from "lucide-react";
+import { Bot, Brain, Wrench, Database, FileText, Users, ArrowRight, Network, Code, Zap, MessageSquare, Info, Target } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 export default function MultiAgent() {
   return (
@@ -19,6 +20,13 @@ export default function MultiAgent() {
           { label: "Multi-Agent Systems", href: "/architecture/multi-agent" },
         ]}
       >
+        <TLDRBox points={[
+          "Multi-agent systems use specialized agents that collaborate on complex problems",
+          "Start with 2-3 agents with clear, single responsibilities before adding complexity",
+          "The orchestrator's system prompt is critical - invest time crafting coordination instructions",
+          "Use parallel workflows for independent tasks, sequential for dependent tasks"
+        ]} />
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">What are AI Agents?</h2>
           <p className="text-muted-foreground mb-6">
@@ -52,7 +60,7 @@ export default function MultiAgent() {
             <Card className="border-border/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-orange-400" />
+                  <Target className="w-5 h-5 text-orange-400" />
                   Plan & Reason
                 </CardTitle>
               </CardHeader>
@@ -594,12 +602,12 @@ if __name__ == "__main__":
             </TabsContent>
           </Tabs>
 
-          <Card className="border-orange-500/30 bg-orange-500/5 mt-6">
+          <Card className="border-blue-500/30 bg-blue-500/5 mt-6">
             <CardContent className="pt-6">
               <div className="flex items-start gap-3">
-                <Lightbulb className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                <Info className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <h4 className="font-semibold text-orange-300 mb-1">AI Director Tip</h4>
+                  <h4 className="font-semibold text-blue-300 mb-1">Implementation Tip</h4>
                   <p className="text-sm text-muted-foreground">
                     Start with 2-3 specialized agents before adding complexity. Each agent should have a clear, 
                     single responsibility. The orchestrator's system prompt is critical - spend time crafting 

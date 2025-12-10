@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import InfoCard from "@/components/InfoCard";
 import FeatureList from "@/components/FeatureList";
 import { Target, TrendingUp, Brain, Layers, Shield, Eye, Rocket, Users } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 export default function Vision() {
   return (
@@ -19,6 +20,13 @@ export default function Vision() {
           { label: "Vision", href: "/platform/vision" },
         ]}
       >
+        <TLDRBox points={[
+          "82% of organizations plan to integrate AI agents within 1-3 years",
+          "AWS provides an end-to-end ecosystem for moving agents from prototype to production",
+          "The architecture rests on three pillars: Security, Operations, and Observability",
+          "Most teams get stuck at POC - this platform helps you reach production"
+        ]} />
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">The Agentic AI Revolution</h2>
           <p className="text-muted-foreground mb-6">

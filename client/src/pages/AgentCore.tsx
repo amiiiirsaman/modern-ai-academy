@@ -6,6 +6,7 @@ import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Server, Shield, Eye, Database, Key, Code, Globe, Cpu, Brain, Wrench, Activity } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 export default function AgentCore() {
   const deployCode = `from bedrock_agentcore.runtime import BedrockAgentCoreApp
@@ -129,7 +130,7 @@ response = gateway.invoke(
 
 # Gateway handles rate limiting, retries, and cost tracking
 print(f"Tokens used: {response.usage.total_tokens}")
-print(f"Estimated cost: ${response.usage.estimated_cost}")`;
+print(f"Estimated cost: $" + str(response.usage.estimated_cost))`;
 
   const toolsCode = `from bedrock_agentcore.tools import ToolRegistry, tool
 from strands import Agent
@@ -335,6 +336,13 @@ quality_score = judge.evaluate(
           { label: "AgentCore", href: "/services/agentcore" },
         ]}
       >
+        <TLDRBox points={[
+          "AgentCore is the fully managed runtime for deploying agents to production",
+          "Works with any framework including Strands, LangChain, AutoGen, CrewAI",
+          "Three pillars: Deploy & Run Securely, Operate at Scale, Observe & Improve",
+          "Built-in memory systems, tool registry, model gateway, and identity management"
+        ]} />
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Overview</h2>
           <p className="text-muted-foreground mb-6">

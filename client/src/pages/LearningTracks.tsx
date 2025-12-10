@@ -3,7 +3,8 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
-import { BookOpen, Code, Building2, Lightbulb, Clock, ArrowRight } from "lucide-react";
+import { BookOpen, Code, Building2, Clock, ArrowRight } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const tracks = [
   {
@@ -98,19 +99,12 @@ export default function LearningTracks() {
           { label: "Learning Tracks", href: "/platform/learning-tracks" },
         ]}
       >
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  Start with Agent Foundations even if you have AI experience. Understanding the agentic loop pattern and context engineering is essential before diving into implementation. Then follow the Developer Path tracks for hands-on skills.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "Start with Agent Foundations even if you have AI experience",
+          "Understanding the agentic loop pattern and context engineering is essential",
+          "Follow Developer Path tracks for hands-on implementation skills",
+          "Each track builds on the previous - work through them in order for best results"
+        ]} />
 
         <div className="grid gap-6 md:grid-cols-2">
           {tracks.map((track) => (

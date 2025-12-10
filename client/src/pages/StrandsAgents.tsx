@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { Bot, Zap, Cloud, Code, CheckCircle, XCircle, Minus, Package, Wrench, Brain, Rocket } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const installCode = `# Install Strands Agents
 pip install strands-agents
@@ -162,6 +163,13 @@ export default function StrandsAgents() {
           { label: "Strands Agents", href: "/services/strands" },
         ]}
       >
+        <TLDRBox points={[
+          "Strands is AWS's lightweight, production-ready Python framework for AI agents",
+          "Build agents in under 5 lines of code with native AWS Bedrock support",
+          "Lower learning curve than LangChain with better AWS integration",
+          "Deploys seamlessly to AgentCore for enterprise production workloads"
+        ]} />
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Why Strands?</h2>
           <p className="text-muted-foreground mb-6">

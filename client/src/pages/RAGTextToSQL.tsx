@@ -6,8 +6,9 @@ import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { 
   Database, FileText, Search, Code, Zap, Shield, 
-  Lightbulb, Brain, Server, ArrowRight, CheckCircle
+  Brain, Server, ArrowRight, CheckCircle
 } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const ragToolCode = `from strands import Agent, tool
 from strands.models import BedrockModel
@@ -214,19 +215,12 @@ export default function RAGTextToSQL() {
           </div>
         </section>
 
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  The key insight from the re:Invent session: The LLM's job is to reason and select tools, not to execute them. Keep tool implementations simple and focused. The power comes from the LLM's ability to orchestrate multiple tools to answer complex questions.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "The LLM's job is to reason and select tools, not execute them - keep tool implementations simple",
+          "RAG for unstructured data (docs, PDFs), Text-to-SQL for structured data (databases)",
+          "Never execute arbitrary LLM-generated SQL directly - use read-only credentials and validate queries",
+          "Combine both patterns for comprehensive data access in enterprise agents"
+        ]} />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
@@ -286,15 +280,19 @@ export default function RAGTextToSQL() {
           
           <CodeBlock code={textToSQLCode} language="python" title="Text-to-SQL Tool Implementation" />
           
-          <Card className="border-amber-500/30 bg-amber-500/5 mt-6">
+          <Card className="border-red-500/30 bg-red-500/5 mt-6">
             <CardContent className="pt-6">
-              <div className="flex items-start gap-4">
-                <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
+              <div className="flex items-start gap-3">
+                <Shield className="w-6 h-6 text-red-400 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip: SQL Security</h4>
-                  <p className="text-muted-foreground">
-                    Never execute arbitrary LLM-generated SQL directly. Implement a validation layer: (1) Use read-only database credentials, (2) Whitelist allowed tables, (3) Limit result set sizes, (4) Log all generated queries for audit. Consider using the RDS Data API which provides additional security controls.
-                  </p>
+                  <h4 className="font-semibold text-red-300 mb-2">SQL Security Best Practices</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>Use read-only database credentials</li>
+                    <li>Whitelist allowed tables and columns</li>
+                    <li>Limit result set sizes</li>
+                    <li>Log all generated queries for audit</li>
+                    <li>Consider using RDS Data API for additional security controls</li>
+                  </ul>
                 </div>
               </div>
             </CardContent>

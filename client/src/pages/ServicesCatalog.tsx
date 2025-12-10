@@ -7,8 +7,9 @@ import { Link } from "wouter";
 import { 
   Cpu, Database, Brain, Eye, Shield, Globe, Server, 
   Code, Zap, Cloud, Key, BarChart3, FileText, 
-  Search, MessageSquare, Users, Lightbulb, ArrowRight
+  Search, MessageSquare, Users, ArrowRight
 } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const services = [
   {
@@ -183,19 +184,12 @@ export default function ServicesCatalog() {
           { label: "Services", href: "/services/catalog" },
         ]}
       >
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  The AWS Agentic AI portfolio is designed as an integrated stack. Rather than evaluating services in isolation, focus on how they work together: Bedrock for models, AgentCore for runtime, Knowledge Graphs for context engineering, CloudWatch for observability. This integrated approach dramatically reduces operational overhead.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "AWS Agentic AI is an integrated stack - evaluate services together, not in isolation",
+          "Bedrock for models, AgentCore for runtime, Knowledge Graphs for context engineering",
+          "CloudWatch and X-Ray for observability across the entire agent stack",
+          "This integrated approach dramatically reduces operational overhead"
+        ]} />
 
         {services.map((category) => (
           <section key={category.category} className="mb-12">

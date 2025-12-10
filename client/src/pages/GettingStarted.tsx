@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import CodeBlock from "@/components/CodeBlock";
 import { Link } from "wouter";
-import { Lightbulb, Rocket, CheckCircle, ArrowRight, Terminal, Cloud } from "lucide-react";
+import { Rocket, CheckCircle, ArrowRight, Terminal, Cloud } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 const prerequisites = [
   "AWS Account with Bedrock access enabled",
@@ -56,19 +57,12 @@ export default function GettingStarted() {
           { label: "Getting Started", href: "/implementation/getting-started" },
         ]}
       >
-        <Card className="border-amber-500/30 bg-amber-500/5 mb-12">
-          <CardContent className="pt-6">
-            <div className="flex items-start gap-4">
-              <Lightbulb className="w-6 h-6 text-amber-400 shrink-0 mt-1" />
-              <div>
-                <h4 className="font-semibold text-amber-300 mb-2">AI Director Tip</h4>
-                <p className="text-muted-foreground">
-                  Start with Strands Agents for the fastest path to a working agent. It handles the agentic loop, tool orchestration, and integrates seamlessly with AgentCore for production deployment. This is the "Developer Path" recommended for most teams.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <TLDRBox points={[
+          "Start with Strands Agents for the fastest path to a working agent",
+          "Strands handles the agentic loop, tool orchestration, and integrates with AgentCore",
+          "You can build a working agent in under 5 lines of Python code",
+          "For production deployment, deploy your Strands agent to AgentCore"
+        ]} />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
