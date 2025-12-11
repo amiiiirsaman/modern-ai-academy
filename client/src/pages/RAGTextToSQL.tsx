@@ -282,8 +282,8 @@ export default function RAGTextToSQL() {
           
           <Card className="border-red-500/30 bg-red-500/5 mt-6">
             <CardContent className="pt-6">
-              <div className="flex items-start gap-3">
-                <Shield className="w-6 h-6 text-red-400 shrink-0 mt-0.5" />
+              <div className="flex gap-3">
+                <Shield className="w-6 h-6 text-red-400 shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-red-300 mb-2">SQL Security Best Practices</h4>
                   <ul className="text-sm text-muted-foreground space-y-1">

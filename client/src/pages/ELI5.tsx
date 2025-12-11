@@ -441,36 +441,36 @@ export default function ELI5() {
                   </h3>
                   
                   <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                    <div className="flex gap-3">
+                      <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <span className="text-blue-400 font-bold">1</span>
                       </div>
                       <div>
-                        <h4 className="font-medium">Is it a prediction task with historical data?</h4>
+                        <h4 className="font-medium leading-8">Is it a prediction task with historical data?</h4>
                         <p className="text-sm text-muted-foreground">
                           If yes, consider Traditional ML. It's faster, cheaper, and more accurate for specific predictions.
                         </p>
                       </div>
                     </div>
                     
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                    <div className="flex gap-3">
+                      <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <span className="text-purple-400 font-bold">2</span>
                       </div>
                       <div>
-                        <h4 className="font-medium">Does it require understanding or generating language/content?</h4>
+                        <h4 className="font-medium leading-8">Does it require understanding or generating language/content?</h4>
                         <p className="text-sm text-muted-foreground">
                           If yes and it's a single-step task, Generative AI is the right choice.
                         </p>
                       </div>
                     </div>
                     
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                    <div className="flex gap-3">
+                      <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <span className="text-green-400 font-bold">3</span>
                       </div>
                       <div>
-                        <h4 className="font-medium">Does it require multiple steps, decisions, or actions?</h4>
+                        <h4 className="font-medium leading-8">Does it require multiple steps, decisions, or actions?</h4>
                         <p className="text-sm text-muted-foreground">
                           If the task needs planning, tool usage, or autonomous execution, Agentic AI is the answer.
                         </p>
