@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { CheckCircle, XCircle, Eye, Code, Layout, Bot, Cloud, Zap, BarChart3, Globe, Server, Cpu, FileCode, Layers, PieChart, TrendingUp } from "lucide-react";
+import { CheckCircle, XCircle, Eye, Code, Layout, Bot, Cloud, Zap, BarChart3, Globe, Server, Cpu, FileCode, Layers, PieChart, TrendingUp, Building2, Clock, DollarSign, Users } from "lucide-react";
 
 // Helper function to generate consistent test IDs
 const toTestId = (name: string) => name.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
@@ -283,6 +283,101 @@ const biTools = [
   }
 ];
 
+const enterprisePlatforms = [
+  {
+    name: "AWS Bedrock + AgentCore",
+    category: "Cloud Native",
+    description: "AWS's managed foundation model service with production-grade agent deployment framework.",
+    timeToFirstAgent: "1-3 weeks",
+    trainingTime: "2-4 weeks",
+    costRange: "$500-$5,000/mo",
+    integrations: "200+ AWS services",
+    latency: "300ms-1.5s",
+    throughput: "1000s req/sec",
+    strengths: ["Native AWS integration", "Enterprise security", "Serverless scaling", "Model variety"],
+    limitations: ["AWS ecosystem lock-in", "Learning curve for non-AWS teams"]
+  },
+  {
+    name: "Azure AI + Copilot Studio",
+    category: "Cloud Native",
+    description: "Microsoft's AI platform with low-code agent builder for rapid deployment.",
+    timeToFirstAgent: "1-2 days",
+    trainingTime: "1-2 days",
+    costRange: "$200/mo (Copilot Studio)",
+    integrations: "150+ Azure services",
+    latency: "400ms-2s",
+    throughput: "1000s req/sec",
+    strengths: ["Fastest time-to-value", "Microsoft 365 integration", "Low-code builder", "Pre-built templates"],
+    limitations: ["Limited customization", "Microsoft ecosystem focus", "Premium features cost extra"]
+  },
+  {
+    name: "UiPath AI Platform",
+    category: "RPA/Automation",
+    description: "Enterprise automation platform with AI-powered process discovery and document processing.",
+    timeToFirstAgent: "2-6 weeks",
+    trainingTime: "4-8 weeks",
+    costRange: "$2,000-$20,000/mo",
+    integrations: "500+ connectors",
+    latency: "1-5s (document processing)",
+    throughput: "Enterprise scale",
+    strengths: ["Process Mining", "IDP (document processing)", "500+ connectors", "Orchestrator control"],
+    limitations: ["High cost", "Steep learning curve", "RPA-focused"]
+  },
+  {
+    name: "Pega Platform",
+    category: "Enterprise BPM",
+    description: "Enterprise case management platform with AI-powered decisioning and workflow automation.",
+    timeToFirstAgent: "4-12 weeks",
+    trainingTime: "12-24 weeks",
+    costRange: "$5,000-$50,000/mo",
+    integrations: "400+ connectors",
+    latency: "100ms-500ms (decisioning)",
+    throughput: "Enterprise scale",
+    strengths: ["Case management", "Decision automation", "Industry solutions", "Enterprise governance"],
+    limitations: ["Highest cost", "Longest learning curve", "Complex implementation"]
+  },
+  {
+    name: "Salesforce Agentforce",
+    category: "CRM Platform",
+    description: "Salesforce's AI agent platform for customer service, sales, and marketing automation.",
+    timeToFirstAgent: "1-3 weeks",
+    trainingTime: "2-4 weeks",
+    costRange: "$1,000-$10,000/mo",
+    integrations: "100+ actions",
+    latency: "500ms-2s",
+    throughput: "Enterprise scale",
+    strengths: ["CRM integration", "Pre-built agents (Sales/Service/Marketing)", "Data Cloud", "Einstein AI"],
+    limitations: ["Salesforce ecosystem only", "Per-conversation pricing", "Limited customization"]
+  },
+  {
+    name: "n8n",
+    category: "Workflow Automation",
+    description: "Open-source workflow automation platform with 400+ integrations and self-hosting option.",
+    timeToFirstAgent: "3-7 days",
+    trainingTime: "1-2 weeks",
+    costRange: "$0-$200/mo",
+    integrations: "400+ nodes",
+    latency: "200ms-1s",
+    throughput: "100s req/sec",
+    strengths: ["Open source option", "Low cost", "Visual workflow builder", "Self-hosting"],
+    limitations: ["Smaller community", "Enterprise features limited", "Manual AI integration"]
+  }
+];
+
+const platformMetrics = {
+  deflectionRates: [
+    { useCase: "Customer Service", rate: "60-80%" },
+    { useCase: "HR Queries", rate: "70-90%" },
+    { useCase: "IT Support", rate: "50-70%" },
+    { useCase: "Sales Admin", rate: "30-50%" }
+  ],
+  straightThroughProcessing: [
+    { process: "Invoice Processing", rate: "70-90%" },
+    { process: "Claims Processing", rate: "50-70%" },
+    { process: "Loan Processing", rate: "40-60%" }
+  ]
+};
+
 const StatusIcon = ({ value }: { value: boolean | string }) => {
   if (typeof value === "boolean") {
     return value ? 
@@ -334,6 +429,10 @@ export default function ToolsComparison() {
             <TabsTrigger value="bi" className="gap-2" data-testid="tab-bi">
               <BarChart3 className="w-4 h-4" />
               BI Tools
+            </TabsTrigger>
+            <TabsTrigger value="enterprise" className="gap-2" data-testid="tab-enterprise">
+              <Building2 className="w-4 h-4" />
+              Enterprise Platforms
             </TabsTrigger>
           </TabsList>
 
@@ -1046,6 +1145,210 @@ export default function ToolsComparison() {
                     <p className="text-sm text-muted-foreground mb-3">
                       Enable MFA for all users. Use row-level security (RLS) for data access control.
                       Enable data encryption in transit and at rest. For embedded dashboards, use session tags for RLS with anonymous identity.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </section>
+          </TabsContent>
+
+          <TabsContent value="enterprise">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold mb-4 text-foreground">Enterprise AI Platforms Comparison</h2>
+              <p className="text-muted-foreground mb-6">
+                Compare enterprise-grade platforms for building and deploying AI agents, from cloud-native solutions to RPA automation.
+              </p>
+
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {enterprisePlatforms.map((platform) => (
+                  <Card key={platform.name} className="border-border/50" data-testid={`card-platform-${toTestId(platform.name)}`}>
+                    <CardHeader className="pb-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Building2 className="w-5 h-5 text-purple-400" />
+                          {platform.name}
+                        </CardTitle>
+                      </div>
+                      <Badge variant="outline" className="w-fit">{platform.category}</Badge>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">{platform.description}</p>
+                      
+                      <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
+                        <div className="flex gap-2">
+                          <Clock className="w-3 h-3 text-blue-400 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <span className="text-muted-foreground block">Time to First Agent</span>
+                            <span className="font-medium">{platform.timeToFirstAgent}</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Users className="w-3 h-3 text-green-400 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <span className="text-muted-foreground block">Training Time</span>
+                            <span className="font-medium">{platform.trainingTime}</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <DollarSign className="w-3 h-3 text-yellow-400 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <span className="text-muted-foreground block">Cost Range</span>
+                            <span className="font-medium">{platform.costRange}</span>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Layers className="w-3 h-3 text-purple-400 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <span className="text-muted-foreground block">Integrations</span>
+                            <span className="font-medium">{platform.integrations}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
+                        <div>
+                          <span className="text-muted-foreground">Latency:</span>
+                          <span className="ml-1 font-medium">{platform.latency}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Throughput:</span>
+                          <span className="ml-1 font-medium">{platform.throughput}</span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <h4 className="text-xs font-medium text-green-400 uppercase mb-2">Strengths</h4>
+                          <ul className="text-xs space-y-1">
+                            {platform.strengths.slice(0, 3).map((s) => (
+                              <li key={s} className="flex items-start gap-1">
+                                <CheckCircle className="w-3 h-3 text-green-400 flex-shrink-0 mt-0.5" />
+                                <span className="text-muted-foreground">{s}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="text-xs font-medium text-red-400 uppercase mb-2">Limitations</h4>
+                          <ul className="text-xs space-y-1">
+                            {platform.limitations.map((l) => (
+                              <li key={l} className="flex items-start gap-1">
+                                <XCircle className="w-3 h-3 text-red-400 flex-shrink-0 mt-0.5" />
+                                <span className="text-muted-foreground">{l}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              <h3 className="text-xl font-bold mt-8 mb-4">Automation Impact Metrics</h3>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Card className="border-border/50">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <TrendingUp className="w-5 h-5 text-blue-400" />
+                      Deflection Rates by Use Case
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Percentage of queries handled without human intervention across different use cases.
+                    </p>
+                    <div className="space-y-3">
+                      {platformMetrics.deflectionRates.map((item) => (
+                        <div key={item.useCase} className="flex justify-between items-center">
+                          <span className="text-sm">{item.useCase}</span>
+                          <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30">{item.rate}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-border/50">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Zap className="w-5 h-5 text-green-400" />
+                      Straight-Through Processing
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      End-to-end automation rates without human touchpoints for common processes.
+                    </p>
+                    <div className="space-y-3">
+                      {platformMetrics.straightThroughProcessing.map((item) => (
+                        <div key={item.process} className="flex justify-between items-center">
+                          <span className="text-sm">{item.process}</span>
+                          <Badge className="bg-green-500/20 text-green-300 border-green-500/30">{item.rate}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-orange-500/30 bg-orange-500/5 mt-6">
+                <CardContent className="pt-6">
+                  <div className="flex gap-3">
+                    <Building2 className="w-5 h-5 text-orange-400 flex-shrink-0 mt-1" />
+                    <div>
+                      <h4 className="font-semibold text-orange-300 mb-1">Platform Selection Strategy</h4>
+                      <p className="text-sm text-muted-foreground">
+                        <strong>AWS Bedrock + AgentCore</strong> for cloud-native AI workloads with enterprise security needs.
+                        <strong> Copilot Studio</strong> for fastest time-to-value and Microsoft ecosystem integration.
+                        <strong> UiPath</strong> for document processing and process automation at scale.
+                        <strong> n8n</strong> for cost-conscious teams wanting open-source flexibility.
+                        Consider a <strong>hybrid approach</strong>: no-code for simple use cases, low-code for moderate complexity, code for maximum control.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <h3 className="text-xl font-semibold mt-8 mb-4 text-foreground">Best Practice Tips</h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Start Small and Scale</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Pilot with one platform, prove value, then expand to additional use cases.
+                      Add platforms as needed rather than standardizing on everything upfront.
+                      Target 1-3 platforms maximum to avoid tool sprawl.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Invest in Skill Development</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Training times vary significantly: Copilot Studio (1-2 days), AWS/Azure (2-4 weeks), Pega (12-24 weeks).
+                      Factor training investment into total cost of ownership calculations.
+                      Build proficiency levels: basic, intermediate, advanced.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Establish Governance Early</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Define platform standards and development guidelines before scaling.
+                      Implement security policies, cost management controls, and audit trails.
+                      Prevent agent sprawl through formal deployment policies.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardContent className="pt-6">
+                    <h4 className="font-semibold text-purple-300 mb-2">Plan for Integration</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Integration counts vary: UiPath (500+), n8n (400+), AWS (200+), Agentforce (100+).
+                      Custom integration effort ranges from 1-2 days (n8n) to 5-10 days (UiPath/Pega).
+                      Evaluate existing connector coverage before committing.
                     </p>
                   </CardContent>
                 </Card>
