@@ -161,15 +161,15 @@ export default function Memory() {
             <CardContent className="pt-6">
               <h4 className="font-semibold mb-4">Two-Tier Structure</h4>
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-purple-400 mt-0.5" />
+                <div className="flex gap-3">
+                  <Clock className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                   <div>
                     <h5 className="font-medium">Short-term Memory</h5>
                     <p className="text-sm text-muted-foreground">Raw storage of interactions within sessions</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Database className="w-5 h-5 text-blue-400 mt-0.5" />
+                <div className="flex gap-3">
+                  <Database className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
                   <div>
                     <h5 className="font-medium">Long-term Memory</h5>
                     <p className="text-sm text-muted-foreground">Insights stored in a vector store for semantic retrieval</p>

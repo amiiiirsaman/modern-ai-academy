@@ -386,8 +386,8 @@ export default function ToolsComparison() {
 
               <Card className="border-green-500/30 bg-green-500/5 mt-6">
                 <CardContent className="pt-6">
-                  <div className="flex items-start gap-3">
-                    <Cloud className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex gap-3">
+                    <Cloud className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-green-300 mb-1">AWS Recommendation</h4>
                       <p className="text-sm text-muted-foreground">
@@ -513,8 +513,8 @@ export default function ToolsComparison() {
 
               <Card className="border-purple-500/30 bg-purple-500/5 mt-6">
                 <CardContent className="pt-6">
-                  <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-purple-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex gap-3">
+                    <Zap className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-purple-300 mb-1">When to Choose Strands</h4>
                       <p className="text-sm text-muted-foreground">
@@ -630,8 +630,8 @@ export default function ToolsComparison() {
 
               <Card className="border-cyan-500/30 bg-cyan-500/5 mt-6">
                 <CardContent className="pt-6">
-                  <div className="flex items-start gap-3">
-                    <Globe className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex gap-3">
+                    <Globe className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-cyan-300 mb-1">Choosing the Right Tool</h4>
                       <p className="text-sm text-muted-foreground">
@@ -790,8 +790,8 @@ export default function ToolsComparison() {
 
               <Card className="border-blue-500/30 bg-blue-500/5">
                 <CardContent className="pt-6">
-                  <div className="flex items-start gap-3">
-                    <Cpu className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex gap-3">
+                    <Cpu className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-blue-300 mb-1">Kiro vs Other AI IDEs</h4>
                       <p className="text-sm text-muted-foreground">
@@ -995,8 +995,8 @@ export default function ToolsComparison() {
 
               <Card className="border-orange-500/30 bg-orange-500/5">
                 <CardContent className="pt-6">
-                  <div className="flex items-start gap-3">
-                    <PieChart className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                  <div className="flex gap-3">
+                    <PieChart className="w-5 h-5 text-orange-400 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-orange-300 mb-1">Choosing the Right BI Solution</h4>
                       <p className="text-sm text-muted-foreground">

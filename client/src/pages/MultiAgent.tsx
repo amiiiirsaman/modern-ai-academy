@@ -37,15 +37,15 @@ export default function MultiAgent() {
             <CardContent className="pt-6">
               <h4 className="font-semibold mb-4">Core Components of an AI Agent</h4>
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="flex items-start gap-3">
-                  <Brain className="w-5 h-5 text-purple-400 mt-0.5" />
+                <div className="flex gap-3">
+                  <Brain className="w-5 h-5 text-purple-400 flex-shrink-0 mt-1" />
                   <div>
                     <h5 className="font-medium">Agent "Brain" (LLM)</h5>
                     <p className="text-sm text-muted-foreground">The core reasoning engine for understanding requests, formulating plans, and making decisions</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <Network className="w-5 h-5 text-blue-400 mt-0.5" />
+                <div className="flex gap-3">
+                  <Network className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
                   <div>
                     <h5 className="font-medium">Agent Orchestrator</h5>
                     <p className="text-sm text-muted-foreground">The central processing unit that receives prompts, coordinates tasks, and manages lifecycle</p>
@@ -138,43 +138,43 @@ export default function MultiAgent() {
             <CardContent className="pt-6">
               <h4 className="font-semibold mb-4">Multi-Agent Architecture Components</h4>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <Users className="w-5 h-5 text-purple-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <Users className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">Front-End Application</h5>
                     <p className="text-xs text-muted-foreground">User interface for analyst queries</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <Network className="w-5 h-5 text-blue-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <Network className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">Gateway</h5>
                     <p className="text-xs text-muted-foreground">Routes requests to appropriate agents</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <Bot className="w-5 h-5 text-orange-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <Bot className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">Orchestrator Agent</h5>
                     <p className="text-xs text-muted-foreground">Coordinates all specialized agents</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <FileText className="w-5 h-5 text-green-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <FileText className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">News Agent</h5>
                     <p className="text-xs text-muted-foreground">Gathers real-time news and sentiment</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <Database className="w-5 h-5 text-cyan-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <Database className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">Financial KB</h5>
                     <p className="text-xs text-muted-foreground">RAG with SEC filings and reports</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30">
-                  <Brain className="w-5 h-5 text-pink-400 mt-0.5" />
+                <div className="flex gap-3 p-3 rounded-lg bg-muted/30">
+                  <Brain className="w-5 h-5 text-pink-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-medium">Quant Analysis Agent</h5>
                     <p className="text-xs text-muted-foreground">Financial calculations and modeling</p>
@@ -194,12 +194,12 @@ export default function MultiAgent() {
               { step: 5, title: "Generation", desc: "Report Writer Agent generates a coherent, human-readable research report." },
               { step: 6, title: "Delivery", desc: "Final report delivered to analyst through the front-end application." },
             ].map((item) => (
-              <div key={item.step} className="flex items-start gap-4">
-                <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+              <div key={item.step} className="flex gap-4">
+                <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <span className="text-sm font-bold text-purple-400">{item.step}</span>
                 </div>
                 <div>
-                  <h4 className="font-medium">{item.title}</h4>
+                  <h4 className="font-medium leading-8">{item.title}</h4>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </div>
               </div>
@@ -604,8 +604,8 @@ if __name__ == "__main__":
 
           <Card className="border-blue-500/30 bg-blue-500/5 mt-6">
             <CardContent className="pt-6">
-              <div className="flex items-start gap-3">
-                <Info className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+              <div className="flex gap-3">
+                <Info className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-semibold text-blue-300 mb-1">Implementation Tip</h4>
                   <p className="text-sm text-muted-foreground">
