@@ -1,4 +1,4 @@
-# AWS Agentic AI Learning Platform - Design Guidelines
+# Agentic AI Learning Platform - Design Guidelines
 
 ## Design Approach
 
@@ -137,4 +137,4 @@ Use sparingly:
 - Touch-friendly tap targets (min 44x44px)
 - Readable text without zooming on all devices
 
-This design system creates a cohesive, premium learning platform that matches the reference while accommodating the comprehensive AWS Agentic AI content across all sessions and topics.
+This design system creates a cohesive, premium learning platform that matches the reference while accommodating the comprehensive Agentic AI content across all sessions and topics.

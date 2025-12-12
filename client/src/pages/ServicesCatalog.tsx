@@ -185,7 +185,7 @@ export default function ServicesCatalog() {
         ]}
       >
         <TLDRBox points={[
-          "AWS Agentic AI is an integrated stack - evaluate services together, not in isolation",
+          "Agentic AI is an integrated stack - evaluate services together, not in isolation",
           "Bedrock for models, AgentCore for runtime, Knowledge Graphs for context engineering",
           "CloudWatch and X-Ray for observability across the entire agent stack",
           "This integrated approach dramatically reduces operational overhead"

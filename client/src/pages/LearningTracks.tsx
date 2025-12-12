@@ -92,7 +92,7 @@ export default function LearningTracks() {
     <PageLayout>
       <ContentPage
         title="Learning Tracks"
-        subtitle="Structured learning paths to master AWS Agentic AI technologies."
+        subtitle="Structured learning paths to master Agentic AI technologies."
         badge="Self-Paced Learning"
         breadcrumbs={[
           { label: "Home", href: "/" },

@@ -102,7 +102,7 @@ export default function Navigation() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-semibold text-lg">AWS Agentic AI</span>
+              <span className="font-semibold text-lg">Agentic AI</span>
             </Link>
           </div>
 
@@ -169,7 +169,7 @@ export default function Navigation() {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-semibold text-lg hidden sm:block">AWS Agentic AI</span>
+              <span className="font-semibold text-lg hidden sm:block">Agentic AI</span>
             </Link>
 
             {/* Sidebar Toggle - Desktop */}

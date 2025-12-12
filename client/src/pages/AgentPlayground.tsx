@@ -46,7 +46,7 @@ interface Model {
   provider: string;
 }
 
-const defaultSystemPrompt = `You are a helpful AI assistant focused on AWS Agentic AI technologies. You can help users learn about:
+const defaultSystemPrompt = `You are a helpful AI assistant focused on Agentic AI technologies. You can help users learn about:
 
 - Amazon Bedrock and foundation models
 - AgentCore for production agent deployment

@@ -10,7 +10,7 @@ export default function UseCases() {
     <PageLayout>
       <ContentPage
         title="Use Cases"
-        subtitle="Real-world applications of AWS Agentic AI across industries and business functions."
+        subtitle="Real-world applications of Agentic AI across industries and business functions."
         badge="Implementation Examples"
         breadcrumbs={[
           { label: "Home", href: "/" },

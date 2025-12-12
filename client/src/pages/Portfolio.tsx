@@ -9,7 +9,7 @@ export default function Portfolio() {
   return (
     <PageLayout>
       <ContentPage
-        title="AWS Agentic AI Portfolio"
+        title="Agentic AI Portfolio"
         subtitle="The complete, end-to-end stack AWS has assembled for building production-ready agent systems."
         badge="Complete Stack"
         breadcrumbs={[

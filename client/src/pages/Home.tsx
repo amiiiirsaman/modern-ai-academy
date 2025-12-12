@@ -65,7 +65,7 @@ export default function Home() {
       
       <ContentSection title="Explore Topics." className="bg-card/30">
         <p className="text-muted-foreground mb-8 max-w-2xl">
-          Dive directly into specific areas of the AWS Agentic AI ecosystem.
+          Dive directly into specific areas of the Agentic AI ecosystem.
         </p>
         <div className="grid gap-3 grid-cols-2 md:grid-cols-4">
           {topics.map((topic) => (

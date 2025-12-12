@@ -106,7 +106,7 @@ export async function registerRoutes(
       
       const systemMessage: ChatMessage = {
         role: "system",
-        content: config?.systemPrompt || "You are a helpful AI assistant focused on AWS Agentic AI technologies. Provide accurate, educational responses about Amazon Bedrock, AgentCore, Strands Agents framework, and related AWS services."
+        content: config?.systemPrompt || "You are a helpful AI assistant focused on Agentic AI technologies. Provide accurate, educational responses about Amazon Bedrock, AgentCore, Strands Agents framework, and related services."
       };
       
       const allMessages = [systemMessage, ...messages];

@@ -19,14 +19,14 @@ export default function Hero() {
         
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
           <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
-            AWS Agentic AI
+            Agentic AI
           </span>
           <br />
           <span className="text-white">Learning Platform</span>
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10" data-testid="hero-description">
-          Master the next generation of AI development. From Vision to Victory, learn how to build, orchestrate, and scale autonomous agents on AWS.
+          Master the next generation of AI development. From Vision to Victory, learn how to build, orchestrate, and scale autonomous AI agents.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

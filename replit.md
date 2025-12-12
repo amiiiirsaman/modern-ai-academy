@@ -1,8 +1,8 @@
-# AWS Agentic AI Learning Platform
+# Agentic AI Learning Platform
 
 ## Overview
 
-This is an educational learning platform focused on AWS Agentic AI technologies. The application provides comprehensive documentation and learning paths for building, orchestrating, and scaling autonomous AI agents on AWS. It covers topics including Amazon Bedrock, AgentCore, Strands Agents framework, multi-agent systems, memory systems, knowledge graphs, and enterprise architecture patterns.
+This is an educational learning platform focused on Agentic AI technologies. The application provides comprehensive documentation and learning paths for building, orchestrating, and scaling autonomous AI agents. It covers topics including Amazon Bedrock, AgentCore, Strands Agents framework, multi-agent systems, memory systems, knowledge graphs, and enterprise architecture patterns.
 
 The platform is designed as a modern SaaS-style documentation site with premium visual design (gradient-heavy, similar to Linear/Vercel) combined with educational platform clarity.
 
