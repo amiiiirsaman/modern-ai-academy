@@ -9,7 +9,7 @@ interface NavGroup {
   items: { href: string; label: string }[];
 }
 
-const navGroups: NavGroup[] = [
+const agenticNavGroups: NavGroup[] = [
   {
     title: "PLATFORM OVERVIEW",
     items: [
@@ -51,6 +51,7 @@ const navGroups: NavGroup[] = [
       { href: "/advanced/trends", label: "Emerging Trends" },
       { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs" },
       { href: "/advanced/customization", label: "Customization" },
+      { href: "/advanced/protocols", label: "Communication Protocols" },
     ],
   },
   {
@@ -67,11 +68,73 @@ const navGroups: NavGroup[] = [
   },
 ];
 
+const genaiNavGroups: NavGroup[] = [
+  {
+    title: "GENAI OVERVIEW",
+    items: [
+      { href: "/genai", label: "GenAI Home" },
+      { href: "/genai/content", label: "Full Curriculum" },
+      { href: "/platform/eli5", label: "AI for Executives" },
+    ],
+  },
+  {
+    title: "FOUNDATIONS",
+    items: [
+      { href: "/genai/content#part-i", label: "GenAI Fundamentals" },
+      { href: "/genai/content#part-ii", label: "Cloud Providers" },
+      { href: "/genai/content#part-iii", label: "Working with LLMs" },
+    ],
+  },
+  {
+    title: "MODEL TRAINING",
+    items: [
+      { href: "/genai/content#part-iv", label: "Fine-Tuning" },
+      { href: "/genai/rft", label: "Reinforcement Fine-tuning" },
+      { href: "/genai/content#part-xv", label: "Emerging Techniques" },
+    ],
+  },
+  {
+    title: "RAG & RETRIEVAL",
+    items: [
+      { href: "/genai/content#part-v", label: "RAG Fundamentals" },
+      { href: "/genai/content#part-vi", label: "Chatbots & Assistants" },
+      { href: "/genai/content#part-vii", label: "Evaluation Methods" },
+    ],
+  },
+  {
+    title: "ADVANCED TOPICS",
+    items: [
+      { href: "/genai/content#part-viii", label: "Advanced GenAI" },
+      { href: "/genai/content#part-ix", label: "Safety & Ethics" },
+      { href: "/genai/content#part-xiii", label: "Next-Gen AI" },
+    ],
+  },
+  {
+    title: "ENTERPRISE",
+    items: [
+      { href: "/genai/content#part-x", label: "Production Deployment" },
+      { href: "/genai/content#part-xi", label: "Implementation" },
+      { href: "/genai/content#part-xii", label: "Enterprise Platforms" },
+      { href: "/genai/content#part-xiv", label: "AI Economics" },
+    ],
+  },
+  {
+    title: "APPLICATIONS",
+    items: [
+      { href: "/genai/content#part-xvi", label: "Cutting-Edge Apps" },
+      { href: "/genai/content#protocols", label: "Communication Protocols" },
+    ],
+  },
+];
+
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useSidebar();
-  const [expandedGroups, setExpandedGroups] = useState<string[]>(navGroups.map(g => g.title));
   const [location] = useLocation();
+  
+  const isGenAI = location.startsWith("/genai");
+  const navGroups = isGenAI ? genaiNavGroups : agenticNavGroups;
+  const [expandedGroups, setExpandedGroups] = useState<string[]>(navGroups.map(g => g.title));
 
   const toggleGroup = (title: string) => {
     setExpandedGroups(prev => 
@@ -98,11 +161,11 @@ export default function Navigation() {
         <div className="h-full overflow-y-auto">
           {/* Logo */}
           <div className="p-4 border-b border-border">
-            <Link href="/" className="flex items-center gap-2" data-testid="sidebar-link-home">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+            <Link href={isGenAI ? "/genai" : "/"} className="flex items-center gap-2" data-testid="sidebar-link-home">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isGenAI ? "bg-gradient-to-br from-cyan-500 to-blue-500" : "bg-gradient-to-br from-purple-500 to-blue-500"}`}>
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <span className="font-semibold text-lg">Agentic AI</span>
+              <span className="font-semibold text-lg">{isGenAI ? "GenAI" : "Agentic AI"}</span>
             </Link>
           </div>
 

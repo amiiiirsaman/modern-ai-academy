@@ -41,6 +41,8 @@ import EnterprisePlatforms from "@/pages/EnterprisePlatforms";
 import EmergingTrends from "@/pages/EmergingTrends";
 import GenAIHome from "@/pages/GenAIHome";
 import GenAIContent from "@/pages/GenAIContent";
+import CommunicationProtocols from "@/pages/CommunicationProtocols";
+import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -82,6 +84,8 @@ function Router() {
       <Route path="/advanced/trends" component={EmergingTrends} />
       <Route path="/genai" component={GenAIHome} />
       <Route path="/genai/content" component={GenAIContent} />
+      <Route path="/genai/rft" component={ReinforcementFineTuning} />
+      <Route path="/advanced/protocols" component={CommunicationProtocols} />
       <Route component={NotFound} />
     </Switch>
   );

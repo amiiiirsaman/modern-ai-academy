@@ -419,12 +419,12 @@ export default function AgentBuilder() {
                           setConfig((prev) => ({ ...prev, temperature: value }))
                         }
                         min={0}
-                        max={2}
+                        max={1}
                         step={0.1}
                         data-testid="slider-temperature"
                       />
                       <p className="text-xs text-muted-foreground">
-                        Lower = more focused, Higher = more creative
+                        0 = deterministic, 1 = maximum creativity
                       </p>
                     </div>
 
