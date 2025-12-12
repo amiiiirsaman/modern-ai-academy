@@ -149,7 +149,7 @@ export default function GenAIExecutives() {
               </Card>
             </div>
 
-            <Card className="border-green-500/20 bg-green-500/5">
+            <Card className="border-green-500/20 bg-green-500/5" data-testid="card-roadmap">
               <CardHeader>
                 <CardTitle className="text-xl">Strategic Roadmap</CardTitle>
               </CardHeader>
@@ -200,7 +200,7 @@ export default function GenAIExecutives() {
             />
 
             <div className="grid gap-6 md:grid-cols-2">
-              <Card className="border-green-500/20 bg-green-500/5">
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-costs">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <DollarSign className="w-5 h-5 text-green-400" />
@@ -225,7 +225,7 @@ export default function GenAIExecutives() {
                 </CardContent>
               </Card>
 
-              <Card className="border-amber-500/20 bg-amber-500/5">
+              <Card className="border-amber-500/20 bg-amber-500/5" data-testid="card-key-metrics">
                 <CardHeader>
                   <CardTitle className="text-lg">Key Metrics</CardTitle>
                 </CardHeader>
@@ -263,7 +263,7 @@ export default function GenAIExecutives() {
             />
 
             <div className="grid gap-6 md:grid-cols-3">
-              <Card className="border-green-500/20 bg-green-500/5">
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-openai">
                 <CardHeader>
                   <CardTitle className="text-lg">OpenAI / Microsoft</CardTitle>
                 </CardHeader>
@@ -272,7 +272,7 @@ export default function GenAIExecutives() {
                   <Badge className="bg-green-500/20 text-green-300">Best for: M365 enterprises</Badge>
                 </CardContent>
               </Card>
-              <Card className="border-orange-500/20 bg-orange-500/5">
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-anthropic">
                 <CardHeader>
                   <CardTitle className="text-lg">Anthropic</CardTitle>
                 </CardHeader>
@@ -281,7 +281,7 @@ export default function GenAIExecutives() {
                   <Badge className="bg-orange-500/20 text-orange-300">Best for: Regulated industries</Badge>
                 </CardContent>
               </Card>
-              <Card className="border-blue-500/20 bg-blue-500/5">
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-google-aws">
                 <CardHeader>
                   <CardTitle className="text-lg">Google / AWS</CardTitle>
                 </CardHeader>
@@ -374,7 +374,7 @@ export default function GenAIExecutives() {
               </Card>
             </div>
 
-            <Card className="border-purple-500/20 bg-purple-500/5">
+            <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-board-questions">
               <CardHeader>
                 <CardTitle className="text-xl">Board-Level Questions</CardTitle>
               </CardHeader>

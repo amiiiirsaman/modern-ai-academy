@@ -192,7 +192,7 @@ export default function GenAIChatbots() {
             />
 
             <div className="grid gap-6 md:grid-cols-2">
-              <Card className="border-green-500/20 bg-green-500/5">
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-stt">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Mic className="w-5 h-5 text-green-400" />
@@ -217,7 +217,7 @@ export default function GenAIChatbots() {
                 </CardContent>
               </Card>
 
-              <Card className="border-purple-500/20 bg-purple-500/5">
+              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-tts">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <MessageSquare className="w-5 h-5 text-purple-400" />
@@ -253,7 +253,7 @@ export default function GenAIChatbots() {
             />
 
             <div className="grid gap-6 md:grid-cols-2">
-              <Card className="border-blue-500/20 bg-blue-500/5">
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-memory">
                 <CardHeader>
                   <CardTitle className="text-lg">Memory Systems</CardTitle>
                 </CardHeader>
@@ -284,7 +284,7 @@ export default function GenAIChatbots() {
                 </CardContent>
               </Card>
 
-              <Card className="border-orange-500/20 bg-orange-500/5">
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-production">
                 <CardHeader>
                   <CardTitle className="text-lg">Production Considerations</CardTitle>
                 </CardHeader>
@@ -318,7 +318,7 @@ export default function GenAIChatbots() {
           </TabsContent>
 
           <TabsContent value="design" className="space-y-6">
-            <Card className="border-teal-500/20 bg-teal-500/5">
+            <Card className="border-teal-500/20 bg-teal-500/5" data-testid="card-design-practices">
               <CardHeader>
                 <CardTitle className="text-xl">Conversation Design Best Practices</CardTitle>
               </CardHeader>
@@ -370,7 +370,7 @@ export default function GenAIChatbots() {
               </CardContent>
             </Card>
 
-            <Card className="border-amber-500/20 bg-amber-500/5">
+            <Card className="border-amber-500/20 bg-amber-500/5" data-testid="card-metrics">
               <CardHeader>
                 <CardTitle className="text-lg">Key Metrics to Track</CardTitle>
               </CardHeader>
