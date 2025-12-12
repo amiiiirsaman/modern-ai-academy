@@ -39,6 +39,8 @@ import PlanningReasoning from "@/pages/PlanningReasoning";
 import SecuritySafety from "@/pages/SecuritySafety";
 import EnterprisePlatforms from "@/pages/EnterprisePlatforms";
 import EmergingTrends from "@/pages/EmergingTrends";
+import GenAIHome from "@/pages/GenAIHome";
+import GenAIContent from "@/pages/GenAIContent";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -78,6 +80,8 @@ function Router() {
       <Route path="/implementation/security" component={SecuritySafety} />
       <Route path="/implementation/platforms" component={EnterprisePlatforms} />
       <Route path="/advanced/trends" component={EmergingTrends} />
+      <Route path="/genai" component={GenAIHome} />
+      <Route path="/genai/content" component={GenAIContent} />
       <Route component={NotFound} />
     </Switch>
   );

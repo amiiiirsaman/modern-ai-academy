@@ -785,6 +785,102 @@ quality_score = judge.evaluate(
           </Tabs>
         </section>
 
+        <section className="mb-12" id="policy">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Shield className="w-6 h-6 text-rose-400" />
+            Policy - Agent Governance
+          </h2>
+          <Badge className="mb-4 bg-rose-500/20 text-rose-300">re:Invent 2025</Badge>
+          
+          <p className="text-muted-foreground mb-6">
+            Policy in Amazon Bedrock AgentCore enables you to deploy agents confidently across your organization. 
+            Trust your agents to act autonomously while knowing they will always stay within your defined boundaries 
+            and compliance requirements.
+          </p>
+
+          <div className="grid gap-6 md:grid-cols-2 mb-6">
+            <Card className="border-rose-500/30 bg-rose-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Behavioral Boundaries</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Define allowed actions and tool access",
+                  "Set data access boundaries per agent",
+                  "Restrict model choices and parameters",
+                  "Enforce output format requirements"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Compliance Controls</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Industry-specific compliance templates",
+                  "Audit logging of policy decisions",
+                  "Real-time policy enforcement",
+                  "Centralized governance dashboard"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12" id="s3-vectors">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Database className="w-6 h-6 text-blue-400" />
+            S3 Vectors - AI-Ready Storage
+          </h2>
+          <Badge className="mb-4 bg-blue-500/20 text-blue-300">re:Invent 2025</Badge>
+          
+          <p className="text-muted-foreground mb-6">
+            Store and query billions of vectors at up to 90% lower cost for search, RAG, and agent workflows. 
+            S3 Vectors now supports 2B-vector indexes and scales to 20T vectors per bucket.
+          </p>
+
+          <div className="grid gap-4 md:grid-cols-3 mb-6">
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-blue-400 mb-2">90%</div>
+                <p className="text-sm text-muted-foreground">Lower cost than traditional vector databases</p>
+              </CardContent>
+            </Card>
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-cyan-400 mb-2">2B</div>
+                <p className="text-sm text-muted-foreground">Vectors per index supported</p>
+              </CardContent>
+            </Card>
+            <Card className="border-teal-500/30 bg-teal-500/5">
+              <CardContent className="pt-6">
+                <div className="text-3xl font-bold text-teal-400 mb-2">20T</div>
+                <p className="text-sm text-muted-foreground">Vectors per bucket at scale</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="border-border/50">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold mb-3 text-foreground">Ideal Use Cases</h4>
+              <div className="grid gap-4 md:grid-cols-2">
+                <FeatureList features={[
+                  "Retrieval-Augmented Generation (RAG)",
+                  "Agent memory and context storage",
+                  "Semantic search at scale"
+                ]} />
+                <FeatureList features={[
+                  "Knowledge base embeddings",
+                  "Multi-modal content indexing",
+                  "Real-time similarity search"
+                ]} />
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Getting Started</h2>
           <p className="text-muted-foreground mb-6">

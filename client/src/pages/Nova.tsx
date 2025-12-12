@@ -203,6 +203,172 @@ print(response['body'].read().decode('utf-8'))`;
             </Card>
           </div>
         </section>
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Sparkles className="w-6 h-6 text-amber-400" />
+            Nova Forge - Build Your Own Frontier Models
+          </h2>
+          <Badge className="mb-4 bg-amber-500/20 text-amber-300">re:Invent 2025</Badge>
+          
+          <Card className="border-amber-500/30 bg-amber-500/5 mb-6">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground mb-4">
+                Nova Forge is a first-of-its-kind program offering the easiest and most cost-effective way to build your own frontier models. It introduces industry-first open-training models where customers can use proprietary data and preferences at every phase of model training.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2 mt-6">
+                <div>
+                  <h4 className="font-semibold mb-2 text-foreground">Open Training Approach</h4>
+                  <FeatureList features={[
+                    "Full control over pre-training with your data",
+                    "Custom preference alignment (RLHF/DPO)",
+                    "Domain-specific vocabulary and tokenization",
+                    "Proprietary data integration at all stages"
+                  ]} />
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2 text-foreground">Key Benefits</h4>
+                  <FeatureList features={[
+                    "Build models tailored to your industry",
+                    "Maintain data sovereignty and IP control",
+                    "Reduce costs vs third-party training",
+                    "Accelerate custom model development"
+                  ]} />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Eye className="w-6 h-6 text-teal-400" />
+            Nova Act - UI Automation Agents
+          </h2>
+          <Badge className="mb-4 bg-teal-500/20 text-teal-300">re:Invent 2025</Badge>
+          
+          <Card className="border-teal-500/30 bg-teal-500/5 mb-6">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground mb-4">
+                Nova Act enables building and managing fleets of agents for automating production UI workflows. Powered by a custom Nova computer-use model, it provides high reliability, fastest time-to-value, and ease of implementation at scale.
+              </p>
+              <div className="grid gap-4 md:grid-cols-3 mt-6">
+                <Card className="border-border/50">
+                  <CardContent className="pt-4">
+                    <h4 className="font-semibold mb-2 text-foreground">Fleet Management</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Build and manage fleets of UI automation agents operating across your enterprise applications.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-border/50">
+                  <CardContent className="pt-4">
+                    <h4 className="font-semibold mb-2 text-foreground">Computer-Use Model</h4>
+                    <p className="text-sm text-muted-foreground">
+                      Custom Nova model trained specifically for understanding and interacting with user interfaces.
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card className="border-border/50">
+                  <CardContent className="pt-4">
+                    <h4 className="font-semibold mb-2 text-foreground">Production Scale</h4>
+                    <p className="text-sm text-muted-foreground">
+                      High reliability for production UI workflows with enterprise-grade observability and governance.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Brain className="w-6 h-6 text-rose-400" />
+            Frontier Agents - Autonomous AI at Scale
+          </h2>
+          <Badge className="mb-4 bg-rose-500/20 text-rose-300">re:Invent 2025</Badge>
+          
+          <p className="text-muted-foreground mb-6">
+            Frontier agents represent a new class of autonomous, massively scalable agents that work for hours or days without requiring intervention. These agents transform the software development lifecycle.
+          </p>
+          
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card className="border-violet-500/30 bg-violet-500/5">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">Kiro Autonomous Agent</CardTitle>
+                    <Badge className="mt-1 bg-violet-500/20 text-violet-300">Development</Badge>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Accelerate development with a frontier agent that handles your tasks, so you can focus on what matters most.
+                </p>
+                <FeatureList features={[
+                  "Autonomous task completion",
+                  "Multi-hour/day workflows",
+                  "Code generation and refactoring",
+                  "Deep codebase understanding"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-red-500/30 bg-red-500/5">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+                    <Zap className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">AWS Security Agent</CardTitle>
+                    <Badge className="mt-1 bg-red-500/20 text-red-300">Security</Badge>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Proactively secure your applications with a frontier agent that scales security expertise from design to deployment.
+                </p>
+                <FeatureList features={[
+                  "Proactive security scanning",
+                  "Design-to-deployment coverage",
+                  "Automated vulnerability remediation",
+                  "Scales security expertise"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-emerald-500/30 bg-emerald-500/5">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-lg">AWS DevOps Agent</CardTitle>
+                    <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">Operations</Badge>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Drive operational excellence with a frontier agent that resolves and proactively prevents incidents.
+                </p>
+                <FeatureList features={[
+                  "Incident resolution automation",
+                  "Proactive incident prevention",
+                  "Operational excellence at scale",
+                  "Continuous improvement insights"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </ContentPage>
     </PageLayout>
   );

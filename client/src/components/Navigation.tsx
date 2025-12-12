@@ -106,12 +106,38 @@ export default function Navigation() {
             </Link>
           </div>
 
+          {/* Section Toggle - GenAI vs Agentic AI */}
+          <div className="p-3 border-b border-border">
+            <div className="flex gap-1 p-1 bg-muted rounded-lg">
+              <Link href="/" className="flex-1" data-testid="link-toggle-agentic">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`w-full text-xs ${!location.startsWith("/genai") ? "bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30" : ""}`}
+                  data-testid="button-toggle-agentic"
+                >
+                  Agentic AI
+                </Button>
+              </Link>
+              <Link href="/genai" className="flex-1" data-testid="link-toggle-genai">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`w-full text-xs ${location.startsWith("/genai") ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30" : ""}`}
+                  data-testid="button-toggle-genai"
+                >
+                  GenAI
+                </Button>
+              </Link>
+            </div>
+          </div>
+
           {/* Dashboard Link */}
           <div className="p-2">
-            <Link href="/" data-testid="sidebar-link-dashboard">
+            <Link href={location.startsWith("/genai") ? "/genai" : "/"} data-testid="sidebar-link-dashboard">
               <Button
                 variant="ghost"
-                className={`w-full justify-start gap-2 ${location === "/" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
+                className={`w-full justify-start gap-2 ${location === "/" || location === "/genai" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
               >
                 <Home className="w-4 h-4" />
                 Dashboard
