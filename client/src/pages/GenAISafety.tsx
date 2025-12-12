@@ -1,0 +1,200 @@
+import PageLayout from "@/components/PageLayout";
+import ContentPage from "@/components/ContentPage";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Shield, Scale, Leaf, CheckCircle2 } from "lucide-react";
+
+const chapters = [
+  {
+    num: 21,
+    title: "Prompt Guardrails and Content Filtering",
+    icon: Shield,
+    topics: [
+      {
+        name: "Input Guardrails",
+        items: [
+          { title: "Prompt Injection Detection", desc: "Identify attempts to manipulate model behavior. 'Ignore previous instructions' patterns. Classify inputs before processing." },
+          { title: "PII Detection", desc: "Identify and mask personal information: names, emails, SSN, credit cards. Prevent sensitive data from reaching the model." },
+          { title: "Topic Filtering", desc: "Block prohibited content categories. Detect requests for harmful, illegal, or inappropriate content. Configurable blocklists." },
+          { title: "Rate Limiting", desc: "Prevent abuse and resource exhaustion. Per-user limits on requests and tokens. Throttle suspicious activity." },
+          { title: "Input Validation", desc: "Validate format and length. Reject malformed inputs. Prevent injection of special characters." }
+        ]
+      },
+      {
+        name: "Output Guardrails",
+        items: [
+          { title: "Toxicity Filtering", desc: "Block harmful or offensive content in responses. Hate speech, violence, explicit content. Use classification models or regex." },
+          { title: "Factuality Checking", desc: "Flag potentially false claims. Cross-reference with trusted sources. Add disclaimers where appropriate." },
+          { title: "Format Validation", desc: "Ensure structured outputs match expected schema. JSON validation, regex matching. Reject malformed outputs." },
+          { title: "Sensitive Information Leakage", desc: "Prevent model from revealing training data or system prompts. Filter outputs containing sensitive patterns." },
+          { title: "Response Length Control", desc: "Ensure responses stay within acceptable bounds. Truncate or summarize long outputs." }
+        ]
+      },
+      {
+        name: "Guardrail Frameworks",
+        items: [
+          { title: "AWS Bedrock Guardrails", desc: "Managed guardrails for Bedrock models. Content filtering, topic denial, PII handling. Apply across all Bedrock applications." },
+          { title: "NVIDIA NeMo Guardrails", desc: "Open source framework for conversational AI safety. Programmable rails, dialogue management, topical control." },
+          { title: "Guardrails AI", desc: "Python library for validating LLM outputs. Schema validation, semantic checks, custom validators." },
+          { title: "LLaMA Guard", desc: "Meta's safety classifier. Fine-tuned Llama for content moderation. Open source and customizable." },
+          { title: "Custom Implementation", desc: "Build your own for specific needs. Combine classification models, rules, and heuristics." }
+        ]
+      },
+      {
+        name: "Defense in Depth",
+        items: [
+          { title: "Layered Protection", desc: "Multiple guardrails at different levels. Input filtering + output filtering + monitoring. Any single layer can fail." },
+          { title: "Red Teaming", desc: "Actively test guardrails with adversarial inputs. Hire security researchers. Continuous improvement." },
+          { title: "Monitoring and Alerting", desc: "Log all inputs and outputs. Alert on policy violations. Review edge cases manually." },
+          { title: "Incident Response", desc: "Plan for guardrail failures. Fast response to harmful outputs. User reporting mechanisms." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 22,
+    title: "Ethical Concerns in Generative AI",
+    icon: Scale,
+    topics: [
+      {
+        name: "Copyright and IP",
+        items: [
+          { title: "Training Data Copyright", desc: "Models trained on copyrighted content. Ongoing legal battles (NYT vs OpenAI). Uncertain legal landscape." },
+          { title: "Output Ownership", desc: "Who owns AI-generated content? User, AI company, or public domain? Varies by jurisdiction and terms of service." },
+          { title: "Derivative Works", desc: "AI outputs may resemble training data. Risk of inadvertent copying. Implement similarity detection." },
+          { title: "Attribution", desc: "Should AI-generated content be labeled? Some jurisdictions require disclosure. Best practice for transparency." },
+          { title: "Licensing", desc: "Some models have usage restrictions. Commercial vs non-commercial. Read and follow model licenses." }
+        ]
+      },
+      {
+        name: "Misinformation",
+        items: [
+          { title: "Scale of Fake Content", desc: "AI enables mass production of fake news, reviews, comments. Difficult to detect at scale. Threat to information integrity." },
+          { title: "Deepfakes", desc: "Realistic fake images and videos. Identity theft, fraud, disinformation. Detection tools in arms race with generation." },
+          { title: "Synthetic Media Detection", desc: "AI-generated content detectors. Watermarking initiatives (C2PA). Provenance tracking." },
+          { title: "Platform Responsibility", desc: "Should AI companies prevent misuse? Content policies, usage monitoring. Balance freedom with responsibility." }
+        ]
+      },
+      {
+        name: "Job Displacement",
+        items: [
+          { title: "Automation Impact", desc: "AI can perform tasks previously requiring humans. Writing, coding, design, customer service. Significant workforce disruption potential." },
+          { title: "New Jobs Created", desc: "AI creates new roles: prompt engineers, AI trainers, safety researchers. Transition period requires reskilling." },
+          { title: "Augmentation vs Replacement", desc: "Most near-term impact is augmentation, not replacement. AI as tool to make workers more productive." },
+          { title: "Economic Considerations", desc: "Productivity gains may not be equally distributed. Policy responses: education, safety nets, taxation." }
+        ]
+      },
+      {
+        name: "Fairness and Access",
+        items: [
+          { title: "Digital Divide", desc: "AI benefits those with access and skills. May widen inequality. Need for democratization efforts." },
+          { title: "Language Equity", desc: "Models perform better in English. Non-English speakers get lower quality. Multilingual model investment needed." },
+          { title: "Cost Barriers", desc: "Frontier models are expensive. Small organizations can't afford the best. Open source as equalizer." },
+          { title: "Representation", desc: "AI reflects training data biases. Underrepresented groups may be poorly served. Diverse development teams help." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 23,
+    title: "Data Bias and Environmental Impact",
+    icon: Leaf,
+    topics: [
+      {
+        name: "Bias in AI",
+        items: [
+          { title: "Sources of Bias", desc: "Training data reflects historical biases. Web crawls contain stereotypes. Human labelers have biases." },
+          { title: "Types of Bias", desc: "Gender, racial, cultural, socioeconomic. Manifests in word associations, image generation, decision-making." },
+          { title: "Measurement", desc: "Bias benchmarks: WinoBias, StereoSet, BBQ. Test across demographic groups. Ongoing evaluation." },
+          { title: "Mitigation", desc: "Diverse training data, debiasing techniques, RLHF for alignment. Imperfect but improving." }
+        ]
+      },
+      {
+        name: "Environmental Impact",
+        items: [
+          { title: "Training Carbon Footprint", desc: "Training GPT-3: ~500 tons CO2. GPT-4 likely 10-100x more. Significant environmental cost for frontier models." },
+          { title: "Inference Footprint", desc: "Each query uses energy. ChatGPT: estimated 500M queries/day. Cumulative impact is substantial." },
+          { title: "Data Center Energy", desc: "AI compute increasingly concentrated in large data centers. Cooling, power infrastructure. Local environmental effects." },
+          { title: "Water Usage", desc: "Data centers use water for cooling. Google: 5.6B gallons in 2022. Growing concern in water-stressed regions." }
+        ]
+      },
+      {
+        name: "Sustainability Efforts",
+        items: [
+          { title: "Efficient Architectures", desc: "MoE, knowledge distillation, quantization. Same capability with less compute. Active research area." },
+          { title: "Renewable Energy", desc: "Major cloud providers moving to 100% renewable. Microsoft, Google, AWS sustainability commitments." },
+          { title: "Hardware Improvements", desc: "More efficient chips (TPUs, GPUs). Specialized AI accelerators. Moore's Law for AI." },
+          { title: "Model Reuse", desc: "Use pre-trained models instead of training from scratch. Fine-tuning and prompting instead of new models." }
+        ]
+      },
+      {
+        name: "Responsible AI Practices",
+        items: [
+          { title: "Model Cards", desc: "Document model capabilities, limitations, intended use. Transparency about training data and biases." },
+          { title: "Impact Assessments", desc: "Evaluate potential harms before deployment. Consider who is affected and how. Mitigate identified risks." },
+          { title: "Stakeholder Engagement", desc: "Include affected communities in development. Diverse perspectives improve outcomes. Ongoing dialogue." },
+          { title: "Industry Standards", desc: "NIST AI Risk Management Framework, EU AI Act, ISO standards. Compliance becoming mandatory." }
+        ]
+      }
+    ]
+  }
+];
+
+export default function GenAISafety() {
+  return (
+    <PageLayout>
+      <ContentPage
+        badge="Part IX"
+        title="Safety, Ethics & Responsible AI"
+        description="Implement guardrails and content filtering, understand ethical considerations around copyright and bias, and address the environmental impact of AI."
+        gradientColors="from-red-500 to-rose-500"
+      >
+        <div className="space-y-8">
+          {chapters.map((chapter) => {
+            const Icon = chapter.icon;
+            return (
+              <Card key={chapter.num} className="border-red-500/20 bg-red-500/5" data-testid={`card-chapter-${chapter.num}`}>
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
+                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Accordion type="multiple" className="space-y-2">
+                    {chapter.topics.map((topic, topicIdx) => (
+                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
+                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
+                          <span className="text-left font-medium">{topic.name}</span>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <div className="space-y-3 pt-2">
+                            {topic.items.map((item, itemIdx) => (
+                              <div key={itemIdx} className="flex gap-3">
+                                <CheckCircle2 className="w-4 h-4 text-red-400 mt-1 shrink-0" />
+                                <div>
+                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                  <span className="text-muted-foreground">{item.desc}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </ContentPage>
+    </PageLayout>
+  );
+}

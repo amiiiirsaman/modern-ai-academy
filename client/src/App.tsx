@@ -41,6 +41,22 @@ import EnterprisePlatforms from "@/pages/EnterprisePlatforms";
 import EmergingTrends from "@/pages/EmergingTrends";
 import GenAIHome from "@/pages/GenAIHome";
 import GenAIContent from "@/pages/GenAIContent";
+import GenAIFundamentals from "@/pages/GenAIFundamentals";
+import GenAIModels from "@/pages/GenAIModels";
+import GenAIWorkingWithLLMs from "@/pages/GenAIWorkingWithLLMs";
+import GenAIFineTuning from "@/pages/GenAIFineTuning";
+import GenAIRAG from "@/pages/GenAIRAG";
+import GenAIChatbots from "@/pages/GenAIChatbots";
+import GenAIEvaluation from "@/pages/GenAIEvaluation";
+import GenAIAdvanced from "@/pages/GenAIAdvanced";
+import GenAISafety from "@/pages/GenAISafety";
+import GenAIProduction from "@/pages/GenAIProduction";
+import GenAIImplementation from "@/pages/GenAIImplementation";
+import GenAIEnterprise from "@/pages/GenAIEnterprise";
+import GenAINextGen from "@/pages/GenAINextGen";
+import GenAIEconomics from "@/pages/GenAIEconomics";
+import GenAIEmerging from "@/pages/GenAIEmerging";
+import GenAIApplications from "@/pages/GenAIApplications";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import NotFound from "@/pages/not-found";
@@ -84,6 +100,23 @@ function Router() {
       <Route path="/advanced/trends" component={EmergingTrends} />
       <Route path="/genai" component={GenAIHome} />
       <Route path="/genai/content" component={GenAIContent} />
+      <Route path="/genai/fundamentals" component={GenAIFundamentals} />
+      <Route path="/genai/models" component={GenAIModels} />
+      <Route path="/genai/working-with-llms" component={GenAIWorkingWithLLMs} />
+      <Route path="/genai/fine-tuning" component={GenAIFineTuning} />
+      <Route path="/genai/rag" component={GenAIRAG} />
+      <Route path="/genai/chatbots" component={GenAIChatbots} />
+      <Route path="/genai/evaluation" component={GenAIEvaluation} />
+      <Route path="/genai/advanced" component={GenAIAdvanced} />
+      <Route path="/genai/safety" component={GenAISafety} />
+      <Route path="/genai/production" component={GenAIProduction} />
+      <Route path="/genai/implementation" component={GenAIImplementation} />
+      <Route path="/genai/enterprise" component={GenAIEnterprise} />
+      <Route path="/genai/nextgen" component={GenAINextGen} />
+      <Route path="/genai/economics" component={GenAIEconomics} />
+      <Route path="/genai/emerging" component={GenAIEmerging} />
+      <Route path="/genai/applications" component={GenAIApplications} />
+      <Route path="/genai/protocols" component={CommunicationProtocols} />
       <Route path="/genai/rft" component={ReinforcementFineTuning} />
       <Route path="/advanced/protocols" component={CommunicationProtocols} />
       <Route component={NotFound} />

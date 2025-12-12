@@ -91,49 +91,49 @@ const genaiNavGroups: NavGroup[] = [
   {
     title: "FOUNDATIONS",
     items: [
-      { href: "/genai/content#part-i", label: "GenAI Fundamentals" },
-      { href: "/genai/content#part-ii", label: "Cloud Providers" },
-      { href: "/genai/content#part-iii", label: "Working with LLMs" },
+      { href: "/genai/fundamentals", label: "GenAI Fundamentals" },
+      { href: "/genai/models", label: "Foundation Models" },
+      { href: "/genai/working-with-llms", label: "Working with LLMs" },
     ],
   },
   {
     title: "MODEL TRAINING",
     items: [
-      { href: "/genai/content#part-iv", label: "Fine-Tuning" },
+      { href: "/genai/fine-tuning", label: "Fine-Tuning" },
       { href: "/genai/rft", label: "Reinforcement Fine-tuning" },
-      { href: "/genai/content#part-xv", label: "Emerging Techniques" },
+      { href: "/genai/emerging", label: "Emerging Techniques" },
     ],
   },
   {
     title: "RAG & RETRIEVAL",
     items: [
-      { href: "/genai/content#part-v", label: "RAG Fundamentals" },
-      { href: "/genai/content#part-vi", label: "Chatbots & Assistants" },
-      { href: "/genai/content#part-vii", label: "Evaluation Methods" },
+      { href: "/genai/rag", label: "RAG Fundamentals" },
+      { href: "/genai/chatbots", label: "Chatbots & Assistants" },
+      { href: "/genai/evaluation", label: "Evaluation Methods" },
     ],
   },
   {
     title: "ADVANCED TOPICS",
     items: [
-      { href: "/genai/content#part-viii", label: "Advanced GenAI" },
-      { href: "/genai/content#part-ix", label: "Safety & Ethics" },
-      { href: "/genai/content#part-xiii", label: "Next-Gen AI" },
+      { href: "/genai/advanced", label: "Advanced GenAI" },
+      { href: "/genai/safety", label: "Safety & Ethics" },
+      { href: "/genai/nextgen", label: "Next-Gen AI" },
     ],
   },
   {
     title: "ENTERPRISE",
     items: [
-      { href: "/genai/content#part-x", label: "Production Deployment" },
-      { href: "/genai/content#part-xi", label: "Implementation" },
-      { href: "/genai/content#part-xii", label: "Enterprise Platforms" },
-      { href: "/genai/content#part-xiv", label: "AI Economics" },
+      { href: "/genai/production", label: "Production Deployment" },
+      { href: "/genai/implementation", label: "Implementation" },
+      { href: "/genai/enterprise", label: "Enterprise Platforms" },
+      { href: "/genai/economics", label: "AI Economics" },
     ],
   },
   {
     title: "APPLICATIONS",
     items: [
-      { href: "/genai/content#part-xvi", label: "Cutting-Edge Apps" },
-      { href: "/genai/content#protocols", label: "Communication Protocols" },
+      { href: "/genai/applications", label: "Cutting-Edge Apps" },
+      { href: "/genai/protocols", label: "Communication Protocols" },
     ],
   },
 ];

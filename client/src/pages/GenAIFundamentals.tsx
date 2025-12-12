@@ -1,0 +1,239 @@
+import PageLayout from "@/components/PageLayout";
+import ContentPage from "@/components/ContentPage";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Brain, Cpu, MessageSquare, CheckCircle2, Sparkles, Zap, History, Layers } from "lucide-react";
+
+const chapters = [
+  {
+    num: 1,
+    title: "Understanding Generative AI Fundamentals",
+    icon: Brain,
+    topics: [
+      {
+        name: "Understanding Generative AI",
+        items: [
+          { title: "Core Definition", desc: "Generative AI creates new, original content (text, images, audio, code) by learning patterns from training data. Unlike traditional AI that classifies existing data, generative AI produces novel outputs that have never existed before." },
+          { title: "Creation vs Classification", desc: "Traditional AI answers 'What is this?' while generative AI answers 'Create something new like this.' This fundamental shift transforms AI from an analytical tool to a creative partner in business and innovation." },
+          { title: "Pattern Learning", desc: "Generative models learn probability distributions over datasets. They identify underlying structures and patterns, then sample from these distributions to create new, similar data points." },
+          { title: "Training Data Importance", desc: "The quality and diversity of training data directly determines the quality and range of generated outputs. Biased or limited training data produces biased or limited generations." },
+          { title: "Probabilistic Nature", desc: "Generative AI operates on probabilities, not certainties. Each generation is a sample from a learned distribution, which is why running the same prompt multiple times can produce different results." },
+          { title: "Multimodal Capabilities", desc: "Modern generative AI can work across multiple modalities: text, images, audio, video, and code. Understanding which modality fits your use case is the first step in implementation planning." }
+        ]
+      },
+      {
+        name: "Historical Context",
+        items: [
+          { title: "Early Attempts (1950s-1980s)", desc: "Early generative models like Markov chains could generate simple text by predicting the next word based on previous words. These were limited to short, often nonsensical outputs." },
+          { title: "Neural Network Revolution", desc: "Neural networks introduced the ability to learn complex, non-linear patterns. Early generative neural networks could produce simple images and text, though quality was limited." },
+          { title: "Deep Learning Breakthrough (2012)", desc: "AlexNet's victory in ImageNet 2012 demonstrated that deep neural networks could outperform traditional methods. This sparked the deep learning revolution enabling modern generative AI." },
+          { title: "Transformer Architecture (2017)", desc: "The 'Attention is All You Need' paper introduced Transformers, enabling massive parallelization and scaling. This architecture powers GPT, BERT, and virtually all modern LLMs." },
+          { title: "GPT-1 and BERT (2018)", desc: "OpenAI's GPT-1 and Google's BERT demonstrated the power of pre-training on large text corpora. This paradigm shift showed that unsupervised learning could produce highly capable models." },
+          { title: "GPT-3 (2020)", desc: "With 175 billion parameters, GPT-3 showed emergent capabilities: few-shot learning, code generation, and reasoning. This was the breakthrough that captured public imagination." },
+          { title: "ChatGPT (2022)", desc: "ChatGPT made generative AI accessible to everyone. Within 2 months, it reached 100 million users. This triggered massive industry investment and the current AI boom." }
+        ]
+      },
+      {
+        name: "Model Types",
+        items: [
+          { title: "Large Language Models (LLMs)", desc: "Transformer-based models trained on vast text corpora. They understand and generate human language, perform reasoning, answer questions, and generate code." },
+          { title: "LLM Strengths", desc: "LLMs are highly versatile, handling diverse tasks without task-specific training. They demonstrate strong reasoning, can follow complex instructions, and improve with scale." },
+          { title: "LLM Weaknesses", desc: "LLMs are prone to hallucination (generating plausible but false information), computationally expensive to train and run, and lack true understanding—they're pattern matching, not reasoning." },
+          { title: "Diffusion Models", desc: "Generate images/videos by learning to reverse a gradual noising process. They start with random noise and iteratively refine it into coherent output (e.g., DALL-E 3, Stable Diffusion, Midjourney)." },
+          { title: "Generative Adversarial Networks (GANs)", desc: "Two neural networks compete: a generator creates fake data, a discriminator tries to detect fakes. Competition drives quality improvement." },
+          { title: "Variational Autoencoders (VAEs)", desc: "Compress data to a latent space, then reconstruct. The latent space can be sampled to generate new data. Good for controlled generation and interpolation." }
+        ]
+      },
+      {
+        name: "Key Applications",
+        items: [
+          { title: "Content Creation: Text", desc: "Generate blog posts, product descriptions, email campaigns, social media content, ad copy, and reports. Human oversight ensures accuracy, brand voice, and quality. Productivity gains of 30-50% are common." },
+          { title: "Content Creation: Images", desc: "Create marketing visuals, product mockups, social media graphics, illustrations, and concept art. Democratizes design capabilities, enabling non-designers to produce professional-quality visuals." },
+          { title: "Software Development", desc: "GitHub Copilot, Amazon CodeWhisperer, and ChatGPT assist with code generation, debugging, documentation, test creation, and code review. Developers report 20-40% productivity gains." },
+          { title: "Customer Service", desc: "AI chatbots handle customer inquiries 24/7, reducing wait times and costs. Best for FAQ-type queries; complex issues still need human agents. 50-70% query resolution without human intervention." },
+          { title: "Healthcare Applications", desc: "Assist with medical documentation, clinical note generation, patient communication drafting, and research summarization. Always requires physician oversight for patient-facing content." },
+          { title: "Financial Services", desc: "Generate market analysis reports, summarize financial documents, draft client communications, and automate compliance reporting. Strict accuracy requirements demand human verification." }
+        ]
+      },
+      {
+        name: "Traditional vs Generative AI",
+        items: [
+          { title: "Goal Distinction", desc: "Traditional (discriminative) AI classifies, predicts, or identifies patterns in existing data. Generative AI creates new data resembling training data." },
+          { title: "Mathematical Formulation", desc: "Discriminative models learn P(Y|X): probability of label Y given input X. Generative models learn P(X): probability distribution of data X itself." },
+          { title: "Training Objectives", desc: "Discriminative models minimize classification error. Generative models maximize likelihood of training data or minimize reconstruction error." },
+          { title: "Data Efficiency", desc: "Discriminative models often need labeled data (expensive). Generative models can learn from unlabeled data (abundant), enabling training on internet-scale datasets." },
+          { title: "Output Types", desc: "Discriminative: labels, predictions, classifications. Generative: new content—text, images, code, audio, video. The output is creative rather than analytical." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 2,
+    title: "Transformer Architecture Deep Dive",
+    icon: Cpu,
+    topics: [
+      {
+        name: "Transformer Revolution",
+        items: [
+          { title: "The Paradigm Shift (2017)", desc: "The 'Attention is All You Need' paper by Vaswani et al. from Google Brain introduced Transformers, fundamentally changing how AI processes sequences." },
+          { title: "Problem with RNNs", desc: "Before Transformers, Recurrent Neural Networks processed data sequentially (word by word), which was slow and couldn't be parallelized. Training took weeks instead of days." },
+          { title: "Vanishing Gradient Problem", desc: "RNNs struggled to maintain context over long sequences due to the vanishing gradient problem. Information from early in a sequence would be lost by the end." },
+          { title: "Attention Mechanism", desc: "Transformers use attention to process all tokens in parallel. The model can look at any part of the input when generating each part of the output." },
+          { title: "Parallelization Breakthrough", desc: "Transformers are highly parallelizable, training 10-100x faster than RNNs on GPU clusters. This enabled training on much larger datasets with more parameters." }
+        ]
+      },
+      {
+        name: "Attention Mechanism Basics",
+        items: [
+          { title: "What is Attention?", desc: "Attention allows a model to weigh the importance of different parts of the input when producing output. It gives the model a way to 'focus' on relevant context." },
+          { title: "Query, Key, Value", desc: "Each token is transformed into three vectors: Query (what am I looking for?), Key (what do I contain?), Value (what information do I provide?). Attention scores come from Query-Key similarity." },
+          { title: "Attention Weights", desc: "The model computes attention scores by taking the dot product of Query with all Keys. Higher scores mean stronger relevance. These scores determine how much each token influences the output." },
+          { title: "Softmax Normalization", desc: "Attention scores are passed through softmax to create a probability distribution that sums to 1. This ensures weights are interpretable and well-behaved." },
+          { title: "Weighted Sum", desc: "Final output is a weighted sum of Value vectors using attention weights. Tokens with higher attention contribute more to the output representation." }
+        ]
+      },
+      {
+        name: "Multi-Head Attention",
+        items: [
+          { title: "Why Multiple Heads?", desc: "Single attention can only capture one type of relationship. Multiple heads allow the model to attend to different positions, capturing different aspects of the input simultaneously." },
+          { title: "Head Count", desc: "GPT-3: 96 heads. GPT-4: likely 128+ heads. Each head operates on a slice of the embedding dimension. More heads = more diverse attention patterns." },
+          { title: "Syntactic Attention", desc: "Some attention heads learn grammatical dependencies: subject-verb relationships, modifier-noun connections, pronoun-antecedent links. These heads encode linguistic structure." },
+          { title: "Semantic Attention", desc: "Other heads capture meaning relationships: synonyms, related concepts, topic clustering. These heads enable understanding beyond surface syntax." },
+          { title: "Long-Range Attention", desc: "Some heads specialize in connecting distant tokens. These are crucial for maintaining coherence in long documents and resolving references across paragraphs." }
+        ]
+      },
+      {
+        name: "Positional Encoding",
+        items: [
+          { title: "The Position Problem", desc: "Transformers process all tokens in parallel with no inherent sense of order. Without positional information, the model can't distinguish 'dog bites man' from 'man bites dog'." },
+          { title: "Sine/Cosine Functions", desc: "The original Transformer used sine and cosine functions of different frequencies to create positional encodings. This mathematical approach allows generalization to longer sequences." },
+          { title: "Learned Positions", desc: "GPT models learn positional embeddings during training rather than using fixed formulas. This can capture more nuanced positional relationships but limits sequence length." },
+          { title: "RoPE (Rotary Position Embedding)", desc: "RoPE encodes position through rotation in complex space. Used by Llama, Mistral, and modern models. Enables better length extrapolation than learned positions." },
+          { title: "ALiBi (Attention with Linear Biases)", desc: "Adds a linear bias based on distance between tokens. Simple, parameter-free, extrapolates well to longer sequences. Used by Falcon and some Bloom variants." }
+        ]
+      },
+      {
+        name: "Scaling Laws",
+        items: [
+          { title: "Kaplan Scaling Laws (2020)", desc: "OpenAI discovered that model performance improves predictably with scale. Doubling parameters gives consistent accuracy gains across many benchmarks." },
+          { title: "Chinchilla Scaling (2022)", desc: "DeepMind found that training data should scale proportionally with parameters. A 70B model needs ~1.4T tokens. Many models were undertrained by this standard." },
+          { title: "Compute-Optimal Training", desc: "For a fixed compute budget, balance model size and training tokens. Too large = undertrained. Too small = limited capacity. Sweet spot maximizes performance per dollar." },
+          { title: "Emergent Abilities", desc: "Certain capabilities appear suddenly at scale thresholds. Chain-of-thought reasoning, multi-step math, and code generation emerge at 100B+ parameters." },
+          { title: "Power Law Relationships", desc: "Performance vs. compute follows power laws: 10x compute = roughly 0.1 improvement in loss. This predictability enables planning for future capabilities." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 3,
+    title: "Large Language Models (LLMs)",
+    icon: MessageSquare,
+    topics: [
+      {
+        name: "LLM Definition",
+        items: [
+          { title: "What are LLMs?", desc: "Large Language Models are generative AI models with billions to trillions of parameters trained on vast text datasets. GPT-3 has 175B parameters, GPT-4 is estimated at 1.7T." },
+          { title: "Transformer Foundation", desc: "99% of modern LLMs are based on the Transformer architecture introduced in 2017. Transformers enable parallel processing and long-range dependencies." },
+          { title: "Parameter Scale", desc: "Small models: <7B parameters. Medium: 7B-70B. Large: >70B. Each parameter is a learned weight. More parameters = more capacity to learn patterns." },
+          { title: "Context Windows", desc: "Context window is the maximum tokens the model processes at once. GPT-3: 4K. GPT-4: 128K. Claude 3.5: 200K. Gemini: 1M+ tokens." }
+        ]
+      },
+      {
+        name: "Pre-training Process",
+        items: [
+          { title: "Computational Intensity", desc: "Pre-training an LLM requires 10,000-25,000 GPU-days for a 70B model. GPT-3 used ~3,640 petaflop-days of compute. GPT-4 likely used 50-100x more." },
+          { title: "Training Duration", desc: "Training a frontier LLM takes 1-6 months of continuous computation. GPT-3 trained for ~34 days on 10,000 V100 GPUs." },
+          { title: "Training Data Sources", desc: "Common Crawl (250B+ web pages, ~70%), Wikipedia (6M+ articles, ~3%), Books (50B+ tokens, ~10%), GitHub (150M+ repos, ~10%)." },
+          { title: "Next Token Prediction", desc: "LLMs are trained to predict the next token given previous tokens. This simple objective, at scale, produces remarkably capable models." },
+          { title: "Data Quality Matters", desc: "Garbage in, garbage out. Careful curation, deduplication, and filtering dramatically improve model quality. Quality > raw quantity." }
+        ]
+      },
+      {
+        name: "Model Sizes",
+        items: [
+          { title: "Small Models (<7B)", desc: "Phi-3 Mini (3.8B), Gemma 2B, TinyLlama (1.1B) run on consumer hardware. Good for specific tasks, edge deployment, and cost-sensitive applications." },
+          { title: "Medium Models (7B-13B)", desc: "Llama 3 8B, Mistral 7B require 16-32GB GPU. Strong performance on most tasks at reasonable cost. Sweet spot for many enterprise applications." },
+          { title: "Large Models (30B-70B)", desc: "Llama 3 70B, Falcon 40B require 80-160GB GPU memory. Excellent performance, approaching frontier model quality on many benchmarks." },
+          { title: "Frontier Models (100B+)", desc: "GPT-4, Claude 3 Opus, Gemini Ultra. API-only access. Best quality, highest cost. Used for complex reasoning and generation tasks." }
+        ]
+      },
+      {
+        name: "Tokenization",
+        items: [
+          { title: "Tokens vs Words", desc: "Tokens are subword units. Rule of thumb: 1 token ≈ 4 characters ≈ 0.75 words. 'Artificial intelligence' = 3-4 tokens." },
+          { title: "BPE (Byte Pair Encoding)", desc: "GPT models use BPE, which starts with individual characters and iteratively merges the most frequent pairs into single tokens." },
+          { title: "Vocabulary Size", desc: "GPT-2: 50,257 tokens. GPT-3/4: 100,000 tokens. Llama: 32,000 tokens. Larger vocabularies handle more languages but increase model size." },
+          { title: "Multilingual Challenges", desc: "Non-English languages often require more tokens per word. Chinese text may use 2-3x more tokens than English for equivalent content." }
+        ]
+      },
+      {
+        name: "Emergent Abilities",
+        items: [
+          { title: "In-Context Learning", desc: "LLMs can learn new tasks from examples in the prompt without weight updates. Provide 2-5 examples and the model generalizes to new inputs." },
+          { title: "Chain-of-Thought Reasoning", desc: "Models can solve complex problems by generating step-by-step reasoning. Simply adding 'Let's think step by step' improves math accuracy by 20-40%." },
+          { title: "Code Generation", desc: "LLMs can write, debug, and explain code in dozens of programming languages. GitHub Copilot suggestions are accepted ~30% of the time." },
+          { title: "Multilingual Capabilities", desc: "Large LLMs handle 100+ languages, can translate between them, and even learn new languages from limited examples in the prompt." }
+        ]
+      }
+    ]
+  }
+];
+
+export default function GenAIFundamentals() {
+  return (
+    <PageLayout>
+      <ContentPage
+        badge="Part I"
+        title="Foundations of Generative AI"
+        description="Understanding the core concepts, history, and architecture of generative AI systems. From the Transformer revolution to modern Large Language Models."
+        gradientColors="from-purple-500 to-blue-500"
+      >
+        <div className="space-y-8">
+          {chapters.map((chapter) => {
+            const Icon = chapter.icon;
+            return (
+              <Card key={chapter.num} className="border-purple-500/20 bg-purple-500/5" data-testid={`card-chapter-${chapter.num}`}>
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
+                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Accordion type="multiple" className="space-y-2">
+                    {chapter.topics.map((topic, topicIdx) => (
+                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
+                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
+                          <span className="text-left font-medium">{topic.name}</span>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          <div className="space-y-3 pt-2">
+                            {topic.items.map((item, itemIdx) => (
+                              <div key={itemIdx} className="flex gap-3">
+                                <CheckCircle2 className="w-4 h-4 text-purple-400 mt-1 shrink-0" />
+                                <div>
+                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                  <span className="text-muted-foreground">{item.desc}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </ContentPage>
+    </PageLayout>
+  );
+}
