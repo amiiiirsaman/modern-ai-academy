@@ -33,6 +33,10 @@ import ToolsComparison from "@/pages/ToolsComparison";
 import ELI5 from "@/pages/ELI5";
 import SingleAgentPatterns from "@/pages/SingleAgentPatterns";
 import FrameworksDeepDive from "@/pages/FrameworksDeepDive";
+import SpecializedAgents from "@/pages/SpecializedAgents";
+import Evaluation from "@/pages/Evaluation";
+import PlanningReasoning from "@/pages/PlanningReasoning";
+import SecuritySafety from "@/pages/SecuritySafety";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -66,6 +70,10 @@ function Router() {
       <Route path="/platform/eli5" component={ELI5} />
       <Route path="/architecture/single-agent" component={SingleAgentPatterns} />
       <Route path="/services/frameworks" component={FrameworksDeepDive} />
+      <Route path="/advanced/specialized-agents" component={SpecializedAgents} />
+      <Route path="/advanced/planning" component={PlanningReasoning} />
+      <Route path="/implementation/evaluation" component={Evaluation} />
+      <Route path="/implementation/security" component={SecuritySafety} />
       <Route component={NotFound} />
     </Switch>
   );

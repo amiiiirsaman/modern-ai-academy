@@ -46,6 +46,8 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/advanced/memory", label: "Memory Systems" },
       { href: "/advanced/rag", label: "RAG & Text-to-SQL" },
+      { href: "/advanced/planning", label: "Planning & Reasoning" },
+      { href: "/advanced/specialized-agents", label: "Specialized Agents" },
       { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs" },
       { href: "/advanced/customization", label: "Customization" },
     ],
@@ -55,6 +57,8 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/implementation/getting-started", label: "Getting Started" },
       { href: "/implementation/use-cases", label: "Use Cases" },
+      { href: "/implementation/evaluation", label: "Evaluation" },
+      { href: "/implementation/security", label: "Security & Safety" },
       { href: "/implementation/best-practices", label: "Best Practices" },
       { href: "/tools-comparison", label: "Tools Comparison" },
     ],
