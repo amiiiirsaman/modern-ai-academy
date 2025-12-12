@@ -31,6 +31,8 @@ import GettingStarted from "@/pages/GettingStarted";
 import BestPractices from "@/pages/BestPractices";
 import ToolsComparison from "@/pages/ToolsComparison";
 import ELI5 from "@/pages/ELI5";
+import SingleAgentPatterns from "@/pages/SingleAgentPatterns";
+import FrameworksDeepDive from "@/pages/FrameworksDeepDive";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -62,6 +64,8 @@ function Router() {
       <Route path="/services/catalog" component={ServicesCatalog} />
       <Route path="/tools-comparison" component={ToolsComparison} />
       <Route path="/platform/eli5" component={ELI5} />
+      <Route path="/architecture/single-agent" component={SingleAgentPatterns} />
+      <Route path="/services/frameworks" component={FrameworksDeepDive} />
       <Route component={NotFound} />
     </Switch>
   );

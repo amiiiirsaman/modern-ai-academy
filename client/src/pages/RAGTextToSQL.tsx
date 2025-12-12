@@ -216,10 +216,11 @@ export default function RAGTextToSQL() {
         </section>
 
         <TLDRBox points={[
-          "The LLM's job is to reason and select tools, not execute them - keep tool implementations simple",
-          "RAG for unstructured data (docs, PDFs), Text-to-SQL for structured data (databases)",
-          "Never execute arbitrary LLM-generated SQL directly - use read-only credentials and validate queries",
-          "Combine both patterns for comprehensive data access in enterprise agents"
+          "RAG improves accuracy 30-50% and reduces hallucinations 40-60% by grounding in retrieved facts",
+          "Four RAG architectures: Naive (simple), Advanced (production), Agentic (complex), Corrective (high-accuracy)",
+          "Vector DBs: FAISS (<10ms), Pinecone (20-50ms), Weaviate (30-80ms), Chroma (50-150ms) for 1M vectors",
+          "Never execute arbitrary LLM-generated SQL - use read-only credentials and validate queries",
+          "Hybrid search (vector + keyword) improves results by 15-25% over either alone"
         ]} />
 
         <section className="mb-12">
@@ -267,6 +268,65 @@ export default function RAGTextToSQL() {
               </CardContent>
             </Card>
           </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Database className="w-6 h-6 text-cyan-400" />
+            Vector Database Comparison
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Choosing the right vector database impacts retrieval latency, scalability, and cost. Here's a comparison for 1 million vector scale:
+          </p>
+          
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: "FAISS", latency: "<10ms", cost: "Free (self-hosted)", scale: "Millions", notes: "In-memory, no persistence, best local dev" },
+              { name: "Pinecone", latency: "20-50ms", cost: "$0.025/hr", scale: "Billions", notes: "Managed, serverless, production-ready" },
+              { name: "Weaviate", latency: "30-80ms", cost: "Open source + managed", scale: "Billions", notes: "GraphQL API, multi-modal support" },
+              { name: "Chroma", latency: "50-150ms", cost: "Free (self-hosted)", scale: "Millions", notes: "Simple API, great for prototyping" }
+            ].map((db) => (
+              <Card key={db.name} className="border-border/50" data-testid={`card-vectordb-${db.name.toLowerCase()}`}>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg">{db.name}</CardTitle>
+                  <Badge variant="outline" className="w-fit">{db.latency}</Badge>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Scale:</span>
+                      <span>{db.scale}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Cost:</span>
+                      <span className="text-right text-xs">{db.cost}</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">{db.notes}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          
+          <Card className="mt-6 border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold text-purple-300 mb-3">RAG Performance Metrics</h4>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div>
+                  <p className="text-2xl font-bold text-purple-400">30-50%</p>
+                  <p className="text-sm text-muted-foreground">Accuracy improvement with RAG vs. pure LLM</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-green-400">40-60%</p>
+                  <p className="text-sm text-muted-foreground">Reduction in hallucinations through grounding</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-cyan-400">15-25%</p>
+                  <p className="text-sm text-muted-foreground">Improvement with hybrid search (vector + keyword)</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-12">

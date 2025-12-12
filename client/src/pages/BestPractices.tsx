@@ -2,7 +2,7 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Shield, Zap, Eye, DollarSign, CheckCircle } from "lucide-react";
+import { Shield, Zap, Eye, DollarSign, CheckCircle, Server, Cloud } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
 
 const securityPractices = [
@@ -62,6 +62,44 @@ const costPractices = [
   }
 ];
 
+const architecturePractices = [
+  {
+    title: "Microservices Pattern",
+    description: "Each agent as separate service. Benefits: independent scaling, isolated failures, technology flexibility. Challenges: distributed complexity, network latency."
+  },
+  {
+    title: "Event-Driven Architecture",
+    description: "Agents communicate via publish/subscribe. Use Kafka, Kinesis, or Event Hubs. Best for: variable sequences, real-time processing, system integration."
+  },
+  {
+    title: "Horizontal Scalability",
+    description: "Design stateless agents. Store state externally. Linear scaling: double instances = double capacity. Enables fault tolerance and cost efficiency."
+  },
+  {
+    title: "Container Orchestration",
+    description: "Use Kubernetes for automatic scaling, load balancing, service discovery, self-healing. Appropriate for scale but adds operational complexity."
+  }
+];
+
+const deploymentPractices = [
+  {
+    title: "Serverless (Lambda)",
+    description: "Pay per invocation. Limits: 15min execution, 10GB memory, cold starts. Best for: variable workloads, event-triggered, rapid prototyping."
+  },
+  {
+    title: "Server-Based (Containers)",
+    description: "Full control, consistent performance. Best for: continuous running agents, high-volume, long-running tasks."
+  },
+  {
+    title: "High Availability",
+    description: "Redundancy at every level. Multiple instances across availability zones. Load balancers + health checks for self-healing."
+  },
+  {
+    title: "Performance Targets",
+    description: "P50 <1s, P95 <3s, P99 <5s latency. Use faster LLMs (30-50% reduction), parallel execution (50-70%), caching (60-80%)."
+  }
+];
+
 export default function BestPractices() {
   return (
     <PageLayout>
@@ -76,10 +114,11 @@ export default function BestPractices() {
         ]}
       >
         <TLDRBox points={[
-          "The gap between prototype and production is enormous - focus on security, observability, and governance from day one",
-          "Use IAM least privilege, VPC endpoints, and Secrets Manager for credentials",
-          "Implement schema caching, query caching, and prompt optimization to control costs",
-          "Build robust error handling with retry logic and circuit breakers"
+          "Production requires 2-3x the effort of prototype - plan for security, observability, governance from day one",
+          "Architecture patterns: Microservices (scaling), Event-driven (flexibility), Kubernetes (orchestration)",
+          "Performance targets: P50 <1s, P95 <3s, P99 <5s latency for user-facing agents",
+          "Latency reduction: faster LLMs (30-50%), parallel execution (50-70%), caching (60-80%)",
+          "Serverless for variable workloads, containers for high-volume continuous processing"
         ]} />
 
         <section className="mb-12">
@@ -137,6 +176,50 @@ export default function BestPractices() {
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-400" />
+                    {practice.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{practice.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Server className="w-6 h-6 text-cyan-400" />
+            Architecture Patterns
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {architecturePractices.map((practice) => (
+              <Card key={practice.title} className="border-cyan-500/20 bg-cyan-500/5" data-testid={`card-architecture-${practice.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-cyan-400" />
+                    {practice.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{practice.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Cloud className="w-6 h-6 text-orange-400" />
+            Deployment Patterns
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {deploymentPractices.map((practice) => (
+              <Card key={practice.title} className="border-orange-500/20 bg-orange-500/5" data-testid={`card-deployment-${practice.title.toLowerCase().replace(/\s+/g, '-')}`}>
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-orange-400" />
                     {practice.title}
                   </CardTitle>
                 </CardHeader>

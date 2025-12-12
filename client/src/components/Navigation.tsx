@@ -27,7 +27,8 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/services/bedrock", label: "Amazon Bedrock" },
       { href: "/services/agentcore", label: "AgentCore" },
-      { href: "/services/strands", label: "Frameworks" },
+      { href: "/services/strands", label: "Strands Agents" },
+      { href: "/services/frameworks", label: "Framework Deep Dive" },
       { href: "/services/nova", label: "Nova 2 Models" },
     ],
   },
@@ -36,6 +37,7 @@ const navGroups: NavGroup[] = [
     items: [
       { href: "/architecture/foundation", label: "Reference Arch" },
       { href: "/architecture/gateways", label: "Gateway Patterns" },
+      { href: "/architecture/single-agent", label: "Single-Agent Patterns" },
       { href: "/architecture/multi-agent", label: "Multi-Agent Systems" },
     ],
   },
@@ -43,6 +45,7 @@ const navGroups: NavGroup[] = [
     title: "ADVANCED TOPICS",
     items: [
       { href: "/advanced/memory", label: "Memory Systems" },
+      { href: "/advanced/rag", label: "RAG & Text-to-SQL" },
       { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs" },
       { href: "/advanced/customization", label: "Customization" },
     ],
