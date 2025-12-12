@@ -85,7 +85,7 @@ const genaiNavGroups: NavGroup[] = [
       { href: "/genai", label: "GenAI Home" },
       { href: "/genai/content", label: "Full Curriculum" },
       { href: "/genai/playground", label: "GenAI Playground" },
-      { href: "/genai/executives", label: "AI for Executives" },
+      { href: "/genai/executives", label: "GenAI for Executives" },
     ],
   },
   {

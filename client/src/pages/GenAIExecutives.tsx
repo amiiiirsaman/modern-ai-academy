@@ -50,7 +50,7 @@ export default function GenAIExecutives() {
     <PageLayout>
       <ContentPage
         badge="Executive Briefing"
-        title="AI for Executives"
+        title="GenAI for Executives"
         subtitle="Strategic insights and decision frameworks for enterprise Generative AI adoption. Business-focused guidance for C-suite and leadership teams."
       >
         <TLDRBox points={[

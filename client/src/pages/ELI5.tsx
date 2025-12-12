@@ -146,13 +146,13 @@ export default function ELI5() {
   return (
     <PageLayout>
       <ContentPage
-        title="AI for Executives"
+        title="Agentic AI for Executives"
         subtitle="Understand the evolution of AI technologies and when to use each approach for maximum business impact."
         badge="Executive Summary"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Platform", href: "/platform/eli5" },
-          { label: "AI for Executives", href: "/platform/eli5" },
+          { label: "Agentic AI for Executives", href: "/platform/eli5" },
         ]}
       >
         <TLDRBox points={[
