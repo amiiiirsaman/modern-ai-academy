@@ -9,10 +9,10 @@ export default function Footer() {
             <div className="w-6 h-6 rounded-md bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="text-sm text-muted-foreground">Modern AI Academy</span>
+            <span className="text-sm text-muted-foreground">Gen & Agentic AI Learning Platform</span>
           </div>
           <div className="text-sm text-muted-foreground">
-            Made with Manus
+            Created by Sam Mahdavian
           </div>
         </div>
       </div>
