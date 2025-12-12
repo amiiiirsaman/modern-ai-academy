@@ -37,6 +37,8 @@ import SpecializedAgents from "@/pages/SpecializedAgents";
 import Evaluation from "@/pages/Evaluation";
 import PlanningReasoning from "@/pages/PlanningReasoning";
 import SecuritySafety from "@/pages/SecuritySafety";
+import EnterprisePlatforms from "@/pages/EnterprisePlatforms";
+import EmergingTrends from "@/pages/EmergingTrends";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -74,6 +76,8 @@ function Router() {
       <Route path="/advanced/planning" component={PlanningReasoning} />
       <Route path="/implementation/evaluation" component={Evaluation} />
       <Route path="/implementation/security" component={SecuritySafety} />
+      <Route path="/implementation/platforms" component={EnterprisePlatforms} />
+      <Route path="/advanced/trends" component={EmergingTrends} />
       <Route component={NotFound} />
     </Switch>
   );
