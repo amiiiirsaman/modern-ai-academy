@@ -57,6 +57,8 @@ import GenAINextGen from "@/pages/GenAINextGen";
 import GenAIEconomics from "@/pages/GenAIEconomics";
 import GenAIEmerging from "@/pages/GenAIEmerging";
 import GenAIApplications from "@/pages/GenAIApplications";
+import GenAIPlayground from "@/pages/GenAIPlayground";
+import GenAIExecutives from "@/pages/GenAIExecutives";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import NotFound from "@/pages/not-found";
@@ -116,6 +118,8 @@ function Router() {
       <Route path="/genai/economics" component={GenAIEconomics} />
       <Route path="/genai/emerging" component={GenAIEmerging} />
       <Route path="/genai/applications" component={GenAIApplications} />
+      <Route path="/genai/playground" component={GenAIPlayground} />
+      <Route path="/genai/executives" component={GenAIExecutives} />
       <Route path="/genai/protocols" component={CommunicationProtocols} />
       <Route path="/genai/rft" component={ReinforcementFineTuning} />
       <Route path="/advanced/protocols" component={CommunicationProtocols} />

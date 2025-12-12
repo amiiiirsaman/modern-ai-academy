@@ -1,110 +1,67 @@
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Layers, Cloud, CheckCircle2 } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ComparisonTable from "@/components/ComparisonTable";
+import ArchitectureShowcase from "@/components/ArchitectureShowcase";
+import TLDRBox from "@/components/TLDRBox";
+import { 
+  Layers, Cloud, Cpu, DollarSign, Zap, Brain, 
+  Building2, Globe, Lock, BarChart3, Sparkles 
+} from "lucide-react";
 
-const chapters = [
-  {
-    num: 4,
-    title: "Foundation Models Landscape",
-    icon: Layers,
-    topics: [
-      {
-        name: "OpenAI Models",
-        items: [
-          { title: "GPT-4o", desc: "Multimodal flagship model supporting text, image, and audio. Pricing: $5/$15 per 1M input/output tokens. 128K context window with native vision capabilities." },
-          { title: "GPT-4 Turbo", desc: "128K context, optimized for speed with lower cost than GPT-4. Best for complex reasoning when you need large context at reasonable cost." },
-          { title: "o1 Series (Reasoning)", desc: "Reasoning models with extended thinking. o1: 83% AIME accuracy, $15/$60 per 1M tokens. o1-mini: 70% AIME, $3/$12. 10-120s latency for complex reasoning." },
-          { title: "GPT-3.5 Turbo", desc: "Cost-effective for simpler tasks at $0.50/$1.50 per 1M tokens. 16K context window. Good for classification, simple generation, and high-volume applications." },
-          { title: "Embeddings (ada-002)", desc: "Text embeddings at $0.10 per 1M tokens. 1536 dimensions. Used for semantic search, clustering, and RAG applications." }
-        ]
-      },
-      {
-        name: "Anthropic Claude",
-        items: [
-          { title: "Claude 4 Opus", desc: "Most capable Claude model for complex reasoning. $15/$75 per 1M tokens. 200K context window. Best for nuanced analysis, creative writing, and multi-step reasoning." },
-          { title: "Claude 4 Sonnet", desc: "Balanced performance/cost at $3/$15 per 1M tokens. 200K context. Ideal for most production workloads requiring strong capabilities." },
-          { title: "Claude 3.5 Haiku", desc: "Fast and affordable at $0.25/$1.25 per 1M tokens. Best for high-volume, latency-sensitive applications like chatbots and real-time analysis." },
-          { title: "Extended Thinking", desc: "Claude's thinking mode enables step-by-step reasoning with configurable thinking budget. Visible reasoning process helps with debugging and trust." },
-          { title: "Constitutional AI", desc: "Claude is trained with Constitutional AI principles, making it more likely to refuse harmful requests while maintaining helpfulness." }
-        ]
-      },
-      {
-        name: "Google Gemini",
-        items: [
-          { title: "Gemini 2.5 Pro", desc: "1M+ token context window, native multimodal understanding. Competitive with GPT-4 on benchmarks. Strong code and math capabilities." },
-          { title: "Gemini Flash", desc: "Optimized for speed and cost efficiency. Great for high-volume, latency-sensitive workloads. Significantly cheaper than Pro models." },
-          { title: "Multimodal Native", desc: "Native understanding of text, image, video, and audio in a single model. No need for separate vision or audio models." },
-          { title: "Google Integration", desc: "Deep integration with Google Cloud and Workspace. Grounding with Google Search for up-to-date information." }
-        ]
-      },
-      {
-        name: "Open Source Models",
-        items: [
-          { title: "Meta Llama 3.1", desc: "Available in 8B/70B/405B parameters. Permissive license for commercial use. Strong performance, especially Llama 3.1 405B which rivals GPT-4." },
-          { title: "Mistral", desc: "7B and 8x7B MoE models with excellent performance-to-size ratio. Apache 2.0 license. Mistral Large competes with GPT-4 at lower cost." },
-          { title: "DeepSeek-R1", desc: "Reasoning model at 96-98% lower cost than o1. 60-70% AIME accuracy. Open weights available for self-hosting. Best for high-volume reasoning." },
-          { title: "Qwen", desc: "Alibaba's open model family. Qwen 2.5 72B is highly capable with strong multilingual support, especially for Chinese." },
-          { title: "Self-Hosting Benefits", desc: "Full control over data privacy, no per-token costs, customization options. Requires ML infrastructure expertise and significant compute investment." }
-        ]
-      },
-      {
-        name: "Model Selection Criteria",
-        items: [
-          { title: "Task Complexity", desc: "Simple tasks (classification, extraction): Use smaller/cheaper models. Complex reasoning: Invest in frontier models. Match model capability to task requirements." },
-          { title: "Latency Requirements", desc: "Real-time chat: Need <1s response. Batch processing: Latency less important. Reasoning models may take 10-120s for complex problems." },
-          { title: "Cost at Scale", desc: "Calculate monthly costs at projected volume. A 10x cheaper model at 90% quality may be the right choice for high-volume applications." },
-          { title: "Data Privacy", desc: "Sensitive data may require self-hosted models or enterprise agreements. Evaluate vendor data retention and training policies." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 5,
-    title: "Cloud Providers and AI Services",
-    icon: Cloud,
-    topics: [
-      {
-        name: "AWS Bedrock",
-        items: [
-          { title: "Unified API", desc: "Single API to access multiple foundation models: Claude, Llama, Titan, Mistral, Cohere, and more. Switch models without code changes." },
-          { title: "Knowledge Bases", desc: "Managed RAG with automatic chunking, embedding, and vector storage. Sync with S3, Confluence, SharePoint, and other data sources." },
-          { title: "Bedrock Agents", desc: "Autonomous agents that can call APIs, query databases, and complete multi-step tasks. Built-in orchestration and memory management." },
-          { title: "Guardrails", desc: "Content filtering, PII detection, and topic blocking. Apply consistent safety policies across all models and applications." },
-          { title: "Model Customization", desc: "Fine-tune models on your data with continued pre-training or instruction tuning. Keep custom models private in your AWS account." }
-        ]
-      },
-      {
-        name: "Azure OpenAI Service",
-        items: [
-          { title: "Enterprise GPT-4", desc: "Same OpenAI models with Azure's enterprise security, compliance, and SLAs. SOC 2, HIPAA, and other certifications available." },
-          { title: "Private Endpoints", desc: "Deploy models in your virtual network. Data never leaves your Azure environment. Regional deployment for data residency requirements." },
-          { title: "Azure AI Studio", desc: "Unified development environment for building, training, and deploying AI solutions. Prompt flow for visual orchestration." },
-          { title: "Responsible AI", desc: "Built-in content filtering, abuse monitoring, and transparency features. Aligns with Microsoft's responsible AI principles." }
-        ]
-      },
-      {
-        name: "Google Vertex AI",
-        items: [
-          { title: "Gemini Models", desc: "Native access to Gemini Pro and Ultra with multimodal capabilities. Competitive pricing and Google's infrastructure." },
-          { title: "Model Garden", desc: "100+ open and proprietary models available. Easy experimentation and comparison. One-click deployment to endpoints." },
-          { title: "AutoML", desc: "Train custom models without ML expertise. Vision, text, tabular, and video classification with automatic architecture search." },
-          { title: "Search Grounding", desc: "Ground model responses with Google Search for up-to-date information. Reduces hallucination with real-time fact checking." }
-        ]
-      },
-      {
-        name: "Choosing a Provider",
-        items: [
-          { title: "Existing Infrastructure", desc: "Already on AWS? Bedrock integrates seamlessly. Azure shop? Azure OpenAI makes sense. Consider where your data and applications already live." },
-          { title: "Model Availability", desc: "Each provider has exclusive models. Claude is only on AWS Bedrock (among hyperscalers). GPT-4 is best on Azure. Gemini is Google-exclusive." },
-          { title: "Enterprise Requirements", desc: "Evaluate compliance certifications, data residency options, SLAs, and support levels. Enterprise agreements may offer significant discounts." },
-          { title: "Multi-Cloud Strategy", desc: "Some organizations use multiple providers for redundancy or to access the best models from each. Consider abstraction layers for portability." }
-        ]
-      }
-    ]
-  }
+const llmComparisonData = [
+  { model: "GPT-5", provider: "OpenAI", contextWindow: "256K", inputCost: "$10.00", outputCost: "$30.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "GPT-4o", provider: "OpenAI", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "o1", provider: "OpenAI", contextWindow: "200K", inputCost: "$15.00", outputCost: "$60.00", reasoning: "Best", multimodal: false, speed: "Slow" },
+  { model: "o1-mini", provider: "OpenAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "High", multimodal: false, speed: "Medium" },
+  { model: "Claude 4.5 Opus", provider: "Anthropic", contextWindow: "200K", inputCost: "$15.00", outputCost: "$75.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "Claude 4.5 Sonnet", provider: "Anthropic", contextWindow: "200K", inputCost: "$3.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "Claude 4.5 Haiku", provider: "Anthropic", contextWindow: "200K", inputCost: "$0.80", outputCost: "$4.00", reasoning: "Good", multimodal: true, speed: "Very Fast" },
+  { model: "Gemini 3 Ultra", provider: "Google", contextWindow: "2M", inputCost: "$7.00", outputCost: "$21.00", reasoning: "Best", multimodal: true, speed: "Fast" },
+  { model: "Gemini 3 Pro", provider: "Google", contextWindow: "1M", inputCost: "$3.50", outputCost: "$10.50", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "Gemini 3 Flash", provider: "Google", contextWindow: "1M", inputCost: "$0.35", outputCost: "$1.05", reasoning: "Good", multimodal: true, speed: "Very Fast" },
+  { model: "Llama 4 405B", provider: "Meta", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Medium" },
+  { model: "Mistral Large 3", provider: "Mistral", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "DeepSeek-R1", provider: "DeepSeek", contextWindow: "64K", inputCost: "$0.14", outputCost: "$2.19", reasoning: "High", multimodal: false, speed: "Medium" },
+];
+
+const llmColumns = [
+  { key: "model", label: "Model", sortable: true },
+  { key: "provider", label: "Provider", sortable: true },
+  { key: "contextWindow", label: "Context", sortable: true },
+  { key: "inputCost", label: "Input/1M", sortable: true, type: "text" as const },
+  { key: "outputCost", label: "Output/1M", sortable: true, type: "text" as const },
+  { key: "reasoning", label: "Reasoning", type: "badge" as const },
+  { key: "multimodal", label: "Multimodal", type: "boolean" as const },
+  { key: "speed", label: "Speed", type: "badge" as const },
+];
+
+const cloudComparisonData = [
+  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
+  { provider: "Azure OpenAI", models: "GPT-4o, GPT-5, o1", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Microsoft shops" },
+  { provider: "Google Vertex", models: "Gemini 3, PaLM 2", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
+  { provider: "OpenAI API", models: "Full OpenAI lineup", rag: false, agents: true, guardrails: false, fineTuning: true, bestFor: "Startups" },
+  { provider: "Anthropic API", models: "Claude family", rag: false, agents: false, guardrails: true, fineTuning: false, bestFor: "Safety focus" },
+];
+
+const cloudColumns = [
+  { key: "provider", label: "Provider", sortable: true },
+  { key: "models", label: "Available Models" },
+  { key: "rag", label: "Managed RAG", type: "boolean" as const },
+  { key: "agents", label: "Agent Framework", type: "boolean" as const },
+  { key: "guardrails", label: "Guardrails", type: "boolean" as const },
+  { key: "fineTuning", label: "Fine-Tuning", type: "boolean" as const },
+  { key: "bestFor", label: "Best For", type: "badge" as const },
+];
+
+const architectureNodes = [
+  { id: "user", label: "User Query", icon: Globe, color: "cyan" },
+  { id: "gateway", label: "API Gateway", icon: Lock, color: "purple" },
+  { id: "router", label: "Model Router", icon: Brain, color: "blue" },
+  { id: "llm", label: "Foundation Model", icon: Cpu, color: "green" },
+  { id: "response", label: "Response", icon: Sparkles, color: "orange" },
 ];
 
 export default function GenAIModels() {
@@ -113,53 +70,365 @@ export default function GenAIModels() {
       <ContentPage
         badge="Part II"
         title="Foundation Models & Cloud Providers"
-        description="Comprehensive overview of major foundation models from OpenAI, Anthropic, Google, and open-source communities. Compare capabilities, pricing, and cloud provider offerings."
-        gradientColors="from-blue-500 to-cyan-500"
+        subtitle="Comprehensive comparison of frontier LLMs from OpenAI, Anthropic, Google, and open-source. Latest 2024-2025 models with pricing, capabilities, and cloud provider analysis."
       >
-        <div className="space-y-8">
-          {chapters.map((chapter) => {
-            const Icon = chapter.icon;
-            return (
-              <Card key={chapter.num} className="border-blue-500/20 bg-blue-500/5" data-testid={`card-chapter-${chapter.num}`}>
+        <TLDRBox points={[
+          "GPT-5, Claude 4.5 Opus, and Gemini 3 Ultra are the current frontier models for complex reasoning",
+          "Claude 4.5 Haiku and Gemini 3 Flash offer best cost-efficiency for high-volume applications",
+          "DeepSeek-R1 provides reasoning capabilities at 96% lower cost than o1",
+          "Choose cloud provider based on existing infrastructure and model availability needs"
+        ]} />
+
+        <Tabs defaultValue="models" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid" data-testid="models-tabs">
+            <TabsTrigger value="models" data-testid="tab-models">LLM Comparison</TabsTrigger>
+            <TabsTrigger value="providers" data-testid="tab-providers">Cloud Providers</TabsTrigger>
+            <TabsTrigger value="architecture" data-testid="tab-architecture">Architecture</TabsTrigger>
+            <TabsTrigger value="selection" data-testid="tab-selection">Selection Guide</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="models" className="space-y-6">
+            <ComparisonTable
+              title="Frontier LLM Comparison (2024-2025)"
+              description="Compare the latest large language models by pricing, capabilities, and performance. Costs shown per 1 million tokens."
+              columns={llmColumns}
+              data={llmComparisonData}
+              highlightColumn="model"
+            />
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-openai">
                 <CardHeader>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-white" />
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                      <Brain className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
-                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
+                      <CardTitle className="text-lg">OpenAI</CardTitle>
+                      <CardDescription>GPT-5, o1 Series</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-blue-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
+                <CardContent className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">GPT-5</span>
+                    <Badge className="bg-green-500/20 text-green-300">Flagship</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">256K context, native multimodal, best general reasoning. $10/$30 per 1M tokens.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">o1 (Reasoning)</span>
+                    <Badge className="bg-purple-500/20 text-purple-300">Math/Code</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Extended thinking for complex problems. 83% AIME accuracy. $15/$60 per 1M.</p>
                 </CardContent>
               </Card>
-            );
-          })}
-        </div>
+
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-anthropic">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                      <Brain className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Anthropic</CardTitle>
+                      <CardDescription>Claude 4.5 Family</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Claude 4.5 Opus</span>
+                    <Badge className="bg-orange-500/20 text-orange-300">Flagship</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">200K context, best for nuanced analysis and creative writing. $15/$75 per 1M.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Claude 4.5 Sonnet</span>
+                    <Badge className="bg-blue-500/20 text-blue-300">Balanced</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Best value for production workloads. Fast with strong capabilities. $3/$15 per 1M.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Claude 4.5 Haiku</span>
+                    <Badge className="bg-cyan-500/20 text-cyan-300">Speed</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Ultra-fast for high-volume apps. Near-instant responses. $0.80/$4 per 1M.</p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-google">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                      <Brain className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Google</CardTitle>
+                      <CardDescription>Gemini 3 Family</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Gemini 3 Ultra</span>
+                    <Badge className="bg-blue-500/20 text-blue-300">Flagship</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">2M token context - largest in the industry. Native multimodal across all media.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Gemini 3 Flash</span>
+                    <Badge className="bg-green-500/20 text-green-300">Cost Leader</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Best cost-efficiency. $0.35/$1.05 per 1M. Great for high-volume applications.</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-opensource">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                    <Layers className="w-5 h-5 text-white" />
+                  </div>
+                  <CardTitle className="text-xl">Open Source Models</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">Llama 4 405B</h4>
+                    <Badge className="mb-2">Meta</Badge>
+                    <p className="text-sm text-muted-foreground">Rivals GPT-4 performance. Open weights, permissive license. Great for self-hosting.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">Mistral Large 3</h4>
+                    <Badge className="mb-2">Mistral AI</Badge>
+                    <p className="text-sm text-muted-foreground">Excellent performance-to-size ratio. Strong at code and European languages.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">DeepSeek-R1</h4>
+                    <Badge className="mb-2 bg-green-500/20 text-green-300">96% Cheaper</Badge>
+                    <p className="text-sm text-muted-foreground">Reasoning at fraction of o1 cost. Open weights available. Best value for reasoning.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">Qwen 2.5 Max</h4>
+                    <Badge className="mb-2">Alibaba</Badge>
+                    <p className="text-sm text-muted-foreground">Strong multilingual support especially Chinese. Competitive benchmarks.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="providers" className="space-y-6">
+            <ComparisonTable
+              title="Cloud AI Provider Comparison"
+              description="Compare major cloud providers for enterprise AI deployment with managed RAG, agents, and guardrails."
+              columns={cloudColumns}
+              data={cloudComparisonData}
+              highlightColumn="provider"
+            />
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-aws">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
+                      <Cloud className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">AWS Bedrock</CardTitle>
+                      <CardDescription>Enterprise AI Platform</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Key Features</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Unified API for 15+ models</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Managed RAG with Knowledge Bases</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Bedrock Agents for automation</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Built-in Guardrails</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-orange-500/20 text-orange-300">Best for: AWS enterprises</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-azure">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Azure OpenAI</CardTitle>
+                      <CardDescription>Microsoft AI Services</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Key Features</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Full GPT-5 & o1 access</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Enterprise security & compliance</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Azure AI Studio for development</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> M365 & Copilot integration</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-blue-500/20 text-blue-300">Best for: Microsoft shops</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-gcp">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                      <Globe className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Google Vertex AI</CardTitle>
+                      <CardDescription>Google Cloud Platform</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Key Features</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Native Gemini 3 access</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> 2M token context window</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Search grounding for accuracy</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> AutoML for custom models</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-green-500/20 text-green-300">Best for: GCP users</Badge>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="architecture" className="space-y-6">
+            <ArchitectureShowcase
+              title="LLM Request Flow Architecture"
+              description="Standard architecture pattern for production LLM applications with security and routing layers."
+              nodes={architectureNodes}
+              layout="horizontal"
+            />
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <Card className="border-purple-500/20 bg-purple-500/5">
+                <CardHeader>
+                  <CardTitle className="text-lg">Model Gateway Pattern</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-muted-foreground">Centralize LLM access with a unified gateway that handles routing, rate limiting, and cost tracking.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Components</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>- API Gateway with authentication</li>
+                      <li>- Model router for intelligent selection</li>
+                      <li>- Cost tracking and budget enforcement</li>
+                      <li>- Fallback and retry logic</li>
+                      <li>- Response caching layer</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-blue-500/20 bg-blue-500/5">
+                <CardHeader>
+                  <CardTitle className="text-lg">Multi-Model Strategy</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-sm text-muted-foreground">Use different models for different tasks to optimize cost and performance.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm">Routing Strategy</h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>- Simple queries → Haiku/Flash ($0.35-0.80)</li>
+                      <li>- Standard tasks → Sonnet/Pro ($3)</li>
+                      <li>- Complex reasoning → Opus/Ultra ($7-15)</li>
+                      <li>- Math/Code → o1/DeepSeek-R1 ($3-15)</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="selection" className="space-y-6">
+            <Card className="border-green-500/20 bg-green-500/5" data-testid="card-selection-guide">
+              <CardHeader>
+                <CardTitle className="text-xl">Model Selection Decision Tree</CardTitle>
+                <CardDescription>Choose the right model based on your requirements</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4 text-green-400" />
+                      Cost-Sensitive High Volume
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">10M+ tokens/month, latency not critical</p>
+                    <Badge className="bg-green-500/20 text-green-300 mr-2">Gemini 3 Flash</Badge>
+                    <Badge className="bg-cyan-500/20 text-cyan-300">Claude 4.5 Haiku</Badge>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <Zap className="w-4 h-4 text-yellow-400" />
+                      Balanced Production
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">Good quality, reasonable cost, fast</p>
+                    <Badge className="bg-orange-500/20 text-orange-300 mr-2">Claude 4.5 Sonnet</Badge>
+                    <Badge className="bg-blue-500/20 text-blue-300">GPT-4o</Badge>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <Brain className="w-4 h-4 text-purple-400" />
+                      Complex Reasoning
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">Math, code, multi-step analysis</p>
+                    <Badge className="bg-purple-500/20 text-purple-300 mr-2">o1</Badge>
+                    <Badge className="bg-green-500/20 text-green-300">DeepSeek-R1</Badge>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <BarChart3 className="w-4 h-4 text-blue-400" />
+                      Maximum Capability
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">Best quality regardless of cost</p>
+                    <Badge className="bg-green-500/20 text-green-300 mr-2">GPT-5</Badge>
+                    <Badge className="bg-orange-500/20 text-orange-300">Claude 4.5 Opus</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-amber-500/20 bg-amber-500/5">
+              <CardHeader>
+                <CardTitle className="text-lg">Cost Optimization Tips</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="text-center p-4">
+                    <div className="text-3xl font-bold text-green-400 mb-2">70%</div>
+                    <p className="text-sm text-muted-foreground">Cost savings with model routing vs. single flagship model</p>
+                  </div>
+                  <div className="text-center p-4">
+                    <div className="text-3xl font-bold text-blue-400 mb-2">40%</div>
+                    <p className="text-sm text-muted-foreground">Cache hit rate reduces redundant API calls</p>
+                  </div>
+                  <div className="text-center p-4">
+                    <div className="text-3xl font-bold text-purple-400 mb-2">96%</div>
+                    <p className="text-sm text-muted-foreground">Savings with DeepSeek-R1 vs. o1 for reasoning</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </ContentPage>
     </PageLayout>
   );

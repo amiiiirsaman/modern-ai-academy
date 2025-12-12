@@ -17,7 +17,6 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/platform/portfolio", label: "Capability Overview" },
       { href: "/platform/paths", label: "Learning Paths" },
       { href: "/platform/learning-tracks", label: "Skill Tracks" },
-      { href: "/platform/eli5", label: "AI for Executives" },
     ],
   },
   {
@@ -85,7 +84,8 @@ const genaiNavGroups: NavGroup[] = [
     items: [
       { href: "/genai", label: "GenAI Home" },
       { href: "/genai/content", label: "Full Curriculum" },
-      { href: "/platform/eli5", label: "AI for Executives" },
+      { href: "/genai/playground", label: "GenAI Playground" },
+      { href: "/genai/executives", label: "AI for Executives" },
     ],
   },
   {
