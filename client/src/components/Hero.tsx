@@ -12,21 +12,16 @@ export default function Hero() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
       
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
-        <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-sm font-medium bg-purple-500/20 text-purple-300 border-purple-500/30" data-testid="badge-reinvent">
-          <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-          Updated for re:Invent 2025
-        </Badge>
-        
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
           <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
-            Agentic AI
+            Modern AI
           </span>
           <br />
-          <span className="text-white">Learning Platform</span>
+          <span className="text-white">Learning Academy</span>
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10" data-testid="hero-description">
-          Master the next generation of AI development. From Vision to Victory, learn how to build, orchestrate, and scale autonomous AI agents.
+          Master Generative AI and Agentic AI development. Learn to build intelligent systems from foundation models to autonomous agents that think, plan, and act.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

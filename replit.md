@@ -1,8 +1,12 @@
-# Agentic AI Learning Platform
+# Modern AI Academy
 
 ## Overview
 
-This is an educational learning platform focused on Agentic AI technologies. The application provides comprehensive documentation and learning paths for building, orchestrating, and scaling autonomous AI agents. It covers topics including Amazon Bedrock, AgentCore, Strands Agents framework, multi-agent systems, memory systems, knowledge graphs, and enterprise architecture patterns.
+This is an educational learning platform covering both Generative AI and Agentic AI technologies. The application provides comprehensive documentation and learning paths for building intelligent AI systems - from foundation models to autonomous agents that think, plan, and act.
+
+The platform covers:
+- **Generative AI**: Foundation models, fine-tuning, RAG, prompt engineering, LLM applications
+- **Agentic AI**: Agent frameworks, orchestration, multi-agent systems, memory systems, knowledge graphs
 
 The platform is designed as a modern SaaS-style documentation site with premium visual design (gradient-heavy, similar to Linear/Vercel) combined with educational platform clarity.
 
