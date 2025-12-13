@@ -4,71 +4,51 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { Brain, GitBranch, Layers, Target, RefreshCw, Zap, CheckCircle, ArrowRight } from "lucide-react";
+import ComparisonTable, { TableColumn, TableRow } from "@/components/ComparisonTable";
+import FeatureList from "@/components/FeatureList";
+import { Brain, GitBranch, Layers, Target, RefreshCw, Zap, CheckCircle, ArrowRight, Lightbulb, AlertTriangle, Clock, Settings } from "lucide-react";
 
-const reasoningPatterns = [
-  {
-    name: "Chain-of-Thought (CoT)",
-    description: "Step-by-step reasoning that verbalizes intermediate steps before reaching conclusion",
-    benefits: ["Improved accuracy on complex tasks", "Transparent reasoning process", "Easier debugging"],
-    implementation: "Prompt with 'Let's think step by step' or provide examples with reasoning chains",
-    accuracy: "15-30% improvement on complex reasoning tasks"
-  },
-  {
-    name: "Tree-of-Thought (ToT)",
-    description: "Explores multiple reasoning paths in parallel, evaluates branches, selects best path",
-    benefits: ["Handles ambiguity", "Self-correction capability", "Better exploration"],
-    implementation: "Generate multiple solutions, evaluate each, backtrack if needed",
-    accuracy: "20-40% improvement on problems with multiple valid approaches"
-  },
-  {
-    name: "Self-Consistency",
-    description: "Generate multiple solutions, select the most common answer (majority voting)",
-    benefits: ["Reduces variance", "More reliable outputs", "Simple to implement"],
-    implementation: "Sample 3-5 responses at temperature 0.7, take majority answer",
-    accuracy: "10-20% improvement, especially on math and logic"
-  },
-  {
-    name: "ReAct (Reason + Act)",
-    description: "Interleaves reasoning traces with actions - think, act, observe, repeat",
-    benefits: ["Grounded reasoning", "Dynamic adaptation", "Transparent decisions"],
-    implementation: "Structure prompts to require Thought → Action → Observation loops",
-    accuracy: "25-35% improvement on tasks requiring external knowledge"
-  }
+const reasoningColumns: TableColumn[] = [
+  { key: "pattern", label: "Pattern", sortable: true },
+  { key: "accuracy", label: "Accuracy Gain", type: "badge", sortable: true },
+  { key: "latency", label: "Latency Impact", type: "badge", sortable: true },
+  { key: "complexity", label: "Complexity", type: "badge", sortable: true },
+  { key: "bestFor", label: "Best For" },
 ];
 
-const planningAlgorithms = [
-  {
-    name: "Hierarchical Planning",
-    description: "Break high-level goals into sub-goals, sub-goals into tasks, tasks into actions",
-    useCase: "Complex multi-step projects with dependencies",
-    complexity: "High"
-  },
-  {
-    name: "Reactive Planning",
-    description: "React to current state without deep lookahead - fast but less optimal",
-    useCase: "Real-time systems, dynamic environments",
-    complexity: "Low"
-  },
-  {
-    name: "Temporal Planning",
-    description: "Plan with time constraints, deadlines, and duration estimates",
-    useCase: "Scheduling, project management, time-sensitive tasks",
-    complexity: "Medium"
-  },
-  {
-    name: "Probabilistic Planning",
-    description: "Account for uncertainty with probability distributions over outcomes",
-    useCase: "Uncertain environments, risk-sensitive decisions",
-    complexity: "High"
-  }
+const reasoningData: TableRow[] = [
+  { pattern: "Chain-of-Thought (CoT)", accuracy: "15-30%", latency: "Low", complexity: "Low", bestFor: "Complex reasoning, math, logic" },
+  { pattern: "Tree-of-Thought (ToT)", accuracy: "20-40%", latency: "High", complexity: "High", bestFor: "Ambiguous problems, creative tasks" },
+  { pattern: "Self-Consistency", accuracy: "10-20%", latency: "Medium", complexity: "Low", bestFor: "Math, factual Q&A, reliable outputs" },
+  { pattern: "ReAct", accuracy: "25-35%", latency: "Medium", complexity: "Medium", bestFor: "Tool use, external knowledge" },
+  { pattern: "Reflexion", accuracy: "20-30%", latency: "High", complexity: "High", bestFor: "Sequential tasks, learning from errors" },
+  { pattern: "Graph-of-Thought (GoT)", accuracy: "15-25%", latency: "High", complexity: "High", bestFor: "Non-linear reasoning, aggregation" },
+];
+
+const planningColumns: TableColumn[] = [
+  { key: "algorithm", label: "Algorithm", sortable: true },
+  { key: "complexity", label: "Complexity", type: "badge", sortable: true },
+  { key: "speed", label: "Speed", type: "badge", sortable: true },
+  { key: "optimality", label: "Optimality", type: "badge", sortable: true },
+  { key: "useCase", label: "Best Use Case" },
+];
+
+const planningData: TableRow[] = [
+  { algorithm: "Hierarchical Planning", complexity: "High", speed: "Low", optimality: "High", useCase: "Complex projects with dependencies" },
+  { algorithm: "Reactive Planning", complexity: "Low", speed: "High", optimality: "Low", useCase: "Real-time, dynamic environments" },
+  { algorithm: "Temporal Planning", complexity: "Medium", speed: "Medium", optimality: "Medium", useCase: "Scheduling, deadlines, time-sensitive" },
+  { algorithm: "Probabilistic Planning", complexity: "High", speed: "Low", optimality: "High", useCase: "Uncertainty, risk-sensitive decisions" },
+  { algorithm: "HTN (Hierarchical Task Network)", complexity: "High", speed: "Medium", optimality: "High", useCase: "Domain-specific, expert workflows" },
+  { algorithm: "MCTS (Monte Carlo Tree Search)", complexity: "Medium", speed: "Medium", optimality: "Medium", useCase: "Games, exploration vs exploitation" },
 ];
 
 const metaReasoningStrategies = [
-  { strategy: "Strategy Selection", description: "Choose between reasoning approaches based on problem type" },
-  { strategy: "Resource Allocation", description: "Decide how much compute/time to spend on planning vs execution" },
-  { strategy: "Confidence Monitoring", description: "Track confidence levels, seek help when uncertain" },
-  { strategy: "Error Detection", description: "Recognize when reasoning is failing, trigger recovery" }
+  { strategy: "Strategy Selection", description: "Choose between reasoning approaches based on problem type", example: "Use CoT for math, ReAct for tool-heavy tasks" },
+  { strategy: "Resource Allocation", description: "Decide how much compute/time to spend on planning vs execution", example: "Spend 20% planning, 80% executing for well-defined tasks" },
+  { strategy: "Confidence Monitoring", description: "Track confidence levels, seek help when uncertain", example: "If confidence < 70%, ask clarifying questions" },
+  { strategy: "Error Detection", description: "Recognize when reasoning is failing, trigger recovery", example: "Detect loops, contradictions, timeout signals" },
+  { strategy: "Depth Control", description: "Adjust reasoning depth based on task importance", example: "Shallow for FAQs, deep for legal/medical" },
+  { strategy: "Delegation", description: "Route to specialists or humans when appropriate", example: "Escalate sensitive topics, edge cases" },
 ];
 
 export default function PlanningReasoning() {
@@ -92,57 +72,123 @@ export default function PlanningReasoning() {
           "Meta-reasoning: agents that reason about how to reason - strategy selection, confidence monitoring"
         ]} />
 
+        <section className="mb-12">
+          <ComparisonTable
+            title="Reasoning Pattern Comparison"
+            description="Choose the right reasoning technique based on accuracy needs and latency budget"
+            columns={reasoningColumns}
+            data={reasoningData}
+            highlightColumn="pattern"
+          />
+        </section>
+
         <Tabs defaultValue="reasoning" className="mb-12">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="reasoning" data-testid="tab-reasoning">Reasoning Patterns</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-4 h-auto gap-1" data-testid="planning-tabs">
+            <TabsTrigger value="reasoning" data-testid="tab-reasoning">Reasoning Deep Dive</TabsTrigger>
             <TabsTrigger value="planning" data-testid="tab-planning">Planning Algorithms</TabsTrigger>
             <TabsTrigger value="meta" data-testid="tab-meta">Meta-Reasoning</TabsTrigger>
+            <TabsTrigger value="tips" data-testid="tab-tips">Practical Tips</TabsTrigger>
           </TabsList>
           
           <TabsContent value="reasoning" className="mt-6">
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Brain className="w-6 h-6 text-purple-400" />
-                Reasoning Patterns
+                Reasoning Patterns Deep Dive
               </h2>
-              <p className="text-muted-foreground mb-6">
-                Advanced prompting techniques that improve agent reasoning accuracy and transparency.
-              </p>
               
-              <div className="grid gap-6">
-                {reasoningPatterns.map((pattern) => (
-                  <Card key={pattern.name} className="border-border/50" data-testid={`card-reasoning-${pattern.name.toLowerCase().replace(/\s+/g, '-')}`}>
-                    <CardHeader className="pb-2">
-                      <div className="flex justify-between items-start flex-wrap gap-2">
-                        <CardTitle className="text-lg">{pattern.name}</CardTitle>
-                        <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">
-                          {pattern.accuracy}
-                        </Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-4">{pattern.description}</p>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <div>
-                          <h4 className="font-semibold text-sm mb-2">Benefits</h4>
-                          <ul className="text-sm text-muted-foreground space-y-1">
-                            {pattern.benefits.map((benefit) => (
-                              <li key={benefit} className="flex items-start gap-2">
-                                <CheckCircle className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
-                                {benefit}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-sm mb-2">Implementation</h4>
-                          <p className="text-sm text-cyan-400">{pattern.implementation}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+              <div className="grid gap-6 md:grid-cols-2 mb-6">
+                <Card className="border-purple-500/20 bg-purple-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <GitBranch className="w-5 h-5 text-purple-400" />
+                      Chain-of-Thought (CoT)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Step-by-step reasoning that verbalizes intermediate steps before reaching conclusion.
+                    </p>
+                    <div className="space-y-2">
+                      <Badge className="bg-green-500/20 text-green-300 mr-2">15-30% accuracy gain</Badge>
+                      <p className="text-xs text-cyan-400">Trigger: "Let's think step by step" or provide few-shot examples</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-cyan-500/20 bg-cyan-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Layers className="w-5 h-5 text-cyan-400" />
+                      Tree-of-Thought (ToT)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Explores multiple reasoning paths in parallel, evaluates branches, selects best path.
+                    </p>
+                    <div className="space-y-2">
+                      <Badge className="bg-green-500/20 text-green-300 mr-2">20-40% accuracy gain</Badge>
+                      <p className="text-xs text-cyan-400">Best for: ambiguous problems, creative tasks, puzzles</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-green-500/20 bg-green-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Target className="w-5 h-5 text-green-400" />
+                      ReAct (Reason + Act)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Interleaves reasoning traces with actions - think, act, observe, repeat.
+                    </p>
+                    <div className="space-y-2">
+                      <Badge className="bg-green-500/20 text-green-300 mr-2">25-35% accuracy gain</Badge>
+                      <p className="text-xs text-cyan-400">Loop: Thought → Action → Observation → Thought...</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-orange-500/20 bg-orange-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <RefreshCw className="w-5 h-5 text-orange-400" />
+                      Reflexion
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Self-reflection on failures, storing lessons in episodic memory for future attempts.
+                    </p>
+                    <div className="space-y-2">
+                      <Badge className="bg-green-500/20 text-green-300 mr-2">20-30% accuracy gain</Badge>
+                      <p className="text-xs text-cyan-400">Key: explicit failure analysis and memory persistence</p>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
+
+              <Card className="border-yellow-500/20 bg-yellow-500/5">
+                <CardContent className="pt-6">
+                  <h4 className="font-semibold text-yellow-300 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" />
+                    Reasoning Pattern Selection Guide
+                  </h4>
+                  <div className="grid gap-3 md:grid-cols-2 text-sm">
+                    <div>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Math/Logic:</strong> Self-Consistency (3-5 samples, majority vote)</p>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Tool Use:</strong> ReAct with clear action space</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Creative:</strong> Tree-of-Thought with evaluation</p>
+                      <p className="text-muted-foreground"><strong className="text-foreground">Learning:</strong> Reflexion with memory</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </section>
           </TabsContent>
           
@@ -152,54 +198,56 @@ export default function PlanningReasoning() {
                 <Layers className="w-6 h-6 text-cyan-400" />
                 Planning Algorithms
               </h2>
-              <p className="text-muted-foreground mb-6">
-                Different planning approaches for different problem characteristics and constraints.
-              </p>
               
-              <div className="grid gap-4 md:grid-cols-2">
-                {planningAlgorithms.map((algo) => (
-                  <Card key={algo.name} className="border-border/50" data-testid={`card-planning-${algo.name.toLowerCase().replace(/\s+/g, '-')}`}>
-                    <CardHeader className="pb-2">
-                      <div className="flex justify-between items-start flex-wrap gap-2">
-                        <CardTitle className="text-lg">{algo.name}</CardTitle>
-                        <Badge variant={algo.complexity === "High" ? "destructive" : algo.complexity === "Medium" ? "outline" : "secondary"}>
-                          {algo.complexity} Complexity
-                        </Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-2">{algo.description}</p>
-                      <p className="text-sm text-cyan-400">Best for: {algo.useCase}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              <ComparisonTable
+                title="Planning Algorithm Comparison"
+                description="Match algorithm to problem characteristics and constraints"
+                columns={planningColumns}
+                data={planningData}
+                highlightColumn="algorithm"
+              />
             </section>
 
             <section className="mb-8">
-              <h3 className="text-xl font-bold mb-4">Plan Execution Best Practices</h3>
-              <Card className="border-cyan-500/30 bg-cyan-500/5">
-                <CardContent className="pt-6">
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div>
-                      <h4 className="font-semibold mb-2">Execution</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>Set maximum iteration limits (3-10 typical)</li>
-                        <li>Implement checkpoints for long-running plans</li>
-                        <li>Track state across steps for coherence</li>
-                        <li>Enable graceful termination conditions</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-2">Revision</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>Re-plan when significant deviations occur</li>
-                        <li>Backtrack when paths fail (3 attempts max)</li>
-                        <li>Adapt goals based on runtime constraints</li>
-                        <li>Log plan changes for debugging</li>
-                      </ul>
-                    </div>
-                  </div>
+              <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                <Settings className="w-5 h-5 text-cyan-400" />
+                Plan Execution Best Practices
+              </h3>
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg">Execution Controls</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Set max iterations (3-10 typical for agents)",
+                      "Implement checkpoints for long-running plans",
+                      "Track state across steps for coherence",
+                      "Enable graceful termination on success/failure",
+                      "Log each step for debugging and audit"
+                    ]} />
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-green-500/30 bg-green-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg">Plan Revision</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Re-plan when deviation exceeds threshold",
+                      "Backtrack on failure (max 3 attempts)",
+                      "Adapt goals to runtime constraints",
+                      "Preserve successful sub-plans",
+                      "Version control plan states for rollback"
+                    ]} />
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <Card className="mt-4 border-yellow-500/20 bg-yellow-500/5">
+                <CardContent className="pt-4">
+                  <p className="text-sm"><strong className="text-yellow-300">Pro Tip:</strong> Use hierarchical planning for complex tasks: break into phases, each phase into steps, each step into actions. This reduces planning complexity from exponential to linear.</p>
                 </CardContent>
               </Card>
             </section>
@@ -209,13 +257,13 @@ export default function PlanningReasoning() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Target className="w-6 h-6 text-green-400" />
-                Meta-Reasoning
+                Meta-Reasoning Strategies
               </h2>
               <p className="text-muted-foreground mb-6">
-                Agents that reason about how to reason - a key capability for handling novel situations.
+                Agents that reason about how to reason - essential for handling novel situations and optimizing performance.
               </p>
               
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {metaReasoningStrategies.map((item) => (
                   <Card key={item.strategy} className="border-border/50" data-testid={`card-meta-${item.strategy.toLowerCase().replace(/\s+/g, '-')}`}>
                     <CardContent className="pt-6">
@@ -223,7 +271,8 @@ export default function PlanningReasoning() {
                         <Zap className="w-4 h-4 text-green-400" />
                         {item.strategy}
                       </h4>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <p className="text-sm text-muted-foreground mb-2">{item.description}</p>
+                      <p className="text-xs text-cyan-400">{item.example}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -243,22 +292,139 @@ export default function PlanningReasoning() {
                         <span className="text-xl font-bold text-purple-400">1</span>
                       </div>
                       <h4 className="font-semibold mb-2">Detect</h4>
-                      <p className="text-sm text-muted-foreground">Recognize when reasoning has failed through output validation</p>
+                      <p className="text-sm text-muted-foreground">Recognize failures via output validation, timeout, or contradiction detection</p>
                     </div>
                     <div className="text-center">
                       <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
                         <span className="text-xl font-bold text-purple-400">2</span>
                       </div>
                       <h4 className="font-semibold mb-2">Diagnose</h4>
-                      <p className="text-sm text-muted-foreground">Analyze failure mode: wrong strategy, insufficient info, or capability gap</p>
+                      <p className="text-sm text-muted-foreground">Classify: wrong strategy, insufficient info, capability gap, or edge case</p>
                     </div>
                     <div className="text-center">
                       <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
                         <span className="text-xl font-bold text-purple-400">3</span>
                       </div>
                       <h4 className="font-semibold mb-2">Adapt</h4>
-                      <p className="text-sm text-muted-foreground">Switch strategies, gather more info, or escalate to human</p>
+                      <p className="text-sm text-muted-foreground">Switch strategies, gather info, retry with modifications, or escalate</p>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </section>
+          </TabsContent>
+
+          <TabsContent value="tips" className="mt-6">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <Lightbulb className="w-6 h-6 text-yellow-400" />
+                Practical Tips & Common Pitfalls
+              </h2>
+              
+              <div className="grid gap-6 md:grid-cols-2 mb-6">
+                <Card className="border-green-500/20 bg-green-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <CheckCircle className="w-5 h-5 text-green-400" />
+                      Do's
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Start with CoT - it's low cost, high impact",
+                      "Use Self-Consistency for high-stakes outputs (3-5 samples)",
+                      "Set explicit iteration limits (max 10 for most agents)",
+                      "Log reasoning traces for debugging",
+                      "Implement graceful degradation (fallback strategies)",
+                      "Test reasoning on edge cases and ambiguous inputs",
+                      "Use structured output formats (JSON) for plan steps",
+                      "Cache reasoning patterns for repeated queries"
+                    ]} />
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-red-500/20 bg-red-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <AlertTriangle className="w-5 h-5 text-red-400" />
+                      Don'ts
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2 text-sm text-muted-foreground">
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't use ToT for simple tasks (overkill)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't skip iteration limits (infinite loops)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't trust reasoning without validation</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't use high temp for CoT (reduces accuracy)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't ignore failed reasoning attempts (log them)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-red-400 mt-1">-</span>
+                        <span>Don't mix reasoning patterns randomly</span>
+                      </li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-cyan-500/20 bg-cyan-500/5 mb-6">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Clock className="w-5 h-5 text-cyan-400" />
+                    Latency vs. Accuracy Trade-offs
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-4 md:grid-cols-3 text-sm">
+                    <div>
+                      <h5 className="font-medium mb-2 text-green-400">Fast (&lt;500ms)</h5>
+                      <p className="text-muted-foreground">Zero-shot or simple CoT. Single model call. Accept ~85% accuracy.</p>
+                    </div>
+                    <div>
+                      <h5 className="font-medium mb-2 text-yellow-400">Balanced (500ms-2s)</h5>
+                      <p className="text-muted-foreground">CoT + Self-Consistency (3 samples). ReAct with 2-3 tools. ~92% accuracy.</p>
+                    </div>
+                    <div>
+                      <h5 className="font-medium mb-2 text-purple-400">Thorough (2s+)</h5>
+                      <p className="text-muted-foreground">ToT or Reflexion. Multi-step planning. Worth it for high-stakes. ~97% accuracy.</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-yellow-500/20 bg-yellow-500/5">
+                <CardContent className="pt-6">
+                  <h4 className="font-semibold text-yellow-300 mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5" />
+                    Production Checklist
+                  </h4>
+                  <div className="grid gap-4 md:grid-cols-2 text-sm">
+                    <FeatureList features={[
+                      "Iteration limits configured",
+                      "Timeout handling in place",
+                      "Reasoning traces logged",
+                      "Fallback strategy defined"
+                    ]} />
+                    <FeatureList features={[
+                      "Output validation enabled",
+                      "Error classification logic",
+                      "Escalation path to humans",
+                      "Metrics: latency, success rate, retries"
+                    ]} />
                   </div>
                 </CardContent>
               </Card>
