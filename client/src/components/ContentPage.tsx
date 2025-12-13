@@ -6,12 +6,14 @@ import { ChevronRight } from "lucide-react";
 interface ContentPageProps {
   title: string;
   subtitle?: string;
+  description?: string;
   badge?: string;
   breadcrumbs?: { label: string; href: string }[];
+  gradientColors?: string;
   children: ReactNode;
 }
 
-export default function ContentPage({ title, subtitle, badge, breadcrumbs, children }: ContentPageProps) {
+export default function ContentPage({ title, subtitle, description, badge, breadcrumbs, gradientColors, children }: ContentPageProps) {
   return (
     <div className="pt-24 pb-16">
       <div className="max-w-5xl mx-auto px-6">
@@ -35,8 +37,8 @@ export default function ContentPage({ title, subtitle, badge, breadcrumbs, child
             </Badge>
           )}
           <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="page-title">{title}</h1>
-          {subtitle && (
-            <p className="text-xl text-muted-foreground" data-testid="page-subtitle">{subtitle}</p>
+          {(subtitle || description) && (
+            <p className="text-xl text-muted-foreground" data-testid="page-subtitle">{subtitle || description}</p>
           )}
         </header>
         
