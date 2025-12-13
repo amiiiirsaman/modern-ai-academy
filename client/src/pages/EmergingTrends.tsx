@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { TrendingUp, Eye, Mic, Video, Brain, Network, Zap, Globe, Layers, Users } from "lucide-react";
+import { TrendingUp, Eye, Mic, Video, Brain, Network, Zap, Globe, Layers, Users, Cpu, Server, Smartphone, AlertTriangle, CheckCircle, FileText, Scissors, Filter } from "lucide-react";
 
 const multiModalCapabilities = [
   {
@@ -81,6 +81,48 @@ const communicationProtocols = [
   { protocol: "Agenspy", focus: "Enterprise multi-protocol", adopters: "Cross-vendor integration" }
 ];
 
+const edgeDeployment = {
+  fundamentals: [
+    { name: "On-Device Inference", desc: "Run models directly on edge devices without cloud connectivity", benefit: "Zero latency, privacy" },
+    { name: "Model Compression", desc: "Quantization, pruning, distillation to reduce model size", benefit: "10-100x size reduction" },
+    { name: "Hybrid Architecture", desc: "Split processing between edge and cloud based on complexity", benefit: "Best of both worlds" },
+    { name: "Offline Capability", desc: "Full functionality without network connectivity", benefit: "Mission-critical reliability" }
+  ],
+  design: [
+    { name: "Tiered Inference", desc: "Small models on-device, complex queries to cloud", tradeoff: "Latency vs. capability" },
+    { name: "Model Caching", desc: "Cache frequently-used models and responses locally", tradeoff: "Storage vs. performance" },
+    { name: "Adaptive Quality", desc: "Adjust model precision based on device capabilities", tradeoff: "Quality vs. availability" },
+    { name: "Federated Learning", desc: "Train models across devices without centralizing data", tradeoff: "Privacy vs. training speed" }
+  ],
+  inference: [
+    { technique: "INT8 Quantization", speedup: "2-4x", accuracy: "< 1% loss" },
+    { technique: "INT4 Quantization", speedup: "4-8x", accuracy: "1-3% loss" },
+    { technique: "Knowledge Distillation", speedup: "10-50x", accuracy: "2-5% loss" },
+    { technique: "Speculative Decoding", speedup: "2-3x", accuracy: "Lossless" }
+  ]
+};
+
+const contextEngineering = {
+  windowStrategies: [
+    { name: "Sliding Window", desc: "Keep most recent N tokens, drop oldest", useCase: "Long conversations" },
+    { name: "Summary Compression", desc: "Periodically summarize and compress old context", useCase: "Extended sessions" },
+    { name: "Hierarchical Chunking", desc: "Organize context by importance and recency", useCase: "Complex documents" },
+    { name: "Retrieval Augmentation", desc: "Store context externally, retrieve as needed", useCase: "Large knowledge bases" }
+  ],
+  pruning: [
+    { technique: "Attention-Based", desc: "Remove tokens with lowest attention scores", efficiency: "30-50% reduction" },
+    { technique: "Semantic Deduplication", desc: "Remove redundant or repetitive content", efficiency: "20-40% reduction" },
+    { technique: "Task-Relevant Filtering", desc: "Keep only context relevant to current task", efficiency: "40-60% reduction" },
+    { technique: "Token Merging", desc: "Merge similar tokens into representative embeddings", efficiency: "25-45% reduction" }
+  ],
+  hierarchical: [
+    { level: "System", desc: "Persistent instructions and persona", priority: "Always retained" },
+    { level: "Session", desc: "Current conversation goals and state", priority: "High retention" },
+    { level: "Working", desc: "Active task context and intermediate results", priority: "Medium retention" },
+    { level: "Reference", desc: "Supporting documents and examples", priority: "Retrieved on demand" }
+  ]
+};
+
 export default function EmergingTrends() {
   return (
     <PageLayout>
@@ -97,18 +139,24 @@ export default function EmergingTrends() {
         <TLDRBox points={[
           "Multi-modal: Vision (GPT-4V, Claude 3), Audio (Whisper), Video (Twelve Labs) - unified reasoning across modalities",
           "Autonomous learning: 10-30% accuracy improvement over time through continuous learning and self-improvement",
-          "Scale: Systems with 1,000+ agents using hierarchical orchestration - managing emergent behaviors is key challenge",
-          "Standardized protocols: MCP (tool access), ACP (agent messaging), enabling cross-vendor agent collaboration",
-          "Voice agents: 40% CAGR, $15B market by 2027 - mainstream enterprise adoption underway"
+          "Edge deployment: INT4 quantization (4-8x speedup), knowledge distillation (10-50x size reduction) enable on-device inference",
+          "Context engineering: Hierarchical context (System/Session/Working/Reference), pruning techniques (30-60% reduction)",
+          "Scale & protocols: 1,000+ agent systems, MCP (tools), ACP (agent messaging) for cross-vendor collaboration"
         ]} />
 
         <Tabs defaultValue="multimodal" className="mb-12">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="multimodal" data-testid="tab-multimodal">Multi-Modal</TabsTrigger>
-            <TabsTrigger value="learning" data-testid="tab-learning">Learning</TabsTrigger>
-            <TabsTrigger value="scale" data-testid="tab-scale">Scale</TabsTrigger>
-            <TabsTrigger value="protocols" data-testid="tab-protocols">Protocols</TabsTrigger>
-          </TabsList>
+          <div className="space-y-2 mb-6">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="multimodal" data-testid="tab-multimodal">Multi-Modal</TabsTrigger>
+              <TabsTrigger value="learning" data-testid="tab-learning">Learning</TabsTrigger>
+              <TabsTrigger value="scale" data-testid="tab-scale">Scale</TabsTrigger>
+            </TabsList>
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="protocols" data-testid="tab-protocols">Protocols</TabsTrigger>
+              <TabsTrigger value="edge" data-testid="tab-edge">Edge Deployment</TabsTrigger>
+              <TabsTrigger value="context" data-testid="tab-context">Context Engineering</TabsTrigger>
+            </TabsList>
+          </div>
           
           <TabsContent value="multimodal" className="mt-6">
             <section className="mb-8">
@@ -367,6 +415,165 @@ export default function EmergingTrends() {
                   </div>
                 </CardContent>
               </Card>
+            </section>
+          </TabsContent>
+
+          <TabsContent value="edge" className="mt-6">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <Cpu className="w-6 h-6 text-orange-400" />
+                Edge Deployment
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Running AI agents on edge devices for low-latency, privacy-preserving, and offline-capable applications.
+              </p>
+
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Smartphone className="w-5 h-5 text-orange-400" />
+                    Edge Fundamentals
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {edgeDeployment.fundamentals.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-edge-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-orange-400">{item.benefit}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Server className="w-5 h-5 text-cyan-400" />
+                    Edge Design Patterns
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {edgeDeployment.design.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-edge-design-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-cyan-400">{item.tradeoff}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <Card className="border-orange-500/30 bg-orange-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Zap className="w-5 h-5 text-orange-400" />
+                      Efficient Inference Techniques
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                      {edgeDeployment.inference.map((item) => (
+                        <div key={item.technique} className="text-center p-3 bg-muted/30 rounded-md">
+                          <p className="font-semibold text-sm">{item.technique}</p>
+                          <p className="text-lg font-bold text-orange-400">{item.speedup}</p>
+                          <p className="text-xs text-muted-foreground">{item.accuracy}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </section>
+          </TabsContent>
+
+          <TabsContent value="context" className="mt-6">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <FileText className="w-6 h-6 text-blue-400" />
+                Context Engineering
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Advanced techniques for managing context windows, optimizing token usage, and maintaining coherent agent memory.
+              </p>
+
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-blue-400" />
+                    Context Window Strategies
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {contextEngineering.windowStrategies.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-context-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-blue-400">{item.useCase}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Scissors className="w-5 h-5 text-purple-400" />
+                    Context Pruning Techniques
+                  </h3>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {contextEngineering.pruning.map((item) => (
+                      <Card key={item.technique} className="border-border/50" data-testid={`card-pruning-${item.technique.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.technique}</CardTitle>
+                            <Badge variant="outline" className="text-purple-400">{item.efficiency}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Filter className="w-5 h-5 text-blue-400" />
+                      Hierarchical Context Management
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground mb-4">
+                      Organize context into layers with different retention policies for optimal token utilization.
+                    </p>
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                      {contextEngineering.hierarchical.map((item) => (
+                        <div key={item.level} className="p-3 bg-muted/30 rounded-md">
+                          <p className="font-semibold text-sm text-blue-400">{item.level}</p>
+                          <p className="text-xs text-muted-foreground mb-2">{item.desc}</p>
+                          <Badge variant="outline" className="text-xs">{item.priority}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </section>
           </TabsContent>
         </Tabs>

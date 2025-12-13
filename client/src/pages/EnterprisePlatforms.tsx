@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { Building, Cloud, Workflow, Bot, Clock, DollarSign, CheckCircle, AlertTriangle, Zap } from "lucide-react";
+import { Building, Cloud, Workflow, Bot, Clock, DollarSign, CheckCircle, AlertTriangle, Zap, Cog, Brain, FileCheck, Target, Layers, Settings } from "lucide-react";
 
 const platforms = [
   {
@@ -72,8 +72,40 @@ const platforms = [
     timeToFirst: "1-2 days",
     cost: "$$",
     learning: "1-2 days"
+  },
+  {
+    name: "Pega",
+    icon: "pega",
+    category: "Enterprise Platform",
+    strengths: ["Case Management", "Decisioning Engine", "Robotic Automation", "Low-code development"],
+    limitations: ["High complexity", "12-24 week learning curve", "Enterprise pricing"],
+    useCases: ["Claims processing", "Customer service", "Loan origination", "Healthcare workflows"],
+    timeToFirst: "4-12 weeks",
+    cost: "$$$$",
+    learning: "12-24 weeks"
   }
 ];
+
+const pegaCapabilities = {
+  caseManagement: [
+    { name: "Case Lifecycle", desc: "End-to-end process orchestration with stages, steps, and assignments", benefit: "40-60% process efficiency" },
+    { name: "Dynamic Case Types", desc: "Templates for reusable case patterns across the enterprise", benefit: "Faster deployment" },
+    { name: "SLA Management", desc: "Built-in service level tracking with escalation and alerts", benefit: "99%+ SLA compliance" },
+    { name: "Work Queues", desc: "Intelligent work distribution based on skills, availability, urgency", benefit: "30% productivity gain" }
+  ],
+  decisioning: [
+    { name: "Decision Hub", desc: "Centralized business rules management with AI augmentation", benefit: "Real-time decisions" },
+    { name: "Predictive Models", desc: "Machine learning models for next-best-action and propensity", benefit: "20-40% conversion lift" },
+    { name: "Adaptive Learning", desc: "Self-learning models that improve from outcomes", benefit: "Continuous optimization" },
+    { name: "Decisioning Strategies", desc: "Visual strategy designer combining rules + AI + constraints", benefit: "Business user control" }
+  ],
+  roboticAutomation: [
+    { name: "Attended RPA", desc: "Desktop robots assisting human workers in real-time", benefit: "50% task acceleration" },
+    { name: "Unattended RPA", desc: "Autonomous robots handling high-volume repetitive tasks", benefit: "24/7 processing" },
+    { name: "Email Bot", desc: "Intelligent email classification and routing with NLP", benefit: "70% email automation" },
+    { name: "X-ray Vision", desc: "Screen data extraction from legacy applications", benefit: "Legacy integration" }
+  ]
+};
 
 const quantitativeMetrics = [
   {
@@ -132,16 +164,17 @@ export default function EnterprisePlatforms() {
         ]}
       >
         <TLDRBox points={[
-          "Time to first agent: Copilot Studio (1-2 days), n8n (3-7 days), AWS/Azure (1-3 weeks), UiPath (2-6 weeks)",
-          "Cost: n8n self-hosted ($0 + infrastructure), Cloud platforms ($500-5K/month), UiPath ($5-20K/robot/year)",
-          "Automation rates: Customer service (60-80%), HR queries (70-90%), Invoice processing (70-90% STP)",
-          "Platform selection: AWS shop → Bedrock, Microsoft shop → Azure/Copilot, CRM focus → Agentforce, RPA → UiPath",
+          "Time to first agent: Copilot Studio (1-2 days), n8n (3-7 days), AWS/Azure (1-3 weeks), Pega (4-12 weeks)",
+          "Cost: n8n self-hosted ($0 + infrastructure), Cloud platforms ($500-5K/month), Enterprise (UiPath/Pega $$$$)",
+          "Pega excels at: Case Management, AI Decisioning (20-40% conversion lift), Robotic Automation (70% email automation)",
+          "Platform selection: AWS → Bedrock, Microsoft → Azure/Copilot, CRM → Agentforce, Complex processes → Pega",
           "Hybrid approach: Start with one platform, prove value, expand based on use case requirements"
         ]} />
 
         <Tabs defaultValue="platforms" className="mb-12">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="platforms" data-testid="tab-platforms">Platforms</TabsTrigger>
+            <TabsTrigger value="pega" data-testid="tab-pega">Pega Deep Dive</TabsTrigger>
             <TabsTrigger value="metrics" data-testid="tab-metrics">Metrics</TabsTrigger>
             <TabsTrigger value="selection" data-testid="tab-selection">Selection Guide</TabsTrigger>
           </TabsList>
@@ -194,6 +227,150 @@ export default function EnterprisePlatforms() {
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+            </section>
+          </TabsContent>
+
+          <TabsContent value="pega" className="mt-6">
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <Cog className="w-6 h-6 text-blue-400" />
+                Pega Platform Deep Dive
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Pega is a comprehensive enterprise platform combining Case Management, AI-powered Decisioning, and Robotic Process Automation for complex business workflows.
+              </p>
+
+              <div className="space-y-8">
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <FileCheck className="w-5 h-5 text-green-400" />
+                    Case Management
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Pega Case Management enables organizations to orchestrate complex, multi-step processes with full visibility and control.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {pegaCapabilities.caseManagement.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-pega-case-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-green-400">{item.benefit}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Brain className="w-5 h-5 text-purple-400" />
+                    Decisioning Engine
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Pega Decisioning Hub combines business rules with machine learning for intelligent, context-aware decisions at scale.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {pegaCapabilities.decisioning.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-pega-decision-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-purple-400">{item.benefit}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Settings className="w-5 h-5 text-cyan-400" />
+                    Robotic Automation
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Pega Robotic Process Automation seamlessly integrates with case management to automate tasks across desktop and server environments.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {pegaCapabilities.roboticAutomation.map((item) => (
+                      <Card key={item.name} className="border-border/50" data-testid={`card-pega-rpa-${item.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <CardHeader className="pb-2">
+                          <div className="flex justify-between items-start flex-wrap gap-2">
+                            <CardTitle className="text-base">{item.name}</CardTitle>
+                            <Badge variant="outline" className="text-cyan-400">{item.benefit}</Badge>
+                          </div>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-sm text-muted-foreground">{item.desc}</p>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Layers className="w-5 h-5 text-blue-400" />
+                      When to Choose Pega
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h4 className="font-semibold text-sm text-green-400 mb-2">Ideal For</h4>
+                        <ul className="text-sm text-muted-foreground space-y-1">
+                          <li className="flex items-start gap-2">
+                            <CheckCircle className="w-3 h-3 text-green-400 shrink-0 mt-1" />
+                            Complex, long-running business processes
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle className="w-3 h-3 text-green-400 shrink-0 mt-1" />
+                            Enterprises needing unified case + decision + RPA
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle className="w-3 h-3 text-green-400 shrink-0 mt-1" />
+                            Financial services, insurance, healthcare
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <CheckCircle className="w-3 h-3 text-green-400 shrink-0 mt-1" />
+                            Organizations with dedicated Pega teams
+                          </li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-sm text-orange-400 mb-2">Consider Alternatives When</h4>
+                        <ul className="text-sm text-muted-foreground space-y-1">
+                          <li className="flex items-start gap-2">
+                            <AlertTriangle className="w-3 h-3 text-orange-400 shrink-0 mt-1" />
+                            Quick time-to-value is critical
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <AlertTriangle className="w-3 h-3 text-orange-400 shrink-0 mt-1" />
+                            Limited budget for licensing and training
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <AlertTriangle className="w-3 h-3 text-orange-400 shrink-0 mt-1" />
+                            Simple automation use cases
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <AlertTriangle className="w-3 h-3 text-orange-400 shrink-0 mt-1" />
+                            No existing Pega expertise in-house
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </section>
           </TabsContent>
