@@ -61,6 +61,7 @@ import GenAIPlayground from "@/pages/GenAIPlayground";
 import GenAIExecutives from "@/pages/GenAIExecutives";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
+import BITools from "@/pages/BITools";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -90,6 +91,7 @@ function Router() {
       <Route path="/development/playground" component={AgentPlayground} />
       <Route path="/development/builder" component={AgentBuilder} />
       <Route path="/services/catalog" component={ServicesCatalog} />
+      <Route path="/services/bi-tools" component={BITools} />
       <Route path="/tools-comparison" component={ToolsComparison} />
       <Route path="/platform/eli5" component={ELI5} />
       <Route path="/architecture/single-agent" component={SingleAgentPatterns} />

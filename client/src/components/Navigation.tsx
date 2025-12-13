@@ -25,6 +25,7 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/development/playground", label: "Agent Playground" },
       { href: "/development/builder", label: "Agent Builder" },
       { href: "/services/catalog", label: "Services Catalog" },
+      { href: "/services/bi-tools", label: "BI & Analytics" },
       { href: "/tools-comparison", label: "Framework Comparison" },
     ],
   },

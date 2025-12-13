@@ -195,16 +195,26 @@ response = bedrock.create_guardrail(
 )`;
 
   const modelPricing = [
+    // Latest Anthropic Models (2025)
+    { model: "Claude Opus 4.5", provider: "Anthropic", input: "$0.018", output: "$0.090", context: "200K", bestFor: "Most capable, research & creative" },
+    { model: "Claude Opus 4", provider: "Anthropic", input: "$0.015", output: "$0.075", context: "200K", bestFor: "Complex reasoning, agentic tasks" },
+    { model: "Claude Sonnet 4", provider: "Anthropic", input: "$0.004", output: "$0.020", context: "200K", bestFor: "Balanced performance, coding" },
     { model: "Claude 3.5 Sonnet", provider: "Anthropic", input: "$0.003", output: "$0.015", context: "200K", bestFor: "Complex reasoning, analysis" },
     { model: "Claude 3.5 Haiku", provider: "Anthropic", input: "$0.0008", output: "$0.004", context: "200K", bestFor: "Fast, cost-effective tasks" },
-    { model: "Claude 3 Opus", provider: "Anthropic", input: "$0.015", output: "$0.075", context: "200K", bestFor: "Most capable, creative tasks" },
-    { model: "Llama 3.1 70B", provider: "Meta", input: "$0.00099", output: "$0.00099", context: "128K", bestFor: "Cost-effective, open source" },
+    // Google Gemini Models
+    { model: "Gemini 2.5 Pro", provider: "Google", input: "$0.007", output: "$0.021", context: "1M", bestFor: "Long context, multimodal" },
+    { model: "Gemini 2.5 Flash", provider: "Google", input: "$0.0015", output: "$0.006", context: "1M", bestFor: "Fast multimodal tasks" },
+    // Meta Llama Models
+    { model: "Llama 4 405B", provider: "Meta", input: "$0.0025", output: "$0.0075", context: "256K", bestFor: "Open-source, fine-tunable" },
+    { model: "Llama 3.3 70B", provider: "Meta", input: "$0.00099", output: "$0.00099", context: "128K", bestFor: "Cost-effective, open source" },
     { model: "Llama 3.1 8B", provider: "Meta", input: "$0.00022", output: "$0.00022", context: "128K", bestFor: "Ultra low-cost inference" },
+    // Amazon Nova Models
     { model: "Nova 2 Pro", provider: "Amazon", input: "$0.0008", output: "$0.0032", context: "128K", bestFor: "Tool orchestration, agents" },
     { model: "Nova 2 Lite", provider: "Amazon", input: "$0.00006", output: "$0.00024", context: "128K", bestFor: "High-volume, simple tasks" },
     { model: "Titan Text G1", provider: "Amazon", input: "$0.0015", output: "$0.002", context: "8K", bestFor: "Basic text generation" },
-    { model: "Titan Embeddings", provider: "Amazon", input: "$0.0001", output: "-", context: "-", bestFor: "RAG, semantic search" },
-    { model: "Mistral Large", provider: "Mistral", input: "$0.004", output: "$0.012", context: "128K", bestFor: "European deployment" },
+    { model: "Titan Embeddings V2", provider: "Amazon", input: "$0.00008", output: "-", context: "-", bestFor: "RAG, semantic search" },
+    // Other Providers
+    { model: "Mistral Large 2", provider: "Mistral", input: "$0.004", output: "$0.012", context: "128K", bestFor: "European deployment" },
     { model: "Command R+", provider: "Cohere", input: "$0.003", output: "$0.015", context: "128K", bestFor: "Enterprise RAG" },
   ];
 
@@ -239,7 +249,7 @@ response = bedrock.create_guardrail(
           <div className="grid gap-4 md:grid-cols-4 mb-6">
             <Card className="border-purple-500/30 bg-purple-500/5" data-testid="stat-models">
               <CardContent className="pt-6 text-center">
-                <div className="text-3xl font-bold text-purple-400">20+</div>
+                <div className="text-3xl font-bold text-purple-400">30+</div>
                 <p className="text-sm text-muted-foreground">Foundation Models</p>
               </CardContent>
             </Card>
@@ -362,12 +372,31 @@ response = bedrock.create_guardrail(
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Claude 3.5 Sonnet: Best price/performance",
+                  "Claude Opus 4.5: Most capable, research-grade",
+                  "Claude Opus 4: Complex reasoning, agentic",
+                  "Claude Sonnet 4: Best price/performance",
                   "Claude 3.5 Haiku: Fastest response time",
-                  "Claude 3 Opus: Most capable model",
                   "200K context window (book-length)",
-                  "Superior safety and alignment",
-                  "Computer use capabilities"
+                  "Computer use & agentic capabilities"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-cyan-500/30">
+              <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg">Google Gemini</CardTitle>
+                  <Badge className="bg-cyan-500/20 text-cyan-300">Long Context</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Gemini 2.5 Pro: 1M token context",
+                  "Gemini 2.5 Flash: Fast multimodal",
+                  "Native multimodal (text, image, audio)",
+                  "Strong reasoning capabilities",
+                  "Code generation & analysis",
+                  "Document understanding"
                 ]} />
               </CardContent>
             </Card>
@@ -381,8 +410,8 @@ response = bedrock.create_guardrail(
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Llama 3.1 405B: Frontier performance",
-                  "Llama 3.1 70B: 3x cheaper than Claude",
+                  "Llama 4 405B: Frontier performance",
+                  "Llama 3.3 70B: Cost-effective balance",
                   "Llama 3.1 8B: Ultra low-cost option",
                   "Fine-tuning flexibility",
                   "Commercial-friendly license",
