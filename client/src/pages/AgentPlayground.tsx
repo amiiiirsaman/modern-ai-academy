@@ -149,7 +149,7 @@ export default function AgentPlayground() {
   const [selectedMessageTrace, setSelectedMessageTrace] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("chat");
   const [config, setConfig] = useState<AgentConfig>({
-    model: "claude-4-sonnet",
+    model: "gpt-5",
     systemPrompt: defaultSystemPrompt,
     temperature: 0.7,
     maxTokens: 2048,
