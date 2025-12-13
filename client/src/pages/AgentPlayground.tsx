@@ -172,7 +172,7 @@ export default function AgentPlayground() {
   const [activeTab, setActiveTab] = useState("chat");
   const [curriculumMode, setCurriculumMode] = useState(false);
   const [config, setConfig] = useState<AgentConfig>({
-    model: "gpt-5",
+    model: "gpt-4o",
     systemPrompt: defaultSystemPrompt,
     temperature: 0.7,
     maxTokens: 2048,
@@ -328,9 +328,14 @@ export default function AgentPlayground() {
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <Badge className="bg-purple-500/20 text-purple-300">Interactive</Badge>
-              <Badge variant="outline" className="text-xs">
-                {enabledToolsCount} tools enabled
-              </Badge>
+              <div className="flex items-center gap-1 flex-wrap" data-testid="enabled-tools-display">
+                {config.tools.filter(t => t.enabled).map(tool => (
+                  <Badge key={tool.id} variant="outline" className="text-xs gap-1">
+                    <tool.icon className="w-3 h-3" />
+                    {tool.name}
+                  </Badge>
+                ))}
+              </div>
             </div>
           </div>
 

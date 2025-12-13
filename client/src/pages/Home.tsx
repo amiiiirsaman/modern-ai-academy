@@ -62,7 +62,7 @@ function HeroSection() {
               </div>
             </div>
             <Link href="/genai/fundamentals">
-              <Button className="w-full bg-purple-600/80 hover:bg-purple-600 text-white" data-testid="button-start-genai">
+              <Button className="w-full bg-purple-600 text-white" data-testid="button-start-genai">
                 <Brain className="w-4 h-4 mr-2" />
                 Start Generative AI
               </Button>
@@ -79,7 +79,7 @@ function HeroSection() {
               </div>
             </div>
             <Link href="/platform/vision">
-              <Button className="w-full bg-blue-600/80 hover:bg-blue-600 text-white" data-testid="button-start-agentic">
+              <Button className="w-full bg-blue-600 text-white" data-testid="button-start-agentic">
                 <Bot className="w-4 h-4 mr-2" />
                 Start Agentic AI
               </Button>
@@ -232,7 +232,7 @@ export default function Home() {
               <Zap className="w-5 h-5 text-cyan-500" />
             </div>
             <h3 className="font-semibold mb-1 text-sm">Latest Technologies</h3>
-            <p className="text-xs text-muted-foreground">GPT-5, Claude 4.5, Gemini, and more</p>
+            <p className="text-xs text-muted-foreground">GPT-4o, Claude 3.5, Gemini 2.0, and more</p>
           </Card>
           <Card className="text-center p-5">
             <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-3">

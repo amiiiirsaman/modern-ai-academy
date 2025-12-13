@@ -239,7 +239,7 @@ export default function AgentBuilder() {
   const [config, setConfig] = useState<AgentConfig>({
     name: "",
     description: "",
-    model: "gpt-5",
+    model: "gpt-4o",
     systemPrompt: "",
     temperature: 0.7,
     maxTokens: 2048,

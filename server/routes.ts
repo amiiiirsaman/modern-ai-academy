@@ -3,7 +3,6 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import OpenAI from "openai";
 
-// the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
 // This is using Replit's AI Integrations service, which provides OpenAI-compatible API access without requiring your own OpenAI API key.
 const openai = new OpenAI({
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
@@ -28,10 +27,10 @@ interface AgentConfig {
 }
 
 const availableModels = [
-  { id: "gpt-5", name: "GPT-5 (Latest)", provider: "OpenAI" },
-  { id: "gpt-5-mini", name: "GPT-5 Mini", provider: "OpenAI" },
-  { id: "gpt-4o", name: "GPT-4o", provider: "OpenAI" },
+  { id: "gpt-4o", name: "GPT-4o (Latest)", provider: "OpenAI" },
   { id: "gpt-4o-mini", name: "GPT-4o Mini", provider: "OpenAI" },
+  { id: "gpt-4-turbo", name: "GPT-4 Turbo", provider: "OpenAI" },
+  { id: "gpt-3.5-turbo", name: "GPT-3.5 Turbo", provider: "OpenAI" },
 ];
 
 function applyGuardrails(content: string, guardrails: AgentConfig['guardrails']): { blocked: boolean; reason?: string } {
@@ -111,15 +110,15 @@ export async function registerRoutes(
       
       const allMessages = [systemMessage, ...messages];
       
-      const modelId = config?.model || "gpt-5";
+      const modelId = config?.model || "gpt-4o";
       
-      // Note: Some models (like GPT-5 via Replit AI Integrations) only support temperature=1
+      // Note: Some reasoning models (o1, o3) only support temperature=1
       // For these models, we don't send the temperature parameter
-      const supportsCustomTemperature = !modelId.startsWith("gpt-5");
+      const supportsCustomTemperature = !modelId.startsWith("o1") && !modelId.startsWith("o3");
       
-      // GPT-5/o1 models use "reasoning tokens" internally, so they need much higher
+      // Reasoning models (o1, o3) use "reasoning tokens" internally, so they need much higher
       // max_completion_tokens to have enough left over for the actual response
-      const isReasoningModel = modelId.startsWith("gpt-5");
+      const isReasoningModel = modelId.startsWith("o1") || modelId.startsWith("o3");
       const effectiveMaxTokens = isReasoningModel 
         ? Math.max(config?.maxTokens || 2048, 8192) // Minimum 8192 for reasoning models
         : (config?.maxTokens || 2048);

@@ -102,7 +102,7 @@ Be data-driven and cite specific benchmarks and pricing when possible.`
 ];
 
 const defaultConfig: GenAIConfig = {
-  model: "gpt-5",
+  model: "gpt-4o",
   systemPrompt: personas[0].prompt,
   temperature: 0.7,
   maxTokens: 2048,
@@ -301,7 +301,7 @@ export default function GenAIPlayground() {
                         Transformer Architecture
                       </Badge>
                       <Badge variant="outline" className="cursor-pointer hover-elevate"
-                        onClick={() => setInput("Compare GPT-5 vs Claude 4.5 Opus")}>
+                        onClick={() => setInput("Compare GPT-4o vs Claude 3.5 Sonnet")}>
                         Compare Models
                       </Badge>
                       <Badge variant="outline" className="cursor-pointer hover-elevate"
@@ -472,10 +472,10 @@ export default function GenAIPlayground() {
                               ))
                             ) : (
                               <>
-                                <SelectItem value="gpt-5">GPT-5 (OpenAI)</SelectItem>
                                 <SelectItem value="gpt-4o">GPT-4o (OpenAI)</SelectItem>
-                                <SelectItem value="claude-4.5-sonnet">Claude 4.5 Sonnet (Anthropic)</SelectItem>
-                                <SelectItem value="gemini-3-pro">Gemini 3 Pro (Google)</SelectItem>
+                                <SelectItem value="gpt-4o-mini">GPT-4o Mini (OpenAI)</SelectItem>
+                                <SelectItem value="gpt-4-turbo">GPT-4 Turbo (OpenAI)</SelectItem>
+                                <SelectItem value="gpt-3.5-turbo">GPT-3.5 Turbo (OpenAI)</SelectItem>
                               </>
                             )}
                           </SelectContent>
