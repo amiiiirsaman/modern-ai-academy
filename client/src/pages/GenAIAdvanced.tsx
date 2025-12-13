@@ -209,7 +209,7 @@ export default function GenAIAdvanced() {
                 </TableHeader>
                 <TableBody>
                   {moeComparison.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-moe-${idx}`}>
                       <TableCell className="font-medium">{row.model}</TableCell>
                       <TableCell>{row.experts}</TableCell>
                       <TableCell>{row.activeExperts}</TableCell>
@@ -239,7 +239,7 @@ export default function GenAIAdvanced() {
                 </TableHeader>
                 <TableBody>
                   {hallucinationMethods.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-hallucination-${idx}`}>
                       <TableCell className="font-medium">{row.method}</TableCell>
                       <TableCell>{row.approach}</TableCell>
                       <TableCell>{row.detection}</TableCell>
@@ -270,7 +270,7 @@ export default function GenAIAdvanced() {
                 </TableHeader>
                 <TableBody>
                   {imageModels.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-image-model-${idx}`}>
                       <TableCell className="font-medium">{row.model}</TableCell>
                       <TableCell>{row.provider}</TableCell>
                       <TableCell>{row.strength}</TableCell>

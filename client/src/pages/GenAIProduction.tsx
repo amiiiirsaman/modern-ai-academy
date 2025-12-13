@@ -170,7 +170,7 @@ export default function GenAIProduction() {
                 </TableHeader>
                 <TableBody>
                   {llmopsTools.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-llmops-${idx}`}>
                       <TableCell className="font-medium">{row.tool}</TableCell>
                       <TableCell>{row.purpose}</TableCell>
                       <TableCell>{row.features}</TableCell>
@@ -198,7 +198,7 @@ export default function GenAIProduction() {
                 </TableHeader>
                 <TableBody>
                   {latencyOptimizations.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-latency-${idx}`}>
                       <TableCell className="font-medium">{row.technique}</TableCell>
                       <TableCell>{row.impact}</TableCell>
                       <TableCell>
@@ -228,7 +228,7 @@ export default function GenAIProduction() {
                 </TableHeader>
                 <TableBody>
                   {selfHostOptimizations.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-selfhost-${idx}`}>
                       <TableCell className="font-medium">{row.technique}</TableCell>
                       <TableCell>{row.reduction}</TableCell>
                       <TableCell>{row.speedup}</TableCell>

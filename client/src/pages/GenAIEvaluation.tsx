@@ -168,7 +168,7 @@ export default function GenAIEvaluation() {
                 </TableHeader>
                 <TableBody>
                   {metricComparison.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-metric-${idx}`}>
                       <TableCell className="font-medium">{row.metric}</TableCell>
                       <TableCell>{row.measures}</TableCell>
                       <TableCell>{row.bestFor}</TableCell>
@@ -198,7 +198,7 @@ export default function GenAIEvaluation() {
                 </TableHeader>
                 <TableBody>
                   {benchmarkComparison.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-benchmark-${idx}`}>
                       <TableCell className="font-medium">{row.benchmark}</TableCell>
                       <TableCell>{row.tests}</TableCell>
                       <TableCell>{row.gpt4Score}</TableCell>

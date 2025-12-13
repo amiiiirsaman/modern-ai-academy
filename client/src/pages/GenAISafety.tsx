@@ -215,7 +215,7 @@ export default function GenAISafety() {
                 </TableHeader>
                 <TableBody>
                   {guardrailFrameworks.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-guardrail-${idx}`}>
                       <TableCell className="font-medium">{row.framework}</TableCell>
                       <TableCell>
                         <Badge variant={row.type === "Open Source" ? "default" : "outline"} className="text-xs">
@@ -248,7 +248,7 @@ export default function GenAISafety() {
                 </TableHeader>
                 <TableBody>
                   {biasTypes.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-bias-${idx}`}>
                       <TableCell className="font-medium">{row.type}</TableCell>
                       <TableCell className="text-muted-foreground">{row.example}</TableCell>
                       <TableCell>{row.benchmark}</TableCell>
@@ -276,7 +276,7 @@ export default function GenAISafety() {
                 </TableHeader>
                 <TableBody>
                   {environmentalImpact.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-environment-${idx}`}>
                       <TableCell className="font-medium">{row.aspect}</TableCell>
                       <TableCell>{row.metric}</TableCell>
                       <TableCell className="text-muted-foreground">{row.equivalent}</TableCell>

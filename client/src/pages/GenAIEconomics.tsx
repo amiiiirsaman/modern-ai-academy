@@ -146,7 +146,7 @@ export default function GenAIEconomics() {
                 </TableHeader>
                 <TableBody>
                   {pricingComparison.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-pricing-${idx}`}>
                       <TableCell className="font-medium">{row.model}</TableCell>
                       <TableCell>{row.provider}</TableCell>
                       <TableCell>{row.inputCost}</TableCell>
@@ -176,7 +176,7 @@ export default function GenAIEconomics() {
                 </TableHeader>
                 <TableBody>
                   {roiMetrics.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-roi-${idx}`}>
                       <TableCell className="font-medium">{row.category}</TableCell>
                       <TableCell>{row.metric}</TableCell>
                       <TableCell>{row.measurement}</TableCell>
@@ -204,7 +204,7 @@ export default function GenAIEconomics() {
                 </TableHeader>
                 <TableBody>
                   {costOptimizationStrategies.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-cost-${idx}`}>
                       <TableCell className="font-medium">{row.strategy}</TableCell>
                       <TableCell>{row.savings}</TableCell>
                       <TableCell>
@@ -235,7 +235,7 @@ export default function GenAIEconomics() {
                 </TableHeader>
                 <TableBody>
                   {businessModels.map((row, idx) => (
-                    <TableRow key={idx}>
+                    <TableRow key={idx} data-testid={`row-business-${idx}`}>
                       <TableCell className="font-medium">{row.layer}</TableCell>
                       <TableCell>{row.players}</TableCell>
                       <TableCell>{row.revenue}</TableCell>
