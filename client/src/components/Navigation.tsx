@@ -60,7 +60,7 @@ const agenticNavGroups: NavGroup[] = [
     title: "KNOWLEDGE & MEMORY",
     items: [
       { href: "/advanced/memory", label: "Memory Systems" },
-      { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs" },
+      { href: "/advanced/knowledge-graphs", label: "Knowledge Base" },
       { href: "/advanced/rag", label: "RAG & Retrieval" },
       { href: "/advanced/planning", label: "Planning & Reasoning" },
     ],
@@ -239,7 +239,7 @@ export default function Navigation() {
                 {expandedGroups.includes(group.title) && (
                   <div className="space-y-0.5">
                     {group.items.map((item) => (
-                      <Link key={item.href} href={item.href} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Link key={item.href} href={item.href} onClick={() => window.scrollTo(0, 0)} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -303,8 +303,8 @@ export default function Navigation() {
             <div className="flex-1" />
 
             <div className="flex items-center gap-2">
-              <Link href="/platform/vision">
-                <Button className="hidden sm:flex bg-gradient-to-r from-purple-600 to-blue-600" data-testid="button-start-learning">
+              <Link href={isGenAI ? "/genai/fundamentals" : "/platform/vision"}>
+                <Button className={`hidden sm:flex bg-gradient-to-r ${isGenAI ? "from-cyan-600 to-blue-600" : "from-purple-600 to-blue-600"}`} data-testid="button-start-learning">
                   Start Learning
                 </Button>
               </Link>
@@ -358,8 +358,8 @@ export default function Navigation() {
                   </div>
                 </div>
               ))}
-              <Link href="/platform/vision" onClick={() => setIsOpen(false)}>
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 mt-4" data-testid="mobile-button-start">
+              <Link href={isGenAI ? "/genai/fundamentals" : "/platform/vision"} onClick={() => setIsOpen(false)}>
+                <Button className={`w-full bg-gradient-to-r ${isGenAI ? "from-cyan-600 to-blue-600" : "from-purple-600 to-blue-600"} mt-4`} data-testid="mobile-button-start">
                   Start Learning
                 </Button>
               </Link>

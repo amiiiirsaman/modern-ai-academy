@@ -235,6 +235,10 @@ export default function BITools() {
               <DollarSign className="w-4 h-4" />
               Pricing
             </TabsTrigger>
+            <TabsTrigger value="q-business" className="gap-2" data-testid="tab-q-business">
+              <Building2 className="w-4 h-4" />
+              Q Business
+            </TabsTrigger>
           </TabsList>
 
           {/* QuickSight Overview Tab */}
@@ -949,6 +953,221 @@ async function generateInsight(dashboardId: string, question: string) {
                       ]}
                       color="green"
                     />
+                  </div>
+                </CardContent>
+              </Card>
+            </section>
+          </TabsContent>
+
+          {/* Q Business Tab */}
+          <TabsContent value="q-business">
+            <section className="mb-8">
+              <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center">
+                    <Building2 className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-bold text-foreground" data-testid="text-q-business-title">Amazon Q Business</h2>
+                    <p className="text-muted-foreground">Enterprise AI Assistant & Knowledge Management</p>
+                  </div>
+                </div>
+                <a 
+                  href="https://aws.amazon.com/q/business/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30 hover:bg-blue-500/30 transition-colors"
+                  data-testid="link-q-business-aws"
+                >
+                  <Globe className="w-4 h-4" />
+                  Visit AWS Q Business
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Building2 className="w-5 h-5 text-blue-400" />
+                      What is Q Business?
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Amazon Q Business is a fully managed, generative AI-powered assistant that can answer questions, 
+                      provide summaries, generate content, and complete tasks based on your enterprise data.
+                    </p>
+                    <FeatureList 
+                      items={[
+                        "Enterprise search across 40+ data sources",
+                        "Secure access with existing IAM permissions",
+                        "Built-in guardrails for enterprise compliance",
+                        "Custom plugins for task automation"
+                      ]}
+                      color="blue"
+                    />
+                  </CardContent>
+                </Card>
+
+                <Card className="border-indigo-500/30 bg-indigo-500/5">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Search className="w-5 h-5 text-indigo-400" />
+                      Key Capabilities
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Q Business combines enterprise search with generative AI to help employees find information 
+                      and complete work faster.
+                    </p>
+                    <FeatureList 
+                      items={[
+                        "Natural language Q&A over documents",
+                        "Content summarization & synthesis",
+                        "Task automation with plugins",
+                        "Web experience & Slack integration"
+                      ]}
+                      color="purple"
+                    />
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-cyan-500/30 bg-cyan-500/5 mb-8">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Database className="w-5 h-5 text-cyan-400" />
+                    Data Source Connectors
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-4 gap-4">
+                    <div>
+                      <h4 className="font-medium text-cyan-300 mb-2">Storage & Files</h4>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="secondary">Amazon S3</Badge>
+                        <Badge variant="secondary">SharePoint</Badge>
+                        <Badge variant="secondary">Google Drive</Badge>
+                        <Badge variant="secondary">OneDrive</Badge>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-cyan-300 mb-2">Productivity</h4>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="secondary">Confluence</Badge>
+                        <Badge variant="secondary">Notion</Badge>
+                        <Badge variant="secondary">Slack</Badge>
+                        <Badge variant="secondary">Teams</Badge>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-cyan-300 mb-2">Knowledge</h4>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="secondary">ServiceNow</Badge>
+                        <Badge variant="secondary">Zendesk</Badge>
+                        <Badge variant="secondary">Salesforce</Badge>
+                        <Badge variant="secondary">Jira</Badge>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-cyan-300 mb-2">Databases</h4>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="secondary">RDS</Badge>
+                        <Badge variant="secondary">Aurora</Badge>
+                        <Badge variant="secondary">Redshift</Badge>
+                        <Badge variant="secondary">OpenSearch</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <Card className="border-green-500/30 bg-green-500/5">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Shield className="w-5 h-5 text-green-400" />
+                      Enterprise Security
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList 
+                      items={[
+                        "Document-level access control (ACL)",
+                        "Identity-aware responses based on user permissions",
+                        "Admin controls for sensitive topics",
+                        "Audit logging and compliance reporting",
+                        "Data encryption at rest and in transit",
+                        "VPC support for network isolation"
+                      ]}
+                      color="green"
+                    />
+                  </CardContent>
+                </Card>
+
+                <Card className="border-orange-500/30 bg-orange-500/5">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Code className="w-5 h-5 text-orange-400" />
+                      Custom Plugins
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Extend Q Business with custom plugins to automate tasks and integrate with internal systems.
+                    </p>
+                    <FeatureList 
+                      items={[
+                        "Create tickets in ServiceNow/Jira",
+                        "Update records in Salesforce",
+                        "Execute Lambda functions",
+                        "Query internal APIs",
+                        "Submit expense reports",
+                        "Book meeting rooms"
+                      ]}
+                      color="orange"
+                    />
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-purple-500/30 bg-purple-500/5">
+                <CardHeader>
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <DollarSign className="w-5 h-5 text-purple-400" />
+                    Q Business Pricing
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="p-4 rounded-lg bg-background/50">
+                      <h4 className="font-semibold text-purple-300 mb-2">Q Business Lite</h4>
+                      <p className="text-2xl font-bold text-foreground mb-2">$3 <span className="text-sm font-normal text-muted-foreground">per user/month</span></p>
+                      <FeatureList 
+                        items={[
+                          "Natural language Q&A",
+                          "Document summarization",
+                          "Built-in guardrails",
+                          "Web experience"
+                        ]}
+                        color="purple"
+                      />
+                    </div>
+                    <div className="p-4 rounded-lg bg-background/50">
+                      <h4 className="font-semibold text-purple-300 mb-2">Q Business Pro</h4>
+                      <p className="text-2xl font-bold text-foreground mb-2">$20 <span className="text-sm font-normal text-muted-foreground">per user/month</span></p>
+                      <FeatureList 
+                        items={[
+                          "Everything in Lite",
+                          "Custom plugins & actions",
+                          "Admin analytics dashboard",
+                          "Advanced security controls"
+                        ]}
+                        color="purple"
+                      />
+                    </div>
                   </div>
                 </CardContent>
               </Card>

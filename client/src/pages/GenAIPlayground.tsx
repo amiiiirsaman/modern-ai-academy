@@ -390,7 +390,7 @@ export default function GenAIPlayground() {
             </Card>
 
             {showConfig && (
-              <Card className="border-border/50 h-fit" data-testid="config-card">
+              <Card className="border-border/50 h-[calc(100vh-200px)] flex flex-col" data-testid="config-card">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-base flex items-center gap-2">
                     <Settings className="w-4 h-4" />
