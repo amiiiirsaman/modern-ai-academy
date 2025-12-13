@@ -2,8 +2,7 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Database, Search, FileText, CheckCircle2 } from "lucide-react";
+import { Database, Search, FileText, CheckCircle2, Sparkles } from "lucide-react";
 
 const chapters = [
   {
@@ -149,47 +148,47 @@ export default function GenAIRAG() {
         description="Master RAG pipelines from basic retrieval to advanced techniques like hybrid search, re-ranking, and query transformation. Build production-ready knowledge bases."
         gradientColors="from-green-500 to-emerald-500"
       >
-        <div className="space-y-8">
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-green-500/20 bg-green-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
-                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                    </div>
+              <section key={chapter.num} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-white" />
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-green-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                  <div>
+                    <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
+                    <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                  </div>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-green-500/20 bg-green-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-green-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                              <div>
+                                <span className="font-medium text-sm text-foreground">{item.title}</span>
+                                <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </CardContent>
-              </Card>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>
