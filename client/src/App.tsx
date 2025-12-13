@@ -62,12 +62,14 @@ import GenAIExecutives from "@/pages/GenAIExecutives";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import BITools from "@/pages/BITools";
+import Dashboard from "@/pages/Dashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/platform/vision" component={Vision} />
       <Route path="/platform/portfolio" component={Portfolio} />
       <Route path="/platform/paths" component={LearningPaths} />
