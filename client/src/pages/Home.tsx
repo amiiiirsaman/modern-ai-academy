@@ -3,11 +3,10 @@ import LandingLayout from "@/components/LandingLayout";
 import ContentSection from "@/components/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { 
-  ArrowRight, Play, Brain, Bot, Sparkles,
-  MessageSquare, Database, Shield, Layers, Settings, BarChart3,
-  Cpu, Wand2, TrendingUp, Users, GitBranch
+  ArrowRight, Brain, Bot,
+  Database, Shield, Layers, Settings, BarChart3,
+  Cpu, Wand2, Users, GitBranch
 } from "lucide-react";
 
 const agenticTopics = [
@@ -37,11 +36,6 @@ function HeroSection() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
       
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        <Badge variant="outline" className="mb-6 border-purple-500/30 bg-purple-500/10 text-purple-300" data-testid="badge-announcement">
-          <Sparkles className="w-3 h-3 mr-1" />
-          Updated for re:Invent 2025
-        </Badge>
-        
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
           <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
             Modern AI
@@ -50,9 +44,34 @@ function HeroSection() {
           <span className="text-white">Learning Academy</span>
         </h1>
         
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10" data-testid="hero-description">
-          Master Generative AI and Agentic AI development. Learn to build intelligent systems from foundation models to autonomous agents that think, plan, and act.
+        <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-6" data-testid="hero-description">
+          Master the two pillars of modern AI that are revolutionizing the data industry.
         </p>
+        
+        <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto mb-10 text-left">
+          <Card className="bg-purple-500/10 border-purple-500/30 p-5">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
+                <Brain className="w-5 h-5 text-purple-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white mb-1">Generative AI</h3>
+                <p className="text-sm text-purple-200/80">AI that creates new content - text, images, code, and more. Powers chatbots, content generation, and creative tools transforming how businesses operate.</p>
+              </div>
+            </div>
+          </Card>
+          <Card className="bg-blue-500/10 border-blue-500/30 p-5">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
+                <Bot className="w-5 h-5 text-blue-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white mb-1">Agentic AI</h3>
+                <p className="text-sm text-blue-200/80">Autonomous AI systems that think, plan, and execute tasks independently. Enables intelligent automation, decision-making, and complex workflow orchestration.</p>
+              </div>
+            </div>
+          </Card>
+        </div>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/genai/fundamentals">
@@ -73,22 +92,21 @@ function HeroSection() {
   );
 }
 
-function VideoSection() {
+function AIVisualSection() {
   return (
-    <ContentSection title="Watch & Learn" className="bg-card/30">
+    <ContentSection title="AI is Transforming Data" className="bg-card/30">
       <p className="text-muted-foreground mb-8 max-w-2xl">
-        Get started with our introductory video explaining the AI learning journey.
+        From automated analytics to intelligent agents, AI is reshaping how we work with data.
       </p>
       <div className="max-w-4xl mx-auto">
         <Card className="overflow-hidden">
-          <div className="aspect-video bg-gradient-to-br from-purple-900/50 to-blue-900/50 flex items-center justify-center relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-600/10 to-blue-600/10" />
-            <div className="relative z-10 flex flex-col items-center gap-4">
-              <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 hover-elevate cursor-pointer">
-                <Play className="w-8 h-8 text-white ml-1" />
-              </div>
-              <p className="text-muted-foreground text-sm">Introduction to Modern AI Academy</p>
-            </div>
+          <div className="aspect-video bg-gradient-to-br from-purple-900/30 to-blue-900/30 flex items-center justify-center relative">
+            <img 
+              src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHE1cWJ2a2I1ZnJwNHJwMW1wOGpyZXE0cXRxMjVxMHQ0dWRmY3h4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oKIPnAiaMCws8nOsE/giphy.gif"
+              alt="AI Neural Network Animation"
+              className="w-full h-full object-cover"
+              data-testid="gif-ai-visual"
+            />
           </div>
         </Card>
       </div>
@@ -154,7 +172,7 @@ export default function Home() {
   return (
     <LandingLayout>
       <HeroSection />
-      <VideoSection />
+      <AIVisualSection />
       
       <ContentSection title="Choose Your Learning Track">
         <p className="text-muted-foreground mb-8 max-w-2xl">

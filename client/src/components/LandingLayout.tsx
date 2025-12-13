@@ -21,23 +21,15 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
               </div>
             </Link>
             
-            <div className="flex items-center gap-4">
-              <div className="hidden md:flex items-center gap-1">
-                <Link href="/genai">
-                  <Button variant="ghost" size="sm" data-testid="link-genai-nav">
-                    GenAI
-                  </Button>
-                </Link>
-                <Link href="/platform/vision">
-                  <Button variant="ghost" size="sm" data-testid="link-agentic-nav">
-                    Agentic AI
-                  </Button>
-                </Link>
-              </div>
-              
+            <div className="hidden md:flex items-center gap-1">
+              <Link href="/genai">
+                <Button variant="ghost" size="sm" data-testid="link-genai-nav">
+                  GenAI
+                </Button>
+              </Link>
               <Link href="/platform/vision">
-                <Button size="sm" className="bg-gradient-to-r from-purple-600 to-blue-600 text-white" data-testid="button-start-learning-nav">
-                  Start Learning
+                <Button variant="ghost" size="sm" data-testid="link-agentic-nav">
+                  Agentic AI
                 </Button>
               </Link>
             </div>

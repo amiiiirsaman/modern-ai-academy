@@ -158,9 +158,6 @@ export default function Navigation() {
 
   const topNavLinks = [
     { href: "/", label: "Home" },
-    { href: "/platform/vision", label: "Vision" },
-    { href: "/services/bedrock", label: "Services" },
-    { href: "/architecture/gateways", label: "Architecture" },
   ];
 
   return (
@@ -239,7 +236,7 @@ export default function Navigation() {
                 {expandedGroups.includes(group.title) && (
                   <div className="space-y-0.5">
                     {group.items.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => window.scrollTo(0, 0)} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Link key={item.href} href={item.href} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
                         <Button
                           variant="ghost"
                           size="sm"

@@ -31,22 +31,97 @@ export default function KnowledgeGraphs() {
   return (
     <PageLayout>
       <ContentPage
-        title="Knowledge Graphs & GraphRAG"
-        subtitle="Building trustworthy, explainable, and context-aware AI systems through graph-based data management."
-        badge="Session 4: Why Enterprise AI is Failing"
+        title="Knowledge Base"
+        subtitle="Building trustworthy, explainable, and context-aware AI systems through effective knowledge management."
+        badge="Foundation for Enterprise AI"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Advanced", href: "/advanced/knowledge-graphs" },
-          { label: "Knowledge Graphs", href: "/advanced/knowledge-graphs" },
+          { label: "Knowledge Base", href: "/advanced/knowledge-graphs" },
         ]}
       >
         <TLDRBox points={[
-          "Knowledge Graphs reduce hallucinations 40-60% by grounding AI in structured, verified facts",
-          "GraphRAG combines vector search with graph traversal for superior multi-hop reasoning",
+          "Knowledge Bases ground AI in structured, verified facts - reducing hallucinations by 40-60%",
+          "Three main types: Vector stores (semantic search), Document stores (structured retrieval), Graph databases (relationships)",
           "Bedrock Knowledge Bases: fastest to production; Neptune: best for entity relationships",
           "Context engineering > prompt engineering - fill the context window with the right information",
           "85% of IT leaders cite data quality as their top AI challenge (KPMG)"
         ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Database className="w-6 h-6 text-blue-400" />
+            Types of Knowledge Bases
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Understanding different knowledge base architectures helps you choose the right solution for your AI applications.
+          </p>
+          
+          <div className="grid gap-6 md:grid-cols-3 mb-8">
+            <Card className="border-blue-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Search className="w-5 h-5 text-blue-400" />
+                  Vector Stores
+                </CardTitle>
+                <Badge className="w-fit bg-blue-500/20 text-blue-300">Semantic Search</Badge>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Store embeddings for similarity-based retrieval. Best for finding semantically related content.
+                </p>
+                <FeatureList features={[
+                  "Fast semantic similarity search",
+                  "Great for unstructured text",
+                  "Scales to billions of vectors",
+                  "Examples: Pinecone, OpenSearch, ChromaDB"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-green-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-green-400" />
+                  Document Stores
+                </CardTitle>
+                <Badge className="w-fit bg-green-500/20 text-green-300">Structured Retrieval</Badge>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Organize documents with metadata and hierarchical structure. Best for enterprise documents.
+                </p>
+                <FeatureList features={[
+                  "Metadata filtering & facets",
+                  "Document hierarchy support",
+                  "Built-in connectors to sources",
+                  "Examples: Kendra, Bedrock KB"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Network className="w-5 h-5 text-purple-400" />
+                  Graph Databases
+                </CardTitle>
+                <Badge className="w-fit bg-purple-500/20 text-purple-300">Relationship-Based</Badge>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Model entities and relationships explicitly. Best for complex, interconnected data.
+                </p>
+                <FeatureList features={[
+                  "Multi-hop relationship queries",
+                  "Explainable reasoning paths",
+                  "Entity disambiguation",
+                  "Examples: Neptune, Neo4j"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
