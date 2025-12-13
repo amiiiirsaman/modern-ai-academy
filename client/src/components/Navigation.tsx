@@ -294,7 +294,7 @@ export default function Navigation() {
                   className={`text-xs sm:text-sm px-2 sm:px-3 ${location.startsWith("/genai") ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
                   data-testid="button-nav-genai"
                 >
-                  Gen AI
+                  GenAI
                 </Button>
               </Link>
               <Link href="/platform/vision">
@@ -303,7 +303,7 @@ export default function Navigation() {
                   className={`text-xs sm:text-sm px-2 sm:px-3 ${!location.startsWith("/genai") && location !== "/" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
                   data-testid="button-nav-agentic"
                 >
-                  Agentic
+                  Agentic AI
                 </Button>
               </Link>
               <Button
