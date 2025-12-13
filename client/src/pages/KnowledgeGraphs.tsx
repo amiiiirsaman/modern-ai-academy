@@ -3,7 +3,29 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
-import { Network, AlertTriangle, Eye, Shield, Brain, Database, Search, Lightbulb } from "lucide-react";
+import { Network, AlertTriangle, Eye, Shield, Brain, Database, Search, Lightbulb, BookOpen, Zap, CheckCircle, Target, Settings } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
+import ComparisonTable, { TableColumn, TableRow } from "@/components/ComparisonTable";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const kbComparisonColumns: TableColumn[] = [
+  { key: "solution", label: "Solution", sortable: true },
+  { key: "type", label: "Type", type: "badge" },
+  { key: "setup", label: "Setup", type: "badge", sortable: true },
+  { key: "scalability", label: "Scalability", type: "badge", sortable: true },
+  { key: "cost", label: "Cost", sortable: true },
+  { key: "bestFor", label: "Best For" },
+];
+
+const kbComparisonData: TableRow[] = [
+  { solution: "AWS Bedrock Knowledge Bases", type: "Managed", setup: "Low", scalability: "High", cost: "$0.35/1K queries", bestFor: "Production RAG, minimal ops" },
+  { solution: "Amazon Kendra", type: "Managed", setup: "Low", scalability: "High", cost: "$1.40/hr + queries", bestFor: "Enterprise search, connectors" },
+  { solution: "OpenSearch + embeddings", type: "Self-managed", setup: "Medium", scalability: "High", cost: "Instance-based", bestFor: "Hybrid search, existing AWS" },
+  { solution: "Pinecone", type: "Managed", setup: "Low", scalability: "High", cost: "$0.025/hr + storage", bestFor: "Pure vector, multi-cloud" },
+  { solution: "Weaviate", type: "Open source", setup: "Medium", scalability: "High", cost: "Self-hosted or managed", bestFor: "Multi-modal, GraphQL API" },
+  { solution: "Neptune + LangChain", type: "Hybrid", setup: "High", scalability: "High", cost: "Instance-based", bestFor: "GraphRAG, relationships" },
+  { solution: "ChromaDB", type: "Open source", setup: "Low", scalability: "Medium", cost: "Free (self-hosted)", bestFor: "Development, prototyping" },
+];
 
 export default function KnowledgeGraphs() {
   return (
@@ -18,6 +40,139 @@ export default function KnowledgeGraphs() {
           { label: "Knowledge Graphs", href: "/advanced/knowledge-graphs" },
         ]}
       >
+        <TLDRBox points={[
+          "Knowledge Graphs reduce hallucinations 40-60% by grounding AI in structured, verified facts",
+          "GraphRAG combines vector search with graph traversal for superior multi-hop reasoning",
+          "Bedrock Knowledge Bases: fastest to production; Neptune: best for entity relationships",
+          "Context engineering > prompt engineering - fill the context window with the right information",
+          "85% of IT leaders cite data quality as their top AI challenge (KPMG)"
+        ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <BookOpen className="w-6 h-6 text-purple-400" />
+            Knowledge Base Solutions Comparison
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Choose the right knowledge base infrastructure based on your use case, team capabilities, and budget.
+          </p>
+          
+          <ComparisonTable
+            title="Enterprise Knowledge Base Options"
+            description="Compare managed services vs. self-hosted solutions"
+            columns={kbComparisonColumns}
+            data={kbComparisonData}
+            highlightColumn="solution"
+          />
+          
+          <div className="mt-8">
+            <Tabs defaultValue="tips" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 h-auto gap-1" data-testid="kb-tabs">
+                <TabsTrigger value="tips" data-testid="tab-kb-tips">Best Practices</TabsTrigger>
+                <TabsTrigger value="chunking" data-testid="tab-kb-chunking">Chunking Strategies</TabsTrigger>
+                <TabsTrigger value="embedding" data-testid="tab-kb-embedding">Embedding Models</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="tips" className="mt-4">
+                <Card className="border-green-500/20 bg-green-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <CheckCircle className="w-5 h-5 text-green-400" />
+                      Knowledge Base Best Practices
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2 text-foreground">Data Preparation</h5>
+                        <FeatureList features={[
+                          "Clean and deduplicate documents before ingestion",
+                          "Preserve document structure (headings, tables)",
+                          "Include metadata (date, source, author) for filtering",
+                          "Segment by topic/domain for targeted retrieval"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-foreground">Retrieval Optimization</h5>
+                        <FeatureList features={[
+                          "Use hybrid search (vector + keyword) for 15-25% better results",
+                          "Implement reranking for top-k refinement",
+                          "Cache frequent queries for latency reduction",
+                          "Monitor retrieval quality with human evaluation"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="chunking" className="mt-4">
+                <Card className="border-blue-500/20 bg-blue-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Settings className="w-5 h-5 text-blue-400" />
+                      Chunking Strategy Guide
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-3">
+                      <div>
+                        <Badge className="bg-blue-500/20 text-blue-300 mb-2">Fixed Size (300-500 tokens)</Badge>
+                        <p className="text-sm text-muted-foreground">Simple, fast. Best for homogeneous docs like FAQs.</p>
+                      </div>
+                      <div>
+                        <Badge className="bg-green-500/20 text-green-300 mb-2">Semantic (paragraph/section)</Badge>
+                        <p className="text-sm text-muted-foreground">Preserves meaning. Best for technical docs with clear structure.</p>
+                      </div>
+                      <div>
+                        <Badge className="bg-purple-500/20 text-purple-300 mb-2">Hierarchical (parent-child)</Badge>
+                        <p className="text-sm text-muted-foreground">Multi-level context. Best for long documents needing global context.</p>
+                      </div>
+                    </div>
+                    <Card className="mt-4 border-yellow-500/20 bg-yellow-500/5">
+                      <CardContent className="pt-4">
+                        <p className="text-sm"><strong className="text-yellow-300">Pro Tip:</strong> Use 20% overlap between chunks to preserve context at boundaries. Test chunk sizes with your actual queries.</p>
+                      </CardContent>
+                    </Card>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="embedding" className="mt-4">
+                <Card className="border-cyan-500/20 bg-cyan-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Zap className="w-5 h-5 text-cyan-400" />
+                      Embedding Model Selection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {[
+                        { name: "Amazon Titan Embeddings v2", dims: "1024", speed: "Fast", notes: "Native Bedrock, good general purpose" },
+                        { name: "Cohere Embed v3", dims: "1024", speed: "Fast", notes: "Excellent multilingual, compression support" },
+                        { name: "OpenAI text-embedding-3-large", dims: "3072", speed: "Medium", notes: "Best quality, higher cost" },
+                        { name: "BGE-large-en", dims: "1024", speed: "Fast", notes: "Open source, self-hostable" }
+                      ].map((model) => (
+                        <div key={model.name} className="flex items-center justify-between p-3 bg-background/50 rounded-lg">
+                          <div>
+                            <p className="font-medium text-sm">{model.name}</p>
+                            <p className="text-xs text-muted-foreground">{model.notes}</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <Badge variant="outline" className="text-xs">{model.dims}d</Badge>
+                            <Badge variant="outline" className="text-xs">{model.speed}</Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </section>
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
             <AlertTriangle className="w-6 h-6 text-red-400" />

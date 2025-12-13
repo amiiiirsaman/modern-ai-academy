@@ -6,9 +6,30 @@ import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { 
   Database, FileText, Search, Code, Zap, Shield, 
-  Brain, Server, ArrowRight, CheckCircle
+  Brain, Server, ArrowRight, CheckCircle, Layers, 
+  GitBranch, RefreshCw, Network, Target, Puzzle
 } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
+import ComparisonTable, { TableColumn, TableRow } from "@/components/ComparisonTable";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const ragArchitectureColumns: TableColumn[] = [
+  { key: "architecture", label: "Architecture", sortable: true },
+  { key: "complexity", label: "Complexity", type: "badge", sortable: true },
+  { key: "accuracy", label: "Accuracy", type: "badge", sortable: true },
+  { key: "latency", label: "Latency", sortable: true },
+  { key: "bestFor", label: "Best For" },
+  { key: "cost", label: "Cost", type: "badge", sortable: true },
+];
+
+const ragArchitectureData: TableRow[] = [
+  { architecture: "Naive RAG", complexity: "Low", accuracy: "Medium", latency: "100-300ms", bestFor: "Simple Q&A, demos, prototypes", cost: "Low" },
+  { architecture: "Advanced RAG", complexity: "Medium", accuracy: "High", latency: "200-500ms", bestFor: "Production apps, enterprise search", cost: "Medium" },
+  { architecture: "Agentic RAG", complexity: "High", accuracy: "Best", latency: "500ms-2s", bestFor: "Complex reasoning, multi-step queries", cost: "High" },
+  { architecture: "Graph RAG", complexity: "High", accuracy: "Best", latency: "300-800ms", bestFor: "Entity relationships, knowledge graphs", cost: "High" },
+  { architecture: "Corrective RAG", complexity: "Medium", accuracy: "High", latency: "400-1s", bestFor: "High-stakes, legal/medical use cases", cost: "Medium" },
+  { architecture: "Modular RAG", complexity: "Medium", accuracy: "High", latency: "Varies", bestFor: "Custom pipelines, A/B testing", cost: "Medium" },
+];
 
 const ragToolCode = `from strands import Agent, tool
 from strands.models import BedrockModel
@@ -217,11 +238,302 @@ export default function RAGTextToSQL() {
 
         <TLDRBox points={[
           "RAG improves accuracy 30-50% and reduces hallucinations 40-60% by grounding in retrieved facts",
-          "Four RAG architectures: Naive (simple), Advanced (production), Agentic (complex), Corrective (high-accuracy)",
+          "Six RAG architectures: Naive (simple), Advanced (production), Agentic (complex), Graph (relationships), Corrective (high-accuracy), Modular (custom)",
           "Vector DBs: FAISS (<10ms), Pinecone (20-50ms), Weaviate (30-80ms), Chroma (50-150ms) for 1M vectors",
           "Never execute arbitrary LLM-generated SQL - use read-only credentials and validate queries",
           "Hybrid search (vector + keyword) improves results by 15-25% over either alone"
         ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Layers className="w-6 h-6 text-purple-400" />
+            RAG Architecture Patterns
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Different RAG architectures suit different use cases. Understanding when to use each pattern is critical for balancing accuracy, latency, and cost.
+          </p>
+          
+          <ComparisonTable
+            title="RAG Architecture Comparison"
+            description="Choose the right architecture based on your requirements"
+            columns={ragArchitectureColumns}
+            data={ragArchitectureData}
+            highlightColumn="architecture"
+          />
+          
+          <div className="mt-8">
+            <Tabs defaultValue="naive" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6 h-auto gap-1" data-testid="rag-architecture-tabs">
+                <TabsTrigger value="naive" data-testid="tab-naive-rag">Naive</TabsTrigger>
+                <TabsTrigger value="advanced" data-testid="tab-advanced-rag">Advanced</TabsTrigger>
+                <TabsTrigger value="agentic" data-testid="tab-agentic-rag">Agentic</TabsTrigger>
+                <TabsTrigger value="graph" data-testid="tab-graph-rag">Graph</TabsTrigger>
+                <TabsTrigger value="corrective" data-testid="tab-corrective-rag">Corrective</TabsTrigger>
+                <TabsTrigger value="modular" data-testid="tab-modular-rag">Modular</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="naive" className="mt-4">
+                <Card className="border-blue-500/20 bg-blue-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Target className="w-5 h-5 text-blue-400" />
+                      Naive RAG
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Simple retrieve-then-generate: embed the query, find similar chunks, concatenate into prompt, generate response. No pre/post processing.
+                        </p>
+                        <h5 className="font-medium mb-2">Pipeline</h5>
+                        <div className="flex items-center gap-2 text-sm">
+                          <Badge variant="outline">Query</Badge>
+                          <ArrowRight className="w-3 h-3" />
+                          <Badge variant="outline">Embed</Badge>
+                          <ArrowRight className="w-3 h-3" />
+                          <Badge variant="outline">Retrieve</Badge>
+                          <ArrowRight className="w-3 h-3" />
+                          <Badge variant="outline">Generate</Badge>
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "Quick prototypes and demos",
+                          "Simple Q&A over small document sets",
+                          "Internal tools with low stakes",
+                          "When latency is critical (<300ms)"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="advanced" className="mt-4">
+                <Card className="border-green-500/20 bg-green-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <GitBranch className="w-5 h-5 text-green-400" />
+                      Advanced RAG
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Pre-retrieval: query expansion, HyDE. Post-retrieval: reranking, compression, filtering. Uses hybrid search (vector + BM25).
+                        </p>
+                        <h5 className="font-medium mb-2">Key Techniques</h5>
+                        <FeatureList features={[
+                          "Query expansion and rewriting",
+                          "Hypothetical Document Embedding (HyDE)",
+                          "Cross-encoder reranking",
+                          "Chunk deduplication and filtering"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "Production enterprise applications",
+                          "Customer-facing search/chat",
+                          "When accuracy matters but latency budget is 500ms",
+                          "Large document collections (10K+ docs)"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="agentic" className="mt-4">
+                <Card className="border-purple-500/20 bg-purple-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Brain className="w-5 h-5 text-purple-400" />
+                      Agentic RAG
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          An AI agent decides when, what, and how to retrieve. Can iteratively refine queries, combine multiple sources, and reason over results before answering.
+                        </p>
+                        <h5 className="font-medium mb-2">Agent Capabilities</h5>
+                        <FeatureList features={[
+                          "Dynamic query planning",
+                          "Multi-step retrieval strategies",
+                          "Tool selection (RAG, SQL, APIs)",
+                          "Self-reflection on retrieved content"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "Complex multi-hop reasoning",
+                          "Questions requiring multiple sources",
+                          "When query intent is ambiguous",
+                          "Research assistants and analysts"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="graph" className="mt-4">
+                <Card className="border-cyan-500/20 bg-cyan-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Network className="w-5 h-5 text-cyan-400" />
+                      Graph RAG
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Combines vector retrieval with knowledge graphs. Entities and relationships are extracted and stored as graphs, enabling structured reasoning over connections.
+                        </p>
+                        <h5 className="font-medium mb-2">Key Components</h5>
+                        <FeatureList features={[
+                          "Entity extraction from documents",
+                          "Relationship mapping and storage",
+                          "Graph traversal for context",
+                          "Hybrid vector + graph retrieval"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "Questions about entity relationships",
+                          "\"How is X connected to Y?\" queries",
+                          "Legal, medical, or compliance domains",
+                          "Datasets with rich entity networks"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="corrective" className="mt-4">
+                <Card className="border-orange-500/20 bg-orange-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <RefreshCw className="w-5 h-5 text-orange-400" />
+                      Corrective RAG (CRAG)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          After retrieval, an evaluator LLM grades each document for relevance. Irrelevant docs are discarded; if none are relevant, the system triggers web search fallback.
+                        </p>
+                        <h5 className="font-medium mb-2">Self-Correction Loop</h5>
+                        <FeatureList features={[
+                          "Retrieval relevance evaluation",
+                          "Confidence scoring per document",
+                          "Fallback to web search if needed",
+                          "Knowledge refinement before generation"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "High-stakes decisions (legal, medical)",
+                          "When hallucinations are unacceptable",
+                          "Compliance and audit scenarios",
+                          "When source quality varies"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              
+              <TabsContent value="modular" className="mt-4">
+                <Card className="border-pink-500/20 bg-pink-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <Puzzle className="w-5 h-5 text-pink-400" />
+                      Modular RAG
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <h5 className="font-medium mb-2">How It Works</h5>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Decomposes RAG into interchangeable modules: retriever, reranker, reader, generator. Each can be swapped, A/B tested, or fine-tuned independently.
+                        </p>
+                        <h5 className="font-medium mb-2">Module Types</h5>
+                        <FeatureList features={[
+                          "Retriever: Dense, sparse, or hybrid",
+                          "Reranker: Cross-encoder, LLM-based",
+                          "Reader: Extractive or abstractive",
+                          "Generator: Any LLM or fine-tuned model"
+                        ]} />
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
+                        <FeatureList features={[
+                          "Teams building custom RAG pipelines",
+                          "A/B testing retrieval strategies",
+                          "Domain-specific fine-tuning",
+                          "Research and experimentation"
+                        ]} />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+          
+          <Card className="mt-6 border-yellow-500/20 bg-yellow-500/5">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold text-yellow-300 mb-3 flex items-center gap-2">
+                <Target className="w-5 h-5" />
+                Quick Decision Guide
+              </h4>
+              <div className="grid gap-4 md:grid-cols-3 text-sm">
+                <div>
+                  <p className="font-medium text-foreground mb-1">Start with Naive RAG if:</p>
+                  <ul className="text-muted-foreground space-y-1">
+                    <li>Building a prototype</li>
+                    <li>Small document set (&lt;1000 docs)</li>
+                    <li>Simple factual questions</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-medium text-foreground mb-1">Upgrade to Advanced RAG if:</p>
+                  <ul className="text-muted-foreground space-y-1">
+                    <li>Going to production</li>
+                    <li>Need better accuracy</li>
+                    <li>Have noisy or large datasets</li>
+                  </ul>
+                </div>
+                <div>
+                  <p className="font-medium text-foreground mb-1">Use Agentic/Graph RAG if:</p>
+                  <ul className="text-muted-foreground space-y-1">
+                    <li>Multi-hop reasoning required</li>
+                    <li>Complex entity relationships</li>
+                    <li>Research or analysis use cases</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
