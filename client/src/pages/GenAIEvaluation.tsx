@@ -6,8 +6,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
 
 const tips = [
-  { icon: Lightbulb, title: "LLM-as-Judge", desc: "Use GPT-4 or Claude to evaluate outputs - correlates 85-95% with human judgment", color: "text-violet-400" },
-  { icon: TrendingUp, title: "Multiple Metrics", desc: "Don't rely on single benchmarks - use MMLU + HumanEval + human eval together", color: "text-purple-400" },
+  { icon: Lightbulb, title: "LLM-as-Judge", desc: "Use GPT-5 or Claude Opus 4.5 to evaluate outputs - correlates 85-95% with human judgment", color: "text-violet-400" },
+  { icon: TrendingUp, title: "Multiple Metrics", desc: "Don't rely on single benchmarks - use MMLU + SWE-bench + human eval together", color: "text-purple-400" },
   { icon: AlertTriangle, title: "Data Contamination", desc: "Benchmarks may be in training data - validate with held-out tests", color: "text-amber-400" },
   { icon: Zap, title: "Arena Testing", desc: "LMSYS Chatbot Arena provides real user preferences via blind A/B testing", color: "text-cyan-400" },
 ];
@@ -20,11 +20,12 @@ const metricComparison = [
 ];
 
 const benchmarkComparison = [
-  { benchmark: "MMLU", tests: "57 subjects knowledge", gpt4Score: "86%", claudeScore: "86.8%", difficulty: "Moderate" },
-  { benchmark: "HumanEval", tests: "Python coding", gpt4Score: "67%", claudeScore: "84.9%", difficulty: "Moderate" },
-  { benchmark: "GSM8K", tests: "Math word problems", gpt4Score: "92%", claudeScore: "95%", difficulty: "Easy" },
-  { benchmark: "MATH", tests: "Competition math", gpt4Score: "52%", claudeScore: "60%", difficulty: "Hard" },
-  { benchmark: "AIME", tests: "Advanced math", gpt4Score: "N/A", claudeScore: "N/A", difficulty: "Very Hard" },
+  { benchmark: "MMLU", tests: "57 subjects knowledge", gpt5Score: "91.4%", claudeOpus45Score: "~88-90%", gemini3Score: "~90%", difficulty: "Moderate", bestFor: "General knowledge - use for broad capability assessment" },
+  { benchmark: "HumanEval", tests: "Python coding", gpt5Score: "~85%", claudeOpus45Score: "~88%", gemini3Score: "~82%", difficulty: "Moderate", bestFor: "Code generation - essential for dev tools" },
+  { benchmark: "SWE-bench Verified", tests: "Real GitHub issues", gpt5Score: "~65%", claudeOpus45Score: "72.7%", gemini3Score: "~60%", difficulty: "Hard", bestFor: "Production coding - most realistic coding metric" },
+  { benchmark: "GSM8K", tests: "Math word problems", gpt5Score: "~96%", claudeOpus45Score: "~95%", gemini3Score: "~95%", difficulty: "Easy", bestFor: "Basic reasoning - minimum bar for assistants" },
+  { benchmark: "MATH", tests: "Competition math", gpt5Score: "~75%", claudeOpus45Score: "~70%", gemini3Score: "~72%", difficulty: "Hard", bestFor: "Advanced reasoning - R&D, tutoring apps" },
+  { benchmark: "GPQA Diamond", tests: "Graduate science", gpt5Score: "~70%", claudeOpus45Score: "~68%", gemini3Score: "~75%", difficulty: "Very Hard", bestFor: "Expert knowledge - scientific applications" },
 ];
 
 const chapters = [
@@ -56,11 +57,13 @@ const chapters = [
       {
         name: "LLM-as-Judge",
         items: [
-          { title: "Concept", desc: "Use a capable LLM (GPT-4, Claude) to evaluate outputs from other models. Correlates 85-95% with human judgments." },
-          { title: "Rubric-Based Scoring", desc: "Define clear criteria and scoring rubric. Ask judge to score each criterion. Aggregate for final score." },
-          { title: "Pairwise Comparison", desc: "Show judge two responses, ask which is better. More reliable than absolute scoring. Use for A/B testing." },
-          { title: "Self-Evaluation", desc: "Model evaluates its own output. Useful for detecting hallucinations. May have blind spots." },
-          { title: "Judge Selection", desc: "Use most capable model as judge. GPT-4 and Claude 3 Opus are common choices. Consider cost for high-volume evaluation." }
+          { title: "Concept", desc: "Use a capable LLM (GPT-5, Claude Opus 4.5) to evaluate outputs from other models. Correlates 85-95% with human judgments when properly configured." },
+          { title: "Binary vs Scaled Scoring", desc: "Binary scoring (pass/fail) is more reliable than 1-10 scales. Reduces judge variance. Use for high-volume automated evaluation." },
+          { title: "Pairwise Comparison", desc: "Show judge two responses, ask which is better. More reliable than pointwise scoring. Essential for A/B testing and ranking." },
+          { title: "Position Bias Mitigation", desc: "LLMs favor first or last position. Swap positions and average scores. Critical for fair comparison. Reduces bias by 15-20%." },
+          { title: "Chain-of-Thought Judging", desc: "Ask judge to explain reasoning before scoring. Improves consistency. Helps identify edge cases. More interpretable results." },
+          { title: "Multi-Judge Ensembles", desc: "Use 3+ judges and aggregate scores. Reduces individual model biases. More robust than single judge. Higher cost but higher quality." },
+          { title: "Evaluation Tools", desc: "Evidently, DeepEval, Confident AI provide pre-built LLM-as-Judge pipelines. Handle prompt templates, position swapping, score aggregation." }
         ]
       },
       {
@@ -80,13 +83,14 @@ const chapters = [
     icon: Trophy,
     topics: [
       {
-        name: "Key Benchmarks",
+        name: "Key Benchmarks (Dec 2025)",
         items: [
-          { title: "MMLU", desc: "57 subjects from STEM to humanities. Tests broad knowledge. GPT-4: 86%, Claude 3 Opus: 86.8%. Gold standard for general capability." },
-          { title: "HumanEval", desc: "Python coding problems with test cases. Measures code generation. GPT-4: 67%, Claude 3: 84.9%." },
-          { title: "GSM8K", desc: "Grade school math word problems. Tests reasoning. o1: 95%, GPT-4: 92%." },
-          { title: "MATH", desc: "Competition-level math. Much harder than GSM8K. o1: 94%, GPT-4: 52%." },
-          { title: "AIME", desc: "American Invitational Mathematics Examination. Very hard. o1: 83%, average human: ~6%." }
+          { title: "MMLU", desc: "57 subjects from STEM to humanities. Tests broad knowledge. GPT-5: 91.4%, Claude Opus 4.5: ~88-90%, Gemini 3: ~90%. Gold standard for general capability." },
+          { title: "HumanEval", desc: "Python coding problems with test cases. GPT-5: ~85%, Claude Opus 4.5: ~88%, Gemini 3: ~82%. Essential for coding assistant evaluation." },
+          { title: "SWE-bench Verified", desc: "Real GitHub issues requiring multi-file fixes. Most realistic coding benchmark. Claude Opus 4.5 leads at 72.7%. Critical for production dev tools." },
+          { title: "GSM8K", desc: "Grade school math word problems. Now nearly saturated - all frontier models score 95%+. Minimum bar for assistant capability." },
+          { title: "MATH", desc: "Competition-level math. GPT-5: ~75%, Claude Opus 4.5: ~70%, Gemini 3: ~72%. Key differentiator for advanced reasoning." },
+          { title: "GPQA Diamond", desc: "Graduate-level science questions (physics, chemistry, biology). GPT-5: ~70%, Gemini 3: ~75%. Critical for scientific applications." }
         ]
       },
       {
@@ -183,7 +187,7 @@ export default function GenAIEvaluation() {
 
           <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-benchmarks">
             <CardHeader>
-              <CardTitle className="text-lg">Major Benchmark Comparison</CardTitle>
+              <CardTitle className="text-lg">Major Benchmark Comparison (Dec 2025)</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -191,9 +195,11 @@ export default function GenAIEvaluation() {
                   <TableRow>
                     <TableHead>Benchmark</TableHead>
                     <TableHead>Tests</TableHead>
-                    <TableHead>GPT-4 Score</TableHead>
-                    <TableHead>Claude Score</TableHead>
+                    <TableHead>GPT-5</TableHead>
+                    <TableHead>Claude Opus 4.5</TableHead>
+                    <TableHead>Gemini 3</TableHead>
                     <TableHead>Difficulty</TableHead>
+                    <TableHead>Best For</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -201,11 +207,13 @@ export default function GenAIEvaluation() {
                     <TableRow key={idx} data-testid={`row-benchmark-${idx}`}>
                       <TableCell className="font-medium">{row.benchmark}</TableCell>
                       <TableCell>{row.tests}</TableCell>
-                      <TableCell>{row.gpt4Score}</TableCell>
-                      <TableCell>{row.claudeScore}</TableCell>
+                      <TableCell>{row.gpt5Score}</TableCell>
+                      <TableCell>{row.claudeOpus45Score}</TableCell>
+                      <TableCell>{row.gemini3Score}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="text-xs">{row.difficulty}</Badge>
                       </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

@@ -13,12 +13,15 @@ const tips = [
 ];
 
 const pricingComparison = [
-  { model: "GPT-4o", provider: "OpenAI", inputCost: "$5/1M", outputCost: "$15/1M", context: "128K", notes: "Flagship multimodal" },
-  { model: "GPT-4o-mini", provider: "OpenAI", inputCost: "$0.15/1M", outputCost: "$0.60/1M", context: "128K", notes: "Fast, cheap" },
-  { model: "Claude 3.5 Sonnet", provider: "Anthropic", inputCost: "$3/1M", outputCost: "$15/1M", context: "200K", notes: "Best coding" },
-  { model: "Claude 3 Haiku", provider: "Anthropic", inputCost: "$0.25/1M", outputCost: "$1.25/1M", context: "200K", notes: "Fast, cheap" },
-  { model: "Gemini 1.5 Pro", provider: "Google", inputCost: "$1.25/1M", outputCost: "$5/1M", context: "2M", notes: "Huge context" },
-  { model: "DeepSeek-R1", provider: "DeepSeek", inputCost: "$0.55/1M", outputCost: "$2.19/1M", context: "64K", notes: "Open, cheap reasoning" },
+  { model: "GPT-5", provider: "OpenAI", inputCost: "$0.625/1M (batch)", outputCost: "$5.00/1M (batch)", context: "128K+", notes: "Flagship, SOTA benchmarks" },
+  { model: "GPT-4o", provider: "OpenAI", inputCost: "$5.00/1M", outputCost: "$20.00/1M", context: "128K", notes: "Fast multimodal" },
+  { model: "GPT-4o-mini", provider: "OpenAI", inputCost: "$0.15/1M", outputCost: "$0.60/1M", context: "128K", notes: "Best budget option" },
+  { model: "Claude Opus 4.5", provider: "Anthropic", inputCost: "$5.00/1M", outputCost: "$25.00/1M", context: "200K", notes: "Best for coding (SWE-bench)" },
+  { model: "Claude Sonnet 4.5", provider: "Anthropic", inputCost: "$3.00/1M", outputCost: "$15.00/1M", context: "1M", notes: "Balanced, long context" },
+  { model: "Claude Haiku 3", provider: "Anthropic", inputCost: "$0.25/1M", outputCost: "$1.25/1M", context: "200K", notes: "Fastest, cheapest Claude" },
+  { model: "Gemini 2.5 Pro", provider: "Google", inputCost: "$1.25/1M", outputCost: "$5.00/1M", context: "1M", notes: "Huge context window" },
+  { model: "Gemini Flash", provider: "Google", inputCost: "$0.15/1M", outputCost: "$0.42/1M", context: "128K", notes: "Budget with caching" },
+  { model: "DeepSeek-R1", provider: "DeepSeek", inputCost: "$0.55/1M", outputCost: "$2.19/1M", context: "64K", notes: "Open source reasoning" },
 ];
 
 const roiMetrics = [
@@ -52,7 +55,7 @@ const chapters = [
       {
         name: "Cost Structure",
         items: [
-          { title: "Token-Based Pricing", desc: "Most APIs charge per 1,000 or 1,000,000 tokens. Input and output often priced differently. GPT-4o: $5/$15 per 1M tokens." },
+          { title: "Token-Based Pricing", desc: "Most APIs charge per 1,000 or 1,000,000 tokens. Input and output priced differently. GPT-5: $0.625/$5 (batch), Claude Opus 4.5: $5/$25 per 1M tokens." },
           { title: "Price Evolution", desc: "Costs dropping rapidly. GPT-4 Turbo is 3x cheaper than original GPT-4. Competition driving prices down." },
           { title: "Hidden Costs", desc: "Don't just count API calls. Consider: embedding generation, storage, re-ranking, infrastructure, development time." },
           { title: "Self-Hosting Economics", desc: "High upfront cost (GPUs). Low marginal cost per query. Break-even at high volume. Consider TCO." }
@@ -61,7 +64,7 @@ const chapters = [
       {
         name: "Cost Optimization",
         items: [
-          { title: "Model Selection", desc: "Use cheapest model that meets quality requirements. GPT-3.5 is 30x cheaper than GPT-4. Mistral 7B is free to self-host." },
+          { title: "Model Selection", desc: "Use cheapest model that meets quality requirements. GPT-4o-mini is 30x cheaper than GPT-5. DeepSeek-R1 rivals o1 at 95%+ lower cost." },
           { title: "Prompt Optimization", desc: "Shorter prompts = lower costs. Remove redundant context. Use few-shot efficiently. Consider prompt caching." },
           { title: "Caching", desc: "Cache identical or similar requests. Semantic caching with embeddings. 50-90% cost reduction for repetitive queries." },
           { title: "Batching", desc: "Combine multiple requests. Reduce per-request overhead. Some APIs offer batch pricing." },
@@ -130,7 +133,7 @@ export default function GenAIEconomics() {
 
           <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="table-pricing">
             <CardHeader>
-              <CardTitle className="text-lg">LLM API Pricing Comparison (Dec 2024)</CardTitle>
+              <CardTitle className="text-lg">LLM API Pricing Comparison (Dec 2025)</CardTitle>
             </CardHeader>
             <CardContent>
               <Table>

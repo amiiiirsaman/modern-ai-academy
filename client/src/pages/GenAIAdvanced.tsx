@@ -13,9 +13,11 @@ const tips = [
 ];
 
 const moeComparison = [
-  { model: "Mixtral 8x7B", experts: "8 x 7B", activeExperts: "2", totalParams: "47B", activeParams: "13B", performance: "Matches Llama 2 70B" },
-  { model: "GPT-4 (rumored)", experts: "8 x 220B", activeExperts: "2", totalParams: "1.7T", activeParams: "~220B", performance: "Frontier capability" },
-  { model: "Switch Transformer", experts: "Up to 2048", activeExperts: "1", totalParams: "1.6T", activeParams: "Variable", performance: "Research model" },
+  { model: "GPT-5 (rumored)", experts: "MoE architecture", activeExperts: "2-4", totalParams: "~1T+", activeParams: "~200B", performance: "SOTA on all benchmarks" },
+  { model: "DeepSeek-V3", experts: "256 experts", activeExperts: "8", totalParams: "671B", activeParams: "37B", performance: "Best open-source, rivals GPT-4o" },
+  { model: "DeepSeek-R1", experts: "MoE-based", activeExperts: "Variable", totalParams: "671B", activeParams: "37B", performance: "Rivals o1 at 95%+ less cost" },
+  { model: "Mixtral 8x22B", experts: "8 x 22B", activeExperts: "2", totalParams: "176B", activeParams: "44B", performance: "Strong open-source leader" },
+  { model: "Mixtral 8x7B", experts: "8 x 7B", activeExperts: "2", totalParams: "47B", activeParams: "13B", performance: "Efficient, matches Llama 70B" },
 ];
 
 const imageModels = [
@@ -27,10 +29,19 @@ const imageModels = [
 ];
 
 const hallucinationMethods = [
-  { method: "Self-Consistency", approach: "Generate multiple responses", detection: "Check agreement", effectiveness: "Moderate" },
+  { method: "Token Uncertainty", approach: "Analyze token probabilities", detection: "Low confidence = uncertain", effectiveness: "Moderate" },
+  { method: "Self-Consistency", approach: "Generate 3-5 responses", detection: "Disagreement flags errors", effectiveness: "High" },
   { method: "Retrieval Verification", approach: "Cross-reference sources", detection: "Flag unsupported claims", effectiveness: "High" },
-  { method: "Entailment Checking", approach: "NLI model verification", detection: "Find contradictions", effectiveness: "High" },
   { method: "RAG Grounding", approach: "Ground in documents", detection: "Limit to context", effectiveness: "Very High" },
+  { method: "Chain-of-Verification", approach: "Ask model to verify claims", detection: "Self-correction loop", effectiveness: "High" },
+  { method: "Span-Level Verification", approach: "Verify each claim separately", detection: "Granular fact-checking", effectiveness: "Very High" },
+];
+
+const moeUseCases = [
+  { domain: "NLP/LLMs", useCase: "Multilingual, coding, conversation specialists", whenToUse: "Diverse task requirements", models: "DeepSeek-V3, Mixtral" },
+  { domain: "Recommendations", useCase: "Engagement vs satisfaction optimization", whenToUse: "Multi-objective optimization", models: "YouTube MMoE" },
+  { domain: "Vision", useCase: "Medical imaging, autonomous driving", whenToUse: "Domain-specific experts needed", models: "Custom MoE" },
+  { domain: "Scientific", useCase: "Chemistry, physics, reasoning tasks", whenToUse: "Expert knowledge requirements", models: "DeepSeek-R1" },
 ];
 
 const chapters = [
@@ -79,9 +90,10 @@ const chapters = [
         name: "Understanding Hallucinations",
         items: [
           { title: "Definition", desc: "Generating plausible-sounding but factually incorrect or unsupported information. The model 'makes things up' confidently." },
-          { title: "Types", desc: "Factual errors (wrong dates, names), logical inconsistencies, fabricated citations, invented statistics." },
+          { title: "Types", desc: "Factual errors (wrong dates, names), logical inconsistencies, fabricated citations, invented statistics, entity confusion." },
           { title: "Why It Happens", desc: "Models learn patterns, not facts. They generate likely-seeming text even without knowledge. Confident tone doesn't indicate accuracy." },
-          { title: "Frequency", desc: "Varies by task and model. GPT-4 hallucinates less than GPT-3.5. RAG reduces hallucination 40-60% on factual queries." }
+          { title: "2025 Research", desc: "Simple prompting techniques reduce hallucinations by 50%+ on factual queries. Hybrid approaches (prompting + RAG + training) most effective. GPT-5 and Claude Opus 4.5 show significant improvements." },
+          { title: "Frequency by Model", desc: "Claude Opus 4.5: ~5% on grounded tasks. GPT-5: ~8%. Open models: 15-25%. RAG grounding reduces all models by 40-60%." }
         ]
       },
       {
@@ -220,6 +232,48 @@ export default function GenAIAdvanced() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-moe-use-cases">
+            <CardHeader>
+              <CardTitle className="text-lg">MoE Practical Use Cases</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Domain</TableHead>
+                    <TableHead>Use Case</TableHead>
+                    <TableHead>When to Use</TableHead>
+                    <TableHead>Example Models</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {moeUseCases.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-moe-use-case-${idx}`}>
+                      <TableCell className="font-medium">{row.domain}</TableCell>
+                      <TableCell>{row.useCase}</TableCell>
+                      <TableCell>{row.whenToUse}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.models}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <div className="mt-4 p-3 rounded-lg bg-background/50 text-sm">
+                <p className="font-medium text-foreground mb-2">When to Use MoE:</p>
+                <ul className="text-muted-foreground space-y-1">
+                  <li>100B+ parameters with diverse task requirements</li>
+                  <li>Cost-sensitive deployments (fewer active params = lower cost)</li>
+                  <li>Multi-domain applications needing specialist experts</li>
+                </ul>
+                <p className="font-medium text-foreground mt-3 mb-2">When NOT to Use MoE:</p>
+                <ul className="text-muted-foreground space-y-1">
+                  <li>Memory-constrained environments (all experts must fit in memory)</li>
+                  <li>Ultra-low latency requirements (router adds overhead)</li>
+                  <li>Single-domain tasks (dense models more efficient)</li>
+                </ul>
+              </div>
             </CardContent>
           </Card>
 
