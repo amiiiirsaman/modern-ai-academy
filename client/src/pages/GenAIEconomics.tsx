@@ -97,6 +97,24 @@ const chapters = [
           { title: "Open vs Closed", desc: "Open source catching up to closed. DeepSeek-R1 rivals o1 at 98% lower cost. Pressure on proprietary pricing." },
           { title: "Investment Bubble?", desc: "Massive AI investment. Question of sustainable unit economics. Long-term value creation vs. hype." }
         ]
+      },
+      {
+        name: "Total Cost of Ownership",
+        items: [
+          { title: "Direct Costs", desc: "API usage, compute, storage, embeddings. Track per-query costs. Monitor spending dashboards." },
+          { title: "Indirect Costs", desc: "Development time, integration effort, testing, maintenance. Often 3-5x direct costs in year one." },
+          { title: "Infrastructure", desc: "Load balancers, caching layers, monitoring, logging. Consider managed vs self-hosted trade-offs." },
+          { title: "Human Oversight", desc: "Content review, quality assurance, prompt engineering. Budget for ongoing human involvement." }
+        ]
+      },
+      {
+        name: "Sustainability & Green AI",
+        items: [
+          { title: "Carbon Accounting", desc: "Track CO2 per query. Tools: CodeCarbon, ML CO2 Impact. Include in sustainability reporting." },
+          { title: "Sustainability Metrics", desc: "Energy per inference, PUE of data centers, renewable energy percentage. Growing regulatory focus." },
+          { title: "Green AI Practices", desc: "Use efficient models (smaller = greener). Batch processing off-peak. Choose green data centers." },
+          { title: "Energy Optimization", desc: "Quantization reduces compute 4x. Knowledge distillation 10x. Route simple queries to efficient models." }
+        ]
       }
     ]
   }

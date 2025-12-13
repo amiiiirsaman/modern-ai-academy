@@ -77,6 +77,16 @@ const chapters = [
           { title: "Monitoring and Alerting", desc: "Log all inputs and outputs. Alert on policy violations. Review edge cases manually." },
           { title: "Incident Response", desc: "Plan for guardrail failures. Fast response to harmful outputs. User reporting mechanisms." }
         ]
+      },
+      {
+        name: "Advanced Security",
+        items: [
+          { title: "Jailbreak Defense", desc: "Detect jailbreak patterns: 'DAN', roleplay attacks, encoding tricks. Use classifiers trained on known jailbreaks. Regular updates as new attacks emerge." },
+          { title: "Prompt Injection Defense", desc: "Separate user input from system instructions. Use delimiters and instruction hierarchy. Validate outputs don't leak system prompts." },
+          { title: "Data Exfiltration Prevention", desc: "Prevent models from leaking training data or context. Output filtering for sensitive patterns. Monitor for unusual output patterns." },
+          { title: "PII Protection", desc: "Detect and mask: SSN, credit cards, emails, phone numbers, addresses. Use regex + NER models. Apply before input and after output." },
+          { title: "Access Control", desc: "Role-based access to AI features. Rate limiting per user/tier. Audit logs for compliance. Enterprise SSO integration." }
+        ]
       }
     ]
   },

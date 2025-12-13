@@ -97,10 +97,14 @@ const chapters = [
         name: "Specialized Benchmarks",
         items: [
           { title: "BIG-Bench", desc: "200+ diverse tasks testing model capabilities. Identifies emergent abilities at scale." },
+          { title: "BBH (BIG-Bench Hard)", desc: "23 challenging tasks where LLMs previously lagged humans. Tests complex reasoning, algorithmic thinking, and multi-step logic." },
           { title: "TruthfulQA", desc: "Tests factual accuracy and hallucination resistance. Many models score poorly on adversarial questions." },
           { title: "HellaSwag", desc: "Commonsense reasoning about everyday situations. Tests intuitive understanding." },
           { title: "WinoGrande", desc: "Pronoun resolution requiring world knowledge. Tests nuanced understanding." },
-          { title: "ARC", desc: "AI2 Reasoning Challenge. Science questions from standardized tests." }
+          { title: "ARC", desc: "AI2 Reasoning Challenge. Science questions from standardized tests. ARC-Easy and ARC-Challenge variants." },
+          { title: "MBPP", desc: "Mostly Basic Python Problems. 974 crowd-sourced Python programming problems. Simpler than HumanEval, tests fundamental coding." },
+          { title: "ToxiGen", desc: "Measures implicit toxic language generation. 274K toxic and benign statements. Critical for safety evaluation." },
+          { title: "BOLD", desc: "Bias in Open-Ended Language Generation. Tests bias across professions, gender, race, religion. Measures fairness." }
         ]
       },
       {

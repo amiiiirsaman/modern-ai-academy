@@ -17,8 +17,12 @@ const chapters = [
           { title: "Limitations of Transformers", desc: "Quadratic attention complexity limits context length. Sequential token generation is slow. Memory grows with sequence length." },
           { title: "State Space Models (SSM)", desc: "Linear complexity for sequence processing. Mamba architecture shows competitive performance. Better for very long sequences." },
           { title: "Mamba", desc: "Selective state spaces with input-dependent parameters. Matches Transformer quality with linear scaling. Exciting alternative architecture." },
-          { title: "RWKV", desc: "Combines RNN efficiency with Transformer-like training. Linear time inference. Active open-source development." },
-          { title: "Hybrid Approaches", desc: "Combine Transformers with SSMs or linear attention. Best of both worlds. Active research area." }
+          { title: "Mamba Advanced", desc: "Mamba-2 improves efficiency 2-8x over Mamba-1. Hardware-optimized SSM design. Used in Jamba (hybrid Mamba-Transformer)." },
+          { title: "RWKV", desc: "Receptance Weighted Key Value. Combines RNN efficiency with Transformer training. Linear time inference. RWKV-5/6 competitive with Transformers." },
+          { title: "Hyena & Long Convolutions", desc: "Replace attention with learnable long convolutions. O(N log N) complexity. Strong performance on long sequences without quadratic scaling." },
+          { title: "Liquid Neural Networks", desc: "Inspired by biological neural circuits. Dynamic, time-varying neurons. Smaller models with better generalization. MIT research." },
+          { title: "Speculative Decoding", desc: "Use small draft model to predict tokens, large model verifies. 2-3x faster inference without quality loss. Production-ready technique." },
+          { title: "Hybrid Approaches", desc: "Combine Transformers with SSMs or linear attention. Jamba (Mamba+Attention). Best of both worlds. Active research area." }
         ]
       },
       {
