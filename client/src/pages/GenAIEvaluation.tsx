@@ -2,8 +2,30 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BarChart3, Trophy, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
+
+const tips = [
+  { icon: Lightbulb, title: "LLM-as-Judge", desc: "Use GPT-4 or Claude to evaluate outputs - correlates 85-95% with human judgment", color: "text-violet-400" },
+  { icon: TrendingUp, title: "Multiple Metrics", desc: "Don't rely on single benchmarks - use MMLU + HumanEval + human eval together", color: "text-purple-400" },
+  { icon: AlertTriangle, title: "Data Contamination", desc: "Benchmarks may be in training data - validate with held-out tests", color: "text-amber-400" },
+  { icon: Zap, title: "Arena Testing", desc: "LMSYS Chatbot Arena provides real user preferences via blind A/B testing", color: "text-cyan-400" },
+];
+
+const metricComparison = [
+  { metric: "BLEU Score", measures: "N-gram overlap", bestFor: "Translation", limitations: "Ignores semantics", range: "0-1 (higher better)" },
+  { metric: "ROUGE", measures: "Recall vs reference", bestFor: "Summarization", limitations: "Ignores fluency", range: "0-1 (higher better)" },
+  { metric: "Perplexity", measures: "Prediction quality", bestFor: "Language modeling", limitations: "Not task-specific", range: "Lower is better" },
+  { metric: "LLM-as-Judge", measures: "Overall quality", bestFor: "General evaluation", limitations: "Requires capable judge", range: "Custom rubric" },
+];
+
+const benchmarkComparison = [
+  { benchmark: "MMLU", tests: "57 subjects knowledge", gpt4Score: "86%", claudeScore: "86.8%", difficulty: "Moderate" },
+  { benchmark: "HumanEval", tests: "Python coding", gpt4Score: "67%", claudeScore: "84.9%", difficulty: "Moderate" },
+  { benchmark: "GSM8K", tests: "Math word problems", gpt4Score: "92%", claudeScore: "95%", difficulty: "Easy" },
+  { benchmark: "MATH", tests: "Competition math", gpt4Score: "52%", claudeScore: "60%", difficulty: "Hard" },
+  { benchmark: "AIME", tests: "Advanced math", gpt4Score: "N/A", claudeScore: "N/A", difficulty: "Very Hard" },
+];
 
 const chapters = [
   {
@@ -110,6 +132,87 @@ export default function GenAIEvaluation() {
         gradientColors="from-violet-500 to-purple-500"
       >
         <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-violet-500/20 bg-violet-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
+                      <div>
+                        <p className="font-medium text-foreground text-sm">{tip.title}</p>
+                        <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-metrics">
+            <CardHeader>
+              <CardTitle className="text-lg">Evaluation Metrics Comparison</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Metric</TableHead>
+                    <TableHead>Measures</TableHead>
+                    <TableHead>Best For</TableHead>
+                    <TableHead>Limitations</TableHead>
+                    <TableHead>Range</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {metricComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.metric}</TableCell>
+                      <TableCell>{row.measures}</TableCell>
+                      <TableCell>{row.bestFor}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.limitations}</TableCell>
+                      <TableCell>{row.range}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-benchmarks">
+            <CardHeader>
+              <CardTitle className="text-lg">Major Benchmark Comparison</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Benchmark</TableHead>
+                    <TableHead>Tests</TableHead>
+                    <TableHead>GPT-4 Score</TableHead>
+                    <TableHead>Claude Score</TableHead>
+                    <TableHead>Difficulty</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {benchmarkComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.benchmark}</TableCell>
+                      <TableCell>{row.tests}</TableCell>
+                      <TableCell>{row.gpt4Score}</TableCell>
+                      <TableCell>{row.claudeScore}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.difficulty}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -126,28 +229,24 @@ export default function GenAIEvaluation() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-violet-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-violet-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

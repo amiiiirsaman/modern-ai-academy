@@ -2,8 +2,38 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Code, Gauge, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Code, Gauge, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
+
+const tips = [
+  { icon: Lightbulb, title: "Streaming First", desc: "Stream tokens to reduce perceived latency from seconds to milliseconds", color: "text-indigo-400" },
+  { icon: TrendingUp, title: "Semantic Caching", desc: "Cache similar queries with embeddings - 50-90% cost reduction possible", color: "text-purple-400" },
+  { icon: AlertTriangle, title: "Fallback Models", desc: "Chain GPT-4 to GPT-3.5 to cached response to avoid total failure", color: "text-amber-400" },
+  { icon: Zap, title: "Quantization", desc: "INT8/INT4 gives 2-4x memory reduction with minimal quality loss", color: "text-cyan-400" },
+];
+
+const llmopsTools = [
+  { tool: "LangSmith", purpose: "Tracing & debugging", features: "Request tracing, prompt playground", pricing: "Free tier + paid" },
+  { tool: "Langfuse", purpose: "Observability", features: "Open source, self-hostable", pricing: "Free / Enterprise" },
+  { tool: "Phoenix", purpose: "ML observability", features: "Arize AI, evaluation tools", pricing: "Open source" },
+  { tool: "Weights & Biases", purpose: "Experiment tracking", features: "Prompts, traces, evals", pricing: "Free tier + paid" },
+];
+
+const latencyOptimizations = [
+  { technique: "Streaming", impact: "10x perceived latency", complexity: "Low", tradeoff: "None" },
+  { technique: "Prompt optimization", impact: "10-30% faster", complexity: "Medium", tradeoff: "May reduce context" },
+  { technique: "Model downsizing", impact: "2-5x faster", complexity: "Low", tradeoff: "Quality reduction" },
+  { technique: "Caching", impact: "100x for hits", complexity: "Medium", tradeoff: "Stale responses" },
+  { technique: "Parallel requests", impact: "Nx speedup", complexity: "High", tradeoff: "Complexity" },
+];
+
+const selfHostOptimizations = [
+  { technique: "Quantization (INT8)", reduction: "2x memory", speedup: "1.5x", qualityLoss: "Minimal" },
+  { technique: "Quantization (INT4)", reduction: "4x memory", speedup: "2x", qualityLoss: "Small" },
+  { technique: "Speculative Decoding", reduction: "None", speedup: "2-3x", qualityLoss: "None" },
+  { technique: "Continuous Batching", reduction: "None", speedup: "3-5x throughput", qualityLoss: "None" },
+  { technique: "PagedAttention", reduction: "2-4x KV cache", speedup: "More concurrent users", qualityLoss: "None" },
+];
 
 const chapters = [
   {
@@ -16,7 +46,7 @@ const chapters = [
         items: [
           { title: "What is LLMOps?", desc: "MLOps adapted for LLM-specific challenges. Prompt management, model versioning, evaluation pipelines, cost tracking." },
           { title: "Key Differences from MLOps", desc: "LLMs are often used via APIs, not deployed. Prompts are the 'model'. Evaluation is more subjective. Costs are per-token." },
-          { title: "Lifecycle Management", desc: "Prompt development → testing → staging → production → monitoring → iteration. Continuous improvement loop." },
+          { title: "Lifecycle Management", desc: "Prompt development to testing to staging to production to monitoring to iteration. Continuous improvement loop." },
           { title: "Team Roles", desc: "Prompt engineers, ML engineers, platform engineers, domain experts. Cross-functional collaboration essential." }
         ]
       },
@@ -77,7 +107,7 @@ const chapters = [
         name: "Reliability",
         items: [
           { title: "Retry Logic", desc: "Handle transient failures gracefully. Exponential backoff. Limit retry attempts. Circuit breakers." },
-          { title: "Fallback Models", desc: "If primary model fails, fall back to alternative. GPT-4 → GPT-3.5 → cached response → error message." },
+          { title: "Fallback Models", desc: "If primary model fails, fall back to alternative. GPT-4 to GPT-3.5 to cached response to error message." },
           { title: "Multi-Provider", desc: "Use multiple AI providers. OpenAI + Anthropic + local. Avoid single point of failure." },
           { title: "Graceful Degradation", desc: "When AI is unavailable, provide value without it. Default responses, human escalation, reduced functionality." }
         ]
@@ -85,7 +115,7 @@ const chapters = [
       {
         name: "Self-Hosting Optimization",
         items: [
-          { title: "Quantization", desc: "Reduce model precision (FP16 → INT8 → INT4). 2-4x memory reduction. Minimal quality loss for most tasks." },
+          { title: "Quantization", desc: "Reduce model precision (FP16 to INT8 to INT4). 2-4x memory reduction. Minimal quality loss for most tasks." },
           { title: "Speculative Decoding", desc: "Use small model to draft, large model to verify. 2-3x speedup. Maintains large model quality." },
           { title: "Continuous Batching", desc: "Process multiple requests simultaneously. vLLM, TGI implementations. Better GPU utilization." },
           { title: "KV Cache Optimization", desc: "PagedAttention, compression. Reduce memory per request. Support more concurrent users." }
@@ -105,6 +135,115 @@ export default function GenAIProduction() {
         gradientColors="from-indigo-500 to-purple-500"
       >
         <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-indigo-500/20 bg-indigo-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
+                      <div>
+                        <p className="font-medium text-foreground text-sm">{tip.title}</p>
+                        <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-indigo-500/20 bg-indigo-500/5" data-testid="table-llmops-tools">
+            <CardHeader>
+              <CardTitle className="text-lg">LLMOps Observability Tools</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Tool</TableHead>
+                    <TableHead>Purpose</TableHead>
+                    <TableHead>Features</TableHead>
+                    <TableHead>Pricing</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {llmopsTools.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.tool}</TableCell>
+                      <TableCell>{row.purpose}</TableCell>
+                      <TableCell>{row.features}</TableCell>
+                      <TableCell>{row.pricing}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-indigo-500/20 bg-indigo-500/5" data-testid="table-latency">
+            <CardHeader>
+              <CardTitle className="text-lg">Latency Optimization Techniques</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Technique</TableHead>
+                    <TableHead>Impact</TableHead>
+                    <TableHead>Complexity</TableHead>
+                    <TableHead>Trade-off</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {latencyOptimizations.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.technique}</TableCell>
+                      <TableCell>{row.impact}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.complexity}</Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">{row.tradeoff}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-indigo-500/20 bg-indigo-500/5" data-testid="table-self-host">
+            <CardHeader>
+              <CardTitle className="text-lg">Self-Hosting Optimization Techniques</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Technique</TableHead>
+                    <TableHead>Memory Reduction</TableHead>
+                    <TableHead>Speed Improvement</TableHead>
+                    <TableHead>Quality Loss</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {selfHostOptimizations.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.technique}</TableCell>
+                      <TableCell>{row.reduction}</TableCell>
+                      <TableCell>{row.speedup}</TableCell>
+                      <TableCell>
+                        <Badge variant={row.qualityLoss === "None" ? "default" : "outline"} className="text-xs">
+                          {row.qualityLoss}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -121,28 +260,24 @@ export default function GenAIProduction() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

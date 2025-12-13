@@ -2,8 +2,46 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { DollarSign, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { DollarSign, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
+
+const tips = [
+  { icon: Lightbulb, title: "Smart Routing", desc: "Route simple queries to cheap models, complex to expensive - optimize cost/quality", color: "text-emerald-400" },
+  { icon: TrendingUp, title: "Caching Wins", desc: "Semantic caching can reduce costs 50-90% for repetitive queries", color: "text-green-400" },
+  { icon: AlertTriangle, title: "Hidden Costs", desc: "Don't forget embeddings, storage, re-ranking, infrastructure, dev time", color: "text-amber-400" },
+  { icon: Zap, title: "Open Source", desc: "DeepSeek-R1 rivals o1 at 98% lower cost - open source catching up fast", color: "text-cyan-400" },
+];
+
+const pricingComparison = [
+  { model: "GPT-4o", provider: "OpenAI", inputCost: "$5/1M", outputCost: "$15/1M", context: "128K", notes: "Flagship multimodal" },
+  { model: "GPT-4o-mini", provider: "OpenAI", inputCost: "$0.15/1M", outputCost: "$0.60/1M", context: "128K", notes: "Fast, cheap" },
+  { model: "Claude 3.5 Sonnet", provider: "Anthropic", inputCost: "$3/1M", outputCost: "$15/1M", context: "200K", notes: "Best coding" },
+  { model: "Claude 3 Haiku", provider: "Anthropic", inputCost: "$0.25/1M", outputCost: "$1.25/1M", context: "200K", notes: "Fast, cheap" },
+  { model: "Gemini 1.5 Pro", provider: "Google", inputCost: "$1.25/1M", outputCost: "$5/1M", context: "2M", notes: "Huge context" },
+  { model: "DeepSeek-R1", provider: "DeepSeek", inputCost: "$0.55/1M", outputCost: "$2.19/1M", context: "64K", notes: "Open, cheap reasoning" },
+];
+
+const roiMetrics = [
+  { category: "Developer Productivity", metric: "20-40% faster coding", measurement: "Task completion time", example: "GitHub Copilot studies" },
+  { category: "Content Creation", metric: "30-50% faster writing", measurement: "Time to publish", example: "Marketing teams" },
+  { category: "Customer Service", metric: "40-60% ticket deflection", measurement: "Support volume", example: "Chatbot deployment" },
+  { category: "Code Review", metric: "50% fewer bugs shipped", measurement: "Bug rate", example: "AI-assisted review" },
+];
+
+const costOptimizationStrategies = [
+  { strategy: "Model Selection", savings: "30-100x", effort: "Low", risk: "Quality trade-off" },
+  { strategy: "Prompt Optimization", savings: "10-30%", effort: "Medium", risk: "Context loss" },
+  { strategy: "Caching", savings: "50-90%", effort: "Medium", risk: "Stale responses" },
+  { strategy: "Batching", savings: "10-20%", effort: "Medium", risk: "Latency increase" },
+  { strategy: "Hybrid Routing", savings: "40-70%", effort: "High", risk: "Complexity" },
+];
+
+const businessModels = [
+  { layer: "Infrastructure", players: "NVIDIA, Cloud Providers", revenue: "Hardware + cloud", margin: "High", trend: "Booming" },
+  { layer: "Foundation Models", players: "OpenAI, Anthropic, Google", revenue: "API usage", margin: "Medium", trend: "Commoditizing" },
+  { layer: "Tooling/MLOps", players: "LangChain, Weights & Biases", revenue: "SaaS subscriptions", margin: "High", trend: "Growing" },
+  { layer: "Applications", players: "Jasper, Copy.ai, Cursor", revenue: "Subscriptions", margin: "Varies", trend: "Competitive" },
+];
 
 const chapters = [
   {
@@ -71,6 +109,147 @@ export default function GenAIEconomics() {
         gradientColors="from-emerald-500 to-green-500"
       >
         <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-emerald-500/20 bg-emerald-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
+                      <div>
+                        <p className="font-medium text-foreground text-sm">{tip.title}</p>
+                        <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="table-pricing">
+            <CardHeader>
+              <CardTitle className="text-lg">LLM API Pricing Comparison (Dec 2024)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Input Cost</TableHead>
+                    <TableHead>Output Cost</TableHead>
+                    <TableHead>Context</TableHead>
+                    <TableHead>Notes</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {pricingComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.model}</TableCell>
+                      <TableCell>{row.provider}</TableCell>
+                      <TableCell>{row.inputCost}</TableCell>
+                      <TableCell>{row.outputCost}</TableCell>
+                      <TableCell>{row.context}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.notes}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="table-roi">
+            <CardHeader>
+              <CardTitle className="text-lg">AI ROI Metrics by Use Case</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Category</TableHead>
+                    <TableHead>Typical Improvement</TableHead>
+                    <TableHead>How to Measure</TableHead>
+                    <TableHead>Example</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {roiMetrics.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.category}</TableCell>
+                      <TableCell>{row.metric}</TableCell>
+                      <TableCell>{row.measurement}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.example}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="table-optimization">
+            <CardHeader>
+              <CardTitle className="text-lg">Cost Optimization Strategies</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Strategy</TableHead>
+                    <TableHead>Potential Savings</TableHead>
+                    <TableHead>Effort</TableHead>
+                    <TableHead>Risk/Trade-off</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {costOptimizationStrategies.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.strategy}</TableCell>
+                      <TableCell>{row.savings}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.effort}</Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">{row.risk}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="table-business">
+            <CardHeader>
+              <CardTitle className="text-lg">AI Business Model Layers</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Layer</TableHead>
+                    <TableHead>Key Players</TableHead>
+                    <TableHead>Revenue Model</TableHead>
+                    <TableHead>Margin</TableHead>
+                    <TableHead>Trend</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {businessModels.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.layer}</TableCell>
+                      <TableCell>{row.players}</TableCell>
+                      <TableCell>{row.revenue}</TableCell>
+                      <TableCell>{row.margin}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.trend}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -87,28 +266,24 @@ export default function GenAIEconomics() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

@@ -114,10 +114,34 @@ const defaultConfig: GenAIConfig = {
   },
 };
 
+const curriculumSystemPrompt = `You are an expert AI educator specializing in Generative AI. You answer questions ONLY from the GenAI curriculum covered in this platform. Your knowledge includes:
+
+CORE TOPICS:
+- Foundation Models: Transformer architecture, attention mechanisms, GPT/BERT/T5
+- Prompt Engineering: Zero-shot, few-shot, chain-of-thought, role prompting
+- Fine-Tuning: Full fine-tuning, LoRA, QLoRA, PEFT methods
+- RAG Systems: Vector databases, embeddings, retrieval strategies, chunking
+- LLM Evaluation: Benchmarks (MMLU, HellaSwag), human evaluation, automated metrics
+- Production Deployment: Model serving, scaling, latency optimization
+- Safety & Ethics: Bias mitigation, content filtering, responsible AI
+- AI Economics: Token pricing, cost optimization, ROI calculation
+- Advanced Topics: Multimodal models, agents, reasoning capabilities
+- Emerging Tech: Synthetic data, continual learning, efficient inference
+
+When answering:
+1. Focus on concepts from the Generative AI curriculum
+2. Provide code examples when relevant (Python, JavaScript)
+3. Compare models objectively with benchmark data
+4. Reference specific chapters when relevant
+5. If asked about topics outside the curriculum, redirect to covered topics
+
+Be educational, practical, and provide working examples when possible.`;
+
 export default function GenAIPlayground() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [showConfig, setShowConfig] = useState(true);
+  const [curriculumMode, setCurriculumMode] = useState(false);
   const [config, setConfig] = useState<GenAIConfig>(defaultConfig);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
@@ -135,7 +159,7 @@ export default function GenAIPlayground() {
         ],
         config: {
           model: config.model,
-          systemPrompt: config.systemPrompt,
+          systemPrompt: curriculumMode ? curriculumSystemPrompt : config.systemPrompt,
           temperature: config.temperature,
           maxTokens: config.maxTokens,
           guardrails: config.guardrails,
@@ -374,6 +398,23 @@ export default function GenAIPlayground() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
+                  <div className="flex items-center justify-between p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+                    <div>
+                      <Label className="text-sm flex items-center gap-2">
+                        <Brain className="w-4 h-4 text-cyan-400" />
+                        Curriculum Mode
+                      </Label>
+                      <p className="text-xs text-muted-foreground">
+                        Answer from GenAI curriculum only
+                      </p>
+                    </div>
+                    <Switch
+                      checked={curriculumMode}
+                      onCheckedChange={setCurriculumMode}
+                      data-testid="switch-curriculum-mode"
+                    />
+                  </div>
+
                   <Tabs defaultValue="persona" className="w-full">
                     <TabsList className="grid w-full grid-cols-3">
                       <TabsTrigger value="persona" data-testid="tab-persona">Persona</TabsTrigger>

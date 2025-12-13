@@ -2,8 +2,36 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Zap, AlertTriangle, Image, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Zap, AlertTriangle, Image, CheckCircle2, Lightbulb, TrendingUp } from "lucide-react";
+
+const tips = [
+  { icon: Lightbulb, title: "MoE Efficiency", desc: "Mixtral 8x7B uses 2 experts per token - 47B params but only 13B active", color: "text-amber-400" },
+  { icon: TrendingUp, title: "Hallucination Fix", desc: "RAG grounding reduces hallucinations by 40-60% on factual queries", color: "text-orange-400" },
+  { icon: AlertTriangle, title: "Memory Trade-off", desc: "MoE models need memory for ALL params even if only few are active", color: "text-red-400" },
+  { icon: Zap, title: "Image Quality", desc: "Higher classifier-free guidance = stricter prompt following but less diversity", color: "text-yellow-400" },
+];
+
+const moeComparison = [
+  { model: "Mixtral 8x7B", experts: "8 x 7B", activeExperts: "2", totalParams: "47B", activeParams: "13B", performance: "Matches Llama 2 70B" },
+  { model: "GPT-4 (rumored)", experts: "8 x 220B", activeExperts: "2", totalParams: "1.7T", activeParams: "~220B", performance: "Frontier capability" },
+  { model: "Switch Transformer", experts: "Up to 2048", activeExperts: "1", totalParams: "1.6T", activeParams: "Variable", performance: "Research model" },
+];
+
+const imageModels = [
+  { model: "DALL-E 3", provider: "OpenAI", strength: "Prompt following, text", access: "API/ChatGPT", openSource: "No" },
+  { model: "Midjourney V6", provider: "Midjourney", strength: "Artistic quality", access: "Discord", openSource: "No" },
+  { model: "Stable Diffusion 3", provider: "Stability AI", strength: "Customizable, LoRAs", access: "Self-host/API", openSource: "Yes" },
+  { model: "Imagen", provider: "Google", strength: "Photorealism", access: "Vertex AI", openSource: "No" },
+  { model: "Flux", provider: "Black Forest", strength: "Quality + speed", access: "Self-host", openSource: "Yes" },
+];
+
+const hallucinationMethods = [
+  { method: "Self-Consistency", approach: "Generate multiple responses", detection: "Check agreement", effectiveness: "Moderate" },
+  { method: "Retrieval Verification", approach: "Cross-reference sources", detection: "Flag unsupported claims", effectiveness: "High" },
+  { method: "Entailment Checking", approach: "NLI model verification", detection: "Find contradictions", effectiveness: "High" },
+  { method: "RAG Grounding", approach: "Ground in documents", detection: "Limit to context", effectiveness: "Very High" },
+];
 
 const chapters = [
   {
@@ -144,6 +172,121 @@ export default function GenAIAdvanced() {
         gradientColors="from-amber-500 to-orange-500"
       >
         <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-amber-500/20 bg-amber-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
+                      <div>
+                        <p className="font-medium text-foreground text-sm">{tip.title}</p>
+                        <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-moe">
+            <CardHeader>
+              <CardTitle className="text-lg">Mixture of Experts Model Comparison</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead>Experts</TableHead>
+                    <TableHead>Active/Token</TableHead>
+                    <TableHead>Total Params</TableHead>
+                    <TableHead>Active Params</TableHead>
+                    <TableHead>Performance</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {moeComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.model}</TableCell>
+                      <TableCell>{row.experts}</TableCell>
+                      <TableCell>{row.activeExperts}</TableCell>
+                      <TableCell>{row.totalParams}</TableCell>
+                      <TableCell>{row.activeParams}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.performance}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-hallucination">
+            <CardHeader>
+              <CardTitle className="text-lg">Hallucination Detection Methods</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Method</TableHead>
+                    <TableHead>Approach</TableHead>
+                    <TableHead>Detection</TableHead>
+                    <TableHead>Effectiveness</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {hallucinationMethods.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.method}</TableCell>
+                      <TableCell>{row.approach}</TableCell>
+                      <TableCell>{row.detection}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.effectiveness}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-image-models">
+            <CardHeader>
+              <CardTitle className="text-lg">Image Generation Models</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Strength</TableHead>
+                    <TableHead>Access</TableHead>
+                    <TableHead>Open Source</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {imageModels.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.model}</TableCell>
+                      <TableCell>{row.provider}</TableCell>
+                      <TableCell>{row.strength}</TableCell>
+                      <TableCell>{row.access}</TableCell>
+                      <TableCell>
+                        <Badge variant={row.openSource === "Yes" ? "default" : "outline"} className="text-xs">
+                          {row.openSource}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -160,28 +303,24 @@ export default function GenAIAdvanced() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

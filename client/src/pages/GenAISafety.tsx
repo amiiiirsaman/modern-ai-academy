@@ -2,8 +2,36 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Shield, Scale, Leaf, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Shield, Scale, Leaf, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
+
+const tips = [
+  { icon: Shield, title: "Defense in Depth", desc: "Layer multiple guardrails - input filtering + output filtering + monitoring", color: "text-red-400" },
+  { icon: Lightbulb, title: "Red Teaming", desc: "Actively test guardrails with adversarial inputs before deployment", color: "text-rose-400" },
+  { icon: AlertTriangle, title: "Carbon Cost", desc: "Training GPT-3 produced ~500 tons CO2 - GPT-4 likely 10-100x more", color: "text-orange-400" },
+  { icon: TrendingUp, title: "Open Source Help", desc: "Meta and Mistral releasing free models helps democratize AI access", color: "text-pink-400" },
+];
+
+const guardrailFrameworks = [
+  { framework: "AWS Bedrock Guardrails", type: "Managed", features: "Content filtering, PII, topic denial", integration: "Bedrock models", cost: "Pay per use" },
+  { framework: "NVIDIA NeMo Guardrails", type: "Open Source", features: "Programmable rails, dialogue mgmt", integration: "Any LLM", cost: "Free" },
+  { framework: "Guardrails AI", type: "Open Source", features: "Schema validation, semantic checks", integration: "Python apps", cost: "Free" },
+  { framework: "LLaMA Guard", type: "Open Source", features: "Safety classification", integration: "Fine-tuned Llama", cost: "Free" },
+];
+
+const biasTypes = [
+  { type: "Gender Bias", example: "Doctor = male, nurse = female", benchmark: "WinoBias", mitigation: "Diverse training data" },
+  { type: "Racial Bias", example: "Stereotypical associations", benchmark: "StereoSet", mitigation: "Debiasing techniques" },
+  { type: "Cultural Bias", example: "Western-centric worldview", benchmark: "BBQ", mitigation: "Multilingual training" },
+  { type: "Socioeconomic", example: "Assumptions about wealth", benchmark: "Custom tests", mitigation: "Representative data" },
+];
+
+const environmentalImpact = [
+  { aspect: "GPT-3 Training", metric: "~500 tons CO2", equivalent: "5 car lifetimes", trend: "Increasing" },
+  { aspect: "GPT-4 Training", metric: "Estimated 5,000+ tons", equivalent: "50+ car lifetimes", trend: "Increasing" },
+  { aspect: "ChatGPT Daily", metric: "500M+ queries/day", equivalent: "Significant power draw", trend: "Growing" },
+  { aspect: "Data Center Water", metric: "5.6B gallons (Google 2022)", equivalent: "Water for 50K homes", trend: "Growing" },
+];
 
 const chapters = [
   {
@@ -151,6 +179,117 @@ export default function GenAISafety() {
         gradientColors="from-red-500 to-rose-500"
       >
         <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-red-500/20 bg-red-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                      <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
+                      <div>
+                        <p className="font-medium text-foreground text-sm">{tip.title}</p>
+                        <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-red-500/20 bg-red-500/5" data-testid="table-guardrails">
+            <CardHeader>
+              <CardTitle className="text-lg">Guardrail Frameworks Comparison</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Framework</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Features</TableHead>
+                    <TableHead>Integration</TableHead>
+                    <TableHead>Cost</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {guardrailFrameworks.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.framework}</TableCell>
+                      <TableCell>
+                        <Badge variant={row.type === "Open Source" ? "default" : "outline"} className="text-xs">
+                          {row.type}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{row.features}</TableCell>
+                      <TableCell>{row.integration}</TableCell>
+                      <TableCell>{row.cost}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-red-500/20 bg-red-500/5" data-testid="table-bias">
+            <CardHeader>
+              <CardTitle className="text-lg">AI Bias Types and Mitigation</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Bias Type</TableHead>
+                    <TableHead>Example</TableHead>
+                    <TableHead>Benchmark</TableHead>
+                    <TableHead>Mitigation</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {biasTypes.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.type}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.example}</TableCell>
+                      <TableCell>{row.benchmark}</TableCell>
+                      <TableCell>{row.mitigation}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-red-500/20 bg-red-500/5" data-testid="table-environment">
+            <CardHeader>
+              <CardTitle className="text-lg">Environmental Impact of AI</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Aspect</TableHead>
+                    <TableHead>Metric</TableHead>
+                    <TableHead>Equivalent</TableHead>
+                    <TableHead>Trend</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {environmentalImpact.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.aspect}</TableCell>
+                      <TableCell>{row.metric}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.equivalent}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.trend}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -167,28 +306,24 @@ export default function GenAISafety() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-red-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-red-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

@@ -2,8 +2,8 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Beaker, RefreshCw, Cpu, Type, CheckCircle2 } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Beaker, RefreshCw, Cpu, Type, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap } from "lucide-react";
 
 const chapters = [
   {
@@ -144,6 +144,35 @@ const chapters = [
   }
 ];
 
+const syntheticDataComparison = [
+  { method: "LLM-Based Generation", cost: "Low", quality: "High", scalability: "Excellent", useCase: "NLP training data, instructions" },
+  { method: "Data Augmentation", cost: "Very Low", quality: "Medium", scalability: "Good", useCase: "Expanding existing datasets" },
+  { method: "Simulation", cost: "High", quality: "Very High", scalability: "Limited", useCase: "Robotics, autonomous systems" },
+  { method: "Distillation", cost: "Medium", quality: "High", scalability: "Excellent", useCase: "Model compression, deployment" },
+];
+
+const hardwareComparison = [
+  { hardware: "NVIDIA H100", provider: "NVIDIA", strength: "Universal AI", costPerHour: "$3-4", bestFor: "Training & inference" },
+  { hardware: "Google TPU v5", provider: "Google Cloud", strength: "Transformers", costPerHour: "$1.5-3", bestFor: "Large model training" },
+  { hardware: "AWS Trainium", provider: "AWS", strength: "Cost efficiency", costPerHour: "$1-2", bestFor: "Production inference" },
+  { hardware: "Apple Neural Engine", provider: "Apple", strength: "On-device", costPerHour: "N/A", bestFor: "Edge AI, mobile" },
+];
+
+const efficiencyTechniques = [
+  { technique: "FP16 Quantization", memoryReduction: "2x", qualityLoss: "Minimal", implementation: "Standard" },
+  { technique: "INT8 Quantization", memoryReduction: "4x", qualityLoss: "Low", implementation: "Moderate" },
+  { technique: "INT4 Quantization", memoryReduction: "8x", qualityLoss: "Medium", implementation: "Advanced" },
+  { technique: "Pruning", memoryReduction: "2-10x", qualityLoss: "Varies", implementation: "Complex" },
+  { technique: "Distillation", memoryReduction: "5-20x", qualityLoss: "Low-Medium", implementation: "Training required" },
+];
+
+const tips = [
+  { icon: Lightbulb, title: "Start with Real Data Validation", desc: "Always measure synthetic data quality against real-world test sets" },
+  { icon: TrendingUp, title: "Hybrid Learning Works Best", desc: "Combine static models with RAG for practical continual learning" },
+  { icon: AlertTriangle, title: "Watch for Catastrophic Forgetting", desc: "Monitor base capabilities when fine-tuning on new data" },
+  { icon: Zap, title: "Quantize for Production", desc: "FP16 is safe default; INT8 for cost-sensitive deployments" },
+];
+
 export default function GenAIEmerging() {
   return (
     <PageLayout>
@@ -154,6 +183,124 @@ export default function GenAIEmerging() {
         gradientColors="from-fuchsia-500 to-purple-500"
       >
         <div className="space-y-8">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {tips.map((tip, idx) => {
+              const Icon = tip.icon;
+              return (
+                <Card key={idx} className="border-fuchsia-500/20 bg-fuchsia-500/5" data-testid={`tip-card-${idx}`}>
+                  <CardContent className="pt-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-fuchsia-500/20 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-fuchsia-400" />
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-sm text-foreground">{tip.title}</h4>
+                        <p className="text-xs text-muted-foreground mt-1">{tip.desc}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="border-fuchsia-500/20" data-testid="table-synthetic-data">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Beaker className="w-5 h-5 text-fuchsia-400" />
+                Synthetic Data Generation Methods Comparison
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Method</TableHead>
+                    <TableHead>Cost</TableHead>
+                    <TableHead>Quality</TableHead>
+                    <TableHead>Scalability</TableHead>
+                    <TableHead>Best Use Case</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {syntheticDataComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.method}</TableCell>
+                      <TableCell>{row.cost}</TableCell>
+                      <TableCell>{row.quality}</TableCell>
+                      <TableCell>{row.scalability}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.useCase}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-fuchsia-500/20" data-testid="table-hardware">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Cpu className="w-5 h-5 text-fuchsia-400" />
+                AI Hardware Comparison
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Hardware</TableHead>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Key Strength</TableHead>
+                    <TableHead>Cost/Hour</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {hardwareComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.hardware}</TableCell>
+                      <TableCell>{row.provider}</TableCell>
+                      <TableCell>{row.strength}</TableCell>
+                      <TableCell>{row.costPerHour}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-fuchsia-500/20" data-testid="table-efficiency">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Zap className="w-5 h-5 text-fuchsia-400" />
+                Efficiency Techniques Comparison
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Technique</TableHead>
+                    <TableHead>Memory Reduction</TableHead>
+                    <TableHead>Quality Loss</TableHead>
+                    <TableHead>Implementation</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {efficiencyTechniques.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.technique}</TableCell>
+                      <TableCell>{row.memoryReduction}</TableCell>
+                      <TableCell>{row.qualityLoss}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.implementation}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
@@ -170,28 +317,24 @@ export default function GenAIEmerging() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
+                  <div className="space-y-6">
                     {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-fuchsia-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
+                      <div key={topicIdx} className="space-y-3" data-testid={`topic-${chapter.num}-${topicIdx}`}>
+                        <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
+                        <div className="grid gap-3">
+                          {topic.items.map((item, itemIdx) => (
+                            <div key={itemIdx} className="flex gap-3 p-3 rounded-lg bg-background/50">
+                              <CheckCircle2 className="w-4 h-4 text-fuchsia-400 mt-1 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground">{item.title}:</span>{" "}
+                                <span className="text-muted-foreground">{item.desc}</span>
                               </div>
-                            ))}
-                          </div>
-                        </AccordionContent>
-                      </AccordionItem>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </Accordion>
+                  </div>
                 </CardContent>
               </Card>
             );

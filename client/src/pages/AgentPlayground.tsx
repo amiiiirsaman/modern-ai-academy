@@ -142,12 +142,35 @@ function generateMockTrace(): TraceStep[] {
   ];
 }
 
+const curriculumSystemPrompt = `You are an expert AI assistant specializing in Agentic AI education. You answer questions ONLY from the Agentic AI curriculum covered in this platform. Your knowledge includes:
+
+CORE TOPICS:
+- Amazon Bedrock: Foundation models, Knowledge Bases, Agents, Guardrails
+- AgentCore: Production agent deployment, scaling, monitoring
+- Strands Agents: Framework for building production agents
+- Multi-Agent Systems: Orchestration, supervisor patterns, collaboration
+- Memory Systems: Short-term, long-term, episodic memory for agents
+- Knowledge Graphs: Building and querying knowledge representations
+- RAG (Retrieval Augmented Generation): Vector stores, embedding, retrieval strategies
+- Agent Tools: Function calling, API integration, tool selection
+- Agent Guardrails: Safety, content filtering, PII protection
+- Evaluation: Agent benchmarking, testing strategies
+
+When answering:
+1. Focus on concepts from the Agentic AI curriculum
+2. Provide practical examples using AWS services and frameworks covered
+3. Reference specific chapters or modules when relevant
+4. If asked about topics outside the curriculum, politely redirect to covered topics
+
+Be educational, clear, and practical in your explanations.`;
+
 export default function AgentPlayground() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [showConfig, setShowConfig] = useState(true);
   const [selectedMessageTrace, setSelectedMessageTrace] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("chat");
+  const [curriculumMode, setCurriculumMode] = useState(false);
   const [config, setConfig] = useState<AgentConfig>({
     model: "gpt-5",
     systemPrompt: defaultSystemPrompt,
@@ -177,6 +200,7 @@ export default function AgentPlayground() {
         ],
         config: {
           ...config,
+          systemPrompt: curriculumMode ? curriculumSystemPrompt : config.systemPrompt,
           tools: config.tools.filter(t => t.enabled).map(t => t.id),
         },
       });
@@ -690,6 +714,23 @@ export default function AgentPlayground() {
                               setConfig((prev) => ({ ...prev, enableTracing: checked }))
                             }
                             data-testid="switch-enable-tracing"
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between pt-2 border-t border-border/50">
+                          <div>
+                            <Label className="text-sm flex items-center gap-2">
+                              <Bot className="w-4 h-4 text-purple-400" />
+                              Curriculum Mode
+                            </Label>
+                            <p className="text-xs text-muted-foreground">
+                              Answer from Agentic AI curriculum only
+                            </p>
+                          </div>
+                          <Switch
+                            checked={curriculumMode}
+                            onCheckedChange={setCurriculumMode}
+                            data-testid="switch-curriculum-mode"
                           />
                         </div>
                       </CardContent>
