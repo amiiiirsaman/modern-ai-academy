@@ -2,7 +2,8 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Database, Search, FileText, CheckCircle2, Sparkles } from "lucide-react";
+import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers } from "lucide-react";
+import { FlowDiagram, ComparisonDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -148,6 +149,42 @@ export default function GenAIRAG() {
         description="Master RAG pipelines from basic retrieval to advanced techniques like hybrid search, re-ranking, and query transformation. Build production-ready knowledge bases."
         gradientColors="from-green-500 to-emerald-500"
       >
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <FlowDiagram
+            title="RAG Pipeline Flow"
+            steps={[
+              { label: "Query", description: "User question", color: "bg-blue-500/20" },
+              { label: "Embed", description: "Convert to vector", color: "bg-purple-500/20" },
+              { label: "Retrieve", description: "Search vector DB", color: "bg-green-500/20" },
+              { label: "Augment", description: "Add context", color: "bg-orange-500/20" },
+              { label: "Generate", description: "LLM response", color: "bg-pink-500/20" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Vector Databases Comparison"
+            headers={["Type", "Best For"]}
+            headerColors={["text-blue-400", "text-purple-400"]}
+            items={[
+              { label: "Pinecone", values: ["Managed", "Quick start, scaling"] },
+              { label: "Weaviate", values: ["Open source", "Hybrid search"] },
+              { label: "Chroma", values: ["Embedded", "Prototyping"] },
+              { label: "pgvector", values: ["PostgreSQL", "Existing Postgres"] },
+              { label: "Qdrant", values: ["Open source", "Performance"] },
+            ]}
+          />
+        </div>
+
+        <FlowDiagram
+          title="Document Indexing Pipeline"
+          className="mb-10"
+          steps={[
+            { label: "Documents", description: "PDF, HTML, DOCX", color: "bg-slate-500/20" },
+            { label: "Chunk", description: "Split into passages", color: "bg-cyan-500/20" },
+            { label: "Embed", description: "Generate vectors", color: "bg-violet-500/20" },
+            { label: "Store", description: "Vector database", color: "bg-emerald-500/20" },
+          ]}
+        />
+
         <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;

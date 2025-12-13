@@ -2,7 +2,8 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Brain, Cpu, MessageSquare, CheckCircle2, Sparkles, Zap, History, Layers } from "lucide-react";
+import { Brain, Cpu, MessageSquare, CheckCircle2, Sparkles, Zap, History, Layers, Database, Wand2, Code } from "lucide-react";
+import { FlowDiagram, ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -188,6 +189,43 @@ export default function GenAIFundamentals() {
         description="Understanding the core concepts, history, and architecture of generative AI systems. From the Transformer revolution to modern Large Language Models."
         gradientColors="from-purple-500 to-blue-500"
       >
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="Evolution of Generative AI"
+            events={[
+              { year: "2017", title: "Transformer Architecture", description: "Attention Is All You Need paper revolutionizes sequence modeling" },
+              { year: "2018", title: "GPT-1 & BERT", description: "Pre-training on large text corpora becomes standard" },
+              { year: "2020", title: "GPT-3", description: "175B parameters demonstrates emergent capabilities" },
+              { year: "2022", title: "ChatGPT", description: "100M users in 2 months triggers AI boom" },
+              { year: "2023", title: "GPT-4 & Claude", description: "Multimodal capabilities and improved reasoning" },
+              { year: "2024", title: "GPT-4o & Gemini", description: "Real-time multimodal and million-token contexts" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Generative vs Traditional AI"
+            headers={["Generative AI", "Traditional AI"]}
+            headerColors={["text-purple-400", "text-blue-400"]}
+            items={[
+              { label: "Goal", values: ["Create new content", "Classify/predict"] },
+              { label: "Output", values: ["Text, images, code", "Labels, scores"] },
+              { label: "Training", values: ["Learn P(X) distribution", "Learn P(Y|X) mapping"] },
+              { label: "Data needs", values: ["Unlabeled data (abundant)", "Labeled data (expensive)"] },
+              { label: "Example", values: ["Write a poem", "Is this spam?"] },
+            ]}
+          />
+        </div>
+
+        <LayeredDiagram
+          title="Transformer Architecture Overview"
+          className="mb-10"
+          layers={[
+            { name: "Output Layer", components: ["Softmax", "Token Probabilities", "Next Token Prediction"], color: "bg-purple-500/20" },
+            { name: "Decoder Blocks (×N)", components: ["Self-Attention", "Cross-Attention", "Feed-Forward", "Layer Norm"], color: "bg-blue-500/20" },
+            { name: "Encoder Blocks (×N)", components: ["Multi-Head Attention", "Position-wise FFN", "Residual Connections"], color: "bg-cyan-500/20" },
+            { name: "Input Layer", components: ["Token Embeddings", "Positional Encoding", "Input Sequence"], color: "bg-emerald-500/20" },
+          ]}
+        />
+
         <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
