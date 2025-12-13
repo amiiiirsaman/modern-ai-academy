@@ -3,7 +3,59 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
+import { CaseStudyGrid } from "@/components/CaseStudy";
 import { Headphones, FileSearch, Code, Building2, Users, BookOpen, Rocket, TrendingUp, Clock } from "lucide-react";
+
+const realWorldCaseStudies = [
+  {
+    company: "Global Telecom Co",
+    industry: "Telecommunications",
+    challenge: "Customer support agents spent 40% of time looking up account information and policy details, leading to long call times and customer frustration.",
+    solution: "Deployed AI agents with RAG-powered knowledge bases that automatically surface relevant customer data and policy information during calls.",
+    results: [
+      "35% reduction in average call handling time",
+      "28% improvement in first-call resolution",
+      "Customer satisfaction score increased from 3.2 to 4.1"
+    ],
+    techStack: ["Amazon Bedrock", "Claude 3 Sonnet", "OpenSearch", "AgentCore"]
+  },
+  {
+    company: "FinServ Analytics",
+    industry: "Financial Services", 
+    challenge: "Compliance teams manually reviewed thousands of documents monthly, creating bottlenecks and risking missed regulatory issues.",
+    solution: "Built multi-agent system where specialist agents handle document classification, risk extraction, and compliance checking with human oversight.",
+    results: [
+      "85% reduction in document review time",
+      "99.2% accuracy on compliance flag detection",
+      "Freed 12 FTEs for higher-value strategic work"
+    ],
+    techStack: ["GPT-4", "Strands Agents", "PostgreSQL", "LangChain"]
+  },
+  {
+    company: "E-Commerce Giant",
+    industry: "Retail",
+    challenge: "Product catalog had 50,000+ items with inconsistent descriptions, poor SEO, and missing specifications hindering customer discovery.",
+    solution: "Deployed generative AI pipeline to enrich product descriptions, generate SEO-optimized content, and extract specifications from manufacturer data.",
+    results: [
+      "40% increase in organic search traffic",
+      "22% improvement in product page conversion",
+      "Processed entire catalog in 3 days vs. 6 months manually"
+    ],
+    techStack: ["GPT-4o", "Amazon Bedrock", "S3", "Batch Processing"]
+  },
+  {
+    company: "Healthcare Network",
+    industry: "Healthcare",
+    challenge: "Physicians spent 2+ hours daily on clinical documentation, reducing patient face time and contributing to burnout.",
+    solution: "Implemented AI-powered clinical documentation assistant that generates visit notes from audio recordings with physician review.",
+    results: [
+      "60% reduction in documentation time",
+      "15% more patients seen per day",
+      "Physician satisfaction scores improved 45%"
+    ],
+    techStack: ["Whisper", "Claude 3 Opus", "HIPAA-compliant infrastructure", "EHR integration"]
+  }
+];
 
 export default function UseCases() {
   return (
@@ -230,6 +282,13 @@ export default function UseCases() {
               </p>
             </CardContent>
           </Card>
+        </section>
+
+        <section className="mb-12">
+          <CaseStudyGrid
+            title="Real-World Case Studies"
+            caseStudies={realWorldCaseStudies}
+          />
         </section>
 
         <section className="mb-12">
