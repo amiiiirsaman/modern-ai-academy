@@ -122,11 +122,15 @@ interface ToolDefinition {
 
 const availableTools: ToolDefinition[] = [
   { id: "web_search", name: "Web Search", icon: Globe, description: "Search the internet for information", category: "web", estimatedCost: 0.002 },
+  { id: "browser_automation", name: "Browser Automation", icon: Globe, description: "Automate web browser interactions with Playwright", category: "web", estimatedCost: 0.004 },
   { id: "knowledge_base", name: "Knowledge Base", icon: Database, description: "Query enterprise documents", category: "data", estimatedCost: 0.001 },
   { id: "code_interpreter", name: "Code Interpreter", icon: Code, description: "Execute Python code", category: "code", estimatedCost: 0.005 },
   { id: "api_caller", name: "API Caller", icon: Wrench, description: "Make HTTP API requests", category: "web", estimatedCost: 0.003 },
   { id: "file_reader", name: "File Reader", icon: FileText, description: "Read and parse documents", category: "data", estimatedCost: 0.001 },
   { id: "calculator", name: "Calculator", icon: Calculator, description: "Perform calculations", category: "utility", estimatedCost: 0.0001 },
+  { id: "json_parser", name: "JSON Parser", icon: Code, description: "Parse and transform JSON data structures", category: "code", estimatedCost: 0.0001 },
+  { id: "date_formatter", name: "Date Formatter", icon: Clock, description: "Format and manipulate dates/times", category: "utility", estimatedCost: 0.0001 },
+  { id: "string_utils", name: "String Utils", icon: FileText, description: "String manipulation and text processing", category: "code", estimatedCost: 0.0001 },
 ];
 
 const availableDataConnections = [
@@ -135,6 +139,7 @@ const availableDataConnections = [
   { id: "opensearch", name: "OpenSearch", description: "Vector search engine", icon: Network },
   { id: "rds", name: "RDS/Aurora", description: "SQL database connection", icon: Server },
   { id: "bedrock_kb", name: "Bedrock Knowledge Base", description: "Managed RAG solution", icon: Lightbulb },
+  { id: "luxury_cars_db", name: "Luxury Cars Spreadsheet", description: "Pre-loaded luxury car database with specs, pricing, and dealer info", icon: Database },
 ];
 
 const agentTemplates = [
