@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { 
   ArrowRight, Brain, Bot,
   Database, Shield, Layers, Settings, BarChart3,
-  Cpu, Wand2, Users, GitBranch
+  Cpu, Wand2, Users, GitBranch, Zap, Globe, Target,
+  BookOpen, Lightbulb, Award
 } from "lucide-react";
 
 const agenticTopics = [
@@ -50,7 +51,7 @@ function HeroSection() {
         
         <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto mb-10 text-left">
           <Card className="bg-purple-500/10 border-purple-500/30 p-5">
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
                 <Brain className="w-5 h-5 text-purple-400" />
               </div>
@@ -59,9 +60,15 @@ function HeroSection() {
                 <p className="text-sm text-purple-200/80">AI that creates new content - text, images, code, and more. Powers chatbots, content generation, and creative tools transforming how businesses operate.</p>
               </div>
             </div>
+            <Link href="/genai/fundamentals">
+              <Button className="w-full bg-purple-600/80 hover:bg-purple-600 text-white" data-testid="button-start-genai">
+                <Brain className="w-4 h-4 mr-2" />
+                Start Generative AI
+              </Button>
+            </Link>
           </Card>
           <Card className="bg-blue-500/10 border-blue-500/30 p-5">
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
                 <Bot className="w-5 h-5 text-blue-400" />
               </div>
@@ -70,22 +77,13 @@ function HeroSection() {
                 <p className="text-sm text-blue-200/80">Autonomous AI systems that think, plan, and execute tasks independently. Enables intelligent automation, decision-making, and complex workflow orchestration.</p>
               </div>
             </div>
+            <Link href="/platform/vision">
+              <Button className="w-full bg-blue-600/80 hover:bg-blue-600 text-white" data-testid="button-start-agentic">
+                <Bot className="w-4 h-4 mr-2" />
+                Start Agentic AI
+              </Button>
+            </Link>
           </Card>
-        </div>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link href="/genai/fundamentals">
-            <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8" data-testid="button-start-genai">
-              <Brain className="w-4 h-4 mr-2" />
-              Start GenAI
-            </Button>
-          </Link>
-          <Link href="/platform/vision">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8" data-testid="button-start-agentic">
-              <Bot className="w-4 h-4 mr-2" />
-              Start Agentic AI
-            </Button>
-          </Link>
         </div>
       </div>
     </section>
@@ -181,7 +179,7 @@ export default function Home() {
         <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
           <ExploreCard
             title="Generative AI"
-            description="Foundation models, fine-tuning, RAG, and LLM applications"
+            description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises"
             topics={genaiTopics}
             ctaText="Explore GenAI Curriculum"
             ctaHref="/genai"
@@ -203,27 +201,69 @@ export default function Home() {
       </ContentSection>
 
       <ContentSection title="Why Learn Here?" className="bg-card/30">
-        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
-          <Card className="text-center p-6">
-            <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
-              <Brain className="w-6 h-6 text-purple-500" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
+              <Brain className="w-5 h-5 text-purple-500" />
             </div>
-            <h3 className="font-semibold mb-2">Comprehensive Coverage</h3>
-            <p className="text-sm text-muted-foreground">From fundamentals to production-ready systems</p>
+            <h3 className="font-semibold mb-1 text-sm">Comprehensive Coverage</h3>
+            <p className="text-xs text-muted-foreground">From fundamentals to production-ready systems</p>
           </Card>
-          <Card className="text-center p-6">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-4">
-              <Wand2 className="w-6 h-6 text-blue-500" />
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
+              <Wand2 className="w-5 h-5 text-blue-500" />
             </div>
-            <h3 className="font-semibold mb-2">Hands-On Learning</h3>
-            <p className="text-sm text-muted-foreground">Interactive playgrounds and builders</p>
+            <h3 className="font-semibold mb-1 text-sm">Hands-On Learning</h3>
+            <p className="text-xs text-muted-foreground">Interactive playgrounds and builders</p>
           </Card>
-          <Card className="text-center p-6">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-4">
-              <Shield className="w-6 h-6 text-emerald-500" />
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-3">
+              <Shield className="w-5 h-5 text-emerald-500" />
             </div>
-            <h3 className="font-semibold mb-2">Enterprise Ready</h3>
-            <p className="text-sm text-muted-foreground">Security, governance, and production patterns</p>
+            <h3 className="font-semibold mb-1 text-sm">Enterprise Ready</h3>
+            <p className="text-xs text-muted-foreground">Security, governance, and production patterns</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center mx-auto mb-3">
+              <Zap className="w-5 h-5 text-cyan-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Latest Technologies</h3>
+            <p className="text-xs text-muted-foreground">GPT-5, Claude 4.5, Gemini, and more</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-3">
+              <Globe className="w-5 h-5 text-orange-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Real-World Use Cases</h3>
+            <p className="text-xs text-muted-foreground">Industry examples and proven patterns</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center mx-auto mb-3">
+              <Target className="w-5 h-5 text-pink-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Career Growth</h3>
+            <p className="text-xs text-muted-foreground">Skills for AI engineering roles</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center mx-auto mb-3">
+              <BookOpen className="w-5 h-5 text-yellow-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Structured Learning</h3>
+            <p className="text-xs text-muted-foreground">Clear paths from beginner to expert</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center mx-auto mb-3">
+              <Lightbulb className="w-5 h-5 text-indigo-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Practical Insights</h3>
+            <p className="text-xs text-muted-foreground">Cost optimization and best practices</p>
+          </Card>
+          <Card className="text-center p-5">
+            <div className="w-10 h-10 rounded-full bg-teal-500/20 flex items-center justify-center mx-auto mb-3">
+              <Award className="w-5 h-5 text-teal-500" />
+            </div>
+            <h3 className="font-semibold mb-1 text-sm">Expert Content</h3>
+            <p className="text-xs text-muted-foreground">Created by AI practitioners</p>
           </Card>
         </div>
       </ContentSection>

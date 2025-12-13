@@ -260,49 +260,50 @@ export default function Navigation() {
 
       {/* Top Navigation Bar */}
       <nav className={`fixed top-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300 ${isSidebarOpen ? 'lg:left-64' : 'lg:left-0'} left-0`} data-testid="navigation">
-        <div className="px-6">
-          <div className="flex items-center justify-between h-16 gap-4">
-            {/* Mobile Logo */}
-            <Link href="/" className="flex items-center gap-2 lg:hidden" data-testid="link-home">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-semibold text-lg hidden sm:block">Agentic AI</span>
-            </Link>
+        <div className="px-4 sm:px-6">
+          <div className="flex items-center justify-between h-16 gap-2">
+            {/* Left side: Sidebar toggle + Logo */}
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Sidebar Toggle - Desktop */}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hidden lg:flex"
+                onClick={toggleSidebar}
+                data-testid="button-toggle-sidebar"
+              >
+                <Menu className="w-5 h-5" />
+              </Button>
 
-            {/* Sidebar Toggle - Desktop */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="hidden lg:flex"
-              onClick={toggleSidebar}
-              data-testid="button-toggle-sidebar"
-            >
-              <Menu className="w-5 h-5" />
-            </Button>
-
-            {/* Desktop Nav Links (when sidebar collapsed) */}
-            <div className={`hidden md:flex items-center gap-1 ${isSidebarOpen ? 'lg:hidden' : ''}`}>
-              {topNavLinks.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className={location === link.href ? "text-primary" : "text-muted-foreground"}
-                    data-testid={`link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
-                  >
-                    {link.label}
-                  </Button>
-                </Link>
-              ))}
+              {/* Logo - Always visible */}
+              <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+                <span className="font-semibold text-sm sm:text-base whitespace-nowrap">Modern AI Academy</span>
+              </Link>
             </div>
 
             <div className="flex-1" />
 
-            <div className="flex items-center gap-2">
-              <Link href={isGenAI ? "/genai/fundamentals" : "/platform/vision"}>
-                <Button className={`hidden sm:flex bg-gradient-to-r ${isGenAI ? "from-cyan-600 to-blue-600" : "from-purple-600 to-blue-600"}`} data-testid="button-start-learning">
-                  Start Learning
+            {/* Right side: GenAI/Agentic buttons + mobile menu */}
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <Link href="/genai">
+                <Button 
+                  size="sm" 
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${location.startsWith("/genai") ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
+                  data-testid="button-nav-genai"
+                >
+                  Gen AI
+                </Button>
+              </Link>
+              <Link href="/platform/vision">
+                <Button 
+                  size="sm" 
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${!location.startsWith("/genai") && location !== "/" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
+                  data-testid="button-nav-agentic"
+                >
+                  Agentic
                 </Button>
               </Link>
               <Button
