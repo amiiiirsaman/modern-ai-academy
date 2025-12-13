@@ -3,6 +3,7 @@ import LandingLayout from "@/components/LandingLayout";
 import ContentSection from "@/components/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import heroVideo from "@assets/minimal_genai_agentic_video_1765666555382.mp4";
 import { 
   ArrowRight, Brain, Bot,
   Database, Shield, Layers, Settings, BarChart3,
@@ -99,11 +100,14 @@ function AIVisualSection() {
       <div className="max-w-4xl mx-auto">
         <Card className="overflow-hidden">
           <div className="aspect-video bg-gradient-to-br from-purple-900/30 to-blue-900/30 flex items-center justify-center relative">
-            <img 
-              src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHE1cWJ2a2I1ZnJwNHJwMW1wOGpyZXE0cXRxMjVxMHQ0dWRmY3h4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oKIPnAiaMCws8nOsE/giphy.gif"
-              alt="AI Neural Network Animation"
+            <video 
+              src={heroVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
               className="w-full h-full object-cover"
-              data-testid="gif-ai-visual"
+              data-testid="video-ai-visual"
             />
           </div>
         </Card>
