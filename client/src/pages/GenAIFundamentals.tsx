@@ -235,14 +235,14 @@ export default function GenAIFundamentals() {
             const Icon = chapter.icon;
             return (
               <section key={chapter.num} data-testid={`section-chapter-${chapter.num}`}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-white" />
+                <div className="mb-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <Badge variant="outline">Chapter {chapter.num}</Badge>
                   </div>
-                  <div>
-                    <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
-                    <h2 className="text-2xl font-bold">{chapter.title}</h2>
-                  </div>
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
                 </div>
                 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

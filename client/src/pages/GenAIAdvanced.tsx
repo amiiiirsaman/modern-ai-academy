@@ -346,15 +346,13 @@ export default function GenAIAdvanced() {
             return (
               <Card key={chapter.num} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-chapter-${chapter.num}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <div>
-                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
-                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                    </div>
+                    <Badge variant="outline">Chapter {chapter.num}</Badge>
                   </div>
+                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-6">
