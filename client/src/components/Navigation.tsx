@@ -191,7 +191,7 @@ export default function Navigation() {
                   GenAI
                 </Button>
               </Link>
-              <Link href="/" className="flex-1" data-testid="link-toggle-agentic">
+              <Link href="/platform/vision" className="flex-1" data-testid="link-toggle-agentic">
                 <Button
                   variant="ghost"
                   size="sm"
