@@ -94,11 +94,8 @@ function HeroSection() {
 function AIVisualSection() {
   return (
     <ContentSection title="AI is Transforming Data" className="bg-card/30">
-      <p className="text-lg font-medium text-foreground mb-2 max-w-2xl">
+      <p className="text-lg font-medium text-foreground mb-8 max-w-2xl">
         The future of data isn't just analyzed. It's generated, understood, and acted upon.
-      </p>
-      <p className="text-muted-foreground mb-8 max-w-2xl">
-        From automated analytics to intelligent agents, AI is reshaping how we work with data.
       </p>
       <div className="max-w-4xl mx-auto">
         <Card className="overflow-hidden">
@@ -186,7 +183,7 @@ export default function Home() {
         <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
           <ExploreCard
             title="Generative AI"
-            description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises"
+            description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises. Build intelligent systems that generate, understand, and transform content."
             topics={genaiTopics}
             ctaText="Explore GenAI Curriculum"
             ctaHref="/genai"
