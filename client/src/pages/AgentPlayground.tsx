@@ -339,9 +339,9 @@ export default function AgentPlayground() {
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+          <div className="grid gap-6 lg:grid-cols-[1fr_360px] items-start">
             <div className="space-y-4">
-              <Card className="border-border/50 flex flex-col h-[calc(100vh-320px)] min-h-[400px]">
+              <Card className="border-border/50 flex flex-col h-[calc(100vh-320px)] min-h-[500px]">
                 <CardHeader className="pb-3 border-b border-border/50 flex flex-row items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Bot className="w-5 h-5 text-purple-400" />
@@ -588,9 +588,9 @@ export default function AgentPlayground() {
               </Card>
             </div>
 
-            <div className="space-y-4">
-              <Tabs value={activeTab} onValueChange={setActiveTab} data-testid="config-tabs">
-                <TabsList className="grid w-full grid-cols-3 h-auto gap-1">
+            <div className="flex flex-col h-[calc(100vh-320px)] min-h-[500px]">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full" data-testid="config-tabs">
+                <TabsList className="grid w-full grid-cols-3 h-auto gap-1 shrink-0">
                   <TabsTrigger value="chat" className="text-xs" data-testid="tab-chat">
                     <Settings className="w-3 h-3 mr-1" />
                     Config
@@ -605,9 +605,9 @@ export default function AgentPlayground() {
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="chat" className="mt-4 space-y-4">
-                  <Card className="border-border/50">
-                    <CardHeader className="pb-3">
+                <TabsContent value="chat" className="mt-4 flex-1 overflow-hidden">
+                  <Card className="border-border/50 h-full flex flex-col">
+                    <CardHeader className="pb-3 shrink-0">
                       <div className="flex items-center justify-between">
                         <CardTitle className="text-sm flex items-center gap-2">
                           <Settings className="w-4 h-4 text-blue-400" />
@@ -624,7 +624,7 @@ export default function AgentPlayground() {
                       </div>
                     </CardHeader>
                     {showConfig && (
-                      <CardContent className="space-y-4">
+                      <CardContent className="space-y-4 flex-1 overflow-y-auto">
                         <div className="space-y-2">
                           <Label className="text-sm">Model</Label>
                           <Select
