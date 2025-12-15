@@ -244,27 +244,14 @@ export default function BITools() {
           {/* QuickSight Overview Tab */}
           <TabsContent value="quicksight">
             <section className="mb-8">
-              <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500 to-purple-500 flex items-center justify-center">
-                    <SiAmazon className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-bold text-foreground" data-testid="text-quicksight-title">Amazon QuickSight</h2>
-                    <p className="text-muted-foreground">AWS-Native AI-Powered Business Intelligence</p>
-                  </div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500 to-purple-500 flex items-center justify-center">
+                  <SiAmazon className="w-6 h-6 text-white" />
                 </div>
-                <a 
-                  href="https://aws.amazon.com/quicksight/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500/20 text-orange-300 border border-orange-500/30 hover:bg-orange-500/30 transition-colors"
-                  data-testid="link-quicksight-aws"
-                >
-                  <Globe className="w-4 h-4" />
-                  Visit AWS QuickSight
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground" data-testid="text-quicksight-title">Amazon QuickSight</h2>
+                  <p className="text-muted-foreground">AWS-Native AI-Powered Business Intelligence</p>
+                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -962,27 +949,14 @@ async function generateInsight(dashboardId: string, question: string) {
           {/* Quick Suite Tab */}
           <TabsContent value="quick-suite">
             <section className="mb-8">
-              <div className="flex items-center justify-between gap-4 mb-4 flex-wrap">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
-                    <Zap className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-bold text-foreground" data-testid="text-quick-suite-title">Amazon Quick Suite</h2>
-                    <p className="text-muted-foreground">All-in-One AI Workspace for Enterprise Productivity</p>
-                  </div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-white" />
                 </div>
-                <a 
-                  href="https://aws.amazon.com/quicksight/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-colors"
-                  data-testid="link-quick-suite-aws"
-                >
-                  <Globe className="w-4 h-4" />
-                  Learn More
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground" data-testid="text-quick-suite-title">Amazon Quick Suite</h2>
+                  <p className="text-muted-foreground">All-in-One AI Workspace for Enterprise Productivity</p>
+                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6 mb-8">
