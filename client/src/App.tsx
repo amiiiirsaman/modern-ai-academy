@@ -63,6 +63,7 @@ import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import BITools from "@/pages/BITools";
 import Dashboard from "@/pages/Dashboard";
+import Kiro from "@/pages/Kiro";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -92,6 +93,7 @@ function Router() {
       <Route path="/implementation/best-practices" component={BestPractices} />
       <Route path="/development/playground" component={AgentPlayground} />
       <Route path="/development/builder" component={AgentBuilder} />
+      <Route path="/development/kiro" component={Kiro} />
       <Route path="/services/catalog" component={ServicesCatalog} />
       <Route path="/services/bi-tools" component={BITools} />
       <Route path="/tools-comparison" component={ToolsComparison} />
