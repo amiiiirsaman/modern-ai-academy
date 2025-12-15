@@ -46,7 +46,8 @@ export default function Kiro() {
 
   return (
     <PageLayout>
-      <div className="space-y-8">
+      <div className="pt-24 pb-16">
+        <div className="max-w-5xl mx-auto px-6 space-y-8">
         {/* Hero Section */}
         <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-orange-900/40 via-amber-900/30 to-yellow-900/20 border border-orange-500/20 p-8">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(251,146,60,0.15),transparent_50%)]" />
@@ -507,6 +508,7 @@ export default function Kiro() {
             </Card>
           </div>
         </section>
+        </div>
       </div>
     </PageLayout>
   );
