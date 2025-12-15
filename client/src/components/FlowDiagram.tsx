@@ -94,6 +94,7 @@ interface ArchitectureLayer {
   name: string;
   components: string[];
   color: string;
+  description?: string;
 }
 
 interface LayeredDiagramProps {
@@ -110,7 +111,7 @@ export function LayeredDiagram({ title, layers, className = "" }: LayeredDiagram
         {layers.map((layer, idx) => (
           <div key={idx} className={`p-4 rounded-lg ${layer.color}`}>
             <div className="text-sm font-semibold mb-2">{layer.name}</div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 mb-2">
               {layer.components.map((component, cIdx) => (
                 <span 
                   key={cIdx} 
@@ -120,6 +121,9 @@ export function LayeredDiagram({ title, layers, className = "" }: LayeredDiagram
                 </span>
               ))}
             </div>
+            {layer.description && (
+              <p className="text-xs text-muted-foreground italic">{layer.description}</p>
+            )}
           </div>
         ))}
       </div>

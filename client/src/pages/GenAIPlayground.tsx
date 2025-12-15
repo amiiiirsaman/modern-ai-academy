@@ -446,7 +446,7 @@ export default function GenAIPlayground() {
                         <Textarea
                           value={config.systemPrompt}
                           onChange={(e) => setConfig(prev => ({ ...prev, systemPrompt: e.target.value }))}
-                          className="text-xs h-48 resize-none"
+                          className="text-xs h-64 resize-none"
                           placeholder="Define how the AI should behave..."
                           data-testid="input-system-prompt"
                         />

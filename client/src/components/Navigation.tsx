@@ -181,16 +181,6 @@ export default function Navigation() {
           {/* Section Toggle - GenAI vs Agentic AI */}
           <div className="p-3 border-b border-border">
             <div className="flex gap-1 p-1 bg-muted rounded-lg">
-              <Link href="/" className="flex-1" data-testid="link-toggle-agentic">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={`w-full text-xs ${!location.startsWith("/genai") ? "bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30" : ""}`}
-                  data-testid="button-toggle-agentic"
-                >
-                  Agentic AI
-                </Button>
-              </Link>
               <Link href="/genai" className="flex-1" data-testid="link-toggle-genai">
                 <Button
                   variant="ghost"
@@ -199,6 +189,16 @@ export default function Navigation() {
                   data-testid="button-toggle-genai"
                 >
                   GenAI
+                </Button>
+              </Link>
+              <Link href="/" className="flex-1" data-testid="link-toggle-agentic">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={`w-full text-xs ${!location.startsWith("/genai") ? "bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30" : ""}`}
+                  data-testid="button-toggle-agentic"
+                >
+                  Agentic AI
                 </Button>
               </Link>
             </div>

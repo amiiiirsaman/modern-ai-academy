@@ -149,30 +149,31 @@ export default function GenAIRAG() {
         description="Master RAG pipelines from basic retrieval to advanced techniques like hybrid search, re-ranking, and query transformation. Build production-ready knowledge bases."
         gradientColors="from-green-500 to-emerald-500"
       >
-        <div className="grid gap-6 lg:grid-cols-2 mb-10">
-          <FlowDiagram
-            title="RAG Pipeline Flow"
-            steps={[
-              { label: "Query", description: "User question", color: "bg-blue-500/20" },
-              { label: "Embed", description: "Convert to vector", color: "bg-purple-500/20" },
-              { label: "Retrieve", description: "Search vector DB", color: "bg-green-500/20" },
-              { label: "Augment", description: "Add context", color: "bg-orange-500/20" },
-              { label: "Generate", description: "LLM response", color: "bg-pink-500/20" },
-            ]}
-          />
-          <ComparisonDiagram
-            title="Vector Databases Comparison"
-            headers={["Type", "Best For"]}
-            headerColors={["text-blue-400", "text-purple-400"]}
-            items={[
-              { label: "Pinecone", values: ["Managed", "Quick start, scaling"] },
-              { label: "Weaviate", values: ["Open source", "Hybrid search"] },
-              { label: "Chroma", values: ["Embedded", "Prototyping"] },
-              { label: "pgvector", values: ["PostgreSQL", "Existing Postgres"] },
-              { label: "Qdrant", values: ["Open source", "Performance"] },
-            ]}
-          />
-        </div>
+        <FlowDiagram
+          title="RAG Pipeline Flow"
+          className="mb-6"
+          steps={[
+            { label: "Query", description: "User question", color: "bg-blue-500/20" },
+            { label: "Embed", description: "Convert to vector", color: "bg-purple-500/20" },
+            { label: "Retrieve", description: "Search vector DB", color: "bg-green-500/20" },
+            { label: "Augment", description: "Add context", color: "bg-orange-500/20" },
+            { label: "Generate", description: "LLM response", color: "bg-pink-500/20" },
+          ]}
+        />
+        
+        <ComparisonDiagram
+          title="Vector Databases Comparison"
+          className="mb-10"
+          headers={["Type", "Best For"]}
+          headerColors={["text-blue-400", "text-purple-400"]}
+          items={[
+            { label: "Pinecone", values: ["Managed", "Quick start, scaling"] },
+            { label: "Weaviate", values: ["Open source", "Hybrid search"] },
+            { label: "Chroma", values: ["Embedded", "Prototyping"] },
+            { label: "pgvector", values: ["PostgreSQL", "Existing Postgres"] },
+            { label: "Qdrant", values: ["Open source", "Performance"] },
+          ]}
+        />
 
         <FlowDiagram
           title="Document Indexing Pipeline"

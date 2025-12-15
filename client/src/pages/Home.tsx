@@ -94,6 +94,9 @@ function HeroSection() {
 function AIVisualSection() {
   return (
     <ContentSection title="AI is Transforming Data" className="bg-card/30">
+      <p className="text-lg font-medium text-foreground mb-2 max-w-2xl">
+        The future of data isn't just analyzed. It's generated, understood, and acted upon.
+      </p>
       <p className="text-muted-foreground mb-8 max-w-2xl">
         From automated analytics to intelligent agents, AI is reshaping how we work with data.
       </p>
@@ -193,7 +196,7 @@ export default function Home() {
           />
           <ExploreCard
             title="Agentic AI"
-            description="Build autonomous agents that think, plan, and execute"
+            description="Build autonomous agents that think, plan, and execute. Master orchestration patterns and deploy production-ready AI systems."
             topics={agenticTopics}
             ctaText="Explore Agentic AI"
             ctaHref="/platform/vision"
@@ -232,7 +235,7 @@ export default function Home() {
               <Zap className="w-5 h-5 text-cyan-500" />
             </div>
             <h3 className="font-semibold mb-1 text-sm">Latest Technologies</h3>
-            <p className="text-xs text-muted-foreground">GPT-4o, Claude 3.5, Gemini 2.0, and more</p>
+            <p className="text-xs text-muted-foreground">GPT 5.2, Opus 4.5, Nova 2, AgentCore, RFT</p>
           </Card>
           <Card className="text-center p-5">
             <div className="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-3">

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 const llmComparisonData = [
-  { model: "GPT-5", provider: "OpenAI", contextWindow: "256K", inputCost: "$10.00", outputCost: "$30.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "GPT-5.2", provider: "OpenAI", contextWindow: "256K", inputCost: "$10.00", outputCost: "$30.00", reasoning: "Best", multimodal: true, speed: "Medium" },
   { model: "GPT-4o", provider: "OpenAI", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
   { model: "o1", provider: "OpenAI", contextWindow: "200K", inputCost: "$15.00", outputCost: "$60.00", reasoning: "Best", multimodal: false, speed: "Slow" },
   { model: "o1-mini", provider: "OpenAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "High", multimodal: false, speed: "Medium" },
@@ -73,7 +73,7 @@ export default function GenAIModels() {
         subtitle="Comprehensive comparison of frontier LLMs from OpenAI, Anthropic, Google, and open-source. Latest 2024-2025 models with pricing, capabilities, and cloud provider analysis."
       >
         <TLDRBox points={[
-          "GPT-5, Claude 4.5 Opus, and Gemini 3 Ultra are the current frontier models for complex reasoning",
+          "GPT-5.2, Claude 4.5 Opus, and Gemini 3 Ultra are the current frontier models for complex reasoning",
           "Claude 4.5 Haiku and Gemini 3 Flash offer best cost-efficiency for high-volume applications",
           "DeepSeek-R1 provides reasoning capabilities at 96% lower cost than o1",
           "Choose cloud provider based on existing infrastructure and model availability needs"
@@ -362,7 +362,7 @@ export default function GenAIModels() {
                 <CardDescription>Choose the right model based on your requirements</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
                     <h4 className="font-semibold mb-3 flex items-center gap-2">
                       <DollarSign className="w-4 h-4 text-green-400" />
@@ -399,8 +399,28 @@ export default function GenAIModels() {
                       Maximum Capability
                     </h4>
                     <p className="text-sm text-muted-foreground mb-2">Best quality regardless of cost</p>
-                    <Badge className="bg-green-500/20 text-green-300 mr-2">GPT-5</Badge>
+                    <Badge className="bg-green-500/20 text-green-300 mr-2">GPT-5.2</Badge>
                     <Badge className="bg-orange-500/20 text-orange-300">Claude 4.5 Opus</Badge>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-cyan-400" />
+                      Long Context Processing
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">1M+ tokens, document analysis</p>
+                    <Badge className="bg-cyan-500/20 text-cyan-300 mr-2">Gemini 3 Pro</Badge>
+                    <Badge className="bg-purple-500/20 text-purple-300">Claude 4.5</Badge>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <Globe className="w-4 h-4 text-orange-400" />
+                      Multimodal Applications
+                    </h4>
+                    <p className="text-sm text-muted-foreground mb-2">Vision, audio, video processing</p>
+                    <Badge className="bg-blue-500/20 text-blue-300 mr-2">GPT-4o</Badge>
+                    <Badge className="bg-green-500/20 text-green-300">Gemini 3 Ultra</Badge>
                   </div>
                 </div>
               </CardContent>

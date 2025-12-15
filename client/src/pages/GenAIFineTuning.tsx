@@ -16,6 +16,7 @@ const chapters = [
           { title: "o1 Model", desc: "Premier reasoning model: 83% AIME accuracy, $15/$60 per 1M input/output tokens. Uses internal chain-of-thought with reasoning tokens. 10-120s latency." },
           { title: "o1-mini", desc: "Faster, more affordable reasoning: 70% AIME accuracy, $3/$12 per 1M tokens. Better for simpler reasoning tasks where full o1 is overkill." },
           { title: "o1-pro", desc: "Most capable reasoning model. Uses additional compute per query. Best for highest-stakes reasoning where accuracy is paramount." },
+          { title: "o3 (Latest)", desc: "Next-gen reasoning model with improved accuracy on complex tasks. Supports extended thinking up to 256K tokens. Best for research-grade problems." },
           { title: "Use Cases", desc: "Mathematical proofs, scientific reasoning, complex code generation, multi-step analysis. Not cost-effective for simple tasks." },
           { title: "Integration Tips", desc: "Reasoning models need higher max_tokens (8K-16K). Don't use with simple tasks. Consider hybrid routing based on query complexity." }
         ]
@@ -23,10 +24,20 @@ const chapters = [
       {
         name: "Claude Extended Thinking",
         items: [
+          { title: "Claude 4.5 Sonnet", desc: "Latest Sonnet with native extended thinking. Best balance of speed, cost, and reasoning capability. $3/$15 per 1M tokens." },
           { title: "Extended Thinking Mode", desc: "Claude 3.7+ can show its reasoning process explicitly. Configurable thinking budget allows cost control while enabling deep reasoning." },
           { title: "Visible Reasoning", desc: "Unlike o1's hidden reasoning tokens, Claude's thinking can be visible to users. Useful for debugging and building trust." },
           { title: "Budget Control", desc: "Set maximum thinking tokens to control cost. Start with 1024 for simple reasoning, 4096-8192 for complex problems." },
           { title: "Hybrid Routing", desc: "Use Claude Haiku for simple queries, route complex ones to extended thinking. Reduces average cost while maintaining quality ceiling." }
+        ]
+      },
+      {
+        name: "Gemini Extended Thinking",
+        items: [
+          { title: "Gemini 2.5 Pro", desc: "Google's flagship reasoning model with 1M context and native thinking mode. Competitive with o1 on math benchmarks at lower cost." },
+          { title: "Thinking Mode", desc: "Enable deep reasoning with budget control. Visible reasoning chain helps debug complex problem-solving steps." },
+          { title: "Flash Thinking", desc: "Gemini 2.5 Flash supports thinking mode at much lower cost. Good for high-volume reasoning workloads." },
+          { title: "Integration", desc: "Available via Google AI Studio and Vertex AI. Compatible with existing Gemini API clients." }
         ]
       },
       {

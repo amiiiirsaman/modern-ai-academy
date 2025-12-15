@@ -199,6 +199,7 @@ export default function GenAIFundamentals() {
               { year: "2022", title: "ChatGPT", description: "100M users in 2 months triggers AI boom" },
               { year: "2023", title: "GPT-4 & Claude", description: "Multimodal capabilities and improved reasoning" },
               { year: "2024", title: "GPT-4o & Gemini", description: "Real-time multimodal and million-token contexts" },
+              { year: "2025", title: "GPT-5 & Agentic AI", description: "Extended thinking, agent frameworks, and autonomous systems" },
             ]}
           />
           <ComparisonDiagram
@@ -210,6 +211,9 @@ export default function GenAIFundamentals() {
               { label: "Output", values: ["Text, images, code", "Labels, scores"] },
               { label: "Training", values: ["Learn P(X) distribution", "Learn P(Y|X) mapping"] },
               { label: "Data needs", values: ["Unlabeled data (abundant)", "Labeled data (expensive)"] },
+              { label: "Architecture", values: ["Transformers, diffusion", "CNNs, RNNs, trees"] },
+              { label: "Flexibility", values: ["General purpose", "Task-specific"] },
+              { label: "Interpretability", values: ["Black box, harder", "Often explainable"] },
               { label: "Example", values: ["Write a poem", "Is this spam?"] },
             ]}
           />
@@ -219,10 +223,10 @@ export default function GenAIFundamentals() {
           title="Transformer Architecture Overview"
           className="mb-10"
           layers={[
-            { name: "Output Layer", components: ["Softmax", "Token Probabilities", "Next Token Prediction"], color: "bg-purple-500/20" },
-            { name: "Decoder Blocks (×N)", components: ["Self-Attention", "Cross-Attention", "Feed-Forward", "Layer Norm"], color: "bg-blue-500/20" },
-            { name: "Encoder Blocks (×N)", components: ["Multi-Head Attention", "Position-wise FFN", "Residual Connections"], color: "bg-cyan-500/20" },
-            { name: "Input Layer", components: ["Token Embeddings", "Positional Encoding", "Input Sequence"], color: "bg-emerald-500/20" },
+            { name: "Output Layer", components: ["Softmax", "Token Probabilities", "Next Token Prediction"], color: "bg-purple-500/20", description: "Use for: Final predictions, text generation. Why: Converts logits to probability distribution over vocabulary." },
+            { name: "Decoder Blocks (×N)", components: ["Self-Attention", "Cross-Attention", "Feed-Forward", "Layer Norm"], color: "bg-blue-500/20", description: "Use for: Text generation, translation. Why: Autoregressive generation with causal masking prevents future token leakage." },
+            { name: "Encoder Blocks (×N)", components: ["Multi-Head Attention", "Position-wise FFN", "Residual Connections"], color: "bg-cyan-500/20", description: "Use for: Understanding, classification. Why: Bidirectional attention captures full context for embeddings." },
+            { name: "Input Layer", components: ["Token Embeddings", "Positional Encoding", "Input Sequence"], color: "bg-emerald-500/20", description: "Use for: All tasks. Why: Converts text to vectors and injects position information since attention is order-agnostic." },
           ]}
         />
 
