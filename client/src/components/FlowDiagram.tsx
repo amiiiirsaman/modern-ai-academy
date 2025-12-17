@@ -91,8 +91,11 @@ export function ComparisonDiagram({ title, headers, items, headerColors, classNa
 }
 
 interface ArchitectureLayer {
-  name: string;
-  components: string[];
+  name?: string;
+  title?: string;
+  subtitle?: string;
+  components?: string[];
+  items?: string[];
   color: string;
   description?: string;
 }
@@ -108,24 +111,33 @@ export function LayeredDiagram({ title, layers, className = "" }: LayeredDiagram
     <Card className={`p-6 ${className}`} data-testid={`diagram-layered-${title.toLowerCase().replace(/\s+/g, '-')}`}>
       <h4 className="text-sm font-semibold text-muted-foreground mb-4 uppercase tracking-wide">{title}</h4>
       <div className="space-y-2">
-        {layers.map((layer, idx) => (
-          <div key={idx} className={`p-4 rounded-lg ${layer.color}`}>
-            <div className="text-sm font-semibold mb-2">{layer.name}</div>
-            <div className="flex flex-wrap gap-2 mb-2">
-              {layer.components.map((component, cIdx) => (
-                <span 
-                  key={cIdx} 
-                  className="px-2 py-1 bg-background/50 rounded text-xs"
-                >
-                  {component}
-                </span>
-              ))}
+        {layers.map((layer, idx) => {
+          const layerName = layer.name || layer.title || '';
+          const layerComponents = layer.components || layer.items || [];
+          return (
+            <div key={idx} className={`p-4 rounded-lg bg-gradient-to-r ${layer.color}`}>
+              <div className="flex items-baseline gap-2 mb-2">
+                <span className="text-sm font-semibold">{layerName}</span>
+                {layer.subtitle && (
+                  <span className="text-xs text-muted-foreground">({layer.subtitle})</span>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-2 mb-2">
+                {layerComponents.map((component, cIdx) => (
+                  <span 
+                    key={cIdx} 
+                    className="px-2 py-1 bg-background/50 rounded text-xs"
+                  >
+                    {component}
+                  </span>
+                ))}
+              </div>
+              {layer.description && (
+                <p className="text-xs text-muted-foreground italic">{layer.description}</p>
+              )}
             </div>
-            {layer.description && (
-              <p className="text-xs text-muted-foreground italic">{layer.description}</p>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Card>
   );
