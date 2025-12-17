@@ -8,7 +8,7 @@ import {
   ArrowRight, Brain, Bot,
   Database, Shield, Layers, Settings, BarChart3,
   Cpu, Wand2, Users, GitBranch, Zap, Globe, Target,
-  BookOpen, Lightbulb, Award
+  BookOpen, Lightbulb, Award, Crown
 } from "lucide-react";
 
 const agenticTopics = [
@@ -27,6 +27,15 @@ const genaiTopics = [
   { title: "RAG Techniques", href: "/genai/rag", icon: Database },
   { title: "Evaluation", href: "/genai/evaluation", icon: BarChart3 },
   { title: "Production", href: "/genai/production", icon: Settings },
+];
+
+const executiveTopics = [
+  { title: "Executive Presence", href: "/executive/book1", icon: Crown },
+  { title: "Strategic Implementation", href: "/executive/book2", icon: Target },
+  { title: "Consulting Excellence", href: "/executive/book3", icon: Users },
+  { title: "Financial Leadership", href: "/executive/book4", icon: BarChart3 },
+  { title: "Future Leadership", href: "/executive/book5", icon: Globe },
+  { title: "AI Governance", href: "/executive/book2", icon: Shield },
 ];
 
 function HeroSection() {
@@ -178,12 +187,12 @@ export default function Home() {
       
       <ContentSection title="Choose Your Learning Track">
         <p className="text-muted-foreground mb-8 max-w-2xl">
-          Two comprehensive learning paths covering the full spectrum of modern AI development.
+          Three comprehensive learning paths covering the full spectrum of modern AI development and leadership.
         </p>
-        <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
           <ExploreCard
             title="Generative AI"
-            description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises. Build intelligent systems that generate, understand, and transform content."
+            description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises."
             topics={genaiTopics}
             ctaText="Explore GenAI Curriculum"
             ctaHref="/genai"
@@ -193,13 +202,23 @@ export default function Home() {
           />
           <ExploreCard
             title="Agentic AI"
-            description="Build autonomous agents that think, plan, and execute. Master orchestration patterns and deploy production-ready AI systems."
+            description="Build autonomous agents that think, plan, and execute complex workflows."
             topics={agenticTopics}
             ctaText="Explore Agentic AI"
             ctaHref="/platform/vision"
             icon={Bot}
             gradient="bg-gradient-to-r from-blue-600 to-cyan-600"
             accentColor="text-blue-500"
+          />
+          <ExploreCard
+            title="Executive Leadership"
+            description="75 chapters across 5 books mastering AI strategy, governance, and leadership."
+            topics={executiveTopics}
+            ctaText="Explore Executive Track"
+            ctaHref="/executive"
+            icon={Crown}
+            gradient="bg-gradient-to-r from-amber-600 to-orange-600"
+            accentColor="text-amber-500"
           />
         </div>
       </ContentSection>
