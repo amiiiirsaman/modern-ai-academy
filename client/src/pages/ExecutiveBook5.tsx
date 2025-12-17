@@ -421,79 +421,351 @@ export default function ExecutiveBook5() {
           </Card>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 mb-8">
-          <Card className="border-green-500/20" id="chapter-73" data-testid="chapter-73">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
+        <Card className="mb-8 border-green-500/20" id="chapter-73" data-testid="chapter-73">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20">
                 <Scale className="w-5 h-5 text-green-400" />
-                <Badge variant="outline" className="border-green-500/30">Ch 73</Badge>
               </div>
-              <CardTitle className="text-lg">Responsible AI</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Long-term thinking</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>AI safety practices</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Stakeholder engagement</span>
-              </div>
-            </CardContent>
-          </Card>
+              <Badge variant="outline" className="border-green-500/30">Chapter 73</Badge>
+            </div>
+            <CardTitle className="text-xl">Responsible AI & Long-Term Stewardship</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              As AI becomes more powerful, executives bear responsibility for ensuring their organizations 
+              develop and deploy AI in ways that benefit society while minimizing harm. This requires 
+              thinking beyond quarterly results to consider long-term implications.
+            </p>
 
-          <Card className="border-amber-500/20" id="chapter-74" data-testid="chapter-74">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-green-400 mb-2">Long-Term Thinking</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Looking beyond immediate business outcomes to consider how AI decisions today will 
+                  shape society, markets, and organizations for decades to come.
+                </p>
+                <p className="text-xs text-muted-foreground italic">
+                  Example: When automating jobs, consider not just cost savings but workforce transition 
+                  programs, community impact, and long-term talent pipeline effects.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-green-400 mb-2">AI Safety Practices</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Implementing safeguards to prevent AI systems from causing unintended harm, including 
+                  robust testing, monitoring, and fail-safe mechanisms.
+                </p>
+                <p className="text-xs text-muted-foreground italic">
+                  Example: Before deploying a medical AI, ensure extensive testing across diverse 
+                  populations and establish clear protocols for human override.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-green-400 mb-2">Stakeholder Engagement</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Actively involving affected communities, employees, customers, and society in 
+                  AI governance decisions rather than making choices in isolation.
+                </p>
+                <p className="text-xs text-muted-foreground italic">
+                  Example: Create advisory boards with diverse voices, conduct public consultations 
+                  for high-impact AI deployments, and publish transparency reports.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-green-400 mb-2">Ethical Leadership</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Setting the tone from the top by personally championing ethical AI practices and 
+                  making difficult decisions that prioritize values over short-term gains.
+                </p>
+                <p className="text-xs text-muted-foreground italic">
+                  Example: Declining a profitable AI application because it could enable surveillance 
+                  or harm vulnerable populations, even when competitors pursue it.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="mb-8 border-amber-500/20" id="chapter-74" data-testid="chapter-74">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-yellow-500/20">
                 <Award className="w-5 h-5 text-amber-400" />
-                <Badge variant="outline" className="border-amber-500/30">Ch 74</Badge>
               </div>
-              <CardTitle className="text-lg">Executive Legacy</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                <span>Long-term strategy</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                <span>Institutional building</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                <span>Mentoring next generation</span>
-              </div>
-            </CardContent>
-          </Card>
+              <Badge variant="outline" className="border-amber-500/30">Chapter 74</Badge>
+            </div>
+            <CardTitle className="text-xl">Building Your Executive Legacy</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              Legacy is not about personal fame—it is about the lasting positive impact you create 
+              through the organizations you build, the people you develop, and the standards you 
+              establish. Great AI leaders think deliberately about the mark they want to leave.
+            </p>
 
-          <Card className="border-cyan-500/20" id="chapter-75" data-testid="chapter-75">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-74-1" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-74-1">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">74.1</Badge>
+                    <span>Defining Your Legacy Vision</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    Your legacy vision answers: "What do I want to be remembered for? What lasting 
+                    change do I want to create in my organization and industry?"
+                  </p>
+                  <div className="grid gap-3">
+                    <div className="p-3 rounded bg-card/50">
+                      <span className="font-medium text-amber-400">Strategic Legacy:</span>
+                      <span className="text-sm text-muted-foreground ml-2">
+                        The business positions, competitive advantages, and strategic directions you 
+                        establish that continue to benefit the organization long after you leave.
+                      </span>
+                    </div>
+                    <div className="p-3 rounded bg-card/50">
+                      <span className="font-medium text-amber-400">Cultural Legacy:</span>
+                      <span className="text-sm text-muted-foreground ml-2">
+                        The values, behaviors, and ways of working you instill that become "how we 
+                        do things here" and persist through leadership transitions.
+                      </span>
+                    </div>
+                    <div className="p-3 rounded bg-card/50">
+                      <span className="font-medium text-amber-400">Talent Legacy:</span>
+                      <span className="text-sm text-muted-foreground ml-2">
+                        The leaders you develop who go on to lead organizations themselves, multiplying 
+                        your impact across the industry.
+                      </span>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-74-2" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-74-2">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">74.2</Badge>
+                    <span>Institutional Building</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    Building institutions means creating structures, processes, and capabilities that 
+                    outlast any individual—ensuring organizational success regardless of who leads.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold mb-2">Centers of Excellence</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Building AI CoEs with documented methodologies, training programs, and governance 
+                        frameworks that can function and evolve without founder involvement.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold mb-2">Knowledge Systems</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Creating repositories, playbooks, and learning systems that capture institutional 
+                        knowledge and make it accessible to future team members.
+                      </p>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-74-3" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-74-3">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">74.3</Badge>
+                    <span>Mentoring the Next Generation</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    The most lasting legacy often comes through the people you develop. Effective 
+                    mentoring multiplies your impact across organizations and generations.
+                  </p>
+                  <div className="p-4 rounded-lg border border-amber-500/20 bg-amber-500/5">
+                    <div className="flex items-start gap-3">
+                      <Quote className="w-5 h-5 text-amber-400 mt-1 flex-shrink-0" />
+                      <blockquote className="text-muted-foreground italic">
+                        "A leader's lasting value is measured not by their own achievements, 
+                        but by the achievements of those they developed."
+                      </blockquote>
+                    </div>
+                  </div>
+                  <div className="grid gap-3 mt-4">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5" />
+                      <div>
+                        <p className="font-medium">Active Sponsorship</p>
+                        <p className="text-sm text-muted-foreground">
+                          Going beyond advice to actively advocate for high-potential individuals, 
+                          opening doors and creating opportunities for their advancement.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5" />
+                      <div>
+                        <p className="font-medium">Sharing Hard-Won Wisdom</p>
+                        <p className="text-sm text-muted-foreground">
+                          Transparently sharing your failures and lessons learned, not just successes—
+                          helping mentees avoid pitfalls and accelerate their growth.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5" />
+                      <div>
+                        <p className="font-medium">Creating Growth Opportunities</p>
+                        <p className="text-sm text-muted-foreground">
+                          Deliberately giving stretch assignments, board exposure, and leadership 
+                          opportunities that accelerate development.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        <Card className="mb-8 border-cyan-500/20" id="chapter-75" data-testid="chapter-75">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20">
                 <Rocket className="w-5 h-5 text-cyan-400" />
-                <Badge variant="outline" className="border-cyan-500/30">Ch 75</Badge>
               </div>
-              <CardTitle className="text-lg">Executive Integration</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>Continuous development</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>Skills integration</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                <span>Lifelong learning</span>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              <Badge variant="outline" className="border-cyan-500/30">Chapter 75</Badge>
+            </div>
+            <CardTitle className="text-xl">Executive Integration & Continuous Development</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              The final chapter brings together all 75 chapters of learning. True executive mastery 
+              comes from integrating technical knowledge, business acumen, leadership skills, and 
+              personal development into a coherent whole—while committing to continuous growth.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-75-1" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-75-1">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">75.1</Badge>
+                    <span>Integrating Your Executive Toolkit</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    Effective AI executives don't apply skills in isolation—they weave together 
+                    technical, business, and leadership capabilities to address complex challenges.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                      <h5 className="font-semibold text-blue-400 mb-2">Technical Foundation</h5>
+                      <p className="text-sm text-muted-foreground">
+                        Understanding AI capabilities, limitations, and architecture enables you to 
+                        make informed strategic decisions and credibly lead technical teams.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
+                      <h5 className="font-semibold text-green-400 mb-2">Business Acumen</h5>
+                      <p className="text-sm text-muted-foreground">
+                        Financial literacy, strategy development, and operational excellence ensure 
+                        AI investments create sustainable business value.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                      <h5 className="font-semibold text-purple-400 mb-2">Leadership Excellence</h5>
+                      <p className="text-sm text-muted-foreground">
+                        Communication, influence, talent development, and change management make 
+                        the difference between strategy and execution.
+                      </p>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-75-2" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-75-2">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">75.2</Badge>
+                    <span>Commitment to Lifelong Learning</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    In a field evolving as rapidly as AI, the learning never stops. The executives 
+                    who thrive are those who remain curious, humble, and committed to growth.
+                  </p>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-cyan-400 mb-2">Staying Current</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Actively following AI research, attending conferences, engaging with 
+                        practitioners, and experimenting with new technologies—not just reading 
+                        executive summaries but developing genuine understanding.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-cyan-400 mb-2">Learning from Failure</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Creating psychological safety for yourself and your teams to acknowledge 
+                        mistakes, conduct honest post-mortems, and treat failures as valuable 
+                        learning opportunities rather than career-ending events.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-cyan-400 mb-2">Seeking Feedback</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Actively soliciting honest feedback from peers, reports, and mentors about 
+                        your leadership effectiveness—and acting on it even when uncomfortable.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-cyan-400 mb-2">Broadening Perspectives</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Engaging with diverse viewpoints, other industries, and disciplines outside 
+                        AI—because breakthrough insights often come from unexpected connections.
+                      </p>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-75-3" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-75-3">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">75.3</Badge>
+                    <span>Your Personal Development Plan</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <p className="text-muted-foreground">
+                    Take time to reflect on your growth areas and create a concrete plan for 
+                    continued development based on what you've learned in this series.
+                  </p>
+                  <div className="p-4 rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <ListOrdered className="w-4 h-4 text-cyan-400" />
+                      Development Planning Questions
+                    </h4>
+                    <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
+                      <li>Which chapters revealed the biggest gaps in my current capabilities?</li>
+                      <li>What three skills would have the highest impact on my effectiveness?</li>
+                      <li>Who can I learn from—mentors, peers, or even reports with expertise I lack?</li>
+                      <li>What concrete actions will I take in the next 30, 90, and 180 days?</li>
+                      <li>How will I measure my progress and hold myself accountable?</li>
+                    </ol>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
 
         <div className="p-6 rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
           <div className="flex items-start gap-4">
