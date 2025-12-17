@@ -135,12 +135,12 @@ const pricingTiers = [
     bestFor: "Analysts and dashboard creators"
   },
   {
-    tier: "Author + Q",
+    tier: "Author + Amazon Q",
     price: "$50/user/month",
     description: "Full AI-powered authoring capabilities",
     features: [
       "Everything in Author",
-      "Q Business topic creation",
+      "Amazon Q in QuickSight topic creation",
       "Generative BI features",
       "Advanced AI summaries"
     ],
@@ -162,7 +162,7 @@ const integrationPatterns = [
     useCase: "Predictive analytics dashboards"
   },
   {
-    title: "Knowledge Base + Q",
+    title: "Knowledge Base + Amazon Q Business",
     description: "Combine Q natural language with Bedrock Knowledge Bases for document-aware analytics",
     stack: ["Bedrock KB", "OpenSearch", "Amazon Q Business"],
     useCase: "Context-aware business intelligence"
@@ -176,7 +176,7 @@ const integrationPatterns = [
 ];
 
 const comparisonData = [
-  { feature: "Natural Language Q&A", quicksight: "Q (included)", powerbi: "Copilot (+$30/mo)", tableau: "Tableau Pulse" },
+  { feature: "Natural Language Q&A", quicksight: "Amazon Q in QuickSight", powerbi: "Copilot (+$30/mo)", tableau: "Tableau Pulse" },
   { feature: "Executive Summaries", quicksight: "Built-in", powerbi: "Copilot", tableau: "Ask Data" },
   { feature: "Embedded Analytics", quicksight: "Native SDK", powerbi: "Embedded", tableau: "Embedded" },
   { feature: "AWS Integration", quicksight: "Native", powerbi: "Connectors", tableau: "Connectors" },
@@ -217,7 +217,7 @@ export default function BITools() {
             </TabsTrigger>
             <TabsTrigger value="q-features" className="gap-2" data-testid="tab-q-features">
               <MessageSquare className="w-4 h-4" />
-              Q & Gen AI
+              Amazon Q in QuickSight
             </TabsTrigger>
             <TabsTrigger value="spice" className="gap-2" data-testid="tab-spice">
               <Zap className="w-4 h-4" />
@@ -406,7 +406,7 @@ const embeddedDashboard = await embeddingContext.embedDashboard({
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <MessageSquare className="w-5 h-5 text-purple-400" />
-                    Q Best Practices
+                    Amazon Q in QuickSight Best Practices
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
