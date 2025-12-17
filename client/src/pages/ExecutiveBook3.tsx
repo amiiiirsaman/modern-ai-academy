@@ -5,8 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Building2, Cloud, Briefcase, Grid3X3, Target, Users,
   Globe, FileText, Rocket, UserCheck, Mic, PenTool,
-  MessageSquare, Video, Award, CheckCircle2
+  MessageSquare, Video, Award, CheckCircle2, Sparkles
 } from "lucide-react";
+import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -276,110 +277,110 @@ const chapters = [
       {
         name: "Thought Leadership",
         items: [
-          { title: "Content Strategy", desc: "Planning thought leadership content for maximum impact." },
-          { title: "Research and Insights", desc: "Developing original research and perspectives." },
-          { title: "Distribution", desc: "Getting thought leadership content in front of target audiences." },
-          { title: "Measurement", desc: "Tracking thought leadership impact and adjusting approach." }
+          { title: "Content Strategy", desc: "Developing thought leadership content plan." },
+          { title: "Research Publications", desc: "Original research and insights that build credibility." },
+          { title: "Point of View Development", desc: "Distinctive perspectives on AI trends and challenges." },
+          { title: "Content Distribution", desc: "Amplifying thought leadership across channels." }
         ]
       }
     ]
   },
   {
     num: 42,
-    title: "Conference Speaking & Public Presence",
+    title: "Conference Speaking & Industry Events",
     icon: Mic,
     topics: [
       {
         name: "Speaking Excellence",
         items: [
-          { title: "Topic Development", desc: "Identifying and developing compelling speaking topics." },
-          { title: "Presentation Design", desc: "Creating visually compelling and effective presentations." },
-          { title: "Delivery Techniques", desc: "Stage presence, storytelling, and audience engagement." },
-          { title: "Q&A Handling", desc: "Responding effectively to audience questions." }
+          { title: "Topic Development", desc: "Identifying compelling topics that attract audiences." },
+          { title: "Presentation Craft", desc: "Creating engaging, memorable presentations." },
+          { title: "Delivery Mastery", desc: "Commanding presence and audience engagement techniques." },
+          { title: "Q&A Handling", desc: "Managing audience questions with confidence and insight." }
         ]
       },
       {
-        name: "Conference Strategy",
+        name: "Event Strategy",
         items: [
-          { title: "Event Selection", desc: "Choosing the right conferences and events for visibility." },
-          { title: "Session Proposals", desc: "Writing winning conference session proposals." },
-          { title: "Panel Participation", desc: "Contributing effectively to panel discussions." },
-          { title: "Networking", desc: "Maximizing networking value at conferences." }
+          { title: "Event Selection", desc: "Choosing events with highest strategic value." },
+          { title: "Speaking Proposals", desc: "Crafting proposals that get accepted." },
+          { title: "Networking", desc: "Maximizing relationship-building at events." },
+          { title: "Follow-Up", desc: "Converting event connections into opportunities." }
         ]
       }
     ]
   },
   {
     num: 43,
-    title: "Writing & Publishing for Executives",
+    title: "Publishing & Content Creation",
     icon: PenTool,
     topics: [
       {
-        name: "Writing Excellence",
+        name: "Publishing Strategy",
         items: [
-          { title: "Executive Writing Style", desc: "Clear, concise, action-oriented executive communication." },
-          { title: "Article Development", desc: "Creating compelling articles for business publications." },
-          { title: "White Papers", desc: "Developing substantive white papers demonstrating expertise." },
-          { title: "Book Writing", desc: "Planning and executing book projects for executives." }
+          { title: "Platform Selection", desc: "Choosing appropriate platforms for different content types." },
+          { title: "Content Calendar", desc: "Systematic approach to content creation and distribution." },
+          { title: "Quality Standards", desc: "Maintaining high-quality content that builds reputation." },
+          { title: "SEO and Discoverability", desc: "Ensuring content reaches intended audiences." }
         ]
       },
       {
-        name: "Publishing Strategy",
+        name: "Content Types",
         items: [
-          { title: "Publication Selection", desc: "Targeting appropriate publications for executive content." },
-          { title: "Editorial Relationships", desc: "Building relationships with editors and publishers." },
-          { title: "Social Amplification", desc: "Using social media to amplify published content." },
-          { title: "Repurposing", desc: "Maximizing value from content through multiple formats." }
+          { title: "Articles and Blogs", desc: "Regular written content demonstrating expertise." },
+          { title: "Whitepapers", desc: "In-depth analysis on specific AI topics." },
+          { title: "Books and eBooks", desc: "Long-form content establishing thought leadership." },
+          { title: "Social Media", desc: "Engaging content for professional social platforms." }
         ]
       }
     ]
   },
   {
     num: 44,
-    title: "Media Training & Executive Communications",
+    title: "Media Training & Public Relations",
     icon: Video,
     topics: [
       {
-        name: "Media Skills",
+        name: "Media Relations",
         items: [
-          { title: "Interview Preparation", desc: "Preparing key messages and anticipating questions." },
-          { title: "On-Camera Presence", desc: "Projecting confidence and credibility on video." },
-          { title: "Message Control", desc: "Bridging techniques to stay on message." },
-          { title: "Crisis Communication", desc: "Media handling during organizational crises." }
+          { title: "Media Landscape", desc: "Understanding journalists, publications, and media cycles." },
+          { title: "Story Pitching", desc: "Crafting and pitching stories to media outlets." },
+          { title: "Interview Preparation", desc: "Preparing for media interviews with key messages." },
+          { title: "Crisis Communications", desc: "Managing media during challenging situations." }
         ]
       },
       {
-        name: "Executive Communications",
+        name: "Media Skills",
         items: [
-          { title: "Internal Communications", desc: "All-hands, town halls, and organizational messaging." },
-          { title: "External Communications", desc: "Press releases, statements, and public announcements." },
-          { title: "Social Media", desc: "Executive social media presence and engagement." },
-          { title: "Investor Communications", desc: "Earnings calls, investor presentations, and analyst briefings." }
+          { title: "On-Camera Presence", desc: "Appearing confident and credible on video." },
+          { title: "Sound Bites", desc: "Delivering memorable, quotable statements." },
+          { title: "Bridging Techniques", desc: "Steering conversations toward key messages." },
+          { title: "Handling Tough Questions", desc: "Responding to challenging or hostile questions." }
         ]
       }
     ]
   },
   {
     num: 45,
-    title: "Building Your Executive Brand",
+    title: "Executive Brand Building & Personal Positioning",
     icon: Award,
     topics: [
       {
         name: "Brand Strategy",
         items: [
-          { title: "Brand Definition", desc: "Defining what you want to be known for as an executive." },
-          { title: "Positioning", desc: "Differentiating yourself in the executive landscape." },
-          { title: "Consistency", desc: "Maintaining consistent brand across all touchpoints." },
-          { title: "Evolution", desc: "Evolving your brand as your career develops." }
+          { title: "Brand Definition", desc: "Defining what you want to be known for in AI leadership." },
+          { title: "Differentiation", desc: "Standing out from other AI executives and thought leaders." },
+          { title: "Authenticity", desc: "Building a brand that is true to who you are." },
+          { title: "Consistency", desc: "Maintaining consistent brand across channels and interactions." }
         ]
       },
       {
         name: "Brand Building",
         items: [
-          { title: "Digital Presence", desc: "LinkedIn, personal website, and online visibility." },
-          { title: "Network Development", desc: "Building relationships that reinforce your brand." },
-          { title: "Visibility Activities", desc: "Speaking, writing, and other visibility-building activities." },
-          { title: "Reputation Management", desc: "Monitoring and managing your executive reputation." }
+          { title: "Digital Presence", desc: "Building and maintaining online executive presence." },
+          { title: "Network Building", desc: "Strategic networking to build reputation and opportunities." },
+          { title: "Awards and Recognition", desc: "Pursuing recognition that reinforces brand positioning." },
+          { title: "Brand Protection", desc: "Managing reputation and addressing brand threats." }
         ]
       }
     ]
@@ -390,48 +391,157 @@ export default function ExecutiveBook3() {
   return (
     <PageLayout>
       <ContentPage
-        title="Consulting & Architecture Excellence"
-        subtitle="Book 3: Chapters 31-45 - Mastering enterprise architecture and consulting leadership"
         badge="Book 3 of 5"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Executive Leadership", href: "/executive" },
-          { label: "Book 3", href: "/executive/book3" }
-        ]}
+        title="Consulting Excellence & Thought Leadership"
+        description="Chapters 31-45: Master consulting methodologies, business development, and executive branding. Build your reputation as a leading voice in AI strategy and implementation."
+        gradientColors="from-amber-500 to-orange-500"
       >
-        <div className="space-y-8">
-          <Card className="border-cyan-500/30 bg-cyan-500/5">
-            <CardContent className="pt-6">
-              <h3 className="font-semibold text-cyan-300 mb-3">Part IV: Enterprise Architecture & Consulting Excellence</h3>
-              <p className="text-sm text-muted-foreground">
-                Chapters 31-45 cover advanced AI architecture, multi-cloud strategies, consulting methodologies, 
-                structured problem solving, business development, thought leadership, and executive branding.
-              </p>
-            </CardContent>
-          </Card>
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="Consulting Excellence Path"
+            events={[
+              { year: "Phase 1", title: "Architecture (Ch 31-32)", description: "Enterprise AI systems, multi-cloud strategy" },
+              { year: "Phase 2", title: "Methodology (Ch 33-35)", description: "Consulting frameworks, MECE, case interviews" },
+              { year: "Phase 3", title: "Client Work (Ch 36-38)", description: "AI strategy consulting, business development" },
+              { year: "Phase 4", title: "Leadership (Ch 39-41)", description: "Digital transformation, board advisory" },
+              { year: "Phase 5", title: "Brand (Ch 42-45)", description: "Speaking, publishing, executive brand" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Framework Alignment: Book 3"
+            headers={["Industry Framework", "Our Coverage"]}
+            headerColors={["text-amber-400", "text-orange-400"]}
+            items={[
+              { label: "McKinsey 7S", values: ["Strategy alignment", "Ch 33, 39"] },
+              { label: "BCG Growth Matrix", values: ["Portfolio analysis", "Ch 33, 38"] },
+              { label: "TOGAF Enterprise", values: ["Architecture patterns", "Ch 31, 32"] },
+              { label: "Pyramid Principle", values: ["Structured communication", "Ch 33, 48"] },
+              { label: "Solution Selling", values: ["Client engagement", "Ch 37, 38"] },
+            ]}
+          />
+        </div>
 
+        <LayeredDiagram
+          title="Book 3 Consulting & Brand Architecture"
+          className="mb-10"
+          layers={[
+            { 
+              name: "Executive Brand (Ch 42-45)", 
+              components: ["Conference Speaking", "Publishing", "Media Relations", "Brand Building"], 
+              color: "bg-amber-500/20",
+              description: "Aligns with: Personal Branding Frameworks, Executive Visibility Best Practices" 
+            },
+            { 
+              name: "Advisory Excellence (Ch 39-41)", 
+              components: ["Digital Transformation", "Board Consulting", "Analyst Relations"], 
+              color: "bg-orange-500/20",
+              description: "Aligns with: NACD Advisory Standards, Gartner Analyst Relations" 
+            },
+            { 
+              name: "Business Development (Ch 36-38)", 
+              components: ["AI Strategy Consulting", "Sales Excellence", "Proposal Development"], 
+              color: "bg-yellow-500/20",
+              description: "Aligns with: Solution Selling, SPIN Selling, Challenger Sales" 
+            },
+            { 
+              name: "Consulting Methods (Ch 33-35)", 
+              components: ["Hypothesis-Driven", "MECE Principle", "Case Interview Mastery"], 
+              color: "bg-red-500/20",
+              description: "Aligns with: McKinsey Problem Solving, BCG Case Method" 
+            },
+            { 
+              name: "Technical Foundation (Ch 31-32)", 
+              components: ["Enterprise Architecture", "Multi-Cloud Strategy", "Hybrid Systems"], 
+              color: "bg-pink-500/20",
+              description: "Aligns with: TOGAF, AWS/Azure/GCP Well-Architected Frameworks" 
+            },
+          ]}
+        />
+
+        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-amber-400" />
+              Industry Framework Citations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">McKinsey 7S Framework</span>
+                  <p className="text-xs text-muted-foreground">Organizational alignment methodology</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">TOGAF Enterprise Architecture</span>
+                  <p className="text-xs text-muted-foreground">Standard for enterprise AI systems design</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Pyramid Principle (Minto)</span>
+                  <p className="text-xs text-muted-foreground">Structured executive communication</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Challenger Sale Method</span>
+                  <p className="text-xs text-muted-foreground">Insight-based client engagement</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Design Thinking (IDEO)</span>
+                  <p className="text-xs text-muted-foreground">Human-centered problem solving</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Well-Architected Frameworks</span>
+                  <p className="text-xs text-muted-foreground">AWS, Azure, GCP best practices</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-cyan-500/20 bg-cyan-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
+              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <div key={topicIdx}>
-                        <h4 className="font-medium text-cyan-300 mb-3">{topic.name}</h4>
-                        <div className="grid gap-3">
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 bg-background/30 rounded-lg p-3">
-                              <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                            <div key={itemIdx} className="flex gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>
                                 <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
@@ -439,11 +549,11 @@ export default function ExecutiveBook3() {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>

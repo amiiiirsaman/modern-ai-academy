@@ -5,8 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Globe, BarChart3, DollarSign, Users, Heart, Shield,
   UserPlus, Brain, Cpu, Atom, Building2, Scale,
-  Award, Rocket, CheckCircle2
+  Award, Rocket, CheckCircle2, Sparkles
 } from "lucide-react";
+import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -276,110 +277,110 @@ const chapters = [
       {
         name: "Next-Gen AI",
         items: [
-          { title: "AGI Considerations", desc: "Artificial general intelligence implications." },
-          { title: "AI Safety", desc: "Ensuring beneficial AI as capabilities advance." },
-          { title: "Regulatory Evolution", desc: "Expected regulatory changes for advanced AI." },
-          { title: "Strategic Positioning", desc: "Positioning for next-generation AI opportunities." }
+          { title: "AGI Trajectory", desc: "Progress toward artificial general intelligence." },
+          { title: "Novel Architectures", desc: "Beyond transformers - emerging model architectures." },
+          { title: "Compute Evolution", desc: "Future of AI compute: chips, infrastructure, efficiency." },
+          { title: "Research Frontiers", desc: "Cutting-edge AI research with near-term potential." }
         ]
       }
     ]
   },
   {
     num: 72,
-    title: "AI and Societal Impact",
+    title: "AI's Societal Impact & Public Policy",
     icon: Building2,
     topics: [
       {
         name: "Societal Implications",
         items: [
-          { title: "Job Displacement", desc: "AI's impact on employment and workforce." },
-          { title: "Inequality", desc: "AI's potential to increase or decrease inequality." },
-          { title: "Democratic Participation", desc: "AI's impact on democracy and governance." },
-          { title: "Access and Opportunity", desc: "Ensuring broad access to AI benefits." }
+          { title: "Economic Impact", desc: "AI's effect on jobs, productivity, and inequality." },
+          { title: "Social Effects", desc: "AI's influence on society, relationships, and well-being." },
+          { title: "Democratic Implications", desc: "AI's impact on democracy, misinformation, and public discourse." },
+          { title: "Global Dynamics", desc: "AI's role in geopolitics and international competition." }
         ]
       },
       {
-        name: "Corporate Responsibility",
+        name: "Policy Engagement",
         items: [
-          { title: "Stakeholder Capitalism", desc: "Balancing shareholder and societal interests." },
-          { title: "Responsible Deployment", desc: "Deploying AI with societal impact in mind." },
-          { title: "Policy Engagement", desc: "Engaging constructively in AI policy development." },
-          { title: "Philanthropy", desc: "Using AI for social good and charitable purposes." }
+          { title: "Regulatory Landscape", desc: "Current and emerging AI regulations globally." },
+          { title: "Policy Advocacy", desc: "Engaging constructively in AI policy discussions." },
+          { title: "Industry Self-Regulation", desc: "Role of voluntary standards and commitments." },
+          { title: "Public-Private Partnership", desc: "Collaboration between industry and government." }
         ]
       }
     ]
   },
   {
     num: 73,
-    title: "Responsible AI & Long-Term Thinking",
+    title: "Responsible AI Development & Deployment",
     icon: Scale,
     topics: [
       {
-        name: "Responsible AI",
+        name: "Responsible Development",
         items: [
-          { title: "Ethics Integration", desc: "Embedding ethics throughout AI lifecycle." },
-          { title: "Stakeholder Impact", desc: "Considering all stakeholders affected by AI." },
-          { title: "Transparency", desc: "Appropriate transparency about AI usage and impacts." },
-          { title: "Accountability", desc: "Clear accountability for AI decisions and outcomes." }
+          { title: "Ethics Integration", desc: "Embedding ethical considerations in AI development." },
+          { title: "Safety Practices", desc: "Ensuring AI systems are safe and reliable." },
+          { title: "Inclusive Design", desc: "Designing AI for diverse users and use cases." },
+          { title: "Environmental Responsibility", desc: "Minimizing AI's environmental footprint." }
         ]
       },
       {
-        name: "Long-Term Perspective",
+        name: "Responsible Deployment",
         items: [
-          { title: "Long-Term Strategy", desc: "AI strategy with multi-decade perspective." },
-          { title: "Sustainability", desc: "Environmental and social sustainability in AI." },
-          { title: "Legacy Thinking", desc: "Consider long-term legacy of AI decisions." },
-          { title: "Future Generations", desc: "Impact on future generations and society." }
+          { title: "Impact Assessment", desc: "Evaluating potential harms before deployment." },
+          { title: "Monitoring and Response", desc: "Detecting and addressing issues in production." },
+          { title: "Stakeholder Engagement", desc: "Including affected communities in decisions." },
+          { title: "Transparency", desc: "Being open about AI capabilities and limitations." }
         ]
       }
     ]
   },
   {
     num: 74,
-    title: "Executive Legacy & Long-Term Strategy",
+    title: "Executive Legacy & Long-Term Impact",
     icon: Award,
     topics: [
       {
-        name: "Legacy Definition",
+        name: "Legacy Building",
         items: [
-          { title: "Legacy Vision", desc: "Defining the legacy you want to leave." },
-          { title: "Impact Areas", desc: "Business, people, industry, and societal impact." },
-          { title: "Values Alignment", desc: "Ensuring legacy aligns with personal values." },
-          { title: "Measurement", desc: "How to assess legacy impact over time." }
+          { title: "Legacy Vision", desc: "Defining the lasting impact you want to create." },
+          { title: "Institutional Building", desc: "Creating lasting organizational capabilities." },
+          { title: "Talent Development", desc: "Developing future leaders who extend your impact." },
+          { title: "Knowledge Transfer", desc: "Capturing and sharing wisdom and experience." }
         ]
       },
       {
-        name: "Legacy Building",
+        name: "Sustainable Impact",
         items: [
-          { title: "Mentoring", desc: "Developing next generation of AI leaders." },
-          { title: "Giving Back", desc: "Contributing to AI community and society." },
-          { title: "Industry Contribution", desc: "Advancing the state of AI practice." },
-          { title: "Knowledge Sharing", desc: "Sharing lessons learned with others." }
+          { title: "Beyond Current Role", desc: "Continuing impact after role transitions." },
+          { title: "Board Service", desc: "Contributing through board roles." },
+          { title: "Mentorship", desc: "Investing in next generation of AI leaders." },
+          { title: "Philanthropy", desc: "Using resources to advance AI for good." }
         ]
       }
     ]
   },
   {
     num: 75,
-    title: "Executive Integration & Continuous Development",
+    title: "Capstone: Integrated AI Executive Leadership",
     icon: Rocket,
     topics: [
       {
         name: "Integration",
         items: [
-          { title: "Leadership Philosophy", desc: "Synthesizing learnings into personal leadership philosophy." },
-          { title: "Capability Integration", desc: "Combining skills into cohesive executive capability." },
-          { title: "Network Leverage", desc: "Using networks effectively for continued growth." },
-          { title: "Brand Consistency", desc: "Consistent executive brand across all contexts." }
+          { title: "Synthesizing Skills", desc: "Bringing together all competencies for effective leadership." },
+          { title: "Personal Leadership Model", desc: "Developing your unique leadership approach." },
+          { title: "Continuous Development", desc: "Ongoing learning and growth as AI evolves." },
+          { title: "Authentic Leadership", desc: "Leading in a way that is true to who you are." }
         ]
       },
       {
-        name: "Continuous Development",
+        name: "Future Readiness",
         items: [
-          { title: "Development Plan", desc: "Ongoing executive development planning." },
-          { title: "Learning Commitment", desc: "Continuous learning as AI and business evolve." },
-          { title: "Adaptation", desc: "Adapting leadership approach as context changes." },
-          { title: "Impact Measurement", desc: "Tracking and maximizing your leadership impact." }
+          { title: "Adaptability", desc: "Building capacity to lead through constant change." },
+          { title: "Resilience", desc: "Sustaining effectiveness through challenges." },
+          { title: "Vision", desc: "Maintaining long-term perspective while executing short-term." },
+          { title: "Legacy Mindset", desc: "Leading with future generations in mind." }
         ]
       }
     ]
@@ -390,58 +391,156 @@ export default function ExecutiveBook5() {
   return (
     <PageLayout>
       <ContentPage
-        title="Future Leadership & Integration"
-        subtitle="Book 5: Chapters 61-75 - Mastering the future and executive integration"
         badge="Book 5 of 5"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Executive Leadership", href: "/executive" },
-          { label: "Book 5", href: "/executive/book5" }
-        ]}
+        title="Future Leadership & Legacy"
+        description="Chapters 61-75: Master talent strategy, emerging technologies, responsible AI, and executive legacy. Complete your journey to AI executive leadership excellence."
+        gradientColors="from-amber-500 to-orange-500"
       >
-        <div className="space-y-8">
-          <Card className="border-amber-500/30 bg-amber-500/5">
-            <CardContent className="pt-6">
-              <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="Future Leadership Path"
+            events={[
+              { year: "Phase 1", title: "Talent (Ch 61-64)", description: "Global talent, performance, succession" },
+              { year: "Phase 2", title: "Culture (Ch 65-68)", description: "Values, DEIB, engagement, learning" },
+              { year: "Phase 3", title: "Future (Ch 69-71)", description: "Future of work, emerging tech, quantum" },
+              { year: "Phase 4", title: "Responsibility (Ch 72-73)", description: "Societal impact, responsible AI" },
+              { year: "Phase 5", title: "Legacy (Ch 74-75)", description: "Executive legacy, capstone integration" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Framework Alignment: Book 5"
+            headers={["Industry Framework", "Our Coverage"]}
+            headerColors={["text-amber-400", "text-orange-400"]}
+            items={[
+              { label: "OPM Talent Competencies", values: ["Talent acquisition & dev", "Ch 61, 62, 64"] },
+              { label: "WorldatWork Total Rewards", values: ["Compensation strategy", "Ch 63"] },
+              { label: "UNESCO AI Ethics", values: ["Responsible AI", "Ch 73"] },
+              { label: "WEF Future of Work", values: ["Work evolution", "Ch 69"] },
+              { label: "Gartner Hype Cycle", values: ["Emerging tech assessment", "Ch 70, 71"] },
+            ]}
+          />
+        </div>
+
+        <LayeredDiagram
+          title="Book 5 Future Leadership Architecture"
+          className="mb-10"
+          layers={[
+            { 
+              name: "Legacy & Integration (Ch 74-75)", 
+              components: ["Executive Legacy", "Long-Term Impact", "Capstone Integration"], 
+              color: "bg-amber-500/20",
+              description: "Synthesizes all 75 chapters into integrated AI executive leadership" 
+            },
+            { 
+              name: "Responsibility & Policy (Ch 72-73)", 
+              components: ["Societal Impact", "Public Policy", "Responsible AI"], 
+              color: "bg-orange-500/20",
+              description: "Aligns with: UNESCO AI Ethics, IEEE Ethically Aligned Design, EU AI Act" 
+            },
+            { 
+              name: "Emerging Technology (Ch 69-71)", 
+              components: ["Future of Work", "Tech Trends", "Quantum Computing"], 
+              color: "bg-yellow-500/20",
+              description: "Aligns with: Gartner Hype Cycle, WEF Future of Work, IBM Quantum Roadmap" 
+            },
+            { 
+              name: "Culture & Experience (Ch 65-68)", 
+              components: ["Values Leadership", "DEIB", "Engagement", "Learning Org"], 
+              color: "bg-red-500/20",
+              description: "Aligns with: Great Place to Work, Gallup Q12, Senge Learning Organization" 
+            },
+            { 
+              name: "Talent Excellence (Ch 61-64)", 
+              components: ["Talent Strategy", "Performance Systems", "Compensation", "Succession"], 
+              color: "bg-pink-500/20",
+              description: "Aligns with: WorldatWork Total Rewards, OPM Competencies, Bersin Talent Model" 
+            },
+          ]}
+        />
+
+        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-amber-400" />
+              Industry Framework Citations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
-                  <h3 className="font-semibold text-amber-300 mb-3">Part VII: Global Leadership & Organizational Excellence</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 61-68 cover talent strategy, performance management, compensation, 
-                    succession planning, culture, DEIB, employee experience, and knowledge management.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-amber-300 mb-3">Part VIII: Future of AI Leadership</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 69-75 address future of work, emerging technologies, quantum computing, 
-                    societal impact, responsible AI, legacy, and continuous development.
-                  </p>
+                  <span className="font-medium text-sm">WorldatWork Total Rewards</span>
+                  <p className="text-xs text-muted-foreground">Comprehensive compensation and benefits framework</p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">WEF Future of Work</span>
+                  <p className="text-xs text-muted-foreground">World Economic Forum workforce evolution insights</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Gartner Hype Cycle</span>
+                  <p className="text-xs text-muted-foreground">Emerging technology maturity assessment</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">IEEE Ethically Aligned Design</span>
+                  <p className="text-xs text-muted-foreground">Technical standards for responsible AI</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Senge Learning Organization</span>
+                  <p className="text-xs text-muted-foreground">Fifth Discipline organizational learning</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Bersin Talent Model</span>
+                  <p className="text-xs text-muted-foreground">Modern talent management framework</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
+              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <div key={topicIdx}>
-                        <h4 className="font-medium text-amber-300 mb-3">{topic.name}</h4>
-                        <div className="grid gap-3">
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 bg-background/30 rounded-lg p-3">
+                            <div key={itemIdx} className="flex gap-2">
                               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>
@@ -450,11 +549,11 @@ export default function ExecutiveBook5() {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>

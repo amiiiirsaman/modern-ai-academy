@@ -5,8 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   AlertTriangle, Briefcase, MessageSquare, Handshake, Brain,
   Users, Heart, BarChart3, FileText, TrendingUp, DollarSign,
-  Rocket, Globe, Building2, CheckCircle2
+  Rocket, Globe, Building2, CheckCircle2, Sparkles
 } from "lucide-react";
+import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -276,110 +277,110 @@ const chapters = [
       {
         name: "Investor Relations",
         items: [
-          { title: "Investor Communication", desc: "Regular updates and transparent communication with investors." },
+          { title: "Investor Updates", desc: "Keeping investors informed and engaged." },
           { title: "Board Management", desc: "Working effectively with investor board members." },
-          { title: "Milestone Management", desc: "Setting and achieving milestones that build investor confidence." },
-          { title: "Exit Preparation", desc: "Preparing for eventual exit through IPO or acquisition." }
+          { title: "Exit Planning", desc: "Preparing for IPO, acquisition, or other exit scenarios." },
+          { title: "Investor Network", desc: "Leveraging investor networks for value beyond capital." }
         ]
       }
     ]
   },
   {
     num: 57,
-    title: "P&L Management & Budget Optimization",
-    icon: BarChart3,
+    title: "P&L Management & Business Unit Leadership",
+    icon: DollarSign,
     topics: [
       {
-        name: "P&L Ownership",
+        name: "P&L Responsibility",
         items: [
-          { title: "Revenue Management", desc: "Driving revenue through AI products and services." },
-          { title: "Cost Management", desc: "Managing AI infrastructure, talent, and vendor costs." },
-          { title: "Margin Optimization", desc: "Improving profitability through efficiency and pricing." },
-          { title: "Forecasting", desc: "Accurate financial forecasting for planning and decisions." }
+          { title: "Revenue Management", desc: "Driving revenue growth through AI products and services." },
+          { title: "Cost Management", desc: "Managing costs while maintaining AI capabilities." },
+          { title: "Margin Optimization", desc: "Improving profitability through pricing and efficiency." },
+          { title: "Investment Decisions", desc: "Allocating resources across AI investments." }
         ]
       },
       {
-        name: "Budget Excellence",
+        name: "Business Leadership",
         items: [
-          { title: "Budget Planning", desc: "Developing comprehensive AI budgets aligned with strategy." },
-          { title: "Resource Allocation", desc: "Prioritizing investments across AI initiatives." },
-          { title: "Variance Analysis", desc: "Understanding and managing budget variances." },
-          { title: "Cost Optimization", desc: "Continuous improvement in AI cost efficiency." }
+          { title: "Strategy Development", desc: "Setting vision and strategy for AI business units." },
+          { title: "Team Building", desc: "Building and developing high-performing AI teams." },
+          { title: "Cross-Functional Collaboration", desc: "Working across functions to deliver results." },
+          { title: "Performance Management", desc: "Managing performance to achieve business objectives." }
         ]
       }
     ]
   },
   {
     num: 58,
-    title: "Business Process Optimization & Operational Excellence",
+    title: "Process Optimization & Operational Excellence",
     icon: Rocket,
     topics: [
       {
-        name: "Process Optimization",
+        name: "Process Excellence",
         items: [
-          { title: "Process Analysis", desc: "Identifying AI opportunities in business processes." },
-          { title: "Lean Principles", desc: "Applying lean thinking to AI-enabled process improvement." },
-          { title: "Automation Strategy", desc: "Determining optimal automation levels for different processes." },
-          { title: "Continuous Improvement", desc: "Building culture of ongoing process enhancement." }
+          { title: "Process Analysis", desc: "Mapping and analyzing AI development and deployment processes." },
+          { title: "Lean Principles", desc: "Eliminating waste and improving flow in AI operations." },
+          { title: "Automation Opportunities", desc: "Identifying opportunities to automate AI operations." },
+          { title: "Quality Management", desc: "Ensuring consistent quality in AI outputs." }
         ]
       },
       {
         name: "Operational Excellence",
         items: [
-          { title: "Service Quality", desc: "Maintaining high service quality in AI operations." },
-          { title: "Efficiency Metrics", desc: "Tracking and improving operational efficiency." },
-          { title: "Reliability", desc: "Ensuring consistent, reliable AI system operations." },
-          { title: "Scalability", desc: "Building operations that scale with growing demand." }
+          { title: "MLOps Maturity", desc: "Advancing MLOps capabilities for efficient AI operations." },
+          { title: "Incident Management", desc: "Managing and learning from operational incidents." },
+          { title: "Continuous Improvement", desc: "Systematic approach to improving AI operations." },
+          { title: "Metrics and Dashboards", desc: "Tracking operational performance effectively." }
         ]
       }
     ]
   },
   {
     num: 59,
-    title: "Global Team Building & Leadership",
+    title: "Global Team Management & Cross-Cultural Leadership",
     icon: Globe,
     topics: [
       {
-        name: "Global Teams",
+        name: "Global Team Leadership",
         items: [
-          { title: "Team Design", desc: "Designing effective globally distributed AI teams." },
-          { title: "Cultural Intelligence", desc: "Leading across cultural differences effectively." },
-          { title: "Communication", desc: "Overcoming time zone and communication challenges." },
-          { title: "Collaboration Tools", desc: "Leveraging technology for global collaboration." }
+          { title: "Distributed Team Management", desc: "Leading teams across time zones and locations." },
+          { title: "Communication Across Cultures", desc: "Effective communication with diverse team members." },
+          { title: "Meeting Management", desc: "Running effective meetings across time zones." },
+          { title: "Collaboration Tools", desc: "Leveraging technology for global team collaboration." }
         ]
       },
       {
-        name: "Global Leadership",
+        name: "Cultural Intelligence",
         items: [
-          { title: "Virtual Leadership", desc: "Leading effectively in virtual and hybrid environments." },
-          { title: "Inclusion", desc: "Creating inclusive environments for global team members." },
-          { title: "Development", desc: "Developing talent across global locations." },
-          { title: "Performance Management", desc: "Managing performance fairly across geographies." }
+          { title: "Cultural Awareness", desc: "Understanding cultural differences affecting work." },
+          { title: "Adapting Leadership Style", desc: "Adjusting approach for different cultural contexts." },
+          { title: "Building Inclusive Teams", desc: "Creating environments where diverse perspectives thrive." },
+          { title: "Global Talent Strategy", desc: "Attracting and retaining talent globally." }
         ]
       }
     ]
   },
   {
     num: 60,
-    title: "Organizational Design & Structure for AI",
+    title: "Organizational Design & Structure Optimization",
     icon: Building2,
     topics: [
       {
-        name: "AI Organization Models",
+        name: "Organization Design",
         items: [
-          { title: "Centralized Model", desc: "Central AI team serving the entire organization." },
-          { title: "Decentralized Model", desc: "AI capabilities embedded in business units." },
-          { title: "Federated Model", desc: "Hybrid approach with central platform and embedded teams." },
-          { title: "Center of Excellence", desc: "AI CoE providing expertise and governance." }
+          { title: "AI Organization Models", desc: "Centralized, federated, and hybrid AI organizational structures." },
+          { title: "Role Definition", desc: "Defining roles and responsibilities for AI functions." },
+          { title: "Governance Integration", desc: "Embedding governance into organizational design." },
+          { title: "Evolution Path", desc: "Planning organizational evolution as AI maturity grows." }
         ]
       },
       {
-        name: "Organizational Design",
+        name: "Structure Optimization",
         items: [
-          { title: "Role Definition", desc: "Defining AI roles and career paths." },
-          { title: "Team Composition", desc: "Balancing data scientists, engineers, and business partners." },
-          { title: "Reporting Structure", desc: "Optimal reporting relationships for AI teams." },
-          { title: "Evolution", desc: "Evolving AI organization as maturity increases." }
+          { title: "Span of Control", desc: "Optimizing management layers and direct reports." },
+          { title: "Cross-Functional Collaboration", desc: "Enabling effective collaboration across functions." },
+          { title: "Decision Rights", desc: "Clarifying who makes which decisions." },
+          { title: "Change Management", desc: "Managing organizational structure changes." }
         ]
       }
     ]
@@ -390,59 +391,157 @@ export default function ExecutiveBook4() {
   return (
     <PageLayout>
       <ContentPage
-        title="Financial & Organizational Leadership"
-        subtitle="Book 4: Chapters 46-60 - Mastering financial acumen and organizational excellence"
         badge="Book 4 of 5"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Executive Leadership", href: "/executive" },
-          { label: "Book 4", href: "/executive/book4" }
-        ]}
+        title="Financial Mastery & Operational Excellence"
+        description="Chapters 46-60: Master financial leadership, M&A strategy, P&L management, and operational excellence. Build the business acumen for executive AI leadership."
+        gradientColors="from-amber-500 to-orange-500"
       >
-        <div className="space-y-8">
-          <Card className="border-green-500/30 bg-green-500/5">
-            <CardContent className="pt-6">
-              <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="Financial Leadership Path"
+            events={[
+              { year: "Phase 1", title: "Crisis & Network (Ch 46-47)", description: "Crisis management, consulting networks" },
+              { year: "Phase 2", title: "Communication (Ch 48-52)", description: "Presentations, negotiation, resilience" },
+              { year: "Phase 3", title: "Finance (Ch 53-56)", description: "Financial statements, M&A, fundraising" },
+              { year: "Phase 4", title: "Operations (Ch 57-58)", description: "P&L management, process optimization" },
+              { year: "Phase 5", title: "Organization (Ch 59-60)", description: "Global teams, org design" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Framework Alignment: Book 4"
+            headers={["Industry Framework", "Our Coverage"]}
+            headerColors={["text-amber-400", "text-orange-400"]}
+            items={[
+              { label: "Harvard Negotiation", values: ["Getting to Yes principles", "Ch 49"] },
+              { label: "CFA Finance Fundamentals", values: ["Financial statements", "Ch 53, 54"] },
+              { label: "M&A Best Practices", values: ["Due diligence, valuation", "Ch 55"] },
+              { label: "Lean Six Sigma", values: ["Process optimization", "Ch 58"] },
+              { label: "Hofstede Cultural Dims", values: ["Cross-cultural leadership", "Ch 59"] },
+            ]}
+          />
+        </div>
+
+        <LayeredDiagram
+          title="Book 4 Business Acumen Architecture"
+          className="mb-10"
+          layers={[
+            { 
+              name: "Organizational Design (Ch 59-60)", 
+              components: ["Global Teams", "Cross-Cultural Leadership", "Org Structure"], 
+              color: "bg-amber-500/20",
+              description: "Aligns with: Galbraith Star Model, McKinsey Org Design, Hofstede Framework" 
+            },
+            { 
+              name: "Operational Excellence (Ch 57-58)", 
+              components: ["P&L Management", "Process Optimization", "MLOps Maturity"], 
+              color: "bg-orange-500/20",
+              description: "Aligns with: Lean Manufacturing, Six Sigma, MLOps Maturity Model" 
+            },
+            { 
+              name: "Financial Leadership (Ch 53-56)", 
+              components: ["Financial Statements", "Business Cases", "M&A", "Fundraising"], 
+              color: "bg-yellow-500/20",
+              description: "Aligns with: CFA Body of Knowledge, VC/PE Best Practices" 
+            },
+            { 
+              name: "Executive Skills (Ch 48-52)", 
+              components: ["Presentation Mastery", "Negotiation", "Political Savvy", "Resilience"], 
+              color: "bg-red-500/20",
+              description: "Aligns with: Harvard Negotiation Project, Executive Coaching Best Practices" 
+            },
+            { 
+              name: "Leadership Foundation (Ch 46-47)", 
+              components: ["Crisis Management", "Network Excellence", "Interview Mastery"], 
+              color: "bg-pink-500/20",
+              description: "Aligns with: Crisis Leadership Framework, MBB Interview Standards" 
+            },
+          ]}
+        />
+
+        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-amber-400" />
+              Industry Framework Citations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
-                  <h3 className="font-semibold text-green-300 mb-3">Part V: Advanced Executive Competencies</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 46-52 cover crisis management, interview mastery, communication, 
-                    negotiation, decision-making, organizational politics, and resilience.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-green-300 mb-3">Part VI: Financial Acumen & Business Operations</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 53-60 address financial statements, business cases, M&A, 
-                    fundraising, P&L management, and organizational design.
-                  </p>
+                  <span className="font-medium text-sm">Harvard Negotiation Project</span>
+                  <p className="text-xs text-muted-foreground">Interest-based negotiation methodology</p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">CFA Institute</span>
+                  <p className="text-xs text-muted-foreground">Financial analysis and valuation standards</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Lean Six Sigma</span>
+                  <p className="text-xs text-muted-foreground">Process optimization methodology</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Galbraith Star Model</span>
+                  <p className="text-xs text-muted-foreground">Organizational design framework</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Hofstede Cultural Dimensions</span>
+                  <p className="text-xs text-muted-foreground">Cross-cultural leadership framework</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">MLOps Maturity Model</span>
+                  <p className="text-xs text-muted-foreground">AI operations excellence framework</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-green-500/20 bg-green-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
+              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <div key={topicIdx}>
-                        <h4 className="font-medium text-green-300 mb-3">{topic.name}</h4>
-                        <div className="grid gap-3">
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 bg-background/30 rounded-lg p-3">
-                              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                            <div key={itemIdx} className="flex gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>
                                 <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
@@ -450,11 +549,11 @@ export default function ExecutiveBook4() {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>

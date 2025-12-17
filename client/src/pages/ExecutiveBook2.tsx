@@ -5,8 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Leaf, AlertTriangle, Shield, Lock, Users, Target,
   Lightbulb, Zap, Handshake, FileText, TrendingUp,
-  RefreshCw, BarChart3, CheckCircle2
+  RefreshCw, BarChart3, CheckCircle2, Globe, Sparkles
 } from "lucide-react";
+import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -276,10 +277,10 @@ const chapters = [
       {
         name: "Investment Decisions",
         items: [
-          { title: "Business Case Development", desc: "Building compelling cases for AI investments with quantified value." },
-          { title: "Risk-Adjusted Returns", desc: "Incorporating uncertainty and risk into AI investment analysis." },
-          { title: "Opportunity Cost", desc: "Evaluating AI investments against alternative uses of capital." },
-          { title: "Portfolio Rebalancing", desc: "Adjusting AI investment portfolio based on results and strategy changes." }
+          { title: "Prioritization Frameworks", desc: "Criteria for ranking and selecting AI investments." },
+          { title: "Business Case Development", desc: "Building compelling cases for AI investments." },
+          { title: "Risk-Adjusted Returns", desc: "Incorporating uncertainty into investment decisions." },
+          { title: "Portfolio Rebalancing", desc: "Adjusting investment mix based on performance and strategy changes." }
         ]
       }
     ]
@@ -290,96 +291,96 @@ const chapters = [
     icon: RefreshCw,
     topics: [
       {
-        name: "Change Fundamentals",
+        name: "Change Leadership",
         items: [
-          { title: "Change Vision", desc: "Compelling narrative for why AI transformation is necessary and beneficial." },
-          { title: "Stakeholder Analysis", desc: "Understanding who is affected and their likely response to AI changes." },
-          { title: "Resistance Management", desc: "Identifying and addressing sources of resistance to AI adoption." },
-          { title: "Coalition Building", desc: "Developing network of change champions across the organization." }
+          { title: "Change Vision", desc: "Creating compelling vision for AI-driven change." },
+          { title: "Stakeholder Analysis", desc: "Understanding stakeholder attitudes and concerns about AI change." },
+          { title: "Coalition Building", desc: "Building support for AI transformation across the organization." },
+          { title: "Communication Strategy", desc: "Messaging and communication for AI change initiatives." }
         ]
       },
       {
         name: "Change Implementation",
         items: [
-          { title: "Communication Strategy", desc: "Multi-channel communication plan for AI transformation." },
-          { title: "Training and Enablement", desc: "Building skills and capabilities for AI-augmented work." },
-          { title: "Quick Wins", desc: "Early successes that build momentum and demonstrate value." },
-          { title: "Sustainability", desc: "Embedding changes so they persist and become the new normal." }
+          { title: "Training and Enablement", desc: "Building skills and knowledge for AI-enhanced work." },
+          { title: "Resistance Management", desc: "Addressing and overcoming resistance to AI adoption." },
+          { title: "Quick Wins", desc: "Demonstrating early value to build momentum." },
+          { title: "Sustaining Change", desc: "Embedding AI changes into culture and processes." }
         ]
       }
     ]
   },
   {
     num: 28,
-    title: "Organizational Change & Adoption Strategies",
+    title: "AI Adoption & User Experience",
     icon: Users,
     topics: [
       {
-        name: "Adoption Frameworks",
+        name: "Adoption Strategy",
         items: [
-          { title: "User-Centered Design", desc: "Designing AI solutions with end-user adoption in mind from the start." },
-          { title: "Adoption Metrics", desc: "Measuring and tracking AI adoption across the organization." },
-          { title: "Feedback Loops", desc: "Capturing user feedback to improve AI solutions and adoption." },
-          { title: "Incentive Alignment", desc: "Aligning incentives to encourage AI adoption and usage." }
+          { title: "User Research", desc: "Understanding user needs, concerns, and preferences for AI." },
+          { title: "Adoption Roadmap", desc: "Phased approach to driving AI adoption across user groups." },
+          { title: "Champions Network", desc: "Building network of AI champions to drive adoption." },
+          { title: "Incentive Design", desc: "Aligning incentives to encourage AI adoption." }
         ]
       },
       {
-        name: "Cultural Change",
+        name: "User Experience",
         items: [
-          { title: "Data Culture", desc: "Building organizational culture that values data-driven decision-making." },
-          { title: "Experimentation Mindset", desc: "Encouraging experimentation and learning from AI initiatives." },
-          { title: "AI Literacy", desc: "Building baseline AI understanding across the organization." },
-          { title: "Trust Building", desc: "Developing appropriate trust in AI systems among users." }
+          { title: "UX Design for AI", desc: "Designing intuitive interfaces for AI-powered applications." },
+          { title: "Trust Building", desc: "Building user trust in AI recommendations and decisions." },
+          { title: "Feedback Loops", desc: "Capturing user feedback to improve AI systems." },
+          { title: "Support and Training", desc: "Providing support for users of AI systems." }
         ]
       }
     ]
   },
   {
     num: 29,
-    title: "Business Impact Measurement & Value Realization",
+    title: "AI Impact Measurement & Value Tracking",
     icon: BarChart3,
     topics: [
       {
-        name: "Impact Measurement",
+        name: "Measurement Framework",
         items: [
-          { title: "Value Framework", desc: "Comprehensive framework for measuring AI value across dimensions." },
-          { title: "Baseline Establishment", desc: "Measuring pre-AI state to enable before/after comparison." },
-          { title: "Attribution", desc: "Isolating AI's contribution from other factors affecting outcomes." },
-          { title: "Leading Indicators", desc: "Early metrics predicting ultimate AI value realization." }
+          { title: "Impact Categories", desc: "Revenue, cost, risk, strategic, and intangible benefits measurement." },
+          { title: "Baseline Establishment", desc: "Measuring pre-AI performance for comparison." },
+          { title: "Attribution Methods", desc: "Isolating AI contribution from other factors." },
+          { title: "Longitudinal Tracking", desc: "Tracking AI impact over time as adoption grows." }
         ]
       },
       {
         name: "Value Realization",
         items: [
-          { title: "Benefits Tracking", desc: "Systematic tracking of realized benefits against business case." },
-          { title: "Value Leakage", desc: "Identifying and addressing gaps between projected and realized value." },
-          { title: "Continuous Improvement", desc: "Using measurement insights to improve AI solution value." },
-          { title: "Stakeholder Reporting", desc: "Communicating AI value to executives and board." }
+          { title: "Value Leakage", desc: "Identifying and addressing sources of value leakage." },
+          { title: "Value Acceleration", desc: "Strategies to accelerate AI value realization." },
+          { title: "Reporting and Communication", desc: "Communicating AI value to stakeholders." },
+          { title: "Continuous Improvement", desc: "Using measurement insights to improve AI initiatives." }
         ]
       }
     ]
   },
   {
     num: 30,
-    title: "AI Metrics, KPIs & Performance Dashboards",
+    title: "AI KPIs & Executive Dashboards",
     icon: BarChart3,
     topics: [
       {
-        name: "Metric Framework",
+        name: "KPI Framework",
         items: [
-          { title: "Business Metrics", desc: "Revenue, cost, customer satisfaction, and other business outcomes." },
-          { title: "Operational Metrics", desc: "Model performance, latency, throughput, and availability." },
-          { title: "Risk Metrics", desc: "Bias, drift, security, and compliance indicators." },
-          { title: "Adoption Metrics", desc: "Usage, user satisfaction, and adoption trajectory." }
+          { title: "Strategic KPIs", desc: "High-level indicators of AI strategy progress and impact." },
+          { title: "Operational KPIs", desc: "Measures of AI system performance and reliability." },
+          { title: "Adoption KPIs", desc: "Tracking AI usage and adoption across the organization." },
+          { title: "Risk KPIs", desc: "Indicators of AI risk levels and governance compliance." }
         ]
       },
       {
         name: "Dashboard Design",
         items: [
-          { title: "Executive Dashboards", desc: "High-level views for C-suite and board consumption." },
-          { title: "Operational Dashboards", desc: "Detailed views for AI operations and support teams." },
-          { title: "Alerting", desc: "Automated notifications when metrics breach thresholds." },
-          { title: "Drill-Down Capability", desc: "Ability to investigate underlying causes of metric changes." }
+          { title: "Executive Dashboard", desc: "High-level AI dashboard for senior leadership." },
+          { title: "Operational Dashboard", desc: "Detailed monitoring for AI operations teams." },
+          { title: "Alert and Threshold", desc: "Automated alerts when KPIs breach thresholds." },
+          { title: "Drill-Down Capability", desc: "Ability to investigate underlying drivers of KPI changes." }
         ]
       }
     ]
@@ -390,59 +391,157 @@ export default function ExecutiveBook2() {
   return (
     <PageLayout>
       <ContentPage
-        title="Strategic Implementation & Risk"
-        subtitle="Book 2: Chapters 16-30 - Mastering AI strategy, risk management, and organizational change"
         badge="Book 2 of 5"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Executive Leadership", href: "/executive" },
-          { label: "Book 2", href: "/executive/book2" }
-        ]}
+        title="Strategic Governance & Implementation"
+        description="Chapters 16-30: Master AI governance, risk management, strategic implementation, and value measurement. Build the organizational capabilities for sustainable AI success."
+        gradientColors="from-amber-500 to-orange-500"
       >
-        <div className="space-y-8">
-          <Card className="border-blue-500/30 bg-blue-500/5">
-            <CardContent className="pt-6">
-              <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="AI Governance Maturity Path"
+            events={[
+              { year: "Phase 1", title: "Risk Foundation (Ch 16-18)", description: "Sustainability, risk management, crisis response" },
+              { year: "Phase 2", title: "Oversight (Ch 19-21)", description: "Privacy, board governance, strategic implementation" },
+              { year: "Phase 3", title: "Innovation (Ch 22-24)", description: "Business models, scalability, vendor ecosystems" },
+              { year: "Phase 4", title: "Execution (Ch 25-27)", description: "Procurement, investment, change management" },
+              { year: "Phase 5", title: "Measurement (Ch 28-30)", description: "Adoption, impact metrics, KPIs" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Framework Alignment: Book 2"
+            headers={["Industry Framework", "Our Coverage"]}
+            headerColors={["text-amber-400", "text-orange-400"]}
+            items={[
+              { label: "ISO 42001 AI Management", values: ["Full lifecycle governance", "Ch 17, 20, 25"] },
+              { label: "NIST AI RMF", values: ["Risk management framework", "Ch 17, 18, 19"] },
+              { label: "EU AI Act", values: ["Risk-based compliance", "Ch 16, 19, 20"] },
+              { label: "McKinsey AI Playbook", values: ["Implementation excellence", "Ch 21, 27, 28"] },
+              { label: "BCG 10-20-70", values: ["People & change focus", "Ch 27, 28, 29"] },
+            ]}
+          />
+        </div>
+
+        <LayeredDiagram
+          title="Book 2 Governance Architecture"
+          className="mb-10"
+          layers={[
+            { 
+              name: "Measurement & Analytics (Ch 28-30)", 
+              components: ["Adoption Tracking", "Impact Metrics", "KPI Dashboards"], 
+              color: "bg-amber-500/20",
+              description: "Aligns with: Balanced Scorecard, OKR Framework, Value Realization Methodology" 
+            },
+            { 
+              name: "Execution & Change (Ch 25-27)", 
+              components: ["Procurement", "Investment Mgmt", "Change Management"], 
+              color: "bg-orange-500/20",
+              description: "Aligns with: PROSCI Change Management, Stage-Gate Process, Vendor Management" 
+            },
+            { 
+              name: "Innovation & Scale (Ch 22-24)", 
+              components: ["Business Models", "Scalability", "Partner Ecosystems"], 
+              color: "bg-yellow-500/20",
+              description: "Aligns with: Platform Business Models, Hyperscaler Best Practices" 
+            },
+            { 
+              name: "Oversight & Strategy (Ch 19-21)", 
+              components: ["Privacy Protection", "Board Governance", "Strategic Planning"], 
+              color: "bg-red-500/20",
+              description: "Aligns with: GDPR, CCPA, NACD Board Oversight Guidelines" 
+            },
+            { 
+              name: "Risk Foundation (Ch 16-18)", 
+              components: ["Sustainability", "Risk Management", "Crisis Response"], 
+              color: "bg-pink-500/20",
+              description: "Aligns with: ESG Reporting Standards, NIST AI RMF, ISO 22301 BCM" 
+            },
+          ]}
+        />
+
+        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-amber-400" />
+              Industry Framework Citations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
-                  <h3 className="font-semibold text-blue-300 mb-3">Part II: AI Governance & Ethics (Continued)</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 16-20 cover sustainability, risk management, crisis response, 
-                    privacy, and board-level oversight.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-blue-300 mb-3">Part III: Strategic AI Implementation</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 21-30 address roadmap development, business model innovation, 
-                    vendor management, change management, and value measurement.
-                  </p>
+                  <span className="font-medium text-sm">NIST AI Risk Management Framework</span>
+                  <p className="text-xs text-muted-foreground">Comprehensive AI risk identification and mitigation</p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">ISO 42001:2023</span>
+                  <p className="text-xs text-muted-foreground">AI management system requirements standard</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">NACD Board Oversight</span>
+                  <p className="text-xs text-muted-foreground">Director guidance for AI governance</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">PROSCI ADKAR Model</span>
+                  <p className="text-xs text-muted-foreground">Change management for AI transformation</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">Stage-Gate Process</span>
+                  <p className="text-xs text-muted-foreground">Innovation portfolio management</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">GRI ESG Standards</span>
+                  <p className="text-xs text-muted-foreground">Sustainability reporting for AI systems</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-blue-500/20 bg-blue-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
+              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <div key={topicIdx}>
-                        <h4 className="font-medium text-blue-300 mb-3">{topic.name}</h4>
-                        <div className="grid gap-3">
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 bg-background/30 rounded-lg p-3">
-                              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                            <div key={itemIdx} className="flex gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>
                                 <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
@@ -450,11 +549,11 @@ export default function ExecutiveBook2() {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>
