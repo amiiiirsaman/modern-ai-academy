@@ -70,6 +70,7 @@ import ExecutiveBook2 from "@/pages/ExecutiveBook2";
 import ExecutiveBook3 from "@/pages/ExecutiveBook3";
 import ExecutiveBook4 from "@/pages/ExecutiveBook4";
 import ExecutiveBook5 from "@/pages/ExecutiveBook5";
+import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -136,6 +137,7 @@ function Router() {
       <Route path="/genai/rft" component={ReinforcementFineTuning} />
       <Route path="/advanced/protocols" component={CommunicationProtocols} />
       <Route path="/executive" component={ExecutiveHome} />
+      <Route path="/executive/frameworks" component={ExecutiveFrameworks} />
       <Route path="/executive/book1" component={ExecutiveBook1} />
       <Route path="/executive/book2" component={ExecutiveBook2} />
       <Route path="/executive/book3" component={ExecutiveBook3} />

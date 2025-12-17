@@ -5,8 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { 
   Crown, Users, Brain, Target, Building2, Heart, 
   Bot, BarChart3, AlertTriangle, Globe, Handshake, 
-  MessageSquare, Shield, Scale, Lightbulb, CheckCircle2
+  MessageSquare, Shield, Scale, Lightbulb, CheckCircle2, Sparkles
 } from "lucide-react";
+import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
   {
@@ -399,59 +400,157 @@ export default function ExecutiveBook1() {
   return (
     <PageLayout>
       <ContentPage
-        title="Executive Foundation & Presence"
-        subtitle="Book 1: Chapters 1-15 - Building your leadership foundation for AI executive roles"
         badge="Book 1 of 5"
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Executive Leadership", href: "/executive" },
-          { label: "Book 1", href: "/executive/book1" }
-        ]}
+        title="Executive Foundation & Leadership Presence"
+        description="Chapters 1-15: Building your leadership foundation for AI executive roles. Covers executive presence, industry specialization, governance frameworks, and ethical AI leadership."
+        gradientColors="from-amber-500 to-orange-500"
       >
-        <div className="space-y-8">
-          <Card className="border-purple-500/30 bg-purple-500/5">
-            <CardContent className="pt-6">
-              <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+          <TimelineDiagram
+            title="Executive AI Leadership Journey"
+            events={[
+              { year: "Phase 1", title: "Foundation (Ch 1-3)", description: "Executive presence, business acumen, strategic thinking" },
+              { year: "Phase 2", title: "Specialization (Ch 4-6)", description: "Industry expertise: Finance, Healthcare, Manufacturing" },
+              { year: "Phase 3", title: "Integration (Ch 7-9)", description: "Human-AI collaboration, maturity assessment, crisis prep" },
+              { year: "Phase 4", title: "Influence (Ch 10-12)", description: "Team leadership, stakeholder management, personal brand" },
+              { year: "Phase 5", title: "Governance (Ch 13-15)", description: "AI governance, regulatory compliance, ethical AI" },
+            ]}
+          />
+          <ComparisonDiagram
+            title="Framework Alignment: Book 1"
+            headers={["Industry Framework", "Our Coverage"]}
+            headerColors={["text-amber-400", "text-orange-400"]}
+            items={[
+              { label: "OPM Competencies", values: ["Ethics, Leadership, Communication", "Ch 1, 12, 15"] },
+              { label: "CAIO Requirements", values: ["Strategic Vision, Change Mgmt", "Ch 2, 3, 7"] },
+              { label: "McKinsey 70%", values: ["People & Change Focus", "Ch 10, 11, 12"] },
+              { label: "UNESCO Ethics", values: ["Human-Centered AI", "Ch 15, 7"] },
+              { label: "BCG Deploy-Reshape", values: ["Industry Applications", "Ch 4, 5, 6"] },
+            ]}
+          />
+        </div>
+
+        <LayeredDiagram
+          title="Book 1 Competency Architecture"
+          className="mb-10"
+          layers={[
+            { 
+              name: "Governance Layer (Ch 13-15)", 
+              components: ["AI Governance", "Regulatory Compliance", "Ethics & Responsibility"], 
+              color: "bg-amber-500/20",
+              description: "Aligns with: EU AI Act, OPM Ethics Competency, UNESCO Human-Centered AI Framework" 
+            },
+            { 
+              name: "Influence Layer (Ch 10-12)", 
+              components: ["Team Leadership", "Stakeholder Management", "Personal Brand"], 
+              color: "bg-orange-500/20",
+              description: "Aligns with: CAIO Leadership Requirements, McKinsey People Focus (70% Rule)" 
+            },
+            { 
+              name: "Operational Layer (Ch 7-9)", 
+              components: ["Human-AI Collaboration", "Maturity Assessment", "Crisis Preparedness"], 
+              color: "bg-yellow-500/20",
+              description: "Aligns with: BCG Deploy-Reshape-Invent, IDC AI Maturity Model" 
+            },
+            { 
+              name: "Specialization Layer (Ch 4-6)", 
+              components: ["Financial Services", "Healthcare & Life Sciences", "Manufacturing & Retail"], 
+              color: "bg-red-500/20",
+              description: "Industry-specific: SR 11-7, HIPAA, FDA SaMD, Industry 4.0" 
+            },
+            { 
+              name: "Foundation Layer (Ch 1-3)", 
+              components: ["Executive Presence", "Business Acumen", "Strategic Thinking"], 
+              color: "bg-pink-500/20",
+              description: "Aligns with: Harvard Leadership Competencies, CAIO Core Skills, OPM General Competencies" 
+            },
+          ]}
+        />
+
+        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Globe className="w-5 h-5 text-amber-400" />
+              Industry Framework Citations
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                 <div>
-                  <h3 className="font-semibold text-purple-300 mb-3">Part I: Executive Foundation & Leadership Presence</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 1-12 cover executive presence, strategic thinking, industry specialization, 
-                    team leadership, stakeholder management, and personal branding.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-purple-300 mb-3">Part II: AI Governance Foundations</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Chapters 13-15 establish governance frameworks, regulatory compliance, 
-                    and ethical AI principles essential for responsible leadership.
-                  </p>
+                  <span className="font-medium text-sm">OPM AI Competency Model (2024)</span>
+                  <p className="text-xs text-muted-foreground">U.S. Office of Personnel Management framework for AI workforce development</p>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">UNESCO AI Framework (2024)</span>
+                  <p className="text-xs text-muted-foreground">Human-centered AI and ethics-first educational framework</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">McKinsey AI Playbook</span>
+                  <p className="text-xs text-muted-foreground">70% people focus, executive immersions, change management</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">BCG 10-20-70 Framework</span>
+                  <p className="text-xs text-muted-foreground">Deploy-Reshape-Invent model for AI implementation</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">CAIO Industry Standards</span>
+                  <p className="text-xs text-muted-foreground">Chief AI Officer competencies from IDC, Gartner, CIO.com</p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-medium text-sm">EU AI Act (2024)</span>
+                  <p className="text-xs text-muted-foreground">Risk-based regulation framework for AI governance</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
+        <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
             return (
-              <Card key={chapter.num} className="border-purple-500/20 bg-purple-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
+              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
+                <div className="mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <div key={topicIdx}>
-                        <h4 className="font-medium text-purple-300 mb-3">{topic.name}</h4>
-                        <div className="grid gap-3">
+                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
+                </div>
+                
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {chapter.topics.map((topic, topicIdx) => (
+                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg flex items-center gap-2">
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          {topic.name}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 bg-background/30 rounded-lg p-3">
-                              <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                            <div key={itemIdx} className="flex gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>
                                 <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
@@ -459,11 +558,11 @@ export default function ExecutiveBook1() {
                             </div>
                           ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
             );
           })}
         </div>
