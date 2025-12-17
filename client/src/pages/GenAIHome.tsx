@@ -169,10 +169,6 @@ const colorClasses: Record<string, { border: string; bg: string; icon: string }>
 };
 
 export default function GenAIHome() {
-  const totalChapters = genaiParts.reduce((acc, part) => acc + part.chapters.length, 0);
-  const totalItems = genaiParts.reduce((acc, part) => 
-    acc + part.chapters.reduce((a, ch) => a + ch.items, 0), 0);
-
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -196,12 +192,7 @@ export default function GenAIHome() {
               <span className="text-white">Learning Platform</span>
             </h1>
             
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-8" data-testid="text-genai-description">
-              Master the foundations and advanced techniques of Generative AI. From transformers to production deployment, 
-              covering {totalChapters} comprehensive chapters with {totalItems.toLocaleString()}+ learning items.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap mt-8">
               <Link href="/genai/content">
                 <Button size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500" data-testid="button-explore-genai">
                   <BookOpen className="w-4 h-4 mr-2" />
@@ -216,37 +207,6 @@ export default function GenAIHome() {
                 </Button>
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <Card className="border-border/50" data-testid="stat-chapters">
-              <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-cyan-400">{totalChapters}</div>
-                <p className="text-sm text-muted-foreground">Chapters</p>
-              </CardContent>
-            </Card>
-            <Card className="border-border/50" data-testid="stat-items">
-              <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-blue-400">{totalItems.toLocaleString()}+</div>
-                <p className="text-sm text-muted-foreground">Learning Items</p>
-              </CardContent>
-            </Card>
-            <Card className="border-border/50" data-testid="stat-parts">
-              <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-purple-400">16</div>
-                <p className="text-sm text-muted-foreground">Topic Parts</p>
-              </CardContent>
-            </Card>
-            <Card className="border-border/50" data-testid="stat-topics">
-              <CardContent className="pt-6">
-                <div className="text-3xl font-bold text-green-400">350+</div>
-                <p className="text-sm text-muted-foreground">Detailed Topics</p>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
