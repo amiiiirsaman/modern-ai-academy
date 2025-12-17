@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Crown } from "lucide-react";
 import Footer from "./Footer";
 
 interface LandingLayoutProps {
@@ -30,6 +30,12 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
               <Link href="/platform/vision">
                 <Button variant="ghost" size="sm" data-testid="link-agentic-nav">
                   Agentic AI
+                </Button>
+              </Link>
+              <Link href="/executive">
+                <Button variant="ghost" size="sm" data-testid="link-executive-nav">
+                  <Crown className="w-4 h-4 mr-1" />
+                  Executive
                 </Button>
               </Link>
             </div>

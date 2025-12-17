@@ -1,8 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown } from "lucide-react";
 import { useSidebar } from "@/contexts/SidebarContext";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface NavGroup {
   title: string;
@@ -140,14 +147,82 @@ const genaiNavGroups: NavGroup[] = [
   },
 ];
 
+const executiveNavGroups: NavGroup[] = [
+  {
+    title: "EXECUTIVE OVERVIEW",
+    items: [
+      { href: "/executive", label: "Executive Home" },
+    ],
+  },
+  {
+    title: "BOOK 1: FOUNDATION",
+    items: [
+      { href: "/executive/book1", label: "Executive Presence" },
+    ],
+  },
+  {
+    title: "BOOK 2: STRATEGY",
+    items: [
+      { href: "/executive/book2", label: "Strategic Implementation" },
+    ],
+  },
+  {
+    title: "BOOK 3: CONSULTING",
+    items: [
+      { href: "/executive/book3", label: "Consulting Excellence" },
+    ],
+  },
+  {
+    title: "BOOK 4: FINANCE",
+    items: [
+      { href: "/executive/book4", label: "Financial Leadership" },
+    ],
+  },
+  {
+    title: "BOOK 5: FUTURE",
+    items: [
+      { href: "/executive/book5", label: "Future Leadership" },
+    ],
+  },
+];
+
+type Track = "genai" | "agentic" | "executive";
+
+function getTrackFromLocation(location: string): Track {
+  if (location.startsWith("/genai")) return "genai";
+  if (location.startsWith("/executive")) return "executive";
+  return "agentic";
+}
+
+function getNavGroups(track: Track): NavGroup[] {
+  switch (track) {
+    case "genai": return genaiNavGroups;
+    case "executive": return executiveNavGroups;
+    default: return agenticNavGroups;
+  }
+}
+
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useSidebar();
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   
-  const isGenAI = location.startsWith("/genai");
-  const navGroups = isGenAI ? genaiNavGroups : agenticNavGroups;
+  const currentTrack = getTrackFromLocation(location);
+  const navGroups = getNavGroups(currentTrack);
   const [expandedGroups, setExpandedGroups] = useState<string[]>(navGroups.map(g => g.title));
+
+  const handleTrackChange = (track: Track) => {
+    switch (track) {
+      case "genai":
+        setLocation("/genai");
+        break;
+      case "executive":
+        setLocation("/executive");
+        break;
+      default:
+        setLocation("/platform/vision");
+    }
+  };
 
   const toggleGroup = (title: string) => {
     setExpandedGroups(prev => 
@@ -171,43 +246,37 @@ export default function Navigation() {
         <div className="h-full overflow-y-auto">
           {/* Logo */}
           <div className="p-4 border-b border-border">
-            <Link href={isGenAI ? "/genai" : "/"} className="flex items-center gap-2" data-testid="sidebar-link-home">
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isGenAI ? "bg-gradient-to-br from-cyan-500 to-blue-500" : "bg-gradient-to-br from-purple-500 to-blue-500"}`}>
-                <Sparkles className="w-5 h-5 text-white" />
+            <Link href="/" className="flex items-center gap-2" data-testid="sidebar-link-home">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                currentTrack === "genai" ? "bg-gradient-to-br from-cyan-500 to-blue-500" : 
+                currentTrack === "executive" ? "bg-gradient-to-br from-amber-500 to-orange-500" :
+                "bg-gradient-to-br from-purple-500 to-blue-500"
+              }`}>
+                {currentTrack === "executive" ? <Crown className="w-5 h-5 text-white" /> : <Sparkles className="w-5 h-5 text-white" />}
               </div>
-              <span className="font-semibold text-lg">{isGenAI ? "GenAI" : "Agentic AI"}</span>
+              <span className="font-semibold text-lg">
+                {currentTrack === "genai" ? "GenAI" : currentTrack === "executive" ? "Executive" : "Agentic AI"}
+              </span>
             </Link>
           </div>
 
-          {/* Section Toggle - GenAI vs Agentic AI */}
+          {/* Track Selector Dropdown */}
           <div className="p-3 border-b border-border">
-            <div className="flex gap-1 p-1 bg-muted rounded-lg">
-              <Link href="/genai" className="flex-1" data-testid="link-toggle-genai">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={`w-full text-xs ${location.startsWith("/genai") ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30" : ""}`}
-                  data-testid="button-toggle-genai"
-                >
-                  GenAI
-                </Button>
-              </Link>
-              <Link href="/platform/vision" className="flex-1" data-testid="link-toggle-agentic">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className={`w-full text-xs ${!location.startsWith("/genai") ? "bg-gradient-to-r from-purple-500/20 to-blue-500/20 border border-purple-500/30" : ""}`}
-                  data-testid="button-toggle-agentic"
-                >
-                  Agentic AI
-                </Button>
-              </Link>
-            </div>
+            <Select value={currentTrack} onValueChange={(value) => handleTrackChange(value as Track)}>
+              <SelectTrigger className="w-full" data-testid="select-track">
+                <SelectValue placeholder="Select Track" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="genai" data-testid="select-item-genai">Generative AI</SelectItem>
+                <SelectItem value="agentic" data-testid="select-item-agentic">Agentic AI</SelectItem>
+                <SelectItem value="executive" data-testid="select-item-executive">Executive Leadership</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Dashboard Link */}
           <div className="p-2">
-            <Link href={location.startsWith("/genai") ? "/genai" : "/"} data-testid="sidebar-link-dashboard">
+            <Link href={currentTrack === "genai" ? "/genai" : currentTrack === "executive" ? "/executive" : "/"} data-testid="sidebar-link-dashboard">
               <Button
                 variant="ghost"
                 className={`w-full justify-start gap-2 ${location === "/" || location === "/genai" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
@@ -287,12 +356,12 @@ export default function Navigation() {
 
             <div className="flex-1" />
 
-            {/* Right side: GenAI/Agentic buttons + mobile menu */}
+            {/* Right side: GenAI/Agentic/Executive buttons + mobile menu */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <Link href="/genai">
                 <Button 
                   size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${location.startsWith("/genai") ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "genai" ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
                   data-testid="button-nav-genai"
                 >
                   GenAI
@@ -301,10 +370,19 @@ export default function Navigation() {
               <Link href="/platform/vision">
                 <Button 
                   size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${!location.startsWith("/genai") && location !== "/" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "agentic" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
                   data-testid="button-nav-agentic"
                 >
-                  Agentic AI
+                  Agentic
+                </Button>
+              </Link>
+              <Link href="/executive">
+                <Button 
+                  size="sm" 
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "executive" ? "bg-amber-600/80 text-white" : "bg-amber-600/20 text-amber-300 border border-amber-500/30"}`}
+                  data-testid="button-nav-executive"
+                >
+                  Executive
                 </Button>
               </Link>
               <Button
@@ -357,8 +435,12 @@ export default function Navigation() {
                   </div>
                 </div>
               ))}
-              <Link href={isGenAI ? "/genai/fundamentals" : "/platform/vision"} onClick={() => setIsOpen(false)}>
-                <Button className={`w-full bg-gradient-to-r ${isGenAI ? "from-cyan-600 to-blue-600" : "from-purple-600 to-blue-600"} mt-4`} data-testid="mobile-button-start">
+              <Link href={currentTrack === "genai" ? "/genai/fundamentals" : currentTrack === "executive" ? "/executive/book1" : "/platform/vision"} onClick={() => setIsOpen(false)}>
+                <Button className={`w-full bg-gradient-to-r ${
+                  currentTrack === "genai" ? "from-cyan-600 to-blue-600" : 
+                  currentTrack === "executive" ? "from-amber-600 to-orange-600" : 
+                  "from-purple-600 to-blue-600"
+                } mt-4`} data-testid="mobile-button-start">
                   Start Learning
                 </Button>
               </Link>
