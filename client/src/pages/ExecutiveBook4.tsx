@@ -2,560 +2,592 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { 
   AlertTriangle, Briefcase, MessageSquare, Handshake, Brain,
   Users, Heart, BarChart3, FileText, TrendingUp, DollarSign,
-  Rocket, Globe, Building2, CheckCircle2, Sparkles
+  Rocket, Globe, Building2, CheckCircle2, Sparkles, ArrowRight,
+  Quote, ListOrdered, Scale, PieChart, Target
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
-
-const chapters = [
-  {
-    num: 46,
-    title: "Advanced Crisis Management & AI Incident Leadership",
-    icon: AlertTriangle,
-    topics: [
-      {
-        name: "Crisis Leadership",
-        items: [
-          { title: "Crisis Assessment", desc: "Rapidly assessing crisis severity and determining appropriate response level." },
-          { title: "Decision Making Under Pressure", desc: "Making high-quality decisions with incomplete information and time pressure." },
-          { title: "Team Mobilization", desc: "Quickly assembling and directing crisis response teams." },
-          { title: "Stakeholder Management", desc: "Managing diverse stakeholder expectations during crisis." }
-        ]
-      },
-      {
-        name: "AI-Specific Incidents",
-        items: [
-          { title: "Model Failures", desc: "Responding to AI model performance degradation or complete failure." },
-          { title: "Bias Discovery", desc: "Managing discovery and remediation of AI bias issues." },
-          { title: "Security Breaches", desc: "Responding to AI-related security incidents and data breaches." },
-          { title: "Regulatory Violations", desc: "Handling regulatory investigations and compliance failures." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 47,
-    title: "Consulting Firm Interview Mastery & Network Excellence",
-    icon: Briefcase,
-    topics: [
-      {
-        name: "MBB Interview Preparation",
-        items: [
-          { title: "Case Interview Mastery", desc: "Advanced techniques for McKinsey, BCG, and Bain case interviews." },
-          { title: "Personal Experience Interview", desc: "Telling compelling leadership stories with impact and authenticity." },
-          { title: "Fit Assessment", desc: "Demonstrating cultural fit and partnership potential." },
-          { title: "Partner Interviews", desc: "Handling senior partner interviews with gravitas." }
-        ]
-      },
-      {
-        name: "Network Building",
-        items: [
-          { title: "Alumni Networks", desc: "Leveraging consulting firm alumni for opportunities and insights." },
-          { title: "Industry Networks", desc: "Building relationships across AI and technology leadership." },
-          { title: "Referral Generation", desc: "Creating value that generates referrals and recommendations." },
-          { title: "Network Maintenance", desc: "Maintaining and nurturing professional relationships over time." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 48,
-    title: "Executive Communication & Presentation Mastery",
-    icon: MessageSquare,
-    topics: [
-      {
-        name: "Presentation Excellence",
-        items: [
-          { title: "Audience Analysis", desc: "Understanding and adapting to different executive audiences." },
-          { title: "Story Structure", desc: "Creating compelling narrative arcs that drive action." },
-          { title: "Visual Design", desc: "Creating visually effective executive presentations." },
-          { title: "Delivery Mastery", desc: "Commanding presence and engaging delivery techniques." }
-        ]
-      },
-      {
-        name: "Communication Contexts",
-        items: [
-          { title: "Board Presentations", desc: "Presenting to boards with appropriate level and focus." },
-          { title: "Investor Pitches", desc: "Communicating AI value to investors and analysts." },
-          { title: "All-Hands Meetings", desc: "Inspiring and aligning large organizational audiences." },
-          { title: "Media Appearances", desc: "Representing the organization effectively in media contexts." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 49,
-    title: "Negotiation Excellence for AI Leaders",
-    icon: Handshake,
-    topics: [
-      {
-        name: "Negotiation Fundamentals",
-        items: [
-          { title: "Preparation", desc: "Thorough preparation including BATNA, interests, and options." },
-          { title: "Interest-Based Negotiation", desc: "Moving beyond positions to underlying interests for win-win outcomes." },
-          { title: "Value Creation", desc: "Expanding the pie before dividing it through creative options." },
-          { title: "Tactics and Counter-Tactics", desc: "Recognizing and responding to negotiation tactics." }
-        ]
-      },
-      {
-        name: "AI-Specific Negotiations",
-        items: [
-          { title: "Vendor Negotiations", desc: "Negotiating with AI vendors on pricing, terms, and SLAs." },
-          { title: "Partnership Deals", desc: "Structuring AI partnerships with appropriate risk sharing." },
-          { title: "Talent Negotiations", desc: "Competing for and retaining top AI talent." },
-          { title: "Budget Negotiations", desc: "Securing resources for AI initiatives internally." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 50,
-    title: "Executive Decision-Making Under Uncertainty",
-    icon: Brain,
-    topics: [
-      {
-        name: "Decision Frameworks",
-        items: [
-          { title: "Probabilistic Thinking", desc: "Thinking in probabilities rather than certainties for better decisions." },
-          { title: "Expected Value Analysis", desc: "Calculating probability-weighted outcomes for decision evaluation." },
-          { title: "Option Value", desc: "Recognizing and valuing flexibility and optionality in decisions." },
-          { title: "Reversibility", desc: "Distinguishing reversible from irreversible decisions." }
-        ]
-      },
-      {
-        name: "Cognitive Excellence",
-        items: [
-          { title: "Bias Recognition", desc: "Identifying cognitive biases that affect decision quality." },
-          { title: "Red Teaming", desc: "Actively seeking disconfirming evidence and alternative views." },
-          { title: "Decision Hygiene", desc: "Process improvements that reduce noise in decisions." },
-          { title: "Post-Mortem Analysis", desc: "Learning from decisions regardless of outcomes." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 51,
-    title: "Political Savvy & Organizational Navigation",
-    icon: Users,
-    topics: [
-      {
-        name: "Organizational Politics",
-        items: [
-          { title: "Power Mapping", desc: "Understanding formal and informal power structures." },
-          { title: "Coalition Building", desc: "Building alliances to advance AI initiatives." },
-          { title: "Influence Without Authority", desc: "Driving outcomes without direct control." },
-          { title: "Conflict Navigation", desc: "Managing political conflicts productively." }
-        ]
-      },
-      {
-        name: "Strategic Positioning",
-        items: [
-          { title: "Visibility Management", desc: "Strategic visibility with senior leadership." },
-          { title: "Credit and Blame", desc: "Navigating attribution dynamics professionally." },
-          { title: "Sponsor Relationships", desc: "Building and maintaining executive sponsorship." },
-          { title: "Succession Positioning", desc: "Positioning for advancement opportunities." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 52,
-    title: "Executive Resilience & Stress Management",
-    icon: Heart,
-    topics: [
-      {
-        name: "Resilience Building",
-        items: [
-          { title: "Stress Management", desc: "Techniques for managing executive-level stress effectively." },
-          { title: "Recovery Practices", desc: "Building recovery time into demanding schedules." },
-          { title: "Support Systems", desc: "Building networks of support for challenging times." },
-          { title: "Perspective Maintenance", desc: "Keeping perspective during setbacks and challenges." }
-        ]
-      },
-      {
-        name: "Sustainable Performance",
-        items: [
-          { title: "Energy Management", desc: "Managing energy across physical, emotional, mental, spiritual dimensions." },
-          { title: "Boundary Setting", desc: "Establishing appropriate work-life boundaries." },
-          { title: "Delegation", desc: "Effective delegation to manage workload." },
-          { title: "Renewal Practices", desc: "Activities that renew energy and capability." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 53,
-    title: "Financial Statements & Business Metrics for AI Leaders",
-    icon: BarChart3,
-    topics: [
-      {
-        name: "Financial Statements",
-        items: [
-          { title: "Income Statement", desc: "Understanding P&L structure: revenue, COGS, operating expenses, net income." },
-          { title: "Balance Sheet", desc: "Assets, liabilities, equity and their implications for AI investments." },
-          { title: "Cash Flow Statement", desc: "Operating, investing, financing cash flows and AI impact." },
-          { title: "Financial Ratios", desc: "Profitability, efficiency, liquidity, and leverage ratios." }
-        ]
-      },
-      {
-        name: "AI-Specific Metrics",
-        items: [
-          { title: "Model Performance Metrics", desc: "Accuracy, precision, recall, AUC and business implications." },
-          { title: "Operational Metrics", desc: "Latency, throughput, availability, and cost per prediction." },
-          { title: "Business Impact Metrics", desc: "Revenue lift, cost savings, customer satisfaction improvements." },
-          { title: "Adoption Metrics", desc: "Usage rates, user satisfaction, and adoption trajectory." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 54,
-    title: "AI Business Case Development & ROI Analysis",
-    icon: FileText,
-    topics: [
-      {
-        name: "Business Case Structure",
-        items: [
-          { title: "Executive Summary", desc: "Compelling summary of opportunity, approach, and expected value." },
-          { title: "Problem Statement", desc: "Clear articulation of business problem being addressed." },
-          { title: "Solution Description", desc: "Proposed AI solution and implementation approach." },
-          { title: "Financial Analysis", desc: "Costs, benefits, ROI, payback period, and NPV analysis." }
-        ]
-      },
-      {
-        name: "Value Quantification",
-        items: [
-          { title: "Benefit Categories", desc: "Revenue, cost, risk, and strategic benefits quantification." },
-          { title: "Assumption Documentation", desc: "Clearly stated and justified assumptions." },
-          { title: "Sensitivity Analysis", desc: "Understanding how changes in assumptions affect outcomes." },
-          { title: "Risk-Adjusted Returns", desc: "Incorporating uncertainty into financial projections." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 55,
-    title: "M&A Strategy & Due Diligence for AI Acquisitions",
-    icon: TrendingUp,
-    topics: [
-      {
-        name: "M&A Strategy",
-        items: [
-          { title: "Acquisition Rationale", desc: "Strategic reasons for AI acquisitions: capability, talent, technology, market." },
-          { title: "Target Identification", desc: "Systematic approach to identifying potential acquisition targets." },
-          { title: "Valuation Approaches", desc: "Methods for valuing AI companies and capabilities." },
-          { title: "Deal Structure", desc: "Structuring deals to manage risk and align incentives." }
-        ]
-      },
-      {
-        name: "Due Diligence",
-        items: [
-          { title: "Technical Due Diligence", desc: "Evaluating AI technology, models, data, and infrastructure." },
-          { title: "Talent Assessment", desc: "Assessing key AI talent and retention risks." },
-          { title: "IP Evaluation", desc: "Understanding intellectual property and competitive moat." },
-          { title: "Integration Planning", desc: "Planning for successful post-acquisition integration." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 56,
-    title: "Fundraising & Investor Relations for AI Ventures",
-    icon: DollarSign,
-    topics: [
-      {
-        name: "Fundraising",
-        items: [
-          { title: "Funding Strategy", desc: "Determining funding needs, timing, and investor types." },
-          { title: "Pitch Development", desc: "Creating compelling pitch decks and narratives." },
-          { title: "Investor Targeting", desc: "Identifying and approaching appropriate investors." },
-          { title: "Term Negotiation", desc: "Negotiating term sheets and closing rounds." }
-        ]
-      },
-      {
-        name: "Investor Relations",
-        items: [
-          { title: "Investor Updates", desc: "Keeping investors informed and engaged." },
-          { title: "Board Management", desc: "Working effectively with investor board members." },
-          { title: "Exit Planning", desc: "Preparing for IPO, acquisition, or other exit scenarios." },
-          { title: "Investor Network", desc: "Leveraging investor networks for value beyond capital." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 57,
-    title: "P&L Management & Business Unit Leadership",
-    icon: DollarSign,
-    topics: [
-      {
-        name: "P&L Responsibility",
-        items: [
-          { title: "Revenue Management", desc: "Driving revenue growth through AI products and services." },
-          { title: "Cost Management", desc: "Managing costs while maintaining AI capabilities." },
-          { title: "Margin Optimization", desc: "Improving profitability through pricing and efficiency." },
-          { title: "Investment Decisions", desc: "Allocating resources across AI investments." }
-        ]
-      },
-      {
-        name: "Business Leadership",
-        items: [
-          { title: "Strategy Development", desc: "Setting vision and strategy for AI business units." },
-          { title: "Team Building", desc: "Building and developing high-performing AI teams." },
-          { title: "Cross-Functional Collaboration", desc: "Working across functions to deliver results." },
-          { title: "Performance Management", desc: "Managing performance to achieve business objectives." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 58,
-    title: "Process Optimization & Operational Excellence",
-    icon: Rocket,
-    topics: [
-      {
-        name: "Process Excellence",
-        items: [
-          { title: "Process Analysis", desc: "Mapping and analyzing AI development and deployment processes." },
-          { title: "Lean Principles", desc: "Eliminating waste and improving flow in AI operations." },
-          { title: "Automation Opportunities", desc: "Identifying opportunities to automate AI operations." },
-          { title: "Quality Management", desc: "Ensuring consistent quality in AI outputs." }
-        ]
-      },
-      {
-        name: "Operational Excellence",
-        items: [
-          { title: "MLOps Maturity", desc: "Advancing MLOps capabilities for efficient AI operations." },
-          { title: "Incident Management", desc: "Managing and learning from operational incidents." },
-          { title: "Continuous Improvement", desc: "Systematic approach to improving AI operations." },
-          { title: "Metrics and Dashboards", desc: "Tracking operational performance effectively." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 59,
-    title: "Global Team Management & Cross-Cultural Leadership",
-    icon: Globe,
-    topics: [
-      {
-        name: "Global Team Leadership",
-        items: [
-          { title: "Distributed Team Management", desc: "Leading teams across time zones and locations." },
-          { title: "Communication Across Cultures", desc: "Effective communication with diverse team members." },
-          { title: "Meeting Management", desc: "Running effective meetings across time zones." },
-          { title: "Collaboration Tools", desc: "Leveraging technology for global team collaboration." }
-        ]
-      },
-      {
-        name: "Cultural Intelligence",
-        items: [
-          { title: "Cultural Awareness", desc: "Understanding cultural differences affecting work." },
-          { title: "Adapting Leadership Style", desc: "Adjusting approach for different cultural contexts." },
-          { title: "Building Inclusive Teams", desc: "Creating environments where diverse perspectives thrive." },
-          { title: "Global Talent Strategy", desc: "Attracting and retaining talent globally." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 60,
-    title: "Organizational Design & Structure Optimization",
-    icon: Building2,
-    topics: [
-      {
-        name: "Organization Design",
-        items: [
-          { title: "AI Organization Models", desc: "Centralized, federated, and hybrid AI organizational structures." },
-          { title: "Role Definition", desc: "Defining roles and responsibilities for AI functions." },
-          { title: "Governance Integration", desc: "Embedding governance into organizational design." },
-          { title: "Evolution Path", desc: "Planning organizational evolution as AI maturity grows." }
-        ]
-      },
-      {
-        name: "Structure Optimization",
-        items: [
-          { title: "Span of Control", desc: "Optimizing management layers and direct reports." },
-          { title: "Cross-Functional Collaboration", desc: "Enabling effective collaboration across functions." },
-          { title: "Decision Rights", desc: "Clarifying who makes which decisions." },
-          { title: "Change Management", desc: "Managing organizational structure changes." }
-        ]
-      }
-    ]
-  }
-];
 
 export default function ExecutiveBook4() {
   return (
     <PageLayout>
       <ContentPage
         badge="Book 4 of 5"
-        title="Financial Mastery & Operational Excellence"
-        description="Chapters 46-60: Master financial leadership, M&A strategy, P&L management, and operational excellence. Build the business acumen for executive AI leadership."
-        gradientColors="from-amber-500 to-orange-500"
+        title="Financial & Organizational Leadership"
+        description="Chapters 46-60: Master financial acumen, executive decision-making, negotiation, M&A, and organizational design for AI leaders."
+        gradientColors="from-rose-500 to-pink-500"
       >
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
-            title="Financial Leadership Path"
+            title="Financial & Org Leadership Journey"
             events={[
-              { year: "Phase 1", title: "Crisis & Network (Ch 46-47)", description: "Crisis management, consulting networks" },
-              { year: "Phase 2", title: "Communication (Ch 48-52)", description: "Presentations, negotiation, resilience" },
-              { year: "Phase 3", title: "Finance (Ch 53-56)", description: "Financial statements, M&A, fundraising" },
-              { year: "Phase 4", title: "Operations (Ch 57-58)", description: "P&L management, process optimization" },
-              { year: "Phase 5", title: "Organization (Ch 59-60)", description: "Global teams, org design" },
+              { year: "Phase 1", title: "Executive Skills (Ch 46-52)", description: "Crisis, communication, negotiation, resilience" },
+              { year: "Phase 2", title: "Financial (Ch 53-55)", description: "Statements, business cases, M&A" },
+              { year: "Phase 3", title: "Investment (Ch 56-57)", description: "Fundraising, P&L, budgets" },
+              { year: "Phase 4", title: "Operations (Ch 58)", description: "Process optimization, operational excellence" },
+              { year: "Phase 5", title: "Organization (Ch 59-60)", description: "Team building, org design" },
             ]}
           />
           <ComparisonDiagram
             title="Framework Alignment: Book 4"
             headers={["Industry Framework", "Our Coverage"]}
-            headerColors={["text-amber-400", "text-orange-400"]}
+            headerColors={["text-rose-400", "text-pink-400"]}
             items={[
-              { label: "Harvard Negotiation", values: ["Getting to Yes principles", "Ch 49"] },
-              { label: "CFA Finance Fundamentals", values: ["Financial statements", "Ch 53, 54"] },
-              { label: "M&A Best Practices", values: ["Due diligence, valuation", "Ch 55"] },
-              { label: "Lean Six Sigma", values: ["Process optimization", "Ch 58"] },
-              { label: "Hofstede Cultural Dims", values: ["Cross-cultural leadership", "Ch 59"] },
+              { label: "CFO Competencies", values: ["Financial Statements, M&A", "Ch 53, 55"] },
+              { label: "McKinsey Influence", values: ["Negotiation, Politics", "Ch 49, 51"] },
+              { label: "Harvard Negotiation", values: ["Getting to Yes", "Ch 49"] },
+              { label: "Lean Operations", values: ["Process Excellence", "Ch 58"] },
+              { label: "Org Design", values: ["Structure, Teams", "Ch 59, 60"] },
             ]}
           />
         </div>
 
         <LayeredDiagram
-          title="Book 4 Business Acumen Architecture"
-          className="mb-10"
+          title="Book 4 Leadership Stack"
           layers={[
-            { 
-              name: "Organizational Design (Ch 59-60)", 
-              components: ["Global Teams", "Cross-Cultural Leadership", "Org Structure"], 
-              color: "bg-amber-500/20",
-              description: "Aligns with: Galbraith Star Model, McKinsey Org Design, Hofstede Framework" 
-            },
-            { 
-              name: "Operational Excellence (Ch 57-58)", 
-              components: ["P&L Management", "Process Optimization", "MLOps Maturity"], 
-              color: "bg-orange-500/20",
-              description: "Aligns with: Lean Manufacturing, Six Sigma, MLOps Maturity Model" 
-            },
-            { 
-              name: "Financial Leadership (Ch 53-56)", 
-              components: ["Financial Statements", "Business Cases", "M&A", "Fundraising"], 
-              color: "bg-yellow-500/20",
-              description: "Aligns with: CFA Body of Knowledge, VC/PE Best Practices" 
-            },
-            { 
-              name: "Executive Skills (Ch 48-52)", 
-              components: ["Presentation Mastery", "Negotiation", "Political Savvy", "Resilience"], 
-              color: "bg-red-500/20",
-              description: "Aligns with: Harvard Negotiation Project, Executive Coaching Best Practices" 
-            },
-            { 
-              name: "Leadership Foundation (Ch 46-47)", 
-              components: ["Crisis Management", "Network Excellence", "Interview Mastery"], 
-              color: "bg-pink-500/20",
-              description: "Aligns with: Crisis Leadership Framework, MBB Interview Standards" 
-            },
+            { title: "Organizational Design", subtitle: "Chapters 59-60", color: "from-purple-500/20 to-purple-600/20", items: ["Team Building", "Org Structure", "Global Leadership"] },
+            { title: "Operations & Budget", subtitle: "Chapters 57-58", color: "from-blue-500/20 to-blue-600/20", items: ["P&L Management", "Process Optimization", "Operational Excellence"] },
+            { title: "Investment & Growth", subtitle: "Chapters 55-56", color: "from-green-500/20 to-green-600/20", items: ["M&A Strategy", "Fundraising", "Investor Relations"] },
+            { title: "Financial Acumen", subtitle: "Chapters 53-54", color: "from-amber-500/20 to-amber-600/20", items: ["Financial Statements", "Business Cases", "ROI Analysis"] },
+            { title: "Executive Competencies", subtitle: "Chapters 46-52", color: "from-rose-500/20 to-rose-600/20", items: ["Crisis", "Communication", "Negotiation", "Resilience"] },
           ]}
         />
 
-        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+        <div className="mt-12 mb-8">
+          <Badge variant="outline" className="mb-4 border-rose-500/50 text-rose-400">
+            Part V: Chapters 46-52
+          </Badge>
+          <h2 className="text-2xl font-bold mb-2">Advanced Executive Competencies</h2>
+          <p className="text-muted-foreground">
+            Master crisis leadership, executive communication, negotiation, and personal resilience.
+          </p>
+        </div>
+
+        <Card className="mb-8 border-rose-500/20" id="chapter-46" data-testid="chapter-46">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Globe className="w-5 h-5 text-amber-400" />
-              Industry Framework Citations
-            </CardTitle>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-rose-500/20 to-red-500/20">
+                <AlertTriangle className="w-5 h-5 text-rose-400" />
+              </div>
+              <Badge variant="outline" className="border-rose-500/30">Chapter 46</Badge>
+            </div>
+            <CardTitle className="text-xl">Advanced Crisis Management & AI Incident Leadership</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Harvard Negotiation Project</span>
-                  <p className="text-xs text-muted-foreground">Interest-based negotiation methodology</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">CFA Institute</span>
-                  <p className="text-xs text-muted-foreground">Financial analysis and valuation standards</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Lean Six Sigma</span>
-                  <p className="text-xs text-muted-foreground">Process optimization methodology</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Galbraith Star Model</span>
-                  <p className="text-xs text-muted-foreground">Organizational design framework</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Hofstede Cultural Dimensions</span>
-                  <p className="text-xs text-muted-foreground">Cross-cultural leadership framework</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">MLOps Maturity Model</span>
-                  <p className="text-xs text-muted-foreground">AI operations excellence framework</p>
-                </div>
-              </div>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              Crisis leadership requires rapid assessment, decisive action, and effective stakeholder communication 
+              while managing AI-specific incidents like model failures, bias discovery, and security breaches.
+            </p>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <Card className="border-red-500/20 bg-red-500/5">
+                <CardContent className="pt-4">
+                  <h4 className="font-semibold text-red-400 mb-2">Crisis Leadership Skills</h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    <li>Rapid situation assessment</li>
+                    <li>Decision-making under pressure</li>
+                    <li>Team mobilization and direction</li>
+                    <li>Stakeholder communication</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card className="border-orange-500/20 bg-orange-500/5">
+                <CardContent className="pt-4">
+                  <h4 className="font-semibold text-orange-400 mb-2">AI-Specific Incidents</h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    <li>Model performance failures</li>
+                    <li>Bias discovery and remediation</li>
+                    <li>Security breaches</li>
+                    <li>Regulatory violations</li>
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           </CardContent>
         </Card>
 
-        <div className="space-y-10">
-          {chapters.map((chapter) => {
-            const Icon = chapter.icon;
-            return (
-              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
-                <div className="mb-6">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-blue-500/20" id="chapter-47" data-testid="chapter-47">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Briefcase className="w-5 h-5 text-blue-400" />
+                <Badge variant="outline" className="border-blue-500/30">Ch 47</Badge>
+              </div>
+              <CardTitle className="text-lg">Consulting Interview Mastery</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>MBB case interviews</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Behavioral excellence</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Partner interviews</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Network building</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-purple-500/20" id="chapter-48" data-testid="chapter-48">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <MessageSquare className="w-5 h-5 text-purple-400" />
+                <Badge variant="outline" className="border-purple-500/30">Ch 48</Badge>
+              </div>
+              <CardTitle className="text-lg">Executive Communication</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Board presentations</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Storytelling for impact</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Media training</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Visual design mastery</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-green-500/20" id="chapter-49" data-testid="chapter-49">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Handshake className="w-5 h-5 text-green-400" />
+                <Badge variant="outline" className="border-green-500/30">Ch 49</Badge>
+              </div>
+              <CardTitle className="text-lg">Negotiation Excellence</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Principled negotiation</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>BATNA development</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Vendor negotiations</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Compensation negotiation</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-amber-500/20" id="chapter-50" data-testid="chapter-50">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Brain className="w-5 h-5 text-amber-400" />
+                <Badge variant="outline" className="border-amber-500/30">Ch 50</Badge>
+              </div>
+              <CardTitle className="text-lg">Decision-Making Under Uncertainty</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span>Decision frameworks</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span>Probabilistic thinking</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span>Cognitive bias management</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-indigo-500/20" id="chapter-51" data-testid="chapter-51">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Users className="w-5 h-5 text-indigo-400" />
+                <Badge variant="outline" className="border-indigo-500/30">Ch 51</Badge>
+              </div>
+              <CardTitle className="text-lg">Political Savvy</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Org politics navigation</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Coalition building</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Ethical influence</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-pink-500/20" id="chapter-52" data-testid="chapter-52">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Heart className="w-5 h-5 text-pink-400" />
+                <Badge variant="outline" className="border-pink-500/30">Ch 52</Badge>
+              </div>
+              <CardTitle className="text-lg">Executive Resilience</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-pink-400" />
+                <span>Stress management</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-pink-400" />
+                <span>Work-life integration</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-pink-400" />
+                <span>Energy management</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="mt-12 mb-8">
+          <Badge variant="outline" className="mb-4 border-amber-500/50 text-amber-400">
+            Part VI: Chapters 53-60
+          </Badge>
+          <h2 className="text-2xl font-bold mb-2">Financial Acumen & Business Operations</h2>
+          <p className="text-muted-foreground">
+            Master financial statements, business case development, M&A, and organizational leadership.
+          </p>
+        </div>
+
+        <Card className="mb-8 border-amber-500/20" id="chapter-53" data-testid="chapter-53">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-yellow-500/20">
+                <BarChart3 className="w-5 h-5 text-amber-400" />
+              </div>
+              <Badge variant="outline" className="border-amber-500/30">Chapter 53</Badge>
+            </div>
+            <CardTitle className="text-xl">Financial Statements & Business Metrics for AI Leaders</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              AI executives must be fluent in financial statements to make informed decisions, 
+              communicate with CFOs and boards, and demonstrate business impact.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-53-1" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-53-1">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">53.1</Badge>
+                    <span>Understanding Financial Statements</span>
                   </div>
-                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
-                </div>
-                
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {chapter.topics.map((topic, topicIdx) => (
-                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-amber-400" />
-                          {topic.name}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                              <div>
-                                <span className="font-medium text-sm text-foreground">{item.title}</span>
-                                <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                              </div>
-                            </div>
-                          ))}
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <Tabs defaultValue="income" className="w-full">
+                    <TabsList className="grid w-full grid-cols-3 bg-background/50">
+                      <TabsTrigger value="income" data-testid="tab-income">Income (P&L)</TabsTrigger>
+                      <TabsTrigger value="balance" data-testid="tab-balance">Balance Sheet</TabsTrigger>
+                      <TabsTrigger value="cash" data-testid="tab-cash">Cash Flow</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="income" className="mt-4">
+                      <div className="grid gap-2">
+                        {[
+                          { term: "Revenue", desc: "Top line - total sales" },
+                          { term: "COGS", desc: "Cost of goods sold" },
+                          { term: "Gross Profit", desc: "Revenue minus COGS" },
+                          { term: "Operating Expenses", desc: "Sales, marketing, R&D, G&A" },
+                          { term: "Net Income", desc: "Bottom line profit" },
+                        ].map((item, i) => (
+                          <div key={i} className="flex items-center gap-3 p-2 rounded bg-card/30">
+                            <span className="font-medium text-amber-400 min-w-[140px]">{item.term}</span>
+                            <span className="text-sm text-muted-foreground">{item.desc}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="balance" className="mt-4">
+                      <div className="grid gap-4 md:grid-cols-3">
+                        <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20">
+                          <h5 className="font-semibold text-green-400 mb-2">Assets</h5>
+                          <ul className="text-sm text-muted-foreground space-y-1">
+                            <li>Current (cash, receivables)</li>
+                            <li>Fixed (equipment, tech)</li>
+                            <li>Intangible (IP, models)</li>
+                          </ul>
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
+                          <h5 className="font-semibold text-red-400 mb-2">Liabilities</h5>
+                          <ul className="text-sm text-muted-foreground space-y-1">
+                            <li>Current (payables)</li>
+                            <li>Long-term (debt)</li>
+                          </ul>
+                        </div>
+                        <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                          <h5 className="font-semibold text-blue-400 mb-2">Equity</h5>
+                          <ul className="text-sm text-muted-foreground space-y-1">
+                            <li>Paid-in capital</li>
+                            <li>Retained earnings</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </TabsContent>
+                    <TabsContent value="cash" className="mt-4">
+                      <div className="grid gap-3">
+                        <div className="p-3 rounded bg-card/50">
+                          <span className="font-medium">Operating:</span>
+                          <span className="text-sm text-muted-foreground ml-2">Cash from core business</span>
+                        </div>
+                        <div className="p-3 rounded bg-card/50">
+                          <span className="font-medium">Investing:</span>
+                          <span className="text-sm text-muted-foreground ml-2">CapEx, acquisitions</span>
+                        </div>
+                        <div className="p-3 rounded bg-card/50">
+                          <span className="font-medium">Financing:</span>
+                          <span className="text-sm text-muted-foreground ml-2">Debt, equity transactions</span>
+                        </div>
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
+          <Card className="border-green-500/20" id="chapter-54" data-testid="chapter-54">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <FileText className="w-5 h-5 text-green-400" />
+                <Badge variant="outline" className="border-green-500/30">Ch 54</Badge>
+              </div>
+              <CardTitle className="text-lg">AI Business Case Development</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Build compelling business cases with quantified benefits, costs, and risk-adjusted ROI.
+              </p>
+              <div className="grid gap-2">
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Problem Definition:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Clear opportunity sizing</span>
                 </div>
-              </section>
-            );
-          })}
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Benefit Quantification:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Revenue, cost, efficiency</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">ROI Calculation:</span>
+                  <span className="text-sm text-muted-foreground ml-2">NPV, IRR, payback</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-blue-500/20" id="chapter-55" data-testid="chapter-55">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <TrendingUp className="w-5 h-5 text-blue-400" />
+                <Badge variant="outline" className="border-blue-500/30">Ch 55</Badge>
+              </div>
+              <CardTitle className="text-lg">M&A Strategy & Due Diligence</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Lead AI acquisitions with strategic rationale, thorough due diligence, and integration planning.
+              </p>
+              <div className="grid gap-2">
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Target Identification:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Strategic fit assessment</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Technical DD:</span>
+                  <span className="text-sm text-muted-foreground ml-2">AI capabilities, tech stack</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Integration:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Talent, technology, culture</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-purple-500/20" id="chapter-56" data-testid="chapter-56">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <DollarSign className="w-5 h-5 text-purple-400" />
+                <Badge variant="outline" className="border-purple-500/30">Ch 56</Badge>
+              </div>
+              <CardTitle className="text-lg">Fundraising & IR</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Investor pitch development</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Valuation understanding</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Investor relations</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-teal-500/20" id="chapter-57" data-testid="chapter-57">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <PieChart className="w-5 h-5 text-teal-400" />
+                <Badge variant="outline" className="border-teal-500/30">Ch 57</Badge>
+              </div>
+              <CardTitle className="text-lg">P&L Management</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-teal-400" />
+                <span>Budget ownership</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-teal-400" />
+                <span>Cost optimization</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-teal-400" />
+                <span>Revenue accountability</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-orange-500/20" id="chapter-58" data-testid="chapter-58">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Rocket className="w-5 h-5 text-orange-400" />
+                <Badge variant="outline" className="border-orange-500/30">Ch 58</Badge>
+              </div>
+              <CardTitle className="text-lg">Operational Excellence</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-orange-400" />
+                <span>Process optimization</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-orange-400" />
+                <span>Lean methodologies</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-orange-400" />
+                <span>Continuous improvement</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
+          <Card className="border-indigo-500/20" id="chapter-59" data-testid="chapter-59">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Globe className="w-5 h-5 text-indigo-400" />
+                <Badge variant="outline" className="border-indigo-500/30">Ch 59</Badge>
+              </div>
+              <CardTitle className="text-lg">Global Team Building & Leadership</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Build and lead distributed AI teams across time zones, cultures, and geographies.
+              </p>
+              <div className="grid gap-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Cultural intelligence</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Remote collaboration</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span>Knowledge sharing</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-pink-500/20" id="chapter-60" data-testid="chapter-60">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Building2 className="w-5 h-5 text-pink-400" />
+                <Badge variant="outline" className="border-pink-500/30">Ch 60</Badge>
+              </div>
+              <CardTitle className="text-lg">Organizational Design for AI</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Design organizational structures that enable AI innovation and execution.
+              </p>
+              <div className="grid gap-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-pink-400" />
+                  <span>Centralized vs. federated</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-pink-400" />
+                  <span>Center of excellence</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-pink-400" />
+                  <span>Agile at scale</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="mt-12 p-6 rounded-lg border border-rose-500/20 bg-gradient-to-r from-rose-500/5 to-pink-500/5">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <h3 className="font-semibold text-lg">Continue Your Journey</h3>
+              <p className="text-muted-foreground">
+                Next: Book 5 - Future Leadership & Integration (Chapters 61-75)
+              </p>
+            </div>
+            <a href="/executive/book5" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 transition-colors" data-testid="link-book-5">
+              Continue to Book 5
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </ContentPage>
     </PageLayout>

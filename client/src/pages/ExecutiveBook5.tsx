@@ -2,560 +2,526 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { 
   Globe, BarChart3, DollarSign, Users, Heart, Shield,
   UserPlus, Brain, Cpu, Atom, Building2, Scale,
-  Award, Rocket, CheckCircle2, Sparkles
+  Award, Rocket, CheckCircle2, Sparkles, ArrowRight,
+  Quote, ListOrdered, Lightbulb, BookOpen, Target
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
-
-const chapters = [
-  {
-    num: 61,
-    title: "Global Talent Strategy & Acquisition",
-    icon: Globe,
-    topics: [
-      {
-        name: "Talent Landscape",
-        items: [
-          { title: "AI Talent Market", desc: "Understanding global AI talent supply, demand, and competition." },
-          { title: "Location Strategy", desc: "Geographic considerations for AI talent acquisition." },
-          { title: "Employer Branding", desc: "Building reputation as employer of choice for AI talent." },
-          { title: "Talent Pipeline", desc: "Developing ongoing sources of AI talent." }
-        ]
-      },
-      {
-        name: "Acquisition Excellence",
-        items: [
-          { title: "Recruiting Process", desc: "Designing effective AI recruiting processes." },
-          { title: "Technical Assessment", desc: "Evaluating AI skills and potential effectively." },
-          { title: "Candidate Experience", desc: "Creating positive experiences that improve close rates." },
-          { title: "Competitive Offers", desc: "Developing compelling offers for top AI talent." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 62,
-    title: "Performance Management & Development Systems",
-    icon: BarChart3,
-    topics: [
-      {
-        name: "Performance Management",
-        items: [
-          { title: "Goal Setting", desc: "OKRs, KPIs, and goal frameworks for AI teams." },
-          { title: "Feedback Systems", desc: "Continuous feedback and coaching approaches." },
-          { title: "Performance Reviews", desc: "Effective review processes for AI professionals." },
-          { title: "Performance Issues", desc: "Addressing underperformance constructively." }
-        ]
-      },
-      {
-        name: "Development Systems",
-        items: [
-          { title: "Career Paths", desc: "Defining career ladders for AI roles." },
-          { title: "Development Planning", desc: "Individual development plans for AI team members." },
-          { title: "Learning Programs", desc: "Structured learning and development opportunities." },
-          { title: "Mentorship", desc: "Mentoring programs for AI talent development." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 63,
-    title: "Compensation Strategy & Equity Design",
-    icon: DollarSign,
-    topics: [
-      {
-        name: "Compensation Philosophy",
-        items: [
-          { title: "Market Positioning", desc: "Determining target percentile and competitiveness." },
-          { title: "Pay Structure", desc: "Base, bonus, and long-term incentive mix." },
-          { title: "Equity Programs", desc: "Stock options, RSUs, and equity incentive design." },
-          { title: "Total Rewards", desc: "Comprehensive view including benefits and perks." }
-        ]
-      },
-      {
-        name: "Compensation Management",
-        items: [
-          { title: "Benchmarking", desc: "Using market data for competitive compensation." },
-          { title: "Pay Equity", desc: "Ensuring fair pay across demographics." },
-          { title: "Retention Tools", desc: "Compensation mechanisms for retention." },
-          { title: "Communication", desc: "Transparent communication about compensation." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 64,
-    title: "Succession Planning & Leadership Pipeline",
-    icon: Users,
-    topics: [
-      {
-        name: "Succession Planning",
-        items: [
-          { title: "Critical Role Identification", desc: "Identifying roles requiring succession plans." },
-          { title: "Successor Identification", desc: "Assessing potential successors for key roles." },
-          { title: "Readiness Assessment", desc: "Evaluating successor readiness and gaps." },
-          { title: "Development Actions", desc: "Accelerating successor development." }
-        ]
-      },
-      {
-        name: "Leadership Pipeline",
-        items: [
-          { title: "Pipeline Design", desc: "Building systematic leadership development." },
-          { title: "High-Potential Programs", desc: "Accelerated development for high-potential leaders." },
-          { title: "Stretch Assignments", desc: "Developmental assignments that build capabilities." },
-          { title: "External Hiring", desc: "Balancing internal development with external hires." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 65,
-    title: "Organizational Culture & Values Leadership",
-    icon: Heart,
-    topics: [
-      {
-        name: "Culture Definition",
-        items: [
-          { title: "Values Articulation", desc: "Defining and communicating organizational values." },
-          { title: "Culture Assessment", desc: "Measuring and understanding current culture." },
-          { title: "Culture Design", desc: "Intentionally shaping culture for AI success." },
-          { title: "Culture Change", desc: "Leading culture transformation when needed." }
-        ]
-      },
-      {
-        name: "Culture Leadership",
-        items: [
-          { title: "Leading by Example", desc: "Modeling desired cultural behaviors." },
-          { title: "Recognition", desc: "Reinforcing culture through recognition." },
-          { title: "Rituals and Symbols", desc: "Cultural artifacts that reinforce values." },
-          { title: "Culture in M&A", desc: "Managing culture through acquisitions and mergers." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 66,
-    title: "Diversity, Equity, Inclusion & Belonging (DEIB)",
-    icon: Shield,
-    topics: [
-      {
-        name: "DEIB Strategy",
-        items: [
-          { title: "Business Case", desc: "Value of diversity for AI teams and outcomes." },
-          { title: "Current State Assessment", desc: "Understanding diversity metrics and inclusion climate." },
-          { title: "Goal Setting", desc: "Setting meaningful DEIB targets and commitments." },
-          { title: "Accountability", desc: "Building accountability for DEIB outcomes." }
-        ]
-      },
-      {
-        name: "DEIB Implementation",
-        items: [
-          { title: "Inclusive Hiring", desc: "Reducing bias in AI talent acquisition." },
-          { title: "Inclusive Leadership", desc: "Leading inclusively across differences." },
-          { title: "Bias in AI", desc: "Addressing AI bias through diverse perspectives." },
-          { title: "Employee Resource Groups", desc: "Supporting ERGs and affinity groups." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 67,
-    title: "Employee Experience & Engagement",
-    icon: UserPlus,
-    topics: [
-      {
-        name: "Employee Experience",
-        items: [
-          { title: "Experience Design", desc: "Designing positive employee experiences throughout lifecycle." },
-          { title: "Onboarding", desc: "Effective onboarding for AI team members." },
-          { title: "Day-to-Day Experience", desc: "Work environment, tools, and support." },
-          { title: "Offboarding", desc: "Respectful separation that maintains relationships." }
-        ]
-      },
-      {
-        name: "Engagement",
-        items: [
-          { title: "Engagement Drivers", desc: "Understanding what drives AI professional engagement." },
-          { title: "Measurement", desc: "Tracking engagement through surveys and signals." },
-          { title: "Action Planning", desc: "Responding to engagement insights with action." },
-          { title: "Retention", desc: "Retaining top AI talent through engagement." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 68,
-    title: "Knowledge Management & Organizational Learning",
-    icon: Brain,
-    topics: [
-      {
-        name: "Knowledge Management",
-        items: [
-          { title: "Knowledge Capture", desc: "Capturing AI knowledge and lessons learned." },
-          { title: "Knowledge Systems", desc: "Platforms and tools for knowledge sharing." },
-          { title: "Communities of Practice", desc: "Building communities around AI domains." },
-          { title: "Knowledge Transfer", desc: "Ensuring knowledge transfer between team members." }
-        ]
-      },
-      {
-        name: "Learning Organization",
-        items: [
-          { title: "Learning Culture", desc: "Building culture of continuous learning." },
-          { title: "Experimentation", desc: "Encouraging safe experimentation and learning from failure." },
-          { title: "External Learning", desc: "Bringing external insights into the organization." },
-          { title: "Innovation", desc: "Fostering innovation through learning and exploration." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 69,
-    title: "Future of Work & AI-Human Collaboration",
-    icon: Cpu,
-    topics: [
-      {
-        name: "Work Evolution",
-        items: [
-          { title: "Automation vs Augmentation", desc: "AI replacing vs enhancing human work." },
-          { title: "Skills Evolution", desc: "Changing skills valued as AI advances." },
-          { title: "New Roles", desc: "Emerging roles in AI-enabled organizations." },
-          { title: "Organizational Structures", desc: "How organizations adapt to AI-enabled work." }
-        ]
-      },
-      {
-        name: "Human-AI Collaboration",
-        items: [
-          { title: "Collaboration Models", desc: "Patterns for effective human-AI teaming." },
-          { title: "Trust Calibration", desc: "Appropriate human trust in AI systems." },
-          { title: "Handoff Design", desc: "Seamless transitions between human and AI work." },
-          { title: "Workforce Transition", desc: "Supporting workers through AI-driven change." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 70,
-    title: "Emerging AI Technologies & Trends",
-    icon: Cpu,
-    topics: [
-      {
-        name: "Technology Trends",
-        items: [
-          { title: "Multimodal AI", desc: "AI systems working across text, image, audio, and video." },
-          { title: "Embodied AI", desc: "AI in robotics and physical systems." },
-          { title: "Neuromorphic Computing", desc: "Brain-inspired computing architectures." },
-          { title: "AI for Science", desc: "AI accelerating scientific discovery." }
-        ]
-      },
-      {
-        name: "Trend Implications",
-        items: [
-          { title: "Strategic Impact", desc: "How emerging trends affect AI strategy." },
-          { title: "Investment Decisions", desc: "When to invest in emerging technologies." },
-          { title: "Talent Implications", desc: "Skills needed for emerging AI technologies." },
-          { title: "Competitive Dynamics", desc: "How trends reshape competitive landscape." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 71,
-    title: "Quantum Computing & Next-Gen AI",
-    icon: Atom,
-    topics: [
-      {
-        name: "Quantum Computing",
-        items: [
-          { title: "Quantum Fundamentals", desc: "Basic concepts of quantum computing for executives." },
-          { title: "Quantum ML", desc: "Intersection of quantum computing and machine learning." },
-          { title: "Timeline Expectations", desc: "Realistic timelines for quantum AI applications." },
-          { title: "Strategic Preparation", desc: "Preparing for quantum impact on AI." }
-        ]
-      },
-      {
-        name: "Next-Gen AI",
-        items: [
-          { title: "AGI Trajectory", desc: "Progress toward artificial general intelligence." },
-          { title: "Novel Architectures", desc: "Beyond transformers - emerging model architectures." },
-          { title: "Compute Evolution", desc: "Future of AI compute: chips, infrastructure, efficiency." },
-          { title: "Research Frontiers", desc: "Cutting-edge AI research with near-term potential." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 72,
-    title: "AI's Societal Impact & Public Policy",
-    icon: Building2,
-    topics: [
-      {
-        name: "Societal Implications",
-        items: [
-          { title: "Economic Impact", desc: "AI's effect on jobs, productivity, and inequality." },
-          { title: "Social Effects", desc: "AI's influence on society, relationships, and well-being." },
-          { title: "Democratic Implications", desc: "AI's impact on democracy, misinformation, and public discourse." },
-          { title: "Global Dynamics", desc: "AI's role in geopolitics and international competition." }
-        ]
-      },
-      {
-        name: "Policy Engagement",
-        items: [
-          { title: "Regulatory Landscape", desc: "Current and emerging AI regulations globally." },
-          { title: "Policy Advocacy", desc: "Engaging constructively in AI policy discussions." },
-          { title: "Industry Self-Regulation", desc: "Role of voluntary standards and commitments." },
-          { title: "Public-Private Partnership", desc: "Collaboration between industry and government." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 73,
-    title: "Responsible AI Development & Deployment",
-    icon: Scale,
-    topics: [
-      {
-        name: "Responsible Development",
-        items: [
-          { title: "Ethics Integration", desc: "Embedding ethical considerations in AI development." },
-          { title: "Safety Practices", desc: "Ensuring AI systems are safe and reliable." },
-          { title: "Inclusive Design", desc: "Designing AI for diverse users and use cases." },
-          { title: "Environmental Responsibility", desc: "Minimizing AI's environmental footprint." }
-        ]
-      },
-      {
-        name: "Responsible Deployment",
-        items: [
-          { title: "Impact Assessment", desc: "Evaluating potential harms before deployment." },
-          { title: "Monitoring and Response", desc: "Detecting and addressing issues in production." },
-          { title: "Stakeholder Engagement", desc: "Including affected communities in decisions." },
-          { title: "Transparency", desc: "Being open about AI capabilities and limitations." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 74,
-    title: "Executive Legacy & Long-Term Impact",
-    icon: Award,
-    topics: [
-      {
-        name: "Legacy Building",
-        items: [
-          { title: "Legacy Vision", desc: "Defining the lasting impact you want to create." },
-          { title: "Institutional Building", desc: "Creating lasting organizational capabilities." },
-          { title: "Talent Development", desc: "Developing future leaders who extend your impact." },
-          { title: "Knowledge Transfer", desc: "Capturing and sharing wisdom and experience." }
-        ]
-      },
-      {
-        name: "Sustainable Impact",
-        items: [
-          { title: "Beyond Current Role", desc: "Continuing impact after role transitions." },
-          { title: "Board Service", desc: "Contributing through board roles." },
-          { title: "Mentorship", desc: "Investing in next generation of AI leaders." },
-          { title: "Philanthropy", desc: "Using resources to advance AI for good." }
-        ]
-      }
-    ]
-  },
-  {
-    num: 75,
-    title: "Capstone: Integrated AI Executive Leadership",
-    icon: Rocket,
-    topics: [
-      {
-        name: "Integration",
-        items: [
-          { title: "Synthesizing Skills", desc: "Bringing together all competencies for effective leadership." },
-          { title: "Personal Leadership Model", desc: "Developing your unique leadership approach." },
-          { title: "Continuous Development", desc: "Ongoing learning and growth as AI evolves." },
-          { title: "Authentic Leadership", desc: "Leading in a way that is true to who you are." }
-        ]
-      },
-      {
-        name: "Future Readiness",
-        items: [
-          { title: "Adaptability", desc: "Building capacity to lead through constant change." },
-          { title: "Resilience", desc: "Sustaining effectiveness through challenges." },
-          { title: "Vision", desc: "Maintaining long-term perspective while executing short-term." },
-          { title: "Legacy Mindset", desc: "Leading with future generations in mind." }
-        ]
-      }
-    ]
-  }
-];
 
 export default function ExecutiveBook5() {
   return (
     <PageLayout>
       <ContentPage
         badge="Book 5 of 5"
-        title="Future Leadership & Legacy"
-        description="Chapters 61-75: Master talent strategy, emerging technologies, responsible AI, and executive legacy. Complete your journey to AI executive leadership excellence."
-        gradientColors="from-amber-500 to-orange-500"
+        title="Future Leadership & Integration"
+        description="Chapters 61-75: Master the future of AI leadership, emerging technologies, societal impact, and executive integration across all competencies."
+        gradientColors="from-cyan-500 to-blue-500"
       >
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
-            title="Future Leadership Path"
+            title="Future Leadership Mastery"
             events={[
-              { year: "Phase 1", title: "Talent (Ch 61-64)", description: "Global talent, performance, succession" },
-              { year: "Phase 2", title: "Culture (Ch 65-68)", description: "Values, DEIB, engagement, learning" },
-              { year: "Phase 3", title: "Future (Ch 69-71)", description: "Future of work, emerging tech, quantum" },
-              { year: "Phase 4", title: "Responsibility (Ch 72-73)", description: "Societal impact, responsible AI" },
-              { year: "Phase 5", title: "Legacy (Ch 74-75)", description: "Executive legacy, capstone integration" },
+              { year: "Phase 1", title: "Talent (Ch 61-64)", description: "Acquisition, performance, compensation, succession" },
+              { year: "Phase 2", title: "Culture (Ch 65-68)", description: "Values, DEIB, engagement, knowledge mgmt" },
+              { year: "Phase 3", title: "Future Work (Ch 69-71)", description: "AI-human collaboration, emerging tech, quantum" },
+              { year: "Phase 4", title: "Society (Ch 72-73)", description: "Societal impact, responsible AI" },
+              { year: "Phase 5", title: "Integration (Ch 74-75)", description: "Legacy, continuous development" },
             ]}
           />
           <ComparisonDiagram
             title="Framework Alignment: Book 5"
             headers={["Industry Framework", "Our Coverage"]}
-            headerColors={["text-amber-400", "text-orange-400"]}
+            headerColors={["text-cyan-400", "text-blue-400"]}
             items={[
-              { label: "OPM Talent Competencies", values: ["Talent acquisition & dev", "Ch 61, 62, 64"] },
-              { label: "WorldatWork Total Rewards", values: ["Compensation strategy", "Ch 63"] },
-              { label: "UNESCO AI Ethics", values: ["Responsible AI", "Ch 73"] },
-              { label: "WEF Future of Work", values: ["Work evolution", "Ch 69"] },
-              { label: "Gartner Hype Cycle", values: ["Emerging tech assessment", "Ch 70, 71"] },
+              { label: "Future of Work", values: ["AI-Human Collaboration", "Ch 69"] },
+              { label: "Gartner Trends", values: ["Emerging Technologies", "Ch 70, 71"] },
+              { label: "UNESCO AI Ethics", values: ["Societal Impact", "Ch 72, 73"] },
+              { label: "SHRM/CIPD", values: ["Talent & Culture", "Ch 61-68"] },
+              { label: "Executive Development", values: ["Legacy & Growth", "Ch 74, 75"] },
             ]}
           />
         </div>
 
         <LayeredDiagram
-          title="Book 5 Future Leadership Architecture"
-          className="mb-10"
+          title="Book 5 Future Leadership Stack"
           layers={[
-            { 
-              name: "Legacy & Integration (Ch 74-75)", 
-              components: ["Executive Legacy", "Long-Term Impact", "Capstone Integration"], 
-              color: "bg-amber-500/20",
-              description: "Synthesizes all 75 chapters into integrated AI executive leadership" 
-            },
-            { 
-              name: "Responsibility & Policy (Ch 72-73)", 
-              components: ["Societal Impact", "Public Policy", "Responsible AI"], 
-              color: "bg-orange-500/20",
-              description: "Aligns with: UNESCO AI Ethics, IEEE Ethically Aligned Design, EU AI Act" 
-            },
-            { 
-              name: "Emerging Technology (Ch 69-71)", 
-              components: ["Future of Work", "Tech Trends", "Quantum Computing"], 
-              color: "bg-yellow-500/20",
-              description: "Aligns with: Gartner Hype Cycle, WEF Future of Work, IBM Quantum Roadmap" 
-            },
-            { 
-              name: "Culture & Experience (Ch 65-68)", 
-              components: ["Values Leadership", "DEIB", "Engagement", "Learning Org"], 
-              color: "bg-red-500/20",
-              description: "Aligns with: Great Place to Work, Gallup Q12, Senge Learning Organization" 
-            },
-            { 
-              name: "Talent Excellence (Ch 61-64)", 
-              components: ["Talent Strategy", "Performance Systems", "Compensation", "Succession"], 
-              color: "bg-pink-500/20",
-              description: "Aligns with: WorldatWork Total Rewards, OPM Competencies, Bersin Talent Model" 
-            },
+            { title: "Executive Integration", subtitle: "Chapters 74-75", color: "from-purple-500/20 to-purple-600/20", items: ["Legacy", "Continuous Development", "Integration"] },
+            { title: "Societal Responsibility", subtitle: "Chapters 72-73", color: "from-red-500/20 to-red-600/20", items: ["AI Impact", "Responsible AI", "Long-Term Thinking"] },
+            { title: "Future of AI", subtitle: "Chapters 69-71", color: "from-blue-500/20 to-blue-600/20", items: ["AI-Human Collab", "Emerging Tech", "Quantum AI"] },
+            { title: "Organizational Culture", subtitle: "Chapters 65-68", color: "from-green-500/20 to-green-600/20", items: ["Values", "DEIB", "Engagement", "Learning"] },
+            { title: "Talent Excellence", subtitle: "Chapters 61-64", color: "from-cyan-500/20 to-cyan-600/20", items: ["Acquisition", "Performance", "Compensation", "Succession"] },
           ]}
         />
 
-        <Card className="mb-10 border-amber-500/30 bg-amber-500/5">
+        <div className="mt-12 mb-8">
+          <Badge variant="outline" className="mb-4 border-cyan-500/50 text-cyan-400">
+            Part VII: Chapters 61-68
+          </Badge>
+          <h2 className="text-2xl font-bold mb-2">Global Leadership & Organizational Excellence</h2>
+          <p className="text-muted-foreground">
+            Build world-class AI teams and cultures that attract, develop, and retain top talent.
+          </p>
+        </div>
+
+        <Card className="mb-8 border-cyan-500/20" id="chapter-61" data-testid="chapter-61">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Globe className="w-5 h-5 text-amber-400" />
-              Industry Framework Citations
-            </CardTitle>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20">
+                <Globe className="w-5 h-5 text-cyan-400" />
+              </div>
+              <Badge variant="outline" className="border-cyan-500/30">Chapter 61</Badge>
+            </div>
+            <CardTitle className="text-xl">Global Talent Strategy & Acquisition</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">WorldatWork Total Rewards</span>
-                  <p className="text-xs text-muted-foreground">Comprehensive compensation and benefits framework</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">WEF Future of Work</span>
-                  <p className="text-xs text-muted-foreground">World Economic Forum workforce evolution insights</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Gartner Hype Cycle</span>
-                  <p className="text-xs text-muted-foreground">Emerging technology maturity assessment</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">IEEE Ethically Aligned Design</span>
-                  <p className="text-xs text-muted-foreground">Technical standards for responsible AI</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Senge Learning Organization</span>
-                  <p className="text-xs text-muted-foreground">Fifth Discipline organizational learning</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <div>
-                  <span className="font-medium text-sm">Bersin Talent Model</span>
-                  <p className="text-xs text-muted-foreground">Modern talent management framework</p>
-                </div>
-              </div>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              The global AI talent landscape is highly competitive. Successful executives develop comprehensive 
+              strategies for attracting, acquiring, and retaining top AI talent across geographies.
+            </p>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <Card className="border-blue-500/20 bg-blue-500/5">
+                <CardContent className="pt-4">
+                  <h4 className="font-semibold text-blue-400 mb-2">Talent Landscape</h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    <li>Global AI talent supply and demand</li>
+                    <li>Geographic talent hotspots</li>
+                    <li>Employer branding for AI roles</li>
+                    <li>Talent pipeline development</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card className="border-green-500/20 bg-green-500/5">
+                <CardContent className="pt-4">
+                  <h4 className="font-semibold text-green-400 mb-2">Acquisition Excellence</h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    <li>Effective recruiting processes</li>
+                    <li>Technical skill assessment</li>
+                    <li>Candidate experience optimization</li>
+                    <li>Competitive offer development</li>
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           </CardContent>
         </Card>
 
-        <div className="space-y-10">
-          {chapters.map((chapter) => {
-            const Icon = chapter.icon;
-            return (
-              <section key={chapter.num} id={`ch${chapter.num}`} data-testid={`section-chapter-${chapter.num}`}>
-                <div className="mb-6">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <Badge variant="outline" className="border-amber-500/50 text-amber-400">Chapter {chapter.num}</Badge>
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-purple-500/20" id="chapter-62" data-testid="chapter-62">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <BarChart3 className="w-5 h-5 text-purple-400" />
+                <Badge variant="outline" className="border-purple-500/30">Ch 62</Badge>
+              </div>
+              <CardTitle className="text-lg">Performance Management</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>OKRs and goal setting</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Continuous feedback</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Career development</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Mentorship programs</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20" id="chapter-63" data-testid="chapter-63">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <DollarSign className="w-5 h-5 text-amber-400" />
+                <Badge variant="outline" className="border-amber-500/30">Ch 63</Badge>
+              </div>
+              <CardTitle className="text-lg">Compensation & Equity</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Market positioning</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Equity program design</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Total rewards strategy</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Benefits optimization</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-pink-500/20" id="chapter-64" data-testid="chapter-64">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Users className="w-5 h-5 text-pink-400" />
+                <Badge variant="outline" className="border-pink-500/30">Ch 64</Badge>
+              </div>
+              <CardTitle className="text-lg">Succession Planning</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>High-potential identification</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Leadership pipeline</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Development programs</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Transition management</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
+          <Card className="border-green-500/20" id="chapter-65" data-testid="chapter-65">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Heart className="w-5 h-5 text-green-400" />
+                <Badge variant="outline" className="border-green-500/30">Ch 65-66</Badge>
+              </div>
+              <CardTitle className="text-lg">Culture & DEIB</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Define and nurture organizational culture while advancing diversity, equity, inclusion, and belonging.
+              </p>
+              <div className="grid gap-2">
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Culture:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Values, norms, leading by example</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">DEIB:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Inclusive leadership, bias mitigation</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-blue-500/20" id="chapter-67" data-testid="chapter-67">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <UserPlus className="w-5 h-5 text-blue-400" />
+                <Badge variant="outline" className="border-blue-500/30">Ch 67-68</Badge>
+              </div>
+              <CardTitle className="text-lg">Engagement & Learning</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">
+                Design employee experiences that drive engagement and build learning organizations.
+              </p>
+              <div className="grid gap-2">
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Engagement:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Experience design, retention</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Learning:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Knowledge mgmt, innovation culture</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="mt-12 mb-8">
+          <Badge variant="outline" className="mb-4 border-blue-500/50 text-blue-400">
+            Part VIII: Chapters 69-75
+          </Badge>
+          <h2 className="text-2xl font-bold mb-2">Future of AI Leadership</h2>
+          <p className="text-muted-foreground">
+            Prepare for emerging technologies, societal impact, and build lasting executive legacy.
+          </p>
+        </div>
+
+        <Card className="mb-8 border-blue-500/20" id="chapter-69" data-testid="chapter-69">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500/20 to-indigo-500/20">
+                <Brain className="w-5 h-5 text-blue-400" />
+              </div>
+              <Badge variant="outline" className="border-blue-500/30">Chapter 69</Badge>
+            </div>
+            <CardTitle className="text-xl">Future of Work & AI-Human Collaboration</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              AI is fundamentally reshaping how work is performed, what skills are valued, and how 
+              humans and machines collaborate. Leaders must prepare organizations for this transformation.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-69-1" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-69-1">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">69.1</Badge>
+                    <span>The Evolving Nature of Work</span>
                   </div>
-                  <h2 className="text-2xl font-bold">{chapter.title}</h2>
-                </div>
-                
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {chapter.topics.map((topic, topicIdx) => (
-                    <Card key={topicIdx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-amber-400" />
-                          {topic.name}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                              <div>
-                                <span className="font-medium text-sm text-foreground">{item.title}</span>
-                                <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-blue-400 mb-2">Automation</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Replacing human tasks entirely: robotic process automation, 
+                        autonomous decision-making, self-service systems.
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-blue-400 mb-2">Augmentation</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Enhancing human capabilities: intelligent tools, decision support, 
+                        productivity amplification.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg border border-blue-500/20 bg-blue-500/5">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <ListOrdered className="w-4 h-4 text-blue-400" />
+                      Skills Evolution
+                    </h4>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <p className="text-sm font-medium text-red-400 mb-2">Declining Skills</p>
+                        <ul className="list-disc list-inside text-sm text-muted-foreground">
+                          <li>Routine cognitive tasks</li>
+                          <li>Data entry and processing</li>
+                          <li>Basic pattern recognition</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-green-400 mb-2">Rising Skills</p>
+                        <ul className="list-disc list-inside text-sm text-muted-foreground">
+                          <li>Creative and strategic thinking</li>
+                          <li>Emotional intelligence</li>
+                          <li>AI collaboration and oversight</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-indigo-500/20" id="chapter-70" data-testid="chapter-70">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Cpu className="w-5 h-5 text-indigo-400" />
+                <Badge variant="outline" className="border-indigo-500/30">Ch 70</Badge>
+              </div>
+              <CardTitle className="text-lg">Emerging AI Technologies</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Multimodal AI systems</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Embodied AI and robotics</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>Neuromorphic computing</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <span>AI for scientific discovery</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-purple-500/20" id="chapter-71" data-testid="chapter-71">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Atom className="w-5 h-5 text-purple-400" />
+                <Badge variant="outline" className="border-purple-500/30">Ch 71</Badge>
+              </div>
+              <CardTitle className="text-lg">Quantum Computing & AI</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Quantum ML algorithms</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Quantum optimization</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Hybrid quantum-classical</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                <span>Quantum cryptography</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-rose-500/20" id="chapter-72" data-testid="chapter-72">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Building2 className="w-5 h-5 text-rose-400" />
+                <Badge variant="outline" className="border-rose-500/30">Ch 72</Badge>
+              </div>
+              <CardTitle className="text-lg">AI and Societal Impact</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-rose-400" />
+                <span>Labor market effects</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-rose-400" />
+                <span>Economic inequality</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-rose-400" />
+                <span>Democratic implications</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <Sparkles className="w-4 h-4 text-rose-400" />
+                <span>AI governance</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3 mb-8">
+          <Card className="border-green-500/20" id="chapter-73" data-testid="chapter-73">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Scale className="w-5 h-5 text-green-400" />
+                <Badge variant="outline" className="border-green-500/30">Ch 73</Badge>
+              </div>
+              <CardTitle className="text-lg">Responsible AI</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Long-term thinking</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>AI safety practices</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-green-400" />
+                <span>Stakeholder engagement</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20" id="chapter-74" data-testid="chapter-74">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Award className="w-5 h-5 text-amber-400" />
+                <Badge variant="outline" className="border-amber-500/30">Ch 74</Badge>
+              </div>
+              <CardTitle className="text-lg">Executive Legacy</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <span>Long-term strategy</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <span>Institutional building</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <span>Mentoring next generation</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-cyan-500/20" id="chapter-75" data-testid="chapter-75">
+            <CardHeader>
+              <div className="flex items-center gap-3 mb-2">
+                <Rocket className="w-5 h-5 text-cyan-400" />
+                <Badge variant="outline" className="border-cyan-500/30">Ch 75</Badge>
+              </div>
+              <CardTitle className="text-lg">Executive Integration</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                <span>Continuous development</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                <span>Skills integration</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                <span>Lifelong learning</span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="p-6 rounded-lg border border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
+          <div className="flex items-start gap-4">
+            <Quote className="w-6 h-6 text-cyan-400 mt-1 flex-shrink-0" />
+            <div>
+              <blockquote className="text-lg text-muted-foreground italic mb-3">
+                "The journey to AI executive leadership mastery is continuous. The 75 chapters across 
+                5 books provide a comprehensive foundation—but true mastery comes from application, 
+                reflection, and ongoing development."
+              </blockquote>
+              <p className="text-sm text-cyan-400">Congratulations on completing the AI Executive Leadership Mastery series!</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 p-6 rounded-lg border border-purple-500/20 bg-gradient-to-r from-purple-500/5 to-pink-500/5">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <h3 className="font-semibold text-lg">Explore More</h3>
+              <p className="text-muted-foreground">
+                Review framework comparisons and continue your learning journey
+              </p>
+            </div>
+            <a href="/executive/frameworks" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 transition-colors" data-testid="link-frameworks">
+              View Executive Frameworks
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </ContentPage>
     </PageLayout>
