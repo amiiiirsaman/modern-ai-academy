@@ -56,10 +56,10 @@ function HeroSection() {
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-6" data-testid="hero-description">
-          Master the two pillars of modern AI that are revolutionizing the data industry.
+          Master the three pillars of modern AI that are revolutionizing the data industry.
         </p>
         
-        <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto mb-10 text-left">
+        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto mb-10 text-left">
           <Card className="bg-purple-500/10 border-purple-500/30 p-5">
             <div className="flex items-start gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
@@ -67,13 +67,13 @@ function HeroSection() {
               </div>
               <div>
                 <h3 className="font-semibold text-white mb-1">Generative AI</h3>
-                <p className="text-sm text-purple-200/80">AI that creates new content - text, images, code, and more. Powers chatbots, content generation, and creative tools transforming how businesses operate.</p>
+                <p className="text-sm text-purple-200/80">AI that creates new content - text, images, code. Powers chatbots and creative tools.</p>
               </div>
             </div>
             <Link href="/genai/fundamentals">
               <Button className="w-full bg-purple-600 text-white" data-testid="button-start-genai">
                 <Brain className="w-4 h-4 mr-2" />
-                Start Generative AI
+                Start GenAI
               </Button>
             </Link>
           </Card>
@@ -84,13 +84,30 @@ function HeroSection() {
               </div>
               <div>
                 <h3 className="font-semibold text-white mb-1">Agentic AI</h3>
-                <p className="text-sm text-blue-200/80">Autonomous AI systems that think, plan, and execute tasks independently. Enables intelligent automation, decision-making, and complex workflow orchestration.</p>
+                <p className="text-sm text-blue-200/80">Autonomous AI systems that think, plan, and execute tasks independently.</p>
               </div>
             </div>
             <Link href="/platform/vision">
               <Button className="w-full bg-blue-600 text-white" data-testid="button-start-agentic">
                 <Bot className="w-4 h-4 mr-2" />
-                Start Agentic AI
+                Start Agentic
+              </Button>
+            </Link>
+          </Card>
+          <Card className="bg-amber-500/10 border-amber-500/30 p-5">
+            <div className="flex items-start gap-3 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
+                <Crown className="w-5 h-5 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white mb-1">Executive AI</h3>
+                <p className="text-sm text-amber-200/80">75 chapters on AI leadership, strategy, governance, and executive excellence.</p>
+              </div>
+            </div>
+            <Link href="/executive">
+              <Button className="w-full bg-amber-600 text-white" data-testid="button-start-executive">
+                <Crown className="w-4 h-4 mr-2" />
+                Start Executive
               </Button>
             </Link>
           </Card>
