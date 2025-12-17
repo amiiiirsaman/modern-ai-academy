@@ -164,7 +164,7 @@ const integrationPatterns = [
   {
     title: "Knowledge Base + Q",
     description: "Combine Q natural language with Bedrock Knowledge Bases for document-aware analytics",
-    stack: ["Bedrock KB", "OpenSearch", "QuickSight Q"],
+    stack: ["Bedrock KB", "OpenSearch", "Amazon Q Business"],
     useCase: "Context-aware business intelligence"
   },
   {
@@ -201,7 +201,7 @@ export default function BITools() {
       >
         <TLDRBox
           points={[
-            "QuickSight Q enables natural language queries - ask questions in plain English, get instant visualizations",
+            "QuickSight enables natural language queries - ask questions in plain English, get instant visualizations",
             "SPICE in-memory engine delivers 10x faster queries than direct database access at lower cost",
             "Generative BI features include executive summaries, data stories, and AI-powered forecasting",
             "Reader pricing at $3/month makes enterprise-wide BI accessible; pay-per-session at $0.30 for occasional users",
@@ -380,7 +380,7 @@ const embeddedDashboard = await embeddingContext.embedDashboard({
           {/* Q & Generative BI Tab */}
           <TabsContent value="q-features">
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground" data-testid="text-q-title">QuickSight Q & Generative BI</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground" data-testid="text-q-title">QuickSight & Generative BI</h2>
               <p className="text-muted-foreground mb-6">
                 Natural language interfaces and AI-generated insights that make analytics accessible to everyone.
               </p>
