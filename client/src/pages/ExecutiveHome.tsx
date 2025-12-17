@@ -2,8 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import PageLayout from "@/components/PageLayout";
 import { 
   Crown, Users, Target, Shield, Building2, Globe,
   TrendingUp, Brain, Briefcase, Award, BookOpen, ArrowRight,
@@ -204,8 +203,8 @@ export default function ExecutiveHome() {
   const totalChapters = 75;
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
+    <PageLayout>
+      <div className="min-h-screen">
       
       <section className="relative overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-amber-500/5 to-blue-500/10" />
@@ -364,8 +363,7 @@ export default function ExecutiveHome() {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+      </div>
+    </PageLayout>
   );
 }
