@@ -89,11 +89,12 @@ const chapters = [
       {
         name: "Training Best Practices",
         items: [
-          { title: "Learning Rate", desc: "Start with small learning rate: 1e-5 to 5e-5 for most models. Too high causes catastrophic forgetting. Too low wastes compute." },
-          { title: "Batch Size", desc: "Use gradient accumulation for larger effective batch sizes. Larger batches = smoother training but more memory. Start with 4-8." },
-          { title: "Epochs", desc: "1-3 epochs usually sufficient. More epochs risk overfitting. Watch validation loss plateau or increase." },
-          { title: "Checkpointing", desc: "Save checkpoints frequently. Evaluate on validation set at each checkpoint. Keep best checkpoint by validation loss." },
-          { title: "Monitoring", desc: "Track training loss, validation loss, learning rate. Watch for divergence or plateaus. Use tools like Weights & Biases." }
+          { title: "Learning Rate Selection", desc: "Start with small learning rate: 1e-5 to 5e-5 for full fine-tuning, 1e-4 to 3e-4 for LoRA. Too high (>1e-4 full): catastrophic forgetting, model 'forgets' base knowledge. Too low (<1e-6): slow convergence, wasted compute. Use learning rate warmup for first 5-10% of steps." },
+          { title: "Learning Rate Schedules", desc: "Cosine decay: smoothly decreases LR to near zero. Linear decay: steady reduction. Constant with warmup: simple baseline. Most fine-tuning uses cosine or linear. Example: start 2e-5, warmup 100 steps, cosine decay to 1e-6." },
+          { title: "Batch Size & Gradient Accumulation", desc: "Effective batch = micro_batch * gradient_accumulation_steps. Example: micro_batch=4, accumulation=8, effective=32. Larger batches = smoother gradients but more memory. Start with effective batch 16-32. Increase if training is unstable." },
+          { title: "Monitoring Validation Loss", desc: "Split data: 80% train, 10% validation, 10% test. Monitor validation loss every N steps. Overfitting signs: training loss drops but validation loss increases. Stop training when validation loss plateaus or rises for 2+ evaluations (early stopping)." },
+          { title: "Epochs and Convergence", desc: "1-3 epochs usually sufficient for fine-tuning. More epochs risk overfitting, especially with small datasets. Monitor: if validation loss increases after epoch 1, stop. For LoRA with small data, even 0.5-1 epoch may suffice." },
+          { title: "Checkpointing Strategy", desc: "Save checkpoints every N steps (e.g., every 500). Evaluate on validation set at each checkpoint. Keep top-3 by validation loss. Final model = best checkpoint, not last checkpoint. Resume from checkpoint if training crashes." }
         ]
       },
       {
@@ -115,21 +116,23 @@ const chapters = [
       {
         name: "RLHF (Reinforcement Learning from Human Feedback)",
         items: [
-          { title: "RLHF Overview", desc: "Train models to align with human preferences using reinforcement learning. The key technique behind ChatGPT's helpfulness and safety." },
-          { title: "Reward Model Training", desc: "Collect human comparisons of model outputs (1K-10K pairs). Train a reward model to predict human preferences." },
-          { title: "PPO Optimization", desc: "Use Proximal Policy Optimization to fine-tune the LLM against the reward model. Maximize reward while staying close to original model." },
-          { title: "Results", desc: "RLHF reduces harmful outputs by 70-90%. Makes models more helpful, honest, and harmless. Essential for production deployment." },
-          { title: "Cost", desc: "RLHF is expensive: $100K-$500K for comprehensive alignment. Requires ML expertise and careful data collection." }
+          { title: "RLHF Overview", desc: "Train models to align with human preferences using reinforcement learning. Three-stage process: 1) Supervised fine-tuning (SFT), 2) Reward model training, 3) RL optimization. The key technique behind ChatGPT's helpfulness and safety." },
+          { title: "Stage 1: Reward Model Training", desc: "Collect human comparisons: show 2 model outputs, human picks preferred one. Need 1K-10K comparison pairs for good reward model. Train reward model (often same architecture as LLM) to predict human preferences. Output: scalar reward score for any response." },
+          { title: "Stage 2: PPO Optimization", desc: "Use Proximal Policy Optimization (PPO) to fine-tune the LLM against the reward model. Objective: maximize reward while staying close to original model (KL divergence penalty). Why PPO: stable training, prevents reward hacking, controls policy updates." },
+          { title: "Why KL Penalty?", desc: "Without KL constraint, model exploits reward model weaknesses (reward hacking). KL divergence measures how far new model is from original. Balance: high reward + small deviation from base. Typical KL coefficient: 0.01-0.1." },
+          { title: "RLHF Results", desc: "RLHF reduces harmful outputs by 70-90%. Makes models more helpful, honest, and harmless (Anthropic's 'HHH'). Essential for production deployment. InstructGPT (GPT-3 + RLHF) preferred over GPT-3 by humans 85% of time." },
+          { title: "RLHF Cost and Complexity", desc: "Expensive: $100K-$500K for comprehensive alignment. Requires: ML expertise, RL infrastructure, careful human annotation. Training instability common. Alternative: DPO offers simpler, cheaper approach." }
         ]
       },
       {
         name: "DPO (Direct Preference Optimization)",
         items: [
-          { title: "DPO Overview", desc: "Simpler alternative to RLHF that directly optimizes on preference pairs without a separate reward model." },
-          { title: "How It Works", desc: "Given pairs of (preferred, rejected) responses, directly adjust model weights to increase preferred likelihood and decrease rejected." },
-          { title: "Advantages", desc: "40-60% lower cost than traditional RLHF. Faster training. Fewer hyperparameters. More stable optimization." },
-          { title: "Quality Comparison", desc: "DPO achieves comparable alignment quality to RLHF for most applications. May slightly underperform on edge cases." },
-          { title: "When to Use", desc: "DPO is preferred for most new projects due to simplicity and cost. Use RLHF only if DPO quality is insufficient." }
+          { title: "DPO Overview", desc: "Simpler alternative to RLHF published in 2023. Key insight: you can derive an optimal policy directly from preference data without training a separate reward model. Same input data as RLHF (preference pairs), but simpler training pipeline." },
+          { title: "How DPO Works", desc: "Given pairs of (preferred, rejected) responses for same prompt: directly adjust model weights to increase log-probability of preferred response and decrease rejected. Loss function derived mathematically from RL objective. No separate reward model, no PPO instability." },
+          { title: "DPO vs RLHF Comparison", desc: "RLHF: train reward model to PPO optimization to careful tuning. DPO: single supervised learning step. DPO is 40-60% cheaper, faster to train, fewer hyperparameters. RLHF may slightly outperform on complex alignment, but DPO is 'good enough' for most cases." },
+          { title: "DPO Data Requirements", desc: "Need preference pairs: (prompt, preferred_response, rejected_response). Sources: human annotations, AI feedback (Constitutional AI), model comparisons. Typical dataset: 5K-50K pairs. Quality matters more than quantity." },
+          { title: "DPO Variants", desc: "IPO (Identity Policy Optimization): more robust to label noise. KTO (Kahneman-Tversky Optimization): works with just good/bad labels, no pairs needed. ORPO: combines SFT and preference optimization. Choose based on data availability." },
+          { title: "When to Use DPO", desc: "DPO is the default for new alignment projects due to simplicity. Use RLHF if: you need maximum alignment quality, you have RL expertise, or DPO results are insufficient. Most open-source aligned models now use DPO (Zephyr, OpenHermes, etc.)." }
         ]
       },
       {

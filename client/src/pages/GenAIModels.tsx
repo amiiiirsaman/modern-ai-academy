@@ -39,9 +39,9 @@ const llmColumns = [
 ];
 
 const cloudComparisonData = [
-  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
-  { provider: "Azure OpenAI", models: "GPT-4o, GPT-5, o1", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Microsoft shops" },
-  { provider: "Google Vertex", models: "Gemini 3, PaLM 2", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
+  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral, Cohere", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
+  { provider: "Azure OpenAI", models: "GPT-4o, GPT-5, o1, Phi-4, Llama", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Microsoft shops" },
+  { provider: "Google Vertex", models: "Gemini 3, Model Garden (100+)", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
   { provider: "OpenAI API", models: "Full OpenAI lineup", rag: false, agents: true, guardrails: false, fineTuning: true, bestFor: "Startups" },
   { provider: "Anthropic API", models: "Claude family", rag: false, agents: false, guardrails: true, fineTuning: false, bestFor: "Safety focus" },
 ];
@@ -269,12 +269,14 @@ export default function GenAIModels() {
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">Key Features</h4>
                     <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Full GPT-5 & o1 access</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Enterprise security & compliance</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Full GPT-5, o1, GPT-4o access</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Phi-4, Llama, Mistral models added</li>
                       <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Azure AI Studio for development</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Enterprise security & compliance</li>
                       <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> M365 & Copilot integration</li>
                     </ul>
                   </div>
+                  <p className="text-xs text-muted-foreground">Azure now hosts 20+ models including open-source. Phi-4 for efficient reasoning, Llama for self-hosting rights.</p>
                   <Badge className="bg-blue-500/20 text-blue-300">Best for: Microsoft shops</Badge>
                 </CardContent>
               </Card>
@@ -295,12 +297,14 @@ export default function GenAIModels() {
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">Key Features</h4>
                     <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Native Gemini 3 access</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> 2M token context window</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Native Gemini 3 access (2M context)</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Model Garden: 100+ models (Llama, Mistral, Claude)</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> AutoML for custom training pipelines</li>
                       <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Search grounding for accuracy</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> AutoML for custom models</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Vertex AI Agent Builder</li>
                     </ul>
                   </div>
+                  <p className="text-xs text-muted-foreground">Model Garden provides one-click deployment for 100+ open-source models. AutoML handles training, tuning, and deployment pipelines automatically.</p>
                   <Badge className="bg-green-500/20 text-green-300">Best for: GCP users</Badge>
                 </CardContent>
               </Card>

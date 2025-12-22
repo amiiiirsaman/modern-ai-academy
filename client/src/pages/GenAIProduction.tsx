@@ -62,10 +62,11 @@ const chapters = [
       {
         name: "Monitoring and Observability",
         items: [
-          { title: "Logging", desc: "Log all inputs, outputs, latency, tokens, cost. Essential for debugging and optimization. Privacy-aware logging." },
-          { title: "Metrics", desc: "Track latency (p50, p95, p99), throughput, error rate, token usage, cost per request. Dashboard for visibility." },
-          { title: "Quality Monitoring", desc: "Continuous evaluation of output quality. LLM-as-judge for automated scoring. Alert on quality degradation." },
-          { title: "Tracing", desc: "Trace requests through multi-step pipelines. Identify bottlenecks. Debug failures. LangSmith, Phoenix, Langfuse." }
+          { title: "Logging", desc: "Log all inputs, outputs, latency, tokens, cost. Essential for debugging and optimization. Privacy-aware logging: hash or redact PII. Structured logs (JSON) for easy querying. Retention: 30-90 days typical." },
+          { title: "Latency Percentiles (p50, p95, p99)", desc: "p50 (median): 50% of requests are faster than this. Typical: 500ms-2s. p95: 95% of requests are faster. Catches most slow requests. p99: 99% of requests are faster. Reveals tail latency issues. Example: p50=800ms, p95=2.5s, p99=8s. p99 matters most for user experience—those slow requests are real users." },
+          { title: "Why Percentiles Matter", desc: "Averages hide problems. If 99% of requests take 1s but 1% take 30s, average is 1.3s but 1 in 100 users waits 30s. Track p95/p99 for SLAs. Example SLA: 'p99 latency under 5 seconds'. Alert when p95 exceeds threshold." },
+          { title: "Quality Monitoring", desc: "Continuous evaluation of output quality. LLM-as-judge for automated scoring (GPT-4 rates responses 1-5). Track quality metrics over time. Alert on quality degradation. A/B test prompt changes with quality metrics." },
+          { title: "Tracing", desc: "Trace requests through multi-step pipelines: retrieval to rerank to LLM to post-processing. Identify bottlenecks: is latency from retrieval or LLM? Debug failures: which step failed? Tools: LangSmith, Phoenix, Langfuse, OpenTelemetry." }
         ]
       },
       {

@@ -25,21 +25,23 @@ const chapters = [
       {
         name: "Embeddings",
         items: [
-          { title: "What are Embeddings?", desc: "Dense vector representations that capture semantic meaning. Similar concepts have similar vectors (high cosine similarity)." },
-          { title: "OpenAI ada-002", desc: "1536 dimensions, $0.10 per 1M tokens. Good quality, widely used. Newer text-embedding-3 models offer better quality." },
-          { title: "Cohere Embed v3", desc: "1024 dimensions with strong multilingual support. Competitive with OpenAI, good for international applications." },
-          { title: "Open Source Options", desc: "BGE, E5, GTE models for self-hosting. No per-token costs but require infrastructure. Sentence-Transformers library for easy integration." },
-          { title: "Embedding Dimensions", desc: "Higher dimensions capture more nuance but increase storage/compute. 768-1536 is typical. Some models offer dimensionality reduction." }
+          { title: "What are Embeddings?", desc: "Dense vector representations that capture semantic meaning. Each chunk/query becomes a list of numbers (e.g., 1536 floats). Similar concepts have similar vectors (high cosine similarity). 'Dog' and 'puppy' are close; 'dog' and 'refrigerator' are far apart." },
+          { title: "Semantic Similarity", desc: "Embeddings enable meaning-based retrieval, not just keyword matching. 'How to fix a bug' matches 'debugging techniques' even with no shared words. Cosine similarity ranges from -1 (opposite) to 1 (identical). Threshold of 0.7+ typically indicates relevance." },
+          { title: "OpenAI ada-002 / text-embedding-3", desc: "ada-002: 1536 dimensions, $0.10 per 1M tokens. Widely used, good baseline. text-embedding-3-small: 1536 dims, better quality. text-embedding-3-large: 3072 dims, best quality, $0.13/1M tokens. Supports dimension reduction for cost savings." },
+          { title: "Cohere Embed v3", desc: "1024 dimensions by default (up to 4096). Strong multilingual support: 100+ languages. Input types: search_document vs search_query for asymmetric search. Competitive quality at $0.10/1M tokens. Best choice for international applications." },
+          { title: "Open Source: BGE, E5, GTE", desc: "BGE (BAAI): bge-large-en-v1.5, 1024 dims, top MTEB scores. E5 (Microsoft): e5-large-v2, strong zero-shot. GTE (Alibaba): gte-large, multilingual. Run on your GPUs: no per-token costs. Use sentence-transformers library. Trade-off: need infrastructure, but total control." },
+          { title: "Choosing an Embedding Model", desc: "For quick start: OpenAI text-embedding-3-small. For multilingual: Cohere Embed v3. For self-hosting: BGE-large or E5. For maximum quality: text-embedding-3-large. Always use the SAME model for indexing and querying." }
         ]
       },
       {
         name: "Vector Databases",
         items: [
-          { title: "Pinecone", desc: "Fully managed, serverless vector database. Easy to scale, pay-per-use pricing. Great for getting started quickly." },
-          { title: "Weaviate", desc: "Open source with hybrid search (vector + keyword). GraphQL API. Can self-host or use managed cloud." },
-          { title: "Chroma", desc: "Lightweight, embedded vector database. Perfect for prototyping and small-scale applications. Python-native." },
-          { title: "pgvector", desc: "PostgreSQL extension for vector similarity. Use existing Postgres infrastructure. Good for teams already on Postgres." },
-          { title: "Qdrant", desc: "Open source, Rust-based for performance. Rich filtering capabilities. Good for production workloads." }
+          { title: "Pinecone", desc: "Fully managed, serverless vector database. No infrastructure to manage. Scales to billions of vectors. Pay-per-use: ~$0.025/hr for pods. Free tier available. Best for: teams wanting zero ops, quick prototypes to production." },
+          { title: "Weaviate", desc: "Open source with hybrid search (vector + BM25 keyword). GraphQL API. Supports modules for auto-vectorization. Self-host or use Weaviate Cloud. Best for: hybrid search needs, teams wanting open source with managed option." },
+          { title: "Chroma", desc: "Lightweight, embedded vector database. Runs in-process with your Python app. No server needed for development. Limited scale (<1M vectors). Best for: local development, prototyping, tutorials, small apps." },
+          { title: "pgvector", desc: "PostgreSQL extension adding vector similarity search. Use your existing Postgres infrastructure. Supports IVFFlat and HNSW indexes. Best for: teams already on Postgres who want to avoid new databases. Limited to Postgres's scale." },
+          { title: "Qdrant", desc: "Open source, written in Rust for performance. Rich filtering with payload indexes. Supports on-disk storage for large datasets. Best for: production workloads needing performance and filtering. Self-host or use Qdrant Cloud." },
+          { title: "Choosing a Vector DB", desc: "Prototyping: Chroma (simplest). Existing Postgres: pgvector. Production managed: Pinecone. Production self-hosted: Qdrant or Weaviate. Hybrid search critical: Weaviate. Consider: scale needs, ops burden, cost, filtering requirements." }
         ]
       },
       {
@@ -79,10 +81,11 @@ const chapters = [
       {
         name: "Query Transformation",
         items: [
-          { title: "HyDE (Hypothetical Document Embeddings)", desc: "Generate a hypothetical answer, embed it, retrieve with that embedding. Often finds more relevant documents than raw query." },
-          { title: "Multi-Query Retrieval", desc: "Generate multiple query variations from the original. Retrieve for each, merge results. Improves recall for ambiguous queries." },
-          { title: "Step-Back Prompting", desc: "First ask a more abstract question to get broad context, then ask specific question. Helps with multi-hop reasoning." },
-          { title: "Query Decomposition", desc: "Break complex queries into sub-questions. Retrieve for each, synthesize answers. Essential for multi-part questions." }
+          { title: "Why Transform Queries?", desc: "User queries are often short, ambiguous, or use different words than documents. Query transformation bridges this gap. Example: 'Python speed tips' might miss documents about 'optimizing Python performance'. Transformation improves recall 10-30%." },
+          { title: "HyDE (Hypothetical Document Embeddings)", desc: "Ask LLM to generate a hypothetical answer to the query. Embed that answer instead of the query. The hypothetical doc uses document-style language. Example: Query 'best database for RAG' to HyDE answer 'Vector databases like Pinecone and Weaviate are ideal for RAG...' to better embedding." },
+          { title: "Multi-Query Retrieval", desc: "Generate 3-5 query variations using an LLM. Original: 'How to deploy ML models?' Variations: 'ML model deployment best practices', 'serving machine learning in production', 'MLOps deployment strategies'. Retrieve for each, merge results with RRF. Improves recall for ambiguous queries." },
+          { title: "Step-Back Prompting", desc: "For complex questions, first ask a more general question. Original: 'What was Einstein's GPA in college?' Step-back: 'What do we know about Einstein's education?' Retrieve broader context first, then answer specific question. Helps with multi-hop reasoning." },
+          { title: "Query Decomposition", desc: "Break complex queries into sub-questions. 'Compare RAG and fine-tuning for knowledge-intensive tasks' becomes: 1) 'What is RAG?', 2) 'What is fine-tuning?', 3) 'When to use each for knowledge tasks?' Retrieve for each, synthesize final answer. Essential for compound questions." }
         ]
       },
       {

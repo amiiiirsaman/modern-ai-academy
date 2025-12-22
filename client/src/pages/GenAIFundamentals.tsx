@@ -118,11 +118,12 @@ const chapters = [
       {
         name: "Scaling Laws",
         items: [
-          { title: "Kaplan Scaling Laws (2020)", desc: "OpenAI discovered that model performance improves predictably with scale. Doubling parameters gives consistent accuracy gains across many benchmarks." },
-          { title: "Chinchilla Scaling (2022)", desc: "DeepMind found that training data should scale proportionally with parameters. A 70B model needs ~1.4T tokens. Many models were undertrained by this standard." },
-          { title: "Compute-Optimal Training", desc: "For a fixed compute budget, balance model size and training tokens. Too large = undertrained. Too small = limited capacity. Sweet spot maximizes performance per dollar." },
-          { title: "Emergent Abilities", desc: "Certain capabilities appear suddenly at scale thresholds. Chain-of-thought reasoning, multi-step math, and code generation emerge at 100B+ parameters." },
-          { title: "Power Law Relationships", desc: "Performance vs. compute follows power laws: 10x compute = roughly 0.1 improvement in loss. This predictability enables planning for future capabilities." }
+          { title: "Kaplan Scaling Laws (2020)", desc: "OpenAI discovered that model performance improves predictably with scale. Doubling parameters gives consistent accuracy gains across many benchmarks. Loss = C * (Parameters)^(-0.076). This predictability revolutionized AI planning." },
+          { title: "Chinchilla Scaling (2022)", desc: "DeepMind found optimal compute allocation: training tokens should scale proportionally with parameters. Rule: Tokens ≈ 20x Parameters. A 70B model needs ~1.4T tokens. GPT-3 (175B params, 300B tokens) was undertrained by this standard. Chinchilla (70B params, 1.4T tokens) outperformed GPT-3." },
+          { title: "Chinchilla Implications", desc: "Many early models were over-parameterized and under-trained. For fixed compute: better to train smaller model on more data. Llama 2 70B trained on 2T tokens. This shifted industry toward more data, not just bigger models." },
+          { title: "Compute-Optimal Training", desc: "For a fixed compute budget, balance model size and training tokens. Formula: C ≈ 6 * N * D (C=FLOPs, N=params, D=tokens). Too large model = undertrained, poor quality. Too small model = limited capacity. Sweet spot maximizes performance per dollar." },
+          { title: "Emergent Abilities", desc: "Certain capabilities appear suddenly at scale thresholds, not gradually. Chain-of-thought reasoning: emerges ~100B params. Multi-step math: emerges ~10B+ with CoT. In-context learning: emerges ~1B+. These thresholds guide 'capability planning' for new models." },
+          { title: "Power Law Relationships", desc: "Performance vs. compute follows power laws: 10x compute ≈ 0.1 improvement in loss. This predictability enables planning: you can forecast model capabilities before training. Used by labs to justify billion-dollar training runs." }
         ]
       }
     ]
