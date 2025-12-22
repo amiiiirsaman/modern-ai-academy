@@ -258,13 +258,13 @@ export default function GenAIWorkingWithLLMs() {
             return (
               <Card key={chapter.num} className="border-cyan-500/20 bg-cyan-500/5" data-testid={`card-chapter-${chapter.num}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <CardTitle className="text-xl">{chapter.title}</CardTitle>
                   </div>
-                  <CardTitle className="text-xl">{chapter.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-6">

@@ -253,14 +253,12 @@ export default function GenAIProduction() {
             return (
               <Card key={chapter.num} className="border-indigo-500/20 bg-indigo-500/5" data-testid={`card-chapter-${chapter.num}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <div>
-                      <Badge variant="outline" className="mb-1">Chapter {chapter.num}</Badge>
-                      <CardTitle className="text-xl">{chapter.title}</CardTitle>
-                    </div>
+                    <Badge variant="outline">Chapter {chapter.num}</Badge>
+                    <CardTitle className="text-xl">{chapter.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>

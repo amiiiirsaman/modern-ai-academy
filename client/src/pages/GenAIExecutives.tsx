@@ -158,31 +158,31 @@ export default function GenAIExecutives() {
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
                     <Badge className="mb-2 bg-green-500/20 text-green-300">Phase 1: 0-6 months</Badge>
                     <h4 className="font-semibold mb-2">Foundation</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- Establish AI governance framework</li>
-                      <li>- Pilot 2-3 low-risk use cases</li>
-                      <li>- Build internal AI literacy</li>
-                      <li>- Define success metrics</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>Establish AI governance framework</li>
+                      <li>Pilot 2-3 low-risk use cases</li>
+                      <li>Build internal AI literacy</li>
+                      <li>Define success metrics</li>
                     </ul>
                   </div>
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
                     <Badge className="mb-2 bg-blue-500/20 text-blue-300">Phase 2: 6-18 months</Badge>
                     <h4 className="font-semibold mb-2">Scale</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- Expand successful pilots</li>
-                      <li>- Build platform capabilities</li>
-                      <li>- Develop Center of Excellence</li>
-                      <li>- Integrate with core systems</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>Expand successful pilots</li>
+                      <li>Build platform capabilities</li>
+                      <li>Develop Center of Excellence</li>
+                      <li>Integrate with core systems</li>
                     </ul>
                   </div>
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
                     <Badge className="mb-2 bg-purple-500/20 text-purple-300">Phase 3: 18+ months</Badge>
                     <h4 className="font-semibold mb-2">Transform</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- AI-native product development</li>
-                      <li>- Competitive differentiation</li>
-                      <li>- New business models</li>
-                      <li>- Industry leadership</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>AI-native product development</li>
+                      <li>Competitive differentiation</li>
+                      <li>New business models</li>
+                      <li>Industry leadership</li>
                     </ul>
                   </div>
                 </div>
