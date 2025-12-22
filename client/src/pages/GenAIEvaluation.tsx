@@ -37,11 +37,11 @@ const chapters = [
       {
         name: "Traditional NLP Metrics",
         items: [
-          { title: "BLEU Score", desc: "Measures n-gram overlap between generated and reference text. Originally for translation. Range 0-1, higher is better. Limitations: ignores semantics." },
-          { title: "ROUGE Scores", desc: "Recall-oriented metrics for summarization. ROUGE-1 (unigrams), ROUGE-2 (bigrams), ROUGE-L (longest common subsequence)." },
-          { title: "Perplexity", desc: "How well model predicts test data. Lower is better. Measures language modeling quality but not task performance." },
-          { title: "F1 Score", desc: "Balance of precision and recall for classification tasks. Harmonic mean avoids gaming by one metric." },
-          { title: "Limitations", desc: "Traditional metrics don't capture semantic equivalence. Two sentences with same meaning may score low. Need semantic evaluation." }
+          { title: "BLEU Score (Bilingual Evaluation Understudy)", desc: "Measures n-gram overlap between generated and reference text. Originally developed for machine translation. BLEU-4 uses 1-4 grams. Range 0-1 (or 0-100%), higher is better. Example: 'The cat sat' vs 'A cat sits' scores low despite similar meaning." },
+          { title: "ROUGE Scores (Recall-Oriented Understudy)", desc: "Recall-based metrics for summarization. ROUGE-1: unigram overlap (individual words). ROUGE-2: bigram overlap (word pairs). ROUGE-L: longest common subsequence. Measures how much reference content is captured, not fluency." },
+          { title: "Perplexity", desc: "Measures how well the model predicts test data. Formula: 2^(cross-entropy). Lower is better. Perplexity of 10 means the model is 'as confused as if choosing between 10 options.' GPT-2: ~35 perplexity on WikiText. Useful for comparing language models, not for task evaluation." },
+          { title: "F1 Score", desc: "Harmonic mean of precision and recall for classification. F1 = 2 * (precision * recall) / (precision + recall). Balances false positives and false negatives. Range 0-1, higher is better." },
+          { title: "Metric Limitations", desc: "Traditional metrics don't capture semantic equivalence. 'The dog is happy' vs 'The canine appears joyful' would score poorly on n-gram overlap. Need embedding-based or LLM-as-judge evaluation for semantic similarity." }
         ]
       },
       {
@@ -85,12 +85,12 @@ const chapters = [
       {
         name: "Key Benchmarks (Dec 2025)",
         items: [
-          { title: "MMLU", desc: "57 subjects from STEM to humanities. Tests broad knowledge. GPT-5: 91.4%, Claude Opus 4.5: ~88-90%, Gemini 3: ~90%. Gold standard for general capability." },
-          { title: "HumanEval", desc: "Python coding problems with test cases. GPT-5: ~85%, Claude Opus 4.5: ~88%, Gemini 3: ~82%. Essential for coding assistant evaluation." },
-          { title: "SWE-bench Verified", desc: "Real GitHub issues requiring multi-file fixes. Most realistic coding benchmark. Claude Opus 4.5 leads at 72.7%. Critical for production dev tools." },
-          { title: "GSM8K", desc: "Grade school math word problems. Now nearly saturated - all frontier models score 95%+. Minimum bar for assistant capability." },
-          { title: "MATH", desc: "Competition-level math. GPT-5: ~75%, Claude Opus 4.5: ~70%, Gemini 3: ~72%. Key differentiator for advanced reasoning." },
-          { title: "GPQA Diamond", desc: "Graduate-level science questions (physics, chemistry, biology). GPT-5: ~70%, Gemini 3: ~75%. Critical for scientific applications." }
+          { title: "MMLU (Massive Multitask Language Understanding)", desc: "57 subjects from STEM to humanities, law, medicine, and more. Tests knowledge breadth across domains. GPT-4: 86%, GPT-5: 91.4%, Claude Opus 4.5: ~88-90%. Gold standard for general capability. Example subjects: abstract algebra, anatomy, astronomy, business ethics." },
+          { title: "HumanEval", desc: "164 Python coding problems with unit tests for verification. Measures code generation capability. GPT-4: 67%, GPT-5: ~85%, Claude Opus 4.5: ~88%. Tests function implementation from docstrings. Essential benchmark for coding assistants." },
+          { title: "GSM8K (Grade School Math)", desc: "8,500 grade school math word problems requiring multi-step reasoning. Tests basic mathematical reasoning. o1: 95%, GPT-4: ~92%. Example: 'Janet has 3 apples. She buys 5 more, then gives half to her friend. How many does she have?' Nearly saturated by frontier models." },
+          { title: "AIME (American Invitational Mathematics Examination)", desc: "Competition-level math problems requiring deep mathematical reasoning. Much harder than GSM8K. o1: 83%, GPT-4: ~15%. Tests advanced problem-solving. Only used for evaluating reasoning models." },
+          { title: "SWE-bench Verified", desc: "Real GitHub issues requiring multi-file code fixes. Most realistic coding benchmark. Claude Opus 4.5: 72.7%. Tests ability to understand codebases and implement solutions. Critical for evaluating AI coding agents." },
+          { title: "GPQA Diamond", desc: "Graduate-level science questions (physics, chemistry, biology) written by PhD students. Expert-level difficulty. Gemini 3: ~75%. Tests deep scientific understanding beyond typical benchmarks." }
         ]
       },
       {

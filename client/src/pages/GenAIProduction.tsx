@@ -115,10 +115,13 @@ const chapters = [
       {
         name: "Self-Hosting Optimization",
         items: [
-          { title: "Quantization", desc: "Reduce model precision (FP16 to INT8 to INT4). 2-4x memory reduction. Minimal quality loss for most tasks." },
-          { title: "Speculative Decoding", desc: "Use small model to draft, large model to verify. 2-3x speedup. Maintains large model quality." },
-          { title: "Continuous Batching", desc: "Process multiple requests simultaneously. vLLM, TGI implementations. Better GPU utilization." },
-          { title: "KV Cache Optimization", desc: "PagedAttention, compression. Reduce memory per request. Support more concurrent users." }
+          { title: "Quantization Overview", desc: "Reduce model precision from FP32/FP16 to lower bit formats. Trades slight accuracy for major memory and speed gains. Essential for deploying large models on limited hardware." },
+          { title: "FP16 (Half Precision)", desc: "16-bit floating point. 2x memory reduction vs FP32. Virtually no quality loss. Safe default for production. A 70B model: 140GB in FP32 to 70GB in FP16. Supported by all modern GPUs." },
+          { title: "INT8 Quantization", desc: "8-bit integers. 4x memory reduction vs FP32, 2x vs FP16. 1-2% quality loss on most tasks. A 70B model fits in ~35GB. Good for cost-sensitive deployments. Use bitsandbytes or GPTQ." },
+          { title: "INT4 Quantization", desc: "4-bit integers. 8x memory reduction vs FP32. 2-5% quality loss. A 70B model fits in ~18GB (single GPU!). Best for edge deployment, consumer hardware. GGUF (llama.cpp), AWQ, GPTQ formats." },
+          { title: "Quantization Best Practices", desc: "FP16: safe default, use everywhere. INT8: production with cost constraints. INT4: maximum efficiency, test quality carefully. Never quantize below INT4. Always benchmark on YOUR tasks—quality loss varies by domain." },
+          { title: "Speculative Decoding", desc: "Use small 'draft' model to generate candidates, large model only verifies. 2-3x speedup with zero quality loss. Example: 1B draft + 70B verifier. Requires both models loaded. Supported by vLLM, TGI." },
+          { title: "Continuous Batching", desc: "Process multiple requests simultaneously, adding new requests as old ones finish. vLLM, TGI implementations. 3-5x throughput improvement over naive batching. Pairs with PagedAttention for memory efficiency." }
         ]
       }
     ]

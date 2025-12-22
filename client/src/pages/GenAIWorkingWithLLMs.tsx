@@ -52,11 +52,12 @@ const chapters = [
       {
         name: "Top-P (Nucleus Sampling)",
         items: [
-          { title: "Top-P Definition", desc: "Limits token selection to the smallest set whose cumulative probability exceeds P. Top-P 0.9 means consider tokens until you have 90% of probability mass." },
-          { title: "Low Top-P (0.1-0.5)", desc: "Very focused outputs. Only highest probability tokens considered. Good for factual, precise tasks. Similar effect to low temperature." },
-          { title: "High Top-P (0.9-1.0)", desc: "More diverse vocabulary. Includes long-tail tokens. Good for creative tasks. Top-P 1.0 considers all tokens (no filtering)." },
-          { title: "Temperature vs Top-P", desc: "Temperature affects the shape of the distribution; Top-P truncates it. Generally, adjust one and leave the other at default." },
-          { title: "Combining Parameters", desc: "Low temp + low top-p = very focused. High temp + high top-p = very creative. Experiment to find the right balance for your use case." }
+          { title: "Top-P Definition", desc: "Also called 'nucleus sampling'. Limits token selection to the smallest set whose cumulative probability exceeds P. Example: if top 3 tokens have probabilities 0.5, 0.3, 0.15, top-p=0.9 considers only these 3 tokens (0.5+0.3+0.15=0.95 > 0.9)." },
+          { title: "How Top-P Works", desc: "1) Sort tokens by probability. 2) Accumulate probabilities from highest. 3) Stop when sum exceeds P. 4) Sample only from this 'nucleus'. Dynamic vocabulary size: varies per position based on model confidence." },
+          { title: "Low Top-P (0.1-0.5)", desc: "Very focused outputs. Only highest probability tokens considered. Top-P 0.1 might select only 1-3 tokens per position. Good for factual, precise tasks where you want the 'safest' answer." },
+          { title: "High Top-P (0.9-1.0)", desc: "Allows rare/unexpected tokens. Top-P 0.95 includes the long tail. Top-P 1.0 considers ALL tokens (no filtering). Good for creative writing, brainstorming, and generating diverse options." },
+          { title: "Temperature vs Top-P", desc: "Temperature reshapes probabilities (flattens or sharpens). Top-P truncates the tail. Both reduce randomness but differently. Best practice: adjust ONE, leave the other at default. Don't set both low (too deterministic) or both high (incoherent)." },
+          { title: "Recommended Settings", desc: "Factual/code: top-p 0.1-0.3, temp 0. Creative writing: top-p 0.9-0.95, temp 0.8-1.0. General chat: top-p 0.9, temp 0.7 (OpenAI defaults). Most APIs default to top-p=1.0 (disabled)." }
         ]
       },
       {

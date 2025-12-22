@@ -68,21 +68,22 @@ const chapters = [
       {
         name: "Fine-Tuning Methods",
         items: [
-          { title: "Full Fine-Tuning", desc: "Update all model parameters on your dataset. Highest quality but most expensive. Requires significant compute (hundreds of GPU-hours for 7B models)." },
-          { title: "LoRA (Low-Rank Adaptation)", desc: "Train small adapter matrices instead of full weights. 90% parameter reduction with minimal quality loss. Can fine-tune 70B models on single GPU." },
-          { title: "QLoRA", desc: "Quantized LoRA combines 4-bit quantization with LoRA. Fine-tune 65B models on 48GB GPU. Slight quality trade-off for huge efficiency gains." },
-          { title: "Prefix Tuning", desc: "Add learnable tokens to input, freeze base model. Very efficient but less flexible. Good for single-task specialization." },
-          { title: "Adapter Layers", desc: "Insert small trainable layers between frozen layers. Modular approach allows swapping adapters for different tasks." }
+          { title: "Full Fine-Tuning", desc: "Update all model parameters on your dataset. Highest quality but most expensive. A 7B model requires 28GB just for weights in FP32. Hundreds of GPU-hours for training. Risk of catastrophic forgetting of base capabilities." },
+          { title: "LoRA (Low-Rank Adaptation)", desc: "Train small adapter matrices (rank 8-64) instead of full weights. Adds <1% new parameters. A 7B model can be fine-tuned on a single 24GB GPU. Quality within 95-99% of full fine-tuning. Adapters can be swapped at runtime for different tasks." },
+          { title: "QLoRA (Quantized LoRA)", desc: "Combines 4-bit quantization (NF4) with LoRA adapters. Fine-tune 65B models on 48GB GPU or 30B on 24GB. Uses double quantization and paged optimizers. Slight quality trade-off (~1-2%) for huge memory reduction. The go-to method for consumer hardware." },
+          { title: "Prefix Tuning", desc: "Prepend learnable 'soft prompts' (virtual tokens) to every layer's input. Base model frozen. Very parameter-efficient (<0.1% params). Good for single-task specialization. Less flexible than LoRA for complex adaptations." },
+          { title: "Adapter Layers", desc: "Insert small bottleneck layers (down-project, nonlinearity, up-project) between frozen transformer layers. Modular: stack or swap adapters for different tasks. Popular in multi-task and multilingual settings." },
+          { title: "Method Comparison", desc: "Full: best quality, highest cost, risk of forgetting. LoRA: excellent balance, production-ready. QLoRA: best for limited hardware. Prefix: most efficient, single-task only. Choose based on hardware, budget, and task complexity." }
         ]
       },
       {
         name: "Dataset Preparation",
         items: [
-          { title: "Minimum Dataset Size", desc: "100-1,000 high-quality examples for most tasks. More complex tasks may need 5,000-10,000. Quality matters more than quantity." },
-          { title: "Format: Instruction-Response", desc: "Structure data as instruction-response pairs. Include system prompts if using them. Match the format you'll use in production." },
-          { title: "Data Quality", desc: "Curated, verified data beats large noisy datasets. Review examples manually. Remove duplicates, fix formatting issues, ensure accuracy." },
-          { title: "Edge Cases", desc: "Include examples of edge cases, errors to avoid, and boundary conditions. Models learn as much from what not to do as what to do." },
-          { title: "Validation Split", desc: "Hold out 10-20% of data for validation. Monitor validation loss to detect overfitting. Don't tune hyperparameters on training set." }
+          { title: "Minimum Dataset Size", desc: "100-1,000 high-quality examples for most tasks. Style/tone changes: 50-100. Domain adaptation: 500-2,000. Complex reasoning: 5,000-10,000. Quality matters more than quantity—100 perfect examples beat 10,000 noisy ones." },
+          { title: "Instruction-Response Format", desc: "Structure data as consistent instruction-response pairs. Example format: {'instruction': 'Summarize this text', 'input': '[article]', 'output': '[summary]'}. Match the exact format you'll use in production. Include system prompts if your application uses them." },
+          { title: "Data Quality Requirements", desc: "Curated, verified data beats large noisy datasets. Review examples manually for accuracy. Remove duplicates and near-duplicates. Fix formatting inconsistencies. Verify factual correctness. One wrong example can teach persistent bad habits." },
+          { title: "Diversity and Edge Cases", desc: "Cover the full distribution of expected inputs. Include edge cases, boundary conditions, and examples of what NOT to do. Diverse examples prevent overfitting to narrow patterns. Balance across categories, lengths, and difficulty levels." },
+          { title: "Validation Strategy", desc: "Hold out 10-20% of data for validation (don't train on it). Monitor validation loss to detect overfitting. Stop training when validation loss starts increasing. Test on held-out examples that differ from training distribution." }
         ]
       },
       {

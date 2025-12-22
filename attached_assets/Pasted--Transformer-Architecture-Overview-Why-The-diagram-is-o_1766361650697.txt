@@ -1,0 +1,43 @@
+"Transformer Architecture Overview - Why 
+The diagram is ordered to mirror the data flow in a standard encoder‑decoder transformer:
+
+Input layer (bottom): Tokens and positional encodings enter first. The model can’t do anything until the input sequence is embedded.
+
+Encoder blocks: Multi‑head attention + feed‑forward layers build contextual representations of the whole input sequence. These encoder outputs become a kind of “memory” for the decoder.
+
+Decoder blocks: Use self‑attention over previously generated tokens plus cross‑attention over encoder outputs to generate the next token step by step.
+
+Output layer (top): A final linear/softmax layer converts decoder hidden states into token probabilities for next‑token prediction.
+
+So the vertical order is essentially “bottom = data in” to “top = predictions out,” which matches how information actually passes through the network.
+
+"
+
+For each learnable weight (parameter) in the model, you should show it roughly 20 training tokens during pre‑training to use your compute efficiently.
+So a 70B‑parameter model × 20 tokens/parameter ≈ 1.4 trillion tokens of training data.
+"DeepMind empirically trained hundreds of models of different sizes and dataset sizes, then fit scaling curves for loss vs. parameters vs. tokens.​
+
+They found that, under a fixed compute budget, performance is best when the token-to-parameter ratio is around 20:1 (often called the “Chinchilla point”), rather than making the model bigger and keeping the dataset fixed.​
+
+"
+Fewer tokens per parameter → model is undertrained (too many weights, not enough data). More tokens per parameter → you could usually get better performance by using the same compute on a slightly larger model instead.
+
+PaLM 2
+
+"Fix: Gen & Agentic AI Learning Platform | Created by 
+"
+
+"Efficiency Techniques Comparison
+"
+AI Hardware Comparison
+
+"Continual Learning
+Solutions: Elastic Weight Consolidation, progressive networks, memory replay. Active research area.
+"
+
+Reinforcement from AI Feedback (RLAIF) = Constitutional AI
+
+Meta-Learning: Learn to learn. Few-shot adaptation. Transfer learning across tasks.
+
+The CUDA ecosystem is NVIDIA's comprehensive platform for GPU computing, a vast collection of hardware, software (CUDA Toolkit, Libraries like cuDNN, TensorRT), tools (Nsight), and programming models (C++, Python, Fortran) that enables developers to harness the parallel power of GPUs for AI, scientific computing, data science, and more, abstracting complex hardware for simplified development and deployment across various devices
+no OOV

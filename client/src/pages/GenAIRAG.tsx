@@ -14,11 +14,12 @@ const chapters = [
       {
         name: "RAG Pipeline",
         items: [
-          { title: "What is RAG?", desc: "Retrieval-Augmented Generation grounds LLM responses in retrieved documents. Reduces hallucinations by 40-60% by providing factual context." },
-          { title: "Index Phase", desc: "Chunk documents into passages (256-1024 tokens), generate embeddings using models like ada-002, store in vector database for similarity search." },
-          { title: "Retrieve Phase", desc: "Convert user query to embedding, search vector database for top-k most similar chunks. Typical k=3-10 depending on context window." },
-          { title: "Generate Phase", desc: "Augment prompt with retrieved chunks, generate response grounded in the retrieved context. LLM synthesizes information from multiple sources." },
-          { title: "Why RAG?", desc: "Models can't know everything and knowledge becomes stale. RAG provides up-to-date, domain-specific information without retraining." }
+          { title: "What is RAG?", desc: "Retrieval-Augmented Generation grounds LLM responses in retrieved documents. Instead of relying solely on training knowledge, the model references actual documents. Reduces hallucinations by 40-60% by providing factual context. Essential for enterprise knowledge bases." },
+          { title: "Index Phase (Offline)", desc: "Prepare documents for search: 1) Chunk documents into passages (256-1024 tokens). 2) Generate embeddings for each chunk using models like OpenAI ada-002 or Cohere embed-v3. 3) Store embeddings + text in vector database. This is done once, then updated incrementally." },
+          { title: "Indexing Best Practices", desc: "Chunk size: 256-512 tokens for precise retrieval, 512-1024 for more context. Add overlap (50-100 tokens) between chunks. Include metadata: source, page, date. Deduplicate similar content. Re-index when documents change." },
+          { title: "Retrieve Phase (Online)", desc: "When user queries: 1) Convert query to embedding using same model. 2) Search vector DB for top-k most similar chunks (cosine similarity). 3) Typical k=3-10 depending on context window and precision needs. 4) Optionally re-rank results for better relevance." },
+          { title: "Generate Phase", desc: "Augment prompt with retrieved chunks: 'Based on the following context: [chunks]... Answer: [query]'. LLM synthesizes information from multiple sources into coherent response. Include source citations for transparency." },
+          { title: "Why RAG vs Fine-Tuning?", desc: "RAG: up-to-date info, source citations, no retraining, works with any LLM. Fine-tuning: bakes knowledge into weights, faster inference, no retrieval latency. Use RAG for factual knowledge that changes; fine-tune for behavior/style changes." }
         ]
       },
       {

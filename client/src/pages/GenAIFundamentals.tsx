@@ -59,11 +59,12 @@ const chapters = [
       {
         name: "Traditional vs Generative AI",
         items: [
-          { title: "Goal Distinction", desc: "Traditional (discriminative) AI classifies, predicts, or identifies patterns in existing data. Generative AI creates new data resembling training data." },
-          { title: "Mathematical Formulation", desc: "Discriminative models learn P(Y|X): probability of label Y given input X. Generative models learn P(X): probability distribution of data X itself." },
-          { title: "Training Objectives", desc: "Discriminative models minimize classification error. Generative models maximize likelihood of training data or minimize reconstruction error." },
-          { title: "Data Efficiency", desc: "Discriminative models often need labeled data (expensive). Generative models can learn from unlabeled data (abundant), enabling training on internet-scale datasets." },
-          { title: "Output Types", desc: "Discriminative: labels, predictions, classifications. Generative: new content—text, images, code, audio, video. The output is creative rather than analytical." }
+          { title: "Goal Distinction", desc: "Traditional (discriminative) AI classifies, predicts, or identifies patterns in existing data. Generative AI creates new data resembling training data. Example: spam classifier (discriminative) vs email writer (generative)." },
+          { title: "Mathematical Formulation", desc: "Discriminative models learn P(Y|X): probability of label Y given input X. Generative models learn P(X): probability distribution of data X itself, or P(X|condition) for conditional generation." },
+          { title: "Training Objectives", desc: "Discriminative models minimize classification error (cross-entropy loss). Generative models maximize likelihood of training data or minimize reconstruction error. LLMs specifically minimize next-token prediction loss." },
+          { title: "KL Divergence in Training", desc: "KL (Kullback-Leibler) divergence measures how one probability distribution differs from another. In generative AI, we minimize KL divergence between the model's distribution and the true data distribution. Lower KL = model better matches real data." },
+          { title: "Data Efficiency", desc: "Discriminative models often need labeled data (expensive). Generative models can learn from unlabeled data (abundant), enabling training on internet-scale datasets without human annotation." },
+          { title: "Output Types Comparison", desc: "Discriminative: labels, predictions, classifications, rankings. Generative: new content—text, images, code, audio, video. The output is creative rather than analytical. Many modern systems combine both approaches." }
         ]
       }
     ]
@@ -106,11 +107,12 @@ const chapters = [
       {
         name: "Positional Encoding",
         items: [
-          { title: "The Position Problem", desc: "Transformers process all tokens in parallel with no inherent sense of order. Without positional information, the model can't distinguish 'dog bites man' from 'man bites dog'." },
-          { title: "Sine/Cosine Functions", desc: "The original Transformer used sine and cosine functions of different frequencies to create positional encodings. This mathematical approach allows generalization to longer sequences." },
-          { title: "Learned Positions", desc: "GPT models learn positional embeddings during training rather than using fixed formulas. This can capture more nuanced positional relationships but limits sequence length." },
-          { title: "RoPE (Rotary Position Embedding)", desc: "RoPE encodes position through rotation in complex space. Used by Llama, Mistral, and modern models. Enables better length extrapolation than learned positions." },
-          { title: "ALiBi (Attention with Linear Biases)", desc: "Adds a linear bias based on distance between tokens. Simple, parameter-free, extrapolates well to longer sequences. Used by Falcon and some Bloom variants." }
+          { title: "The Position Problem", desc: "Transformers process all tokens in parallel with no inherent sense of order. Without positional information, the model can't distinguish 'dog bites man' from 'man bites dog'. Position encoding solves this." },
+          { title: "Sine/Cosine Functions (Original)", desc: "The original Transformer (2017) used sine and cosine functions of different frequencies. No learnable parameters. Generalizes to any sequence length in theory, but quality degrades beyond training length." },
+          { title: "Learned Positions (GPT-2/3 Style)", desc: "Learn a unique embedding vector for each position during training. More flexible but strictly limited to training sequence length (e.g., 2048 or 4096 tokens). Cannot extrapolate to longer sequences." },
+          { title: "RoPE (Rotary Position Embedding)", desc: "RoPE encodes position through rotation in complex space. Relative positions are preserved in attention. Used by Llama, Mistral, Qwen. Extrapolates to 2-4x training length with techniques like NTK-aware scaling." },
+          { title: "ALiBi (Attention with Linear Biases)", desc: "Adds a simple linear penalty based on token distance: closer tokens get higher attention. No learnable parameters. Extrapolates excellently to sequences far beyond training. Used by Falcon, MPT, BLOOM." },
+          { title: "Comparison: Learned vs RoPE vs ALiBi", desc: "Learned: best quality at training length, no extrapolation. RoPE: good quality, moderate extrapolation, requires position interpolation for longer contexts. ALiBi: slightly lower quality, excellent extrapolation, simplest to implement." }
         ]
       },
       {
@@ -161,10 +163,12 @@ const chapters = [
       {
         name: "Tokenization",
         items: [
-          { title: "Tokens vs Words", desc: "Tokens are subword units. Rule of thumb: 1 token ≈ 4 characters ≈ 0.75 words. 'Artificial intelligence' = 3-4 tokens." },
-          { title: "BPE (Byte Pair Encoding)", desc: "GPT models use BPE, which starts with individual characters and iteratively merges the most frequent pairs into single tokens." },
-          { title: "Vocabulary Size", desc: "GPT-2: 50,257 tokens. GPT-3/4: 100,000 tokens. Llama: 32,000 tokens. Larger vocabularies handle more languages but increase model size." },
-          { title: "Multilingual Challenges", desc: "Non-English languages often require more tokens per word. Chinese text may use 2-3x more tokens than English for equivalent content." }
+          { title: "Tokens vs Words", desc: "Tokens are subword units that models process. Rule of thumb: 1 token ≈ 4 characters ≈ 0.75 words. This means 4 tokens ≈ 3 words. 'Artificial intelligence' = 3-4 tokens. Understanding token count is crucial for cost estimation and context window management." },
+          { title: "Token Math Examples", desc: "100 tokens ≈ 75 words ≈ 400 characters. A typical paragraph is 100-150 tokens. A page of text is ~500-700 tokens. GPT-4's 128K context ≈ 96,000 words or ~200 pages." },
+          { title: "BPE (Byte Pair Encoding)", desc: "GPT models use BPE, which starts with individual characters and iteratively merges the most frequent pairs into single tokens. Common words become single tokens; rare words are split into subwords." },
+          { title: "Vocabulary Size", desc: "GPT-2: 50,257 tokens. GPT-3/4: 100,000 tokens. Llama: 32,000 tokens. Larger vocabularies handle more languages but increase model size. Each token is a row in the embedding matrix." },
+          { title: "Multilingual Challenges", desc: "Non-English languages often require more tokens per word. Chinese text may use 2-3x more tokens than English for equivalent content. This affects both cost and effective context length for non-English users." },
+          { title: "API Pricing Impact", desc: "API pricing is per token (e.g., $0.01 per 1K tokens). Longer prompts cost more. Token counting tools: tiktoken (OpenAI), tokenizers (Hugging Face). Always estimate costs before scaling." }
         ]
       },
       {
