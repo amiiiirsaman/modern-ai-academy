@@ -48,19 +48,22 @@ const chapters = [
       {
         name: "Continual Learning",
         items: [
-          { title: "The Problem", desc: "Models are static after training. World changes, knowledge becomes stale. Retraining is expensive." },
-          { title: "Catastrophic Forgetting", desc: "Training on new data overwrites old knowledge. Fine-tuning forgets base capabilities." },
-          { title: "Solutions", desc: "Elastic Weight Consolidation, progressive networks, memory replay. Active research area." },
-          { title: "RAG Alternative", desc: "Instead of updating model, update knowledge base. RAG enables dynamic knowledge without retraining." }
+          { title: "The Problem", desc: "Models are static after training. World changes, knowledge becomes stale. Retraining from scratch costs $1-10M+ for large models. Need ways to update knowledge incrementally without full retraining." },
+          { title: "Catastrophic Forgetting", desc: "Training on new data overwrites old knowledge. The neural network adjusts weights to fit new data, 'forgetting' previous training. Fine-tuned models often lose base capabilities. This is the central challenge of continual learning." },
+          { title: "Elastic Weight Consolidation (EWC)", desc: "Identifies which weights are important for previous tasks using Fisher information. Adds a penalty to prevent changing those critical weights during new learning. Allows learning new tasks while preserving old knowledge." },
+          { title: "Progressive Networks", desc: "Freeze old network and add new capacity for new tasks. Lateral connections allow new modules to access old knowledge. Never overwrites—only adds. Downside: model grows with each new task." },
+          { title: "Memory Replay", desc: "Store representative samples from old training data. Mix old samples with new data during training. Reminds the model of previous knowledge. Variants: exact replay, generative replay (generate fake old data), gradient episodic memory." },
+          { title: "RAG Alternative", desc: "Instead of updating model weights, update the knowledge base. RAG enables dynamic knowledge without retraining. Often the most practical solution for knowledge freshness in production systems." }
         ]
       },
       {
         name: "Self-Improvement",
         items: [
-          { title: "Self-Play", desc: "Model improves by playing against itself. AlphaGo, coding agents. Generate and critique own outputs." },
-          { title: "Reinforcement from AI Feedback (RLAIF)", desc: "Use AI instead of humans for feedback. Constitutional AI, self-critique. Scalable alignment." },
-          { title: "Automated Curriculum", desc: "AI selects its own training examples. Focus on areas of weakness. Efficient learning." },
-          { title: "Meta-Learning", desc: "Learn to learn. Few-shot adaptation. Transfer learning across tasks." }
+          { title: "Self-Play", desc: "Model improves by playing against itself. AlphaGo used self-play to surpass all human players. Coding agents generate code, test it, and iterate. Generate and critique own outputs in feedback loops." },
+          { title: "Reinforcement from AI Feedback (RLAIF)", desc: "Use AI instead of humans for feedback, enabling scalable alignment. RLAIF is essentially the technique behind Constitutional AI: the model critiques its own outputs against a set of principles, then uses that AI-generated feedback for training. Removes human labeling bottleneck while maintaining alignment quality." },
+          { title: "Constitutional AI", desc: "Anthropic's approach where models follow explicit principles (a 'constitution') like 'be helpful, be honest, avoid harm'. The model generates responses, critiques them against the constitution using RLAIF, then revises. Self-improving alignment without extensive human annotation per example." },
+          { title: "Automated Curriculum", desc: "AI selects its own training examples, focusing on areas of weakness. Identifies gaps in knowledge or capability, then generates or retrieves examples to fill those gaps. More efficient than uniform sampling." },
+          { title: "Meta-Learning", desc: "Learn to learn—models trained on many tasks develop the ability to quickly adapt to new tasks. Few-shot adaptation becomes a learned skill. MAML (Model-Agnostic Meta-Learning) finds initialization points that adapt rapidly. Enables transfer learning across diverse tasks with minimal examples." }
         ]
       },
       {
@@ -82,19 +85,20 @@ const chapters = [
       {
         name: "AI Hardware",
         items: [
-          { title: "NVIDIA GPUs", desc: "Dominant in AI training and inference. H100, H200, Blackwell. CUDA ecosystem lock-in." },
-          { title: "Google TPUs", desc: "Tensor Processing Units for Google Cloud. Competitive for Transformer training. Available via Cloud TPU." },
-          { title: "Custom Silicon", desc: "AWS Trainium/Inferentia, Microsoft Maia. Purpose-built for AI workloads. Cost optimization play." },
-          { title: "Edge AI", desc: "Run models on devices. Apple Neural Engine, Qualcomm NPU. Privacy and latency benefits." }
+          { title: "NVIDIA GPUs", desc: "Dominant in AI training and inference. H100: 3,958 TFLOPS FP8, 80GB HBM3. H200: 141GB HBM3e memory. Blackwell (B200): 20 petaFLOPS FP4. Command 70-90% market share due to CUDA ecosystem." },
+          { title: "CUDA Ecosystem", desc: "NVIDIA's comprehensive platform for GPU computing. Includes hardware, software (CUDA Toolkit, cuDNN for deep learning, TensorRT for inference), tools (Nsight profiler), and programming models (C++, Python, Fortran). The ecosystem lock-in makes switching costly—virtually all AI frameworks are CUDA-optimized first." },
+          { title: "Google TPUs", desc: "Tensor Processing Units purpose-built for Transformers. TPU v5p: 459 TFLOPS BF16. Systolic array architecture optimized for matrix multiply. Available via Google Cloud. Gemini and PaLM trained on TPUs." },
+          { title: "Custom Silicon", desc: "AWS Trainium 2: 40% better price-performance than GPUs for training. AWS Inferentia 2: optimized for inference. Microsoft Maia: Azure-specific AI accelerator. Purpose-built for cloud providers' workloads." },
+          { title: "Edge AI", desc: "Run models on devices for privacy and latency. Apple Neural Engine: 15.8 TOPS in M3. Qualcomm Hexagon NPU: 45 TOPS in Snapdragon 8 Gen 3. Google Edge TPU: 4 TOPS for IoT. Enables on-device inference without cloud calls." }
         ]
       },
       {
         name: "Efficiency Techniques",
         items: [
-          { title: "Quantization", desc: "Lower precision arithmetic. FP16 standard, INT8/INT4 emerging. 2-4x memory reduction." },
-          { title: "Sparsity", desc: "Skip zero-valued computations. Sparse attention, pruned weights. Hardware support improving." },
-          { title: "Distillation", desc: "Train small model from large model outputs. Maintain quality, reduce size. DistilBERT, TinyLlama." },
-          { title: "Dynamic Inference", desc: "Early exit for easy queries. Adaptive compute based on difficulty. Match resources to task." }
+          { title: "Quantization", desc: "Reduce precision from FP32 → FP16 → INT8 → INT4. FP16: 2x memory reduction, minimal quality loss. INT8: 4x reduction, ~1% quality loss. INT4/GPTQ/AWQ: 8x reduction, 2-5% loss. GGUF format popular for local deployment." },
+          { title: "Sparsity", desc: "Skip zero-valued or unimportant computations. Structured sparsity: remove entire neurons/heads. Unstructured: prune individual weights. Sparse attention (e.g., BigBird, Longformer): O(n) instead of O(n²). Hardware like H100 has native 2:4 sparsity support for 2x speedup." },
+          { title: "Distillation", desc: "Train small 'student' model on large 'teacher' model outputs. Student learns soft probability distributions, not just labels. DistilBERT: 40% smaller, 60% faster, 97% of BERT performance. TinyLlama (1.1B) trained on Llama outputs. Compress frontier knowledge into deployable models." },
+          { title: "Dynamic Inference", desc: "Early exit: simple queries exit at early layers, saving compute. Speculative decoding: small model drafts, large model verifies. Adaptive compute: route easy tokens through fewer experts. Match computational resources to input difficulty—2-3x speedup on average queries." }
         ]
       },
       {
