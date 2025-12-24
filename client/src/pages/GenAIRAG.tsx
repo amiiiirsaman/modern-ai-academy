@@ -2,8 +2,20 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers } from "lucide-react";
 import { FlowDiagram, ComparisonDiagram } from "@/components/FlowDiagram";
+
+const vectorStoresComparison = [
+  { store: "Pinecone", type: "Managed SaaS", hybridSearch: "Yes", openSource: "No", scale: "Billions", pricing: "$0.025/hr pods, serverless pay-per-query", bestFor: "Zero-ops teams, startups, quick production deployment" },
+  { store: "Amazon OpenSearch Serverless", type: "Managed AWS", hybridSearch: "Yes (k-NN + text)", openSource: "No (based on OS)", scale: "Billions", pricing: "OCU-hours (~$0.24/OCU-hr), storage $0.024/GB", bestFor: "AWS-native teams, existing OpenSearch users, enterprise compliance" },
+  { store: "Weaviate", type: "Open Source / Cloud", hybridSearch: "Yes (native)", openSource: "Yes (BSD-3)", scale: "100M+", pricing: "Free self-host, Cloud from $25/mo", bestFor: "Hybrid search critical, GraphQL preference, auto-vectorization" },
+  { store: "Qdrant", type: "Open Source / Cloud", hybridSearch: "Yes", openSource: "Yes (Apache 2.0)", scale: "Billions", pricing: "Free self-host, Cloud from $25/mo", bestFor: "High performance, rich filtering, Rust reliability" },
+  { store: "Chroma", type: "Embedded", hybridSearch: "Limited", openSource: "Yes (Apache 2.0)", scale: "<1M vectors", pricing: "Free", bestFor: "Local dev, prototyping, tutorials, small apps" },
+  { store: "pgvector", type: "PostgreSQL Extension", hybridSearch: "Manual (combine with FTS)", openSource: "Yes", scale: "10M+ (with tuning)", pricing: "Free (Postgres costs)", bestFor: "Existing Postgres teams, avoid new infrastructure" },
+  { store: "Milvus", type: "Open Source / Cloud", hybridSearch: "Yes", openSource: "Yes (Apache 2.0)", scale: "Billions", pricing: "Free self-host, Zilliz Cloud managed", bestFor: "Large-scale production, GPU acceleration, ML pipelines" },
+  { store: "Redis Vector Search", type: "Redis Module", hybridSearch: "Yes", openSource: "Yes (source available)", scale: "100M+", pricing: "Redis Enterprise pricing", bestFor: "Existing Redis users, low-latency requirements" },
+];
 
 const chapters = [
   {
@@ -36,12 +48,14 @@ const chapters = [
       {
         name: "Vector Databases",
         items: [
-          { title: "Pinecone", desc: "Fully managed, serverless vector database. No infrastructure to manage. Scales to billions of vectors. Pay-per-use: ~$0.025/hr for pods. Free tier available. Best for: teams wanting zero ops, quick prototypes to production." },
-          { title: "Weaviate", desc: "Open source with hybrid search (vector + BM25 keyword). GraphQL API. Supports modules for auto-vectorization. Self-host or use Weaviate Cloud. Best for: hybrid search needs, teams wanting open source with managed option." },
+          { title: "Pinecone", desc: "Fully managed, serverless vector database. No infrastructure to manage. Scales to billions of vectors. Pay-per-use: ~$0.025/hr for pods, or serverless pay-per-query. Free tier available. Best for: teams wanting zero ops, quick prototypes to production." },
+          { title: "Amazon OpenSearch Serverless", desc: "AWS-managed vector search using k-NN plugin. Supports hybrid search (vector + text). Auto-scales compute and storage. Pricing: ~$0.24/OCU-hour for compute, $0.024/GB storage. Integrates with AWS Bedrock Knowledge Bases. Best for: AWS-native teams, enterprise compliance, existing OpenSearch users." },
+          { title: "Weaviate", desc: "Open source with native hybrid search (vector + BM25 keyword). GraphQL API. Supports modules for auto-vectorization. Self-host or use Weaviate Cloud. Best for: hybrid search needs, teams wanting open source with managed option." },
+          { title: "Qdrant", desc: "Open source, written in Rust for performance. Rich filtering with payload indexes. Supports on-disk storage for large datasets. Best for: production workloads needing performance and filtering. Self-host or use Qdrant Cloud." },
           { title: "Chroma", desc: "Lightweight, embedded vector database. Runs in-process with your Python app. No server needed for development. Limited scale (<1M vectors). Best for: local development, prototyping, tutorials, small apps." },
           { title: "pgvector", desc: "PostgreSQL extension adding vector similarity search. Use your existing Postgres infrastructure. Supports IVFFlat and HNSW indexes. Best for: teams already on Postgres who want to avoid new databases. Limited to Postgres's scale." },
-          { title: "Qdrant", desc: "Open source, written in Rust for performance. Rich filtering with payload indexes. Supports on-disk storage for large datasets. Best for: production workloads needing performance and filtering. Self-host or use Qdrant Cloud." },
-          { title: "Choosing a Vector DB", desc: "Prototyping: Chroma (simplest). Existing Postgres: pgvector. Production managed: Pinecone. Production self-hosted: Qdrant or Weaviate. Hybrid search critical: Weaviate. Consider: scale needs, ops burden, cost, filtering requirements." }
+          { title: "Milvus / Zilliz", desc: "Open source vector database designed for billion-scale. GPU acceleration support. Zilliz Cloud provides managed option. Best for: large-scale production ML pipelines, GPU infrastructure, high-throughput requirements." },
+          { title: "Choosing a Vector DB", desc: "Prototyping: Chroma. Existing Postgres: pgvector. AWS ecosystem: OpenSearch Serverless. Production managed: Pinecone or Zilliz. Production self-hosted: Qdrant, Weaviate, or Milvus. Hybrid search critical: Weaviate or OpenSearch." }
         ]
       },
       {
@@ -195,19 +209,44 @@ export default function GenAIRAG() {
           ]}
         />
         
-        <ComparisonDiagram
-          title="Vector Databases Comparison"
-          className="mb-10"
-          headers={["Type", "Best For"]}
-          headerColors={["text-blue-400", "text-purple-400"]}
-          items={[
-            { label: "Pinecone", values: ["Managed", "Quick start, scaling"] },
-            { label: "Weaviate", values: ["Open source", "Hybrid search"] },
-            { label: "Chroma", values: ["Embedded", "Prototyping"] },
-            { label: "pgvector", values: ["PostgreSQL", "Existing Postgres"] },
-            { label: "Qdrant", values: ["Open source", "Performance"] },
-          ]}
-        />
+        <Card className="border-green-500/20 bg-green-500/5 mb-10" data-testid="table-vector-stores">
+          <CardHeader>
+            <CardTitle className="text-lg">Vector Stores Comparison</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Compare managed, open-source, and embedded vector databases for RAG applications. Consider scale, hybrid search needs, and existing infrastructure.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Vector Store</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Hybrid Search</TableHead>
+                    <TableHead>Open Source</TableHead>
+                    <TableHead>Scale</TableHead>
+                    <TableHead>Pricing</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {vectorStoresComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-vector-store-${idx}`}>
+                      <TableCell className="font-medium">{row.store}</TableCell>
+                      <TableCell>{row.type}</TableCell>
+                      <TableCell>{row.hybridSearch}</TableCell>
+                      <TableCell>{row.openSource}</TableCell>
+                      <TableCell>{row.scale}</TableCell>
+                      <TableCell className="text-sm">{row.pricing}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
 
         <FlowDiagram
           title="Document Indexing Pipeline"
