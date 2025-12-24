@@ -2,8 +2,20 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Brain, Cpu, MessageSquare, CheckCircle2, Sparkles, Zap, History, Layers, Database, Wand2, Code } from "lucide-react";
 import { FlowDiagram, ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
+
+const aiHardwareComparison = [
+  { chip: "NVIDIA H100", memory: "80GB HBM3", bandwidth: "3.35 TB/s", compute: "3,958 TFLOPS (FP8)", power: "700W", purchase: "$25K-$30K", cloud: "$2.99-$9.98/hr", bestFor: "Production, broad compatibility" },
+  { chip: "NVIDIA H200", memory: "141GB HBM3e", bandwidth: "4.8 TB/s", compute: "3,958 TFLOPS (FP8)", power: "700W", purchase: "$30K-$40K", cloud: "$3.72-$10.60/hr", bestFor: "70B+ models, long context" },
+  { chip: "NVIDIA B200", memory: "192GB HBM3e", bandwidth: "8 TB/s", compute: "4,500 TFLOPS (FP4)", power: "1000W", purchase: "$30K-$40K (est.)", cloud: "Coming 2025", bestFor: "Frontier training, future-proof" },
+  { chip: "AMD MI300X", memory: "192GB HBM3", bandwidth: "5.3 TB/s", compute: "2,615 TFLOPS (FP8)", power: "750W", purchase: "$10K-$15K", cloud: "$1.85-$6.00/hr", bestFor: "Memory-bound, cost-sensitive" },
+  { chip: "Google TPU v5p", memory: "95GB HBM", bandwidth: "4.8 TB/s", compute: "459 TFLOPS (BF16)", power: "~400W", purchase: "Cloud-only", cloud: "Competitive", bestFor: "Google Cloud, massive scale" },
+  { chip: "AWS Trainium", memory: "32GB HBM", bandwidth: "0.8 TB/s", compute: "~840 TFLOPS (FP8)", power: "~350W", purchase: "Cloud-only", cloud: "$1.34/hr (Trn1)", bestFor: "AWS-native training" },
+  { chip: "AWS Inferentia2", memory: "32GB HBM", bandwidth: "0.8 TB/s", compute: "~380 TFLOPS", power: "~200W", purchase: "Cloud-only", cloud: "$0.76/hr (Inf2)", bestFor: "Low-cost inference" },
+  { chip: "Intel Gaudi 2", memory: "96GB HBM2e", bandwidth: "2.45 TB/s", compute: "~866 TFLOPS (BF16)", power: "600W", purchase: "~$15K", cloud: "Limited", bestFor: "Intel ecosystem, on-prem" },
+];
 
 const chapters = [
   {
@@ -137,6 +149,19 @@ const chapters = [
           { title: "GPU Memory Hierarchy", desc: "A100: 80GB HBM2e @ 2TB/s bandwidth. Memory is often the bottleneck for large models. Strategies: gradient checkpointing, mixed precision (FP16/BF16), model parallelism. 70B model needs ~140GB just for weights in FP32." },
           { title: "Multi-GPU Training", desc: "Data parallelism: replicate model across GPUs, split batches. Model parallelism: split model layers across GPUs. Pipeline parallelism: split model stages, overlap computation. Libraries: DeepSpeed, FSDP, Megatron-LM. Training GPT-3 used thousands of GPUs." }
         ]
+      },
+      {
+        name: "AI Hardware Comparison",
+        items: [
+          { title: "NVIDIA H100", desc: "Flagship AI GPU (Hopper architecture). 80GB HBM3, 3.35 TB/s bandwidth, ~3,958 TFLOPS FP8, 700W power. Purchase: $25K-$30K. Cloud: $2.99-$9.98/hr. Widest software ecosystem (CUDA), proven reliability. Best for: production workloads, broad compatibility." },
+          { title: "NVIDIA H200", desc: "H100 refresh with massive memory upgrade. 141GB HBM3e (76% more), 4.8 TB/s bandwidth (43% higher), same compute as H100. Purchase: $30K-$40K. Cloud: $3.72-$10.60/hr. Can fit 70B model on single GPU (vs 2x H100). Best for: large models (70B-400B), long-context inference (32K+ tokens)." },
+          { title: "NVIDIA B200 (Blackwell)", desc: "Next-gen architecture (2024). 192GB HBM3e, 8 TB/s bandwidth, ~4.5 PFLOPS FP4. 2x performance per watt vs H100. Features: second-gen Transformer Engine, FP4 precision, NVLink 5.0. Best for: training frontier models, future-proofing infrastructure." },
+          { title: "AMD MI300X", desc: "AMD's flagship AI accelerator (CDNA 3). 192GB HBM3 (largest), 5.3 TB/s bandwidth, ~2,615 TFLOPS FP8, 750W. Purchase: $10K-$15K (est.). Cloud: $1.85-$6.00/hr (25% cheaper than H100). Best for: memory-bound workloads, cost-sensitive deployments, 70B+ models." },
+          { title: "Google TPU v5e/v5p", desc: "Google's custom AI ASIC. v5e: cost-optimized for inference/fine-tuning. v5p: high-performance training. Pod architecture scales to thousands of chips. Optimized for TensorFlow/JAX. Cloud-only (no purchase). Best for: Google Cloud users, massive-scale training, transformer workloads." },
+          { title: "AWS Trainium/Inferentia", desc: "AWS custom chips. Trainium: training-optimized, ~$1.34/hr (Trn1). Inferentia2: inference-optimized, ~$0.76/hr (Inf2). 40-50% cheaper than comparable NVIDIA. Requires Neuron SDK. Best for: AWS-native workloads, cost-sensitive inference at scale." },
+          { title: "Intel Gaudi 2/3", desc: "Intel's AI accelerator. Gaudi 2: 96GB HBM2e, competitive with A100. Gaudi 3 (2024): targeting H100 performance. Purchase: ~$15K. Cloud: limited availability. Best for: Intel ecosystem, on-prem deployments, diversifying from NVIDIA." },
+          { title: "Choosing AI Hardware", desc: "Best ecosystem: NVIDIA (H100/H200). Best memory capacity: AMD MI300X (192GB). Best value cloud: AMD MI300X (~$1.85/hr). Best for Google Cloud: TPU v5. Best for AWS: Trainium/Inferentia. Consider: software compatibility, memory needs, budget, cloud vs on-prem." }
+        ]
       }
     ]
   },
@@ -247,6 +272,68 @@ export default function GenAIFundamentals() {
             { name: "Input Layer", components: ["Token Embeddings", "Positional Encoding", "Input Sequence"], color: "bg-emerald-500/20", description: "Use for: All tasks. Why: Converts text to vectors and injects position information since attention is order-agnostic." },
           ]}
         />
+
+        <Card className="mb-10" data-testid="card-ai-hardware-comparison">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Cpu className="w-5 h-5 text-purple-400" />
+              AI Hardware Comparison: Silicon for Generative AI
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">
+              Comprehensive comparison of AI accelerators for training and inference. Memory bandwidth and capacity are critical for LLMs. Cloud pricing varies by provider and commitment level.
+            </p>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="whitespace-nowrap">Chip</TableHead>
+                    <TableHead className="whitespace-nowrap">Memory</TableHead>
+                    <TableHead className="whitespace-nowrap">Bandwidth</TableHead>
+                    <TableHead className="whitespace-nowrap">Compute</TableHead>
+                    <TableHead className="whitespace-nowrap">Power</TableHead>
+                    <TableHead className="whitespace-nowrap">Purchase</TableHead>
+                    <TableHead className="whitespace-nowrap">Cloud/hr</TableHead>
+                    <TableHead className="whitespace-nowrap">Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {aiHardwareComparison.map((hw) => (
+                    <TableRow key={hw.chip} data-testid={`row-hardware-${hw.chip.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <TableCell className="font-medium whitespace-nowrap">{hw.chip}</TableCell>
+                      <TableCell className="whitespace-nowrap">{hw.memory}</TableCell>
+                      <TableCell className="whitespace-nowrap">{hw.bandwidth}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{hw.compute}</TableCell>
+                      <TableCell className="whitespace-nowrap">{hw.power}</TableCell>
+                      <TableCell className="whitespace-nowrap">{hw.purchase}</TableCell>
+                      <TableCell className="whitespace-nowrap">{hw.cloud}</TableCell>
+                      <TableCell className="text-xs">{hw.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="p-3 rounded-md bg-muted/50">
+                <div className="text-xs text-muted-foreground">Best Ecosystem</div>
+                <div className="font-medium">NVIDIA (CUDA)</div>
+              </div>
+              <div className="p-3 rounded-md bg-muted/50">
+                <div className="text-xs text-muted-foreground">Best Memory</div>
+                <div className="font-medium">AMD MI300X (192GB)</div>
+              </div>
+              <div className="p-3 rounded-md bg-muted/50">
+                <div className="text-xs text-muted-foreground">Best Value Cloud</div>
+                <div className="font-medium">AMD MI300X (~$1.85/hr)</div>
+              </div>
+              <div className="p-3 rounded-md bg-muted/50">
+                <div className="text-xs text-muted-foreground">Cheapest Inference</div>
+                <div className="font-medium">AWS Inferentia2 ($0.76/hr)</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <div className="space-y-10">
           {chapters.map((chapter) => {
