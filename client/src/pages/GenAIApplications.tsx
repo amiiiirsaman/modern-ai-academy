@@ -95,7 +95,7 @@ export default function GenAIApplications() {
                       <CardContent>
                         <div className="space-y-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-2">
+                            <div key={itemIdx} className="flex flex-row items-start gap-2">
                               <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
                               <div>
                                 <span className="font-medium text-sm text-foreground">{item.title}</span>

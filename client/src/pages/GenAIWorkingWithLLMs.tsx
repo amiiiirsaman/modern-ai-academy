@@ -240,7 +240,7 @@ export default function GenAIWorkingWithLLMs() {
             <CardContent>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {parameterTips.map((tip, idx) => (
-                  <div key={idx} className="flex items-start gap-2 p-3 rounded-lg bg-background/50" data-testid={`tip-${idx}`}>
+                  <div key={idx} className="flex flex-row items-start gap-2 p-3 rounded-lg bg-background/50" data-testid={`tip-${idx}`}>
                     <Zap className="w-4 h-4 text-yellow-400 mt-0.5 shrink-0" />
                     <div>
                       <Badge variant="outline" className="mb-1 text-xs">{tip.category}</Badge>
@@ -273,7 +273,7 @@ export default function GenAIWorkingWithLLMs() {
                         <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
                         <div className="grid gap-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 p-3 rounded-lg bg-background/50">
+                            <div key={itemIdx} className="flex flex-row items-start gap-3 p-3 rounded-lg bg-background/50">
                               <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-1 shrink-0" />
                               <div>
                                 <span className="font-medium text-foreground">{item.title}:</span>{" "}

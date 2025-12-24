@@ -194,7 +194,7 @@ export default function GenAIEmerging() {
               return (
                 <Card key={idx} className="border-fuchsia-500/20 bg-fuchsia-500/5" data-testid={`tip-card-${idx}`}>
                   <CardContent className="pt-4">
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <div className="w-8 h-8 rounded-lg bg-fuchsia-500/20 flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4 text-fuchsia-400" />
                       </div>
@@ -360,7 +360,7 @@ export default function GenAIEmerging() {
                               <AccordionContent className="pb-3">
                                 <div className="grid gap-2 mt-1">
                                   {topic.items.map((item, itemIdx) => (
-                                    <div key={itemIdx} className="flex items-start gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-fuchsia-500/30 transition-colors">
+                                    <div key={itemIdx} className="flex flex-row items-start gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-fuchsia-500/30 transition-colors">
                                       <CheckCircle2 className="w-4 h-4 text-fuchsia-400 mt-0.5 shrink-0" />
                                       <div>
                                         <span className="font-medium text-foreground text-sm">{item.title}</span>

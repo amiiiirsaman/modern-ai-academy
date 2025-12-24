@@ -259,21 +259,21 @@ export default function GenAIChatbots() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Database className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Short-Term Memory</h4>
                         <p className="text-xs text-muted-foreground">Conversation context within session. Last 10-20 messages. Summarize when exceeding context window.</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Database className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Long-Term Memory</h4>
                         <p className="text-xs text-muted-foreground">User preferences, facts, history across sessions. Store in database, retrieve per conversation.</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Database className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Semantic Memory</h4>
@@ -290,21 +290,21 @@ export default function GenAIChatbots() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Zap className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Latency Optimization</h4>
                         <p className="text-xs text-muted-foreground">Stream responses, pre-compute common replies, optimize prompt length for perceived speed.</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Shield className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Safety & Guardrails</h4>
                         <p className="text-xs text-muted-foreground">Content filtering, PII detection, topic restrictions. Graceful fallback for edge cases.</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Building2 className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-sm">Human Handoff</h4>

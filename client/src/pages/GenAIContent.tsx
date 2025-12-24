@@ -746,7 +746,7 @@ export default function GenAIContent() {
                               <CardContent>
                                 <ul className="space-y-2">
                                   {topic.items.map((item, iidx) => (
-                                    <li key={iidx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                    <li key={iidx} className="flex flex-row items-start gap-2 text-sm text-muted-foreground">
                                       <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
                                       <span>{item}</span>
                                     </li>

@@ -191,7 +191,7 @@ export default function GenAIAdvanced() {
               return (
                 <Card key={idx} className="border-amber-500/20 bg-amber-500/5" data-testid={`tip-card-${idx}`}>
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
                       <div>
                         <p className="font-medium text-foreground text-sm">{tip.title}</p>
@@ -396,7 +396,7 @@ export default function GenAIAdvanced() {
                               <AccordionContent className="pb-3">
                                 <div className="grid gap-2 mt-1">
                                   {topic.items.map((item, itemIdx) => (
-                                    <div key={itemIdx} className="flex items-start gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-amber-500/30 transition-colors">
+                                    <div key={itemIdx} className="flex flex-row items-start gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-amber-500/30 transition-colors">
                                       <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                                       <div>
                                         <span className="font-medium text-foreground text-sm">{item.title}</span>

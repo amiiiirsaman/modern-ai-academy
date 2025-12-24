@@ -170,7 +170,7 @@ export default function GenAIProduction() {
               return (
                 <Card key={idx} className="border-indigo-500/20 bg-indigo-500/5" data-testid={`tip-card-${idx}`}>
                   <CardContent className="p-4">
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-row items-start gap-3">
                       <Icon className={`w-5 h-5 ${tip.color} mt-0.5 shrink-0`} />
                       <div>
                         <p className="font-medium text-foreground text-sm">{tip.title}</p>
@@ -391,7 +391,7 @@ export default function GenAIProduction() {
                         <h3 className="font-semibold text-lg text-foreground border-b border-border/50 pb-2">{topic.name}</h3>
                         <div className="grid gap-3">
                           {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex items-start gap-3 p-3 rounded-lg bg-background/50">
+                            <div key={itemIdx} className="flex flex-row items-start gap-3 p-3 rounded-lg bg-background/50">
                               <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-1 shrink-0" />
                               <div>
                                 <span className="font-medium text-foreground">{item.title}:</span>{" "}
