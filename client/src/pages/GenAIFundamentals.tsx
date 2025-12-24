@@ -264,7 +264,7 @@ export default function GenAIFundamentals() {
 
         <LayeredDiagram
           title="Transformer Architecture Overview"
-          className="mb-10"
+          className="mb-6"
           layers={[
             { name: "Output Layer", components: ["Softmax", "Token Probabilities", "Next Token Prediction"], color: "bg-purple-500/20", description: "Use for: Final predictions, text generation. Why: Converts logits to probability distribution over vocabulary." },
             { name: "Decoder Blocks (×N)", components: ["Self-Attention", "Cross-Attention", "Feed-Forward", "Layer Norm"], color: "bg-blue-500/20", description: "Use for: Text generation, translation. Why: Autoregressive generation with causal masking prevents future token leakage." },
@@ -272,6 +272,50 @@ export default function GenAIFundamentals() {
             { name: "Input Layer", components: ["Token Embeddings", "Positional Encoding", "Input Sequence"], color: "bg-emerald-500/20", description: "Use for: All tasks. Why: Converts text to vectors and injects position information since attention is order-agnostic." },
           ]}
         />
+
+        <Card className="mb-10 border-purple-500/20 bg-purple-500/5" data-testid="card-transformer-flow-explanation">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Layers className="w-5 h-5 text-purple-400" />
+              Why This Order? Understanding Data Flow
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">
+              The diagram is ordered to mirror the data flow in a standard encoder-decoder transformer. The vertical order is essentially <strong>"bottom = data in"</strong> to <strong>"top = predictions out"</strong>, which matches how information actually passes through the network.
+            </p>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="p-3 rounded-md bg-emerald-500/10 border border-emerald-500/20">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 rounded-full bg-emerald-500/30 flex items-center justify-center text-xs font-bold text-emerald-300">1</div>
+                  <span className="font-medium text-sm">Input Layer (Bottom)</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Tokens and positional encodings enter first. The model can't do anything until the input sequence is embedded into vectors.</p>
+              </div>
+              <div className="p-3 rounded-md bg-cyan-500/10 border border-cyan-500/20">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 rounded-full bg-cyan-500/30 flex items-center justify-center text-xs font-bold text-cyan-300">2</div>
+                  <span className="font-medium text-sm">Encoder Blocks</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Multi-head attention + feed-forward layers build contextual representations of the whole input. These outputs become "memory" for the decoder.</p>
+              </div>
+              <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 rounded-full bg-blue-500/30 flex items-center justify-center text-xs font-bold text-blue-300">3</div>
+                  <span className="font-medium text-sm">Decoder Blocks</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Use self-attention over previously generated tokens plus cross-attention over encoder outputs to generate the next token step by step.</p>
+              </div>
+              <div className="p-3 rounded-md bg-purple-500/10 border border-purple-500/20">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 rounded-full bg-purple-500/30 flex items-center justify-center text-xs font-bold text-purple-300">4</div>
+                  <span className="font-medium text-sm">Output Layer (Top)</span>
+                </div>
+                <p className="text-xs text-muted-foreground">A final linear/softmax layer converts decoder hidden states into token probabilities for next-token prediction.</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <Card className="mb-10" data-testid="card-ai-hardware-comparison">
           <CardHeader>
