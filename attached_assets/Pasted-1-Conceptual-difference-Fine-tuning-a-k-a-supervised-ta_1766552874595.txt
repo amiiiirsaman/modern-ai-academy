@@ -1,0 +1,267 @@
+1. Conceptual difference
+Fine-tuning (a.k.a. supervised/task tuning)
+
+Objective: specialize a pretrained foundation model to a domain or task (contracts, coding style, company taxonomy, reasoning style) by minimizing supervised loss on labeled examples.
+​
+
+Effect: changes the model’s internal representations and output distribution so it solves your tasks better (accuracy, formatting, terminology).
+
+Typical data: instruction–response or input–output pairs curated for your application.
+
+Post-training / alignment
+
+Objective: optimize preferences and behavior on top of an already capable model: helpfulness, harmlessness, honesty, refusal behavior, tone, multi‑objective trade‑offs.
+​
+
+Effect: makes the model more “ChatGPT/Claude‑like” (follows instructions, avoids harm) and more aligned with specific org policies, often using preference comparisons or graded rewards rather than pure supervised targets.
+​
+
+Typical data: preference pairs (good vs bad answer), ratings, constitutions/policies, red‑teaming logs.
+
+A lot of modern papers use “post‑training” as an umbrella for instruction SFT + preference optimization (RLHF/DPO/etc.), but for clarity below, “fine‑tuning” = supervised adaptation, “post‑training” = preference/alignment steps that follow.
+​
+
+2. Fine-tuning methods (what & when)
+These act directly on the model’s supervised objective. You choose based on hardware, dataset size, and how much you want to modify the base.
+
+Full fine-tuning
+What it is
+
+Update all weights of the model with your supervised loss.
+​
+
+Pros
+
+Highest potential ceiling; can deeply internalize domain knowledge and complex behaviors.
+
+Cons
+
+Very compute‑ and memory‑heavy (tens to hundreds of GB for 7B+), risk of catastrophic forgetting and training instability.
+​
+
+When to use
+
+You control serious GPU budget, dataset is large/clean, and you need heavy domain shift (e.g., multilingual, code‑only models, highly specialized scientific domains).
+
+LoRA (Low‑Rank Adaptation)
+What it is
+
+Insert low‑rank matrices into attention/FFN linear layers and train only those while freezing base weights.
+​
+
+Pros
+
+Parameter‑efficient (<1% extra params), fits on modest GPUs, close to full‑tuning quality for many tasks; adapters are swappable per task.
+​
+
+Cons
+
+Slightly less expressive than full fine‑tuning for extreme distribution shifts.
+
+When to use
+
+Default for production customization: moderate datasets, multiple tenants/tasks, need to keep a shared base model and hot‑swap task‑specific heads.
+
+QLoRA
+What it is
+
+Quantize base model to 4‑bit (NF4) and train LoRA adapters on top, using tricks like double quantization and paged optimizers.
+​
+
+Pros
+
+Enables fine‑tuning 30B–65B models on single 24–48GB GPUs with small quality drop vs FP16 LoRA.
+​
+
+Cons
+
+Slight additional quality hit vs non‑quantized LoRA; more sensitive to optimization choices.
+
+When to use
+
+You want very large open models (e.g., DeepSeek‑R1‑style reasoning models) on limited hardware, or multi‑tenant deployments on a tight budget.
+
+Prefix tuning / soft prompts
+What it is
+
+Learn “virtual tokens” (soft prompts/prefix embeddings) prepended at each layer, base weights frozen.
+​
+
+Pros
+
+Extremely parameter‑efficient (<0.1% params), fast to train, easy to store and swap.
+
+Cons
+
+Less flexible than LoRA for complex behavior; best for narrow tasks.
+
+When to use
+
+Single narrow task (e.g., one product line, one style), severe storage or deployment constraints, or as a quick experiment before heavier adaptation.
+
+Adapter layers
+What it is
+
+Insert small bottleneck MLPs between transformer layers; train adapters only.
+​
+
+Pros
+
+Modular; stack/swap per domain/language, solid quality; long history in MT/multilingual models.
+
+Cons
+
+Slight latency increase; more engineering vs pure LoRA in some stacks.
+
+When to use
+
+Multi‑task/multi‑language systems, or where you want clear modular separation of capabilities (e.g., medical adapter, legal adapter).
+
+3. Post-training / alignment methods (how the model behaves)
+These operate after you have a solid base/SFT model and focus on preferences, safety, and interaction style.
+​
+
+Supervised instruction fine-tuning (SFT) as “post-training”
+What it is
+
+Train on curated instruction–response data where outputs embody desired style, safety, and helpfulness.
+​
+
+Role
+
+Often the first post‑training step: transform a raw LM into an “assistant‑style” model before doing RLHF/DPO.
+
+When to use
+
+You can encode behavior directly via high‑quality examples (e.g., internal policy manuals, red‑teamed Q&A).
+
+RLHF (PPO-style)
+What it is
+
+Pipeline: SFT → train reward model on human preference pairs → PPO (or similar) to optimize the policy with a KL penalty to stay close to SFT.
+​
+
+Pros
+
+Very flexible, can juggle multiple objectives (helpful, honest, harmless), proven at OpenAI and others.
+​
+
+Cons
+
+Expensive to run (human labels, reward model, RL infra), sensitive to hyperparameters and reward hacking.
+​
+
+When to use
+
+You have scale, safety/compliance is central, and you want maximal control over behavior (e.g., foundation models exposed broadly).
+
+DPO (Direct Preference Optimization) and variants
+What it is
+
+Skip explicit reward model + PPO; directly optimize the model to increase log‑prob of preferred outputs vs rejected ones for each prompt, from the same preference pair data as RLHF.
+​
+
+Pros
+
+Single supervised‑style objective; simpler pipeline, cheaper, more stable, fewer moving parts.
+​
+
+Cons
+
+Slightly less flexible than full RLHF on some complex multi‑objective setups; theory mostly assumes good quality preference data.
+
+Variants
+
+IPO, ORPO, KTO, etc. to handle label noise, single‑label data, and combine SFT + preferences in one stage.
+​
+
+When to use
+
+Default alignment method for most teams: you already have preference pairs (human or AI‑generated), and you want 80–90% of RLHF’s benefits with 40–60% of the cost.
+​
+
+Constitutional AI / RLAIF
+What it is
+
+Use a written “constitution” to guide self‑critique and self‑revision, often with AI feedback replacing or amplifying human preference labels.
+​
+
+Pros
+
+Scales better than pure RLHF; explicit, inspectable principles; easier to update rules without relabeling everything.
+​
+
+Cons
+
+Still needs careful constitution and evaluation; inherits biases of the feedback models.
+​
+
+When to use
+
+You have clear policy/ethics docs, want transparent behavior constraints, or want to reduce dependency on large human labeling programs.
+
+4. “When to do what?”: decision heuristics
+Think in terms of three layers: knowledge/task → behavior → deployment constraints.
+
+When to do fine-tuning (vs just RAG/prompting)
+Do some form of fine‑tuning if:
+​
+
+You need:
+
+Domain‑specific jargon, ontology, or formats that prompting alone cannot reliably enforce (e.g., contract clause taxonomies, strict JSON schemas under long context).
+
+Specialized tasks (complex reasoning patterns, proprietary workflows, non‑English domains) that base models underperform on.
+
+You can:
+
+Assemble 100–10,000+ high‑quality supervised examples that closely match production distribution.
+
+Choose the method:
+
+Full FT: large domain shift + big, clean dataset + ample GPUs.
+
+LoRA / QLoRA: almost always the default for open models; great trade‑off for SaaS/enterprise.
+
+Prefix / adapters: small, focused tasks or many small tenants where you need maximally cheap, swappable heads.
+
+When to do post-training / alignment
+Layer alignment on top when any of these is true:
+​
+
+You expose the model to end‑users or regulators and must:
+
+Reduce harmful outputs, leaks, and policy violations.
+
+Standardize tone, refusals, and escalation.
+
+Manage “alignment tax” vs capability consciously.
+
+You have:
+
+Preference or rating data, or the ability to generate it via human or AI feedback.
+
+Choose the method:
+
+SFT‑only alignment: small orgs, clear policies that fit into supervised instruction–response examples.
+
+DPO / ORPO / KTO: default when you can collect or synthesize comparison/label data but want to avoid PPO + reward models.
+
+RLHF / RFT‑style RL: high‑stakes, large platforms where incremental gains on safety/quality justify complex infra.
+
+Constitutional / RLAIF: strong policy docs, want scalable AI feedback instead of human labels.
+
+5. Side‑by‑side comparison
+Lifecycle roles
+
+Stage        Main goal        Typical methods        Data type        When to prioritize it
+Fine-tuning (task/domain)        Improve task accuracy & domain knowledge        Full FT, LoRA, QLoRA, prefix, adapters        Labeled input–output examples        Model underperforms on your tasks even with strong prompting/RAG
+Post-training (alignment)        Improve behavior & safety        SFT (assistant style), RLHF, DPO, Constitutional        Preference pairs, ratings, policies        You need safe, predictable, policy‑aligned assistant behavior
+Cost / complexity
+
+Aspect        Fine-tuning (LoRA/QLoRA)        RLHF        DPO / variants
+Infra        Standard supervised training        RL infra + reward model        Standard supervised training
+Labeling        Cheaper (single target per prompt)        Costly (comparisons)        Similar to RLHF (pairs)
+Stability        High if LR tuned        Tricky (reward hacking)        Generally more stable
+Typical choice        Default for capability adaptation        Only at large scale        Default for alignment at SMEs
+If you want, next step can be a concrete pipeline sketch (e.g., “take DeepSeek‑R1, do QLoRA with X config, then DPO with Y data format”) tailored to your current infra (Bedrock vs self‑host HF vs Vertex).

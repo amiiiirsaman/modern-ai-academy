@@ -2,7 +2,37 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Cpu, Brain, Target, CheckCircle2, Sparkles } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Cpu, Brain, Target, CheckCircle2, Sparkles, GitCompare, Zap, Settings } from "lucide-react";
+
+const fineTuningMethods = [
+  { method: "Full Fine-Tuning", params: "100%", memory: "Very High (28GB+ for 7B)", quality: "Highest", speed: "Slowest", useCase: "Large domain shift, ample GPUs, big clean dataset" },
+  { method: "LoRA", params: "<1%", memory: "Low (24GB for 7B)", quality: "95-99%", speed: "Fast", useCase: "Default for production, multi-task, swappable adapters" },
+  { method: "QLoRA", params: "<1%", memory: "Very Low (24GB for 30B)", quality: "93-97%", speed: "Fast", useCase: "Limited hardware, very large models, tight budget" },
+  { method: "Prefix Tuning", params: "<0.1%", memory: "Minimal", quality: "85-95%", speed: "Fastest", useCase: "Single narrow task, severe storage constraints" },
+  { method: "Adapter Layers", params: "1-5%", memory: "Low", quality: "90-97%", speed: "Fast", useCase: "Multi-task/multi-language, modular capabilities" }
+];
+
+const alignmentMethods = [
+  { method: "SFT (Instruction)", params: "Standard supervised", data: "Instruction-response pairs", complexity: "Low", cost: "$", useCase: "First step, clear policies fit in examples" },
+  { method: "RLHF (PPO)", params: "RL infra + reward model", data: "Preference pairs", complexity: "Very High", cost: "$$$$$", useCase: "Large platforms, max safety/quality control" },
+  { method: "DPO", params: "Standard supervised", data: "Preference pairs", complexity: "Low", cost: "$$", useCase: "Default alignment, 80-90% of RLHF benefit at 40-60% cost" },
+  { method: "IPO/KTO/ORPO", params: "Standard supervised", data: "Labels or pairs", complexity: "Low", cost: "$$", useCase: "Label noise, single-label data, combined SFT+align" },
+  { method: "Constitutional AI", params: "AI feedback loop", data: "Principles/constitution", complexity: "Medium", cost: "$$$", useCase: "Clear policy docs, reduce human labeling dependency" }
+];
+
+const lifecycleComparison = [
+  { stage: "Fine-Tuning", goal: "Improve task accuracy & domain knowledge", methods: "Full FT, LoRA, QLoRA, Prefix, Adapters", dataType: "Labeled input-output examples", when: "Model underperforms even with strong prompting/RAG" },
+  { stage: "Post-Training", goal: "Improve behavior & safety alignment", methods: "SFT, RLHF, DPO, Constitutional AI", dataType: "Preference pairs, ratings, policies", when: "Need safe, predictable, policy-aligned behavior" }
+];
+
+const costComparison = [
+  { aspect: "Infrastructure", fineTuning: "Standard supervised training", rlhf: "RL infra + reward model", dpo: "Standard supervised training" },
+  { aspect: "Labeling Cost", fineTuning: "Lower (single target per prompt)", rlhf: "Highest (comparisons)", dpo: "Medium (preference pairs)" },
+  { aspect: "Training Stability", fineTuning: "High if LR tuned", rlhf: "Tricky (reward hacking)", dpo: "Generally stable" },
+  { aspect: "Hyperparameters", fineTuning: "Few (LR, epochs)", rlhf: "Many (KL coef, PPO params)", dpo: "Moderate" },
+  { aspect: "Typical Choice", fineTuning: "Default for capability", rlhf: "Only at large scale", dpo: "Default for alignment" }
+];
 
 const chapters = [
   {
@@ -166,6 +196,200 @@ export default function GenAIFineTuning() {
         description="Learn about reasoning models like o1 and DeepSeek-R1, fine-tuning techniques including LoRA and QLoRA, and alignment methods like RLHF and DPO."
         gradientColors="from-orange-500 to-amber-500"
       >
+        {/* Lifecycle Comparison */}
+        <Card className="mb-8 border-orange-500/20 bg-orange-500/5" data-testid="card-lifecycle-comparison">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <GitCompare className="w-5 h-5 text-orange-400" />
+              Fine-Tuning vs Post-Training: Lifecycle Roles
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">
+              <strong>Fine-tuning</strong> specializes a model on domain/task by minimizing supervised loss on labeled examples. 
+              <strong> Post-training/alignment</strong> optimizes preferences and behavior (helpfulness, safety, tone) using preference comparisons or rewards.
+            </p>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Stage</TableHead>
+                    <TableHead>Main Goal</TableHead>
+                    <TableHead>Typical Methods</TableHead>
+                    <TableHead>Data Type</TableHead>
+                    <TableHead>When to Prioritize</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {lifecycleComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.stage}</TableCell>
+                      <TableCell>{row.goal}</TableCell>
+                      <TableCell>{row.methods}</TableCell>
+                      <TableCell>{row.dataType}</TableCell>
+                      <TableCell>{row.when}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Fine-Tuning Methods Comparison */}
+        <Card className="mb-8 border-orange-500/20 bg-orange-500/5" data-testid="card-finetuning-methods">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Settings className="w-5 h-5 text-orange-400" />
+              Fine-Tuning Methods Comparison
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">
+              Choose based on hardware, dataset size, and how much you need to modify the base model. LoRA/QLoRA is the default for most production use cases.
+            </p>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Method</TableHead>
+                    <TableHead>Params Trained</TableHead>
+                    <TableHead>Memory</TableHead>
+                    <TableHead>Quality vs Full</TableHead>
+                    <TableHead>Speed</TableHead>
+                    <TableHead>Best Use Case</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {fineTuningMethods.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.method}</TableCell>
+                      <TableCell>{row.params}</TableCell>
+                      <TableCell>{row.memory}</TableCell>
+                      <TableCell>{row.quality}</TableCell>
+                      <TableCell>{row.speed}</TableCell>
+                      <TableCell>{row.useCase}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Alignment Methods Comparison */}
+        <Card className="mb-8 border-orange-500/20 bg-orange-500/5" data-testid="card-alignment-methods">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Target className="w-5 h-5 text-orange-400" />
+              Post-Training / Alignment Methods Comparison
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-4">
+              These operate after you have a solid base/SFT model and focus on preferences, safety, and interaction style. DPO is the default choice for most teams.
+            </p>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Method</TableHead>
+                    <TableHead>Infrastructure</TableHead>
+                    <TableHead>Data Required</TableHead>
+                    <TableHead>Complexity</TableHead>
+                    <TableHead>Cost</TableHead>
+                    <TableHead>Best Use Case</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {alignmentMethods.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.method}</TableCell>
+                      <TableCell>{row.params}</TableCell>
+                      <TableCell>{row.data}</TableCell>
+                      <TableCell>{row.complexity}</TableCell>
+                      <TableCell>{row.cost}</TableCell>
+                      <TableCell>{row.useCase}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Cost/Complexity Comparison */}
+        <Card className="mb-8 border-orange-500/20 bg-orange-500/5" data-testid="card-cost-comparison">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Zap className="w-5 h-5 text-orange-400" />
+              Cost & Complexity: Fine-Tuning vs RLHF vs DPO
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Aspect</TableHead>
+                    <TableHead>Fine-Tuning (LoRA/QLoRA)</TableHead>
+                    <TableHead>RLHF</TableHead>
+                    <TableHead>DPO & Variants</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {costComparison.map((row, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="font-medium">{row.aspect}</TableCell>
+                      <TableCell>{row.fineTuning}</TableCell>
+                      <TableCell>{row.rlhf}</TableCell>
+                      <TableCell>{row.dpo}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Decision Heuristics */}
+        <Card className="mb-10 border-orange-500/20 bg-orange-500/5" data-testid="card-decision-heuristics">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Brain className="w-5 h-5 text-orange-400" />
+              Decision Heuristics: When to Do What
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div>
+                <h4 className="font-semibold text-sm mb-2">When to Fine-Tune (vs RAG/Prompting)</h4>
+                <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                  <li>Domain-specific jargon, ontology, or formats prompting can't enforce</li>
+                  <li>Specialized tasks (complex reasoning, proprietary workflows)</li>
+                  <li>Non-English domains where base model underperforms</li>
+                  <li>You have 100-10,000+ high-quality supervised examples</li>
+                </ul>
+                <div className="mt-3 text-xs text-muted-foreground">
+                  <strong>Method choice:</strong> Full FT for large domain shift + big dataset. LoRA/QLoRA (default) for SaaS/enterprise. Prefix/adapters for many small tenants.
+                </div>
+              </div>
+              <div>
+                <h4 className="font-semibold text-sm mb-2">When to Add Alignment</h4>
+                <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                  <li>Model exposed to end-users or regulators</li>
+                  <li>Need to reduce harmful outputs, leaks, policy violations</li>
+                  <li>Standardize tone, refusals, and escalation behavior</li>
+                  <li>You have preference/rating data or can generate it</li>
+                </ul>
+                <div className="mt-3 text-xs text-muted-foreground">
+                  <strong>Method choice:</strong> SFT-only for small orgs with clear policies. DPO (default) with preference data. RLHF for high-stakes platforms. Constitutional AI for transparent, scalable alignment.
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="space-y-10">
           {chapters.map((chapter) => {
             const Icon = chapter.icon;
