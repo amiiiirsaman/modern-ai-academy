@@ -360,7 +360,7 @@ export default function GenAIEmerging() {
                               <AccordionContent className="pb-3">
                                 <div className="grid gap-2 mt-1">
                                   {topic.items.map((item, itemIdx) => (
-                                    <div key={itemIdx} className="flex gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-fuchsia-500/30 transition-colors">
+                                    <div key={itemIdx} className="flex items-start gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-fuchsia-500/30 transition-colors">
                                       <CheckCircle2 className="w-4 h-4 text-fuchsia-400 mt-0.5 shrink-0" />
                                       <div>
                                         <span className="font-medium text-foreground text-sm">{item.title}</span>
