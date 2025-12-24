@@ -678,21 +678,14 @@ export default function ExecutiveBook1() {
                         onKeyDown={(e) => e.key === 'Enter' && setSelectedChapter(ch.num)}
                         data-testid={`btn-chapter-${ch.num}`}
                       >
-                        <div className="flex items-start gap-3 w-full">
+                        <div className="flex items-center gap-3 w-full">
                           <div className={`p-1.5 rounded-md shrink-0 ${isSelected ? 'bg-amber-500/30' : 'bg-muted'}`}>
                             <ChIcon className={`w-4 h-4 ${isSelected ? 'text-amber-400' : 'text-muted-foreground'}`} />
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
-                              <Badge variant="outline" className={`text-xs shrink-0 ${isSelected ? 'border-amber-500/50 text-amber-400' : ''}`}>
-                                Ch {ch.num}
-                              </Badge>
-                              {isSelected && <ChevronRight className="w-3 h-3 text-amber-400 ml-auto" />}
-                            </div>
-                            <p className={`text-xs mt-1 line-clamp-2 ${isSelected ? 'text-foreground' : 'text-muted-foreground'}`}>
-                              {ch.title}
-                            </p>
-                          </div>
+                          <p className={`text-sm flex-1 line-clamp-2 ${isSelected ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
+                            {ch.title}
+                          </p>
+                          {isSelected && <ChevronRight className="w-4 h-4 text-amber-400 shrink-0" />}
                         </div>
                       </div>
                     );

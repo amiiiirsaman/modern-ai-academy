@@ -158,11 +158,11 @@ const executiveNavGroups: NavGroup[] = [
   {
     title: "BOOKS",
     items: [
-      { href: "/executive/book1", label: "Book 1: Foundation & Presence (Ch 1-15)" },
-      { href: "/executive/book2", label: "Book 2: Strategy & Risk (Ch 16-30)" },
-      { href: "/executive/book3", label: "Book 3: Consulting & Architecture (Ch 31-45)" },
-      { href: "/executive/book4", label: "Book 4: Finance & Organization (Ch 46-60)" },
-      { href: "/executive/book5", label: "Book 5: Future Leadership (Ch 61-75)" },
+      { href: "/executive/book1", label: "Foundation & Presence" },
+      { href: "/executive/book2", label: "Strategy & Risk" },
+      { href: "/executive/book3", label: "Consulting & Architecture" },
+      { href: "/executive/book4", label: "Finance & Organization" },
+      { href: "/executive/book5", label: "Future Leadership" },
     ],
   },
 ];
