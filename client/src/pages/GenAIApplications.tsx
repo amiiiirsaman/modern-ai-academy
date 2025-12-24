@@ -73,11 +73,13 @@ export default function GenAIApplications() {
             const Icon = chapter.icon;
             return (
               <section key={chapter.num} data-testid={`section-chapter-${chapter.num}`}>
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-white" />
+                <div className="mb-6 flex items-center gap-3 flex-wrap">
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <Badge variant="outline" className="shrink-0">Chapter {chapter.num}</Badge>
                   </div>
-                  <Badge variant="outline" className="shrink-0">Chapter {chapter.num}</Badge>
                   <h2 className="text-2xl font-bold leading-tight">{chapter.title}</h2>
                 </div>
                 
