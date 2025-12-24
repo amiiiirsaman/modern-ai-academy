@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
+import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -451,43 +452,31 @@ export default function AgentBuilder() {
 
   return (
     <PageLayout>
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/95">
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                <span>Home</span>
-                <span>/</span>
-                <span>Development</span>
-                <span>/</span>
-                <span className="text-foreground">Agent Builder</span>
-              </div>
-              <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                  <Hammer className="w-6 h-6 text-white" />
-                </div>
-                Agent Builder
-              </h1>
-              <p className="text-muted-foreground mt-2">
-                Design, configure, and test custom AI agents with full control
-              </p>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              {agentCreated && (
-                <Badge className="bg-green-500/20 text-green-300">
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                  Agent Created
-                </Badge>
-              )}
-              <Badge className="bg-orange-500/20 text-orange-300">v{config.version}</Badge>
-              <Button variant="outline" size="sm" onClick={exportConfig} data-testid="button-export-config">
-                <Download className="w-4 h-4 mr-1" />
-                Export
-              </Button>
-            </div>
-          </div>
+      <ContentPage
+        title="Agent Builder"
+        subtitle="Design, configure, and test custom AI agents with full control"
+        badge="Development"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Development", href: "/agent-builder" },
+          { label: "Agent Builder", href: "/agent-builder" },
+        ]}
+      >
+        <div className="flex items-center gap-2 flex-wrap mb-6">
+          {agentCreated && (
+            <Badge className="bg-green-500/20 text-green-300">
+              <CheckCircle className="w-3 h-3 mr-1" />
+              Agent Created
+            </Badge>
+          )}
+          <Badge className="bg-orange-500/20 text-orange-300">v{config.version}</Badge>
+          <Button variant="outline" size="sm" onClick={exportConfig} data-testid="button-export-config">
+            <Download className="w-4 h-4 mr-1" />
+            Export
+          </Button>
+        </div>
 
-          <div className="grid gap-4 md:grid-cols-4 mb-6">
+        <div className="grid gap-4 md:grid-cols-4 mb-6">
             <Card className="border-border/50">
               <CardContent className="pt-4">
                 <div className="flex items-center justify-between">
@@ -1140,8 +1129,7 @@ export default function AgentBuilder() {
               </Card>
             </div>
           </div>
-        </div>
-      </div>
+      </ContentPage>
     </PageLayout>
   );
 }

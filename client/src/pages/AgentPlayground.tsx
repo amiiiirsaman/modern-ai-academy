@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
+import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -305,41 +306,26 @@ export default function AgentPlayground() {
 
   return (
     <PageLayout>
-      <div className="min-h-screen bg-gradient-to-b from-background to-background/95">
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                <span>Home</span>
-                <span>/</span>
-                <span>Development</span>
-                <span>/</span>
-                <span className="text-foreground">Agent Playground</span>
-              </div>
-              <h1 className="text-3xl font-bold text-foreground flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-white" />
-                </div>
-                Agent Playground
-              </h1>
-              <p className="text-muted-foreground mt-2">
-                Test and experiment with AI agents in a live sandbox environment
-              </p>
-            </div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <Badge className="bg-purple-500/20 text-purple-300">Interactive</Badge>
-              <div className="flex items-center gap-1 flex-wrap" data-testid="enabled-tools-display">
-                {config.tools.filter(t => t.enabled).map(tool => (
-                  <Badge key={tool.id} variant="outline" className="text-xs gap-1">
-                    <tool.icon className="w-3 h-3" />
-                    {tool.name}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          </div>
+      <ContentPage
+        title="Agent Playground"
+        subtitle="Test and experiment with AI agents in a live sandbox environment"
+        badge="Interactive"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Development", href: "/agent-playground" },
+          { label: "Agent Playground", href: "/agent-playground" },
+        ]}
+      >
+        <div className="flex items-center gap-2 flex-wrap mb-6" data-testid="enabled-tools-display">
+          {config.tools.filter(t => t.enabled).map(tool => (
+            <Badge key={tool.id} variant="outline" className="text-xs gap-1">
+              <tool.icon className="w-3 h-3" />
+              {tool.name}
+            </Badge>
+          ))}
+        </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1fr_360px] items-start">
+        <div className="grid gap-6 lg:grid-cols-[1fr_360px] items-start">
             <div className="space-y-4">
               <Card className="border-border/50 flex flex-col h-[calc(100vh-320px)] min-h-[500px]">
                 <CardHeader className="pb-3 border-b border-border/50 flex flex-row items-center justify-between gap-2">
@@ -888,8 +874,7 @@ export default function AgentPlayground() {
               </Tabs>
             </div>
           </div>
-        </div>
-      </div>
+      </ContentPage>
     </PageLayout>
   );
 }
