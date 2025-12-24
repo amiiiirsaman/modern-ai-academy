@@ -385,10 +385,10 @@ export default function GenAIExecutives() {
                       <Briefcase className="w-4 h-4 text-purple-400" />
                       Strategy
                     </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- What is our AI strategy vs. competitors?</li>
-                      <li>- How does AI align with business objectives?</li>
-                      <li>- What's our timeline for AI transformation?</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>What is our AI strategy vs. competitors?</li>
+                      <li>How does AI align with business objectives?</li>
+                      <li>What's our timeline for AI transformation?</li>
                     </ul>
                   </div>
                   <div className="space-y-3">
@@ -396,10 +396,10 @@ export default function GenAIExecutives() {
                       <Users className="w-4 h-4 text-blue-400" />
                       Organization
                     </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- Do we have the right AI talent?</li>
-                      <li>- How are we building AI literacy?</li>
-                      <li>- Who owns AI governance?</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>Do we have the right AI talent?</li>
+                      <li>How are we building AI literacy?</li>
+                      <li>Who owns AI governance?</li>
                     </ul>
                   </div>
                   <div className="space-y-3">
@@ -407,10 +407,10 @@ export default function GenAIExecutives() {
                       <Shield className="w-4 h-4 text-red-400" />
                       Risk
                     </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- What are our AI-specific risks?</li>
-                      <li>- Are we compliant with AI regulations?</li>
-                      <li>- How do we handle AI incidents?</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>What are our AI-specific risks?</li>
+                      <li>Are we compliant with AI regulations?</li>
+                      <li>How do we handle AI incidents?</li>
                     </ul>
                   </div>
                   <div className="space-y-3">
@@ -418,10 +418,10 @@ export default function GenAIExecutives() {
                       <DollarSign className="w-4 h-4 text-green-400" />
                       Investment
                     </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- What's our AI budget vs. industry?</li>
-                      <li>- How are we measuring AI ROI?</li>
-                      <li>- Build vs. buy strategy?</li>
+                    <ul className="space-y-1 text-sm text-muted-foreground list-disc list-inside">
+                      <li>What's our AI budget vs. industry?</li>
+                      <li>How are we measuring AI ROI?</li>
+                      <li>Build vs. buy strategy?</li>
                     </ul>
                   </div>
                 </div>
