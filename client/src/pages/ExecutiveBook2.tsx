@@ -1,10 +1,8 @@
-import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Accordion,
   AccordionContent,
@@ -16,37 +14,11 @@ import {
   Lightbulb, Zap, Handshake, FileText, TrendingUp,
   RefreshCw, BarChart3, CheckCircle2, Globe, Sparkles,
   Quote, ListOrdered, ArrowRight, Building2, DollarSign,
-  Layers, GitBranch, Scale, PieChart, BookOpen, ChevronRight
+  Layers, GitBranch, Scale, PieChart
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
-const chapters = [
-  { num: 16, title: "Sustainable AI & Environmental Impact", icon: Leaf, color: "emerald" },
-  { num: 17, title: "AI Risk Management & Enterprise Risk", icon: AlertTriangle, color: "red" },
-  { num: 18, title: "AI Crisis Response & Communication", icon: Shield, color: "orange" },
-  { num: 19, title: "Privacy & Data Protection", icon: Lock, color: "blue" },
-  { num: 20, title: "Board & Executive Oversight", icon: Users, color: "purple" },
-  { num: 21, title: "AI Strategy Implementation", icon: Target, color: "green" },
-  { num: 22, title: "AI Business Models", icon: DollarSign, color: "blue" },
-  { num: 23, title: "Scaling AI Initiatives", icon: TrendingUp, color: "purple" },
-  { num: 24, title: "AI Vendor Management", icon: Handshake, color: "amber" },
-  { num: 25, title: "AI Procurement & Contracts", icon: FileText, color: "cyan" },
-  { num: 26, title: "AI Investment Portfolio", icon: PieChart, color: "teal" },
-  { num: 27, title: "Organizational Change Management", icon: RefreshCw, color: "purple" },
-  { num: 29, title: "AI Impact Measurement", icon: BarChart3, color: "amber" },
-];
-
 export default function ExecutiveBook2() {
-  const [activeChapter, setActiveChapter] = useState<number | null>(null);
-
-  const scrollToChapter = (chapterNum: number) => {
-    setActiveChapter(chapterNum);
-    const element = document.getElementById(`chapter-${chapterNum}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <PageLayout>
       <ContentPage
@@ -92,69 +64,16 @@ export default function ExecutiveBook2() {
           ]}
         />
 
-        {/* Chapter Navigation Sidebar */}
-        <div className="flex gap-6 mt-8">
-          <Card className="w-72 shrink-0 border-emerald-500/20 bg-emerald-500/5 h-fit sticky top-4 z-10" data-testid="chapter-nav">
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-emerald-400" />
-                Jump to Chapter
-              </CardTitle>
-              <p className="text-xs text-muted-foreground">Click to scroll to chapter</p>
-            </CardHeader>
-            <CardContent className="p-2">
-              <ScrollArea className="h-[400px] pr-2">
-                <div className="space-y-1">
-                  {chapters.map((ch) => {
-                    const ChIcon = ch.icon;
-                    const isActive = ch.num === activeChapter;
-                    return (
-                      <div
-                        key={ch.num}
-                        role="button"
-                        tabIndex={0}
-                        className={`w-full cursor-pointer rounded-md py-2 px-3 transition-colors hover-elevate ${
-                          isActive 
-                            ? 'bg-emerald-500/20 border border-emerald-500/30' 
-                            : 'bg-transparent border border-transparent hover:bg-muted/50'
-                        }`}
-                        onClick={() => scrollToChapter(ch.num)}
-                        onKeyDown={(e) => e.key === 'Enter' && scrollToChapter(ch.num)}
-                        data-testid={`btn-chapter-${ch.num}`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <ChIcon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-400' : 'text-muted-foreground'}`} />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
-                              <Badge variant="outline" className={`text-xs shrink-0 ${isActive ? 'border-emerald-500/50 text-emerald-400' : ''}`}>
-                                {ch.num}
-                              </Badge>
-                              {isActive && <ChevronRight className="w-3 h-3 text-emerald-400 ml-auto" />}
-                            </div>
-                            <p className={`text-xs mt-1 line-clamp-1 ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}>
-                              {ch.title}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </ScrollArea>
-            </CardContent>
-          </Card>
-
-          <div className="flex-1 min-w-0">
-            {/* Part II Header */}
-            <div className="mb-8">
-              <Badge variant="outline" className="mb-4 border-emerald-500/50 text-emerald-400">
-                Part II: Chapters 16-20
-              </Badge>
-              <h2 className="text-2xl font-bold mb-2">AI Governance & Ethics (Continued)</h2>
-              <p className="text-muted-foreground">
-                Building on foundational governance, master sustainable AI, comprehensive risk management, crisis response, and board-level oversight.
-              </p>
-            </div>
+        {/* Part II Header */}
+        <div className="mb-8 mt-8">
+          <Badge variant="outline" className="mb-4 border-emerald-500/50 text-emerald-400">
+            Part II: Chapters 16-20
+          </Badge>
+          <h2 className="text-2xl font-bold mb-2">AI Governance & Ethics (Continued)</h2>
+          <p className="text-muted-foreground">
+            Building on foundational governance, master sustainable AI, comprehensive risk management, crisis response, and board-level oversight.
+          </p>
+        </div>
 
         {/* Chapter 16 - Sustainable AI */}
         <Card className="mb-8 border-emerald-500/20" id="chapter-16" data-testid="chapter-16">
@@ -898,22 +817,22 @@ export default function ExecutiveBook2() {
               </CardContent>
             </Card>
 
-            {/* Navigation */}
-            <div className="mt-12 p-6 rounded-lg border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-teal-500/5">
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <div>
-                  <h3 className="font-semibold text-lg">Continue Your Journey</h3>
-                  <p className="text-muted-foreground">
-                    Next: Book 3 - Consulting & Architecture Excellence (Chapters 31-45)
-                  </p>
-                </div>
-                <a href="/executive/book3" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-testid="link-book-3">
-                  Continue to Book 3
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+        {/* Navigation */}
+        <div className="mt-12 p-6 rounded-lg border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-teal-500/5">
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <h3 className="font-semibold text-lg">Continue Your Journey</h3>
+              <p className="text-muted-foreground">
+                Next: Book 3 - Consulting & Architecture Excellence (Chapters 31-45)
+              </p>
             </div>
+            <a href="/executive/book3" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 transition-colors" data-testid="link-book-3">
+              Continue to Book 3
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
+        </div>
+        </div>
         </div>
       </ContentPage>
     </PageLayout>
