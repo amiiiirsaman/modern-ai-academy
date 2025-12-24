@@ -81,6 +81,7 @@ const chapters = [
           { title: "When to Use Humans", desc: "Final validation, subjective quality, catching edge cases. Gold standard but expensive and slow." },
           { title: "Annotation Guidelines", desc: "Clear, unambiguous criteria. Train annotators. Measure inter-annotator agreement." },
           { title: "A/B Testing", desc: "Show users two responses, collect preferences. Real-world validation of improvements." },
+          { title: "CSAT (Customer Satisfaction Score)", desc: "Survey metric asking users to rate satisfaction (typically 1-5 scale). Formula: (Satisfied responses / Total responses) x 100. Industry benchmark: 75-85% for good products. Track CSAT for AI-generated responses vs human responses. Use post-interaction surveys: 'How satisfied were you with this response?' Correlate with retention and NPS. Low CSAT signals quality issues requiring investigation." },
           { title: "Crowdsourcing", desc: "Scale human evaluation with platforms like Scale AI, Surge. Quality control is critical." }
         ]
       }
@@ -276,12 +277,12 @@ export default function GenAIEvaluation() {
             return (
               <Card key={chapter.num} className="border-violet-500/20 bg-violet-500/5" data-testid={`card-chapter-${chapter.num}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3 flex-wrap">
+                  <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <Badge variant="outline">Chapter {chapter.num}</Badge>
-                    <CardTitle className="text-xl">{chapter.title}</CardTitle>
+                    <Badge variant="outline" className="shrink-0">Chapter {chapter.num}</Badge>
+                    <CardTitle className="text-xl leading-tight">{chapter.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
