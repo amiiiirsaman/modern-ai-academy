@@ -17,6 +17,38 @@ const vectorStoresComparison = [
   { store: "Redis Vector Search", type: "Redis Module", hybridSearch: "Yes", openSource: "Yes (source available)", scale: "100M+", pricing: "Redis Enterprise pricing", bestFor: "Existing Redis users, low-latency requirements" },
 ];
 
+const embeddingsComparison = [
+  { model: "OpenAI text-embedding-3-large", provider: "OpenAI", dimensions: "3072 (configurable)", mtebScore: "64.6", maxTokens: "8191", pricing: "$0.13/1M tokens", bestFor: "Maximum quality, production systems with budget" },
+  { model: "OpenAI text-embedding-3-small", provider: "OpenAI", dimensions: "1536 (configurable)", mtebScore: "62.3", maxTokens: "8191", pricing: "$0.02/1M tokens", bestFor: "Best value, general-purpose, quick start" },
+  { model: "Cohere embed-v3", provider: "Cohere", dimensions: "1024 (up to 4096)", mtebScore: "64.5", maxTokens: "512", pricing: "$0.10/1M tokens", bestFor: "Multilingual (100+ languages), search optimization" },
+  { model: "Voyage AI voyage-large-2", provider: "Voyage AI", dimensions: "1536", mtebScore: "68.3", maxTokens: "16000", pricing: "$0.12/1M tokens", bestFor: "Long documents, code search, legal/financial" },
+  { model: "BGE-large-en-v1.5", provider: "BAAI (Open Source)", dimensions: "1024", mtebScore: "63.6", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Self-hosting, no API costs, data privacy" },
+  { model: "E5-large-v2", provider: "Microsoft (Open Source)", dimensions: "1024", mtebScore: "62.0", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Zero-shot retrieval, academic/research" },
+  { model: "GTE-large", provider: "Alibaba (Open Source)", dimensions: "1024", mtebScore: "63.1", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Multilingual, Asian language support" },
+  { model: "Amazon Titan Embeddings V2", provider: "AWS Bedrock", dimensions: "1024", mtebScore: "~61", maxTokens: "8192", pricing: "$0.02/1M tokens", bestFor: "AWS-native, Bedrock integration, compliance" },
+];
+
+const chunkingComparison = [
+  { strategy: "Fixed-Size", complexity: "Low", quality: "Medium", speed: "Fastest", contextPreserved: "Poor", bestFor: "Quick prototyping, homogeneous documents, simple use cases" },
+  { strategy: "Fixed-Size + Overlap", complexity: "Low", quality: "Medium-High", speed: "Fast", contextPreserved: "Moderate", bestFor: "Production default, prevents context loss at boundaries" },
+  { strategy: "Sentence-Based", complexity: "Medium", quality: "High", speed: "Medium", contextPreserved: "Good", bestFor: "Natural language docs, conversational content, FAQs" },
+  { strategy: "Paragraph/Section", complexity: "Medium", quality: "High", speed: "Medium", contextPreserved: "Excellent", bestFor: "Structured documents, reports, articles with clear sections" },
+  { strategy: "Semantic Chunking", complexity: "High", quality: "Highest", speed: "Slow", contextPreserved: "Excellent", bestFor: "Mixed content, optimal retrieval quality, critical applications" },
+  { strategy: "Recursive/Hierarchical", complexity: "High", quality: "Highest", speed: "Slow", contextPreserved: "Excellent", bestFor: "Long documents, multi-level retrieval, books/manuals" },
+  { strategy: "Document-Type Specific", complexity: "High", quality: "Highest", speed: "Variable", contextPreserved: "Excellent", bestFor: "Code files, markdown, HTML, tables with structure" },
+];
+
+const rerankersComparison = [
+  { model: "Cohere Rerank v3", type: "API", maxDocs: "1000", latency: "~200ms (10 docs)", pricing: "$1.00/1K searches", accuracy: "State-of-art", bestFor: "Production, multilingual, best quality/price ratio" },
+  { model: "Cohere Rerank v3.5", type: "API", maxDocs: "1000", latency: "~250ms (10 docs)", pricing: "$2.00/1K searches", accuracy: "State-of-art+", bestFor: "Complex queries, reasoning-heavy, enterprise" },
+  { model: "Voyage AI Reranker", type: "API", maxDocs: "1000", latency: "~150ms (10 docs)", pricing: "$0.05/1K queries", accuracy: "Excellent", bestFor: "Cost-effective, long documents, code search" },
+  { model: "Jina Reranker v2", type: "API / Self-host", maxDocs: "Unlimited", latency: "~100ms (10 docs)", pricing: "Free tier, $0.018/1K", accuracy: "Very Good", bestFor: "Hybrid API/self-host, multilingual, budget-friendly" },
+  { model: "BGE Reranker Large", type: "Open Source", maxDocs: "Unlimited", latency: "~50ms (GPU)", pricing: "Free (self-host)", accuracy: "Very Good", bestFor: "Self-hosting, no API costs, data privacy requirements" },
+  { model: "ColBERT v2", type: "Open Source", maxDocs: "Unlimited", latency: "~30ms (GPU)", pricing: "Free (self-host)", accuracy: "Excellent", bestFor: "Late interaction, token-level matching, research" },
+  { model: "Cross-Encoder (MS MARCO)", type: "Open Source", maxDocs: "Unlimited", latency: "~100ms (GPU)", pricing: "Free (self-host)", accuracy: "Good", bestFor: "Academic, well-understood baseline, fine-tuning" },
+  { model: "FlashRank", type: "Open Source", maxDocs: "Unlimited", latency: "~10ms (CPU)", pricing: "Free (self-host)", accuracy: "Good", bestFor: "CPU-only deployment, edge devices, low latency" },
+];
+
 const chapters = [
   {
     num: 11,
@@ -239,6 +271,121 @@ export default function GenAIRAG() {
                       <TableCell>{row.openSource}</TableCell>
                       <TableCell>{row.scale}</TableCell>
                       <TableCell className="text-sm">{row.pricing}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-purple-500/20 bg-purple-500/5 mb-10" data-testid="table-embeddings">
+          <CardHeader>
+            <CardTitle className="text-lg">Embedding Models Comparison</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Choose embedding models based on quality (MTEB score), cost, and deployment flexibility. Use the same model for both indexing and querying.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Dimensions</TableHead>
+                    <TableHead>MTEB Score</TableHead>
+                    <TableHead>Max Tokens</TableHead>
+                    <TableHead>Pricing</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {embeddingsComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-embedding-${idx}`}>
+                      <TableCell className="font-medium">{row.model}</TableCell>
+                      <TableCell>{row.provider}</TableCell>
+                      <TableCell>{row.dimensions}</TableCell>
+                      <TableCell>{row.mtebScore}</TableCell>
+                      <TableCell>{row.maxTokens}</TableCell>
+                      <TableCell className="text-sm">{row.pricing}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-cyan-500/20 bg-cyan-500/5 mb-10" data-testid="table-chunking">
+          <CardHeader>
+            <CardTitle className="text-lg">Chunking Strategies Comparison</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Chunking determines retrieval quality. Trade off between implementation complexity and context preservation. Start simple, iterate based on evaluation metrics.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Strategy</TableHead>
+                    <TableHead>Complexity</TableHead>
+                    <TableHead>Quality</TableHead>
+                    <TableHead>Speed</TableHead>
+                    <TableHead>Context Preserved</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {chunkingComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-chunking-${idx}`}>
+                      <TableCell className="font-medium">{row.strategy}</TableCell>
+                      <TableCell>{row.complexity}</TableCell>
+                      <TableCell>{row.quality}</TableCell>
+                      <TableCell>{row.speed}</TableCell>
+                      <TableCell>{row.contextPreserved}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-orange-500/20 bg-orange-500/5 mb-10" data-testid="table-rerankers">
+          <CardHeader>
+            <CardTitle className="text-lg">Rerankers Comparison</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Rerankers improve retrieval precision by re-scoring initial results. They add latency but typically boost relevance by 5-15%. Essential for production RAG.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead>Type</TableHead>
+                    <TableHead>Max Docs</TableHead>
+                    <TableHead>Latency</TableHead>
+                    <TableHead>Pricing</TableHead>
+                    <TableHead>Accuracy</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {rerankersComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-reranker-${idx}`}>
+                      <TableCell className="font-medium">{row.model}</TableCell>
+                      <TableCell>{row.type}</TableCell>
+                      <TableCell>{row.maxDocs}</TableCell>
+                      <TableCell>{row.latency}</TableCell>
+                      <TableCell className="text-sm">{row.pricing}</TableCell>
+                      <TableCell>{row.accuracy}</TableCell>
                       <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
                     </TableRow>
                   ))}
