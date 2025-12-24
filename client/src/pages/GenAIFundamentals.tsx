@@ -89,42 +89,54 @@ const chapters = [
       {
         name: "Transformer Revolution",
         items: [
-          { title: "The Paradigm Shift (2017)", desc: "The 'Attention is All You Need' paper by Vaswani et al. from Google Brain introduced Transformers, fundamentally changing how AI processes sequences." },
-          { title: "Problem with RNNs", desc: "Before Transformers, Recurrent Neural Networks processed data sequentially (word by word), which was slow and couldn't be parallelized. Training took weeks instead of days." },
-          { title: "Vanishing Gradient Problem", desc: "RNNs struggled to maintain context over long sequences due to the vanishing gradient problem. Information from early in a sequence would be lost by the end." },
-          { title: "Attention Mechanism", desc: "Transformers use attention to process all tokens in parallel. The model can look at any part of the input when generating each part of the output." },
-          { title: "Parallelization Breakthrough", desc: "Transformers are highly parallelizable, training 10-100x faster than RNNs on GPU clusters. This enabled training on much larger datasets with more parameters." }
+          { title: "The Paradigm Shift (2017)", desc: "The 'Attention is All You Need' paper by Vaswani et al. from Google Brain introduced Transformers, fundamentally changing how AI processes sequences. This single architecture now powers GPT, Claude, Gemini, Llama, and virtually all modern AI." },
+          { title: "Problem with RNNs", desc: "Before Transformers, Recurrent Neural Networks processed data sequentially (word by word), which was slow and couldn't be parallelized. Example: To process 'The cat sat on the mat', RNNs read one word at a time, creating a bottleneck. Training took weeks instead of days." },
+          { title: "Vanishing Gradient Problem", desc: "RNNs struggled to maintain context over long sequences. Example: In 'The cat, which was orange and fluffy, sat on the mat', by the time the RNN reaches 'sat', it may have forgotten 'cat'. Gradients shrink exponentially (0.9^100 = 0.00003), losing early information." },
+          { title: "The Transformer Solution", desc: "Transformers process ALL tokens simultaneously using attention. Example: When processing 'The cat sat on the mat', every word can directly attend to every other word in a single step. No more sequential bottleneck." },
+          { title: "Real-World Analogy", desc: "RNNs are like reading a book word-by-word while forgetting earlier pages. Transformers are like having the entire book spread out on a table, allowing you to look at any page instantly while writing your summary." },
+          { title: "Parallelization Breakthrough", desc: "Transformers are highly parallelizable, training 10-100x faster than RNNs on GPU clusters. GPT-3's training would have taken 355 years on a single GPU, but finished in 34 days using 10,000 GPUs in parallel." }
         ]
       },
       {
         name: "Attention Mechanism Basics",
         items: [
-          { title: "What is Attention?", desc: "Attention allows a model to weigh the importance of different parts of the input when producing output. It gives the model a way to 'focus' on relevant context." },
-          { title: "Query, Key, Value", desc: "Each token is transformed into three vectors: Query (what am I looking for?), Key (what do I contain?), Value (what information do I provide?). Attention scores come from Query-Key similarity." },
-          { title: "Attention Weights", desc: "The model computes attention scores by taking the dot product of Query with all Keys. Higher scores mean stronger relevance. These scores determine how much each token influences the output." },
-          { title: "Softmax Normalization", desc: "Attention scores are passed through softmax to create a probability distribution that sums to 1. This ensures weights are interpretable and well-behaved." },
-          { title: "Weighted Sum", desc: "Final output is a weighted sum of Value vectors using attention weights. Tokens with higher attention contribute more to the output representation." }
+          { title: "What is Attention?", desc: "Attention allows a model to weigh the importance of different parts of the input when producing output. Example: In 'The animal didn't cross the street because it was too tired', attention helps the model understand 'it' refers to 'animal' (not 'street') by learning which words relate to each other." },
+          { title: "Query, Key, Value (QKV)", desc: "Each token becomes 3 vectors: Query (Q) = 'What am I looking for?', Key (K) = 'What do I contain?', Value (V) = 'What information do I provide?'. Example: When 'it' queries, 'animal' and 'street' both have keys. The model learns 'animal's key matches 'it's query better." },
+          { title: "Attention Formula", desc: "Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) * V. The dot product QK^T measures similarity between queries and keys. Division by sqrt(d_k) prevents large values that would make softmax too peaked. Example: d_k=64 means divide by 8." },
+          { title: "Attention Score Example", desc: "For 'The cat sat': When generating 'sat', attention scores might be: 'The'=0.05, 'cat'=0.85, 'sat'=0.10. The model 'pays attention' mostly to 'cat' because cats are the ones that sit. These scores are learned during training." },
+          { title: "Self-Attention vs Cross-Attention", desc: "Self-attention: tokens attend to other tokens in the same sequence (used in GPT). Cross-attention: tokens attend to a different sequence (used in translation: French words attend to English words). GPT uses only self-attention." },
+          { title: "Masked Attention (Causal)", desc: "GPT uses masked self-attention: each token can only attend to previous tokens, not future ones. This prevents 'cheating' during training. Example: When predicting 'sat', the model can see 'The cat' but not 'on the mat'." }
         ]
       },
       {
         name: "Multi-Head Attention",
         items: [
-          { title: "Why Multiple Heads?", desc: "Single attention can only capture one type of relationship. Multiple heads allow the model to attend to different positions, capturing different aspects of the input simultaneously." },
-          { title: "Head Count", desc: "GPT-3: 96 heads. GPT-4: likely 128+ heads. Each head operates on a slice of the embedding dimension. More heads = more diverse attention patterns." },
-          { title: "Syntactic Attention", desc: "Some attention heads learn grammatical dependencies: subject-verb relationships, modifier-noun connections, pronoun-antecedent links. These heads encode linguistic structure." },
-          { title: "Semantic Attention", desc: "Other heads capture meaning relationships: synonyms, related concepts, topic clustering. These heads enable understanding beyond surface syntax." },
-          { title: "Long-Range Attention", desc: "Some heads specialize in connecting distant tokens. These are crucial for maintaining coherence in long documents and resolving references across paragraphs." }
+          { title: "Why Multiple Heads?", desc: "Single attention can only capture one type of relationship. Multiple heads learn different patterns simultaneously. Example: In 'The doctor told the nurse she was tired', one head might track subject-verb, another might track 'she' to 'nurse' reference." },
+          { title: "Head Count & Dimensions", desc: "GPT-3: 96 heads, 12288 embedding dim (128 per head). GPT-4: ~128 heads. Formula: d_model / num_heads = d_head. Each head independently learns what to attend to, then outputs are concatenated and projected." },
+          { title: "Example: Multi-Head in Action", desc: "For 'The bank by the river was flooded': Head 1 might attend 'bank' to 'flooded' (what happened). Head 2 might attend 'bank' to 'river' (which bank—financial or riverbank). Multiple perspectives help disambiguate meaning." },
+          { title: "Specialized Heads", desc: "Research shows heads specialize: some track syntax (subject-verb), others track semantics (synonyms), others track position (previous/next word). In BERT, specific heads track coreference ('it' to 'dog') with 90%+ accuracy." },
+          { title: "Computation Cost", desc: "Multi-head attention is O(n^2 * d) where n=sequence length, d=dimension. For 4096 tokens with 12288 dim: 4096^2 * 12288 = 206 billion operations per layer. This is why context windows are expensive to extend." }
         ]
       },
       {
         name: "Positional Encoding",
         items: [
-          { title: "The Position Problem", desc: "Transformers process all tokens in parallel with no inherent sense of order. Without positional information, the model can't distinguish 'dog bites man' from 'man bites dog'. Position encoding solves this." },
-          { title: "Sine/Cosine Functions (Original)", desc: "The original Transformer (2017) used sine and cosine functions of different frequencies. No learnable parameters. Generalizes to any sequence length in theory, but quality degrades beyond training length." },
-          { title: "Learned Positions (GPT-2/3 Style)", desc: "Learn a unique embedding vector for each position during training. More flexible but strictly limited to training sequence length (e.g., 2048 or 4096 tokens). Cannot extrapolate to longer sequences." },
-          { title: "RoPE (Rotary Position Embedding)", desc: "RoPE encodes position through rotation in complex space. Relative positions are preserved in attention. Used by Llama, Mistral, Qwen. Extrapolates to 2-4x training length with techniques like NTK-aware scaling." },
-          { title: "ALiBi (Attention with Linear Biases)", desc: "Adds a simple linear penalty based on token distance: closer tokens get higher attention. No learnable parameters. Extrapolates excellently to sequences far beyond training. Used by Falcon, MPT, BLOOM." },
-          { title: "Comparison: Learned vs RoPE vs ALiBi", desc: "Learned: best quality at training length, no extrapolation. RoPE: good quality, moderate extrapolation, requires position interpolation for longer contexts. ALiBi: slightly lower quality, excellent extrapolation, simplest to implement." }
+          { title: "The Position Problem", desc: "Transformers process all tokens in parallel with no inherent sense of order. Example: 'dog bites man' vs 'man bites dog' would be identical without positions. Position encoding adds order information to each token." },
+          { title: "Sine/Cosine (Original)", desc: "PE(pos,2i) = sin(pos/10000^(2i/d)), PE(pos,2i+1) = cos(...). Each dimension oscillates at different frequency. Example: Position 0 might be [0, 1, 0, 1...], position 1 might be [0.84, 0.54, 0.009, 0.999...]. Allows model to learn relative positions." },
+          { title: "Learned Positions (GPT-2/3)", desc: "Learn a 2048x768 matrix where each row is a position embedding. More flexible than sinusoidal but strictly limited to training length. GPT-3 uses 2048 learned positions." },
+          { title: "RoPE (Rotary Position Embedding)", desc: "Used by Llama, Mistral, Qwen. Rotates query and key vectors based on position. Relative positions are preserved after rotation. Example: Tokens 5 apart always have same relative rotation regardless of absolute position. Enables context extension via interpolation." },
+          { title: "ALiBi (Attention Linear Biases)", desc: "Used by Falcon, MPT, BLOOM. Adds penalty to attention: score = QK^T - m*distance. Closer tokens get higher scores. No learnable params, excellent extrapolation. Example: Token 10 positions away gets -0.5*10 = -5 penalty." }
+        ]
+      },
+      {
+        name: "Complete Transformer Block",
+        items: [
+          { title: "Block Architecture", desc: "Each transformer block: Input to LayerNorm to Multi-Head Attention to Add&Norm to Feed-Forward to Add&Norm to Output. GPT-3 has 96 blocks stacked. Each block refines representations." },
+          { title: "Feed-Forward Network (FFN)", desc: "After attention, each token passes through FFN: FFN(x) = GELU(xW1 + b1)W2 + b2. Typical expansion: 4x hidden dim. GPT-3: 12288 to 49152 back to 12288. This is where 'knowledge' is stored." },
+          { title: "Why FFN Matters", desc: "FFN contains most of the model's parameters (~67%). Research shows FFN neurons activate for specific concepts: neuron 1234 might fire for 'Paris', neuron 5678 for 'programming'. This is the model's 'memory'." },
+          { title: "Residual Connections", desc: "Each sublayer adds its output to its input: output = x + Sublayer(x). This allows gradients to flow directly back, preventing vanishing gradients. Enables training 100+ layer models." },
+          { title: "Layer Normalization", desc: "Normalizes activations: LayerNorm(x) = (x - mean) / std * gamma + beta. Applied before each sublayer (Pre-LN, used in GPT) or after (Post-LN, original). Stabilizes training of deep networks." },
+          { title: "Example: One Forward Pass", desc: "Input 'The cat sat': 1) Embed tokens (3x768). 2) Add positions. 3) For each of 12 blocks: attention to mix information between tokens, FFN to process each token. 4) Final layer outputs logits for next token. Total: ~175B operations for GPT-3." }
         ]
       },
       {
