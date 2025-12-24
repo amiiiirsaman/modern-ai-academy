@@ -3,7 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Building2, CheckCircle2 } from "lucide-react";
+import { Building2, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
 
 const chapters = [
   {
@@ -70,46 +70,80 @@ export default function GenAIEnterprise() {
         gradientColors="from-slate-500 to-zinc-500"
       >
         <div className="space-y-8">
-          {chapters.map((chapter) => {
-            const Icon = chapter.icon;
-            return (
-              <Card key={chapter.num} className="border-slate-500/20 bg-slate-500/5" data-testid={`card-chapter-${chapter.num}`}>
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-500 to-zinc-500 flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <Badge variant="outline" className="shrink-0">Chapter {chapter.num}</Badge>
-                    <CardTitle className="text-xl leading-tight">{chapter.title}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <Accordion type="multiple" className="space-y-2">
-                    {chapter.topics.map((topic, topicIdx) => (
-                      <AccordionItem key={topicIdx} value={`${chapter.num}-${topicIdx}`} className="border border-border/50 rounded-lg px-4">
-                        <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${chapter.num}-${topicIdx}`}>
-                          <span className="text-left font-medium">{topic.name}</span>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                          <div className="space-y-3 pt-2">
-                            {topic.items.map((item, itemIdx) => (
-                              <div key={itemIdx} className="flex gap-3">
-                                <CheckCircle2 className="w-4 h-4 text-slate-400 mt-1 shrink-0" />
-                                <div>
-                                  <span className="font-medium text-foreground">{item.title}:</span>{" "}
-                                  <span className="text-muted-foreground">{item.desc}</span>
-                                </div>
-                              </div>
-                            ))}
+          <Card className="border-slate-500/20 bg-slate-500/5" data-testid="chapters-accordion">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-slate-400" />
+                Explore Enterprise AI Topics
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">Click on each chapter to expand and explore the topics. Each topic reveals detailed concepts.</p>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="multiple" className="space-y-3" defaultValue={["chapter-28"]}>
+                {chapters.map((chapter) => {
+                  const Icon = chapter.icon;
+                  return (
+                    <AccordionItem 
+                      key={chapter.num} 
+                      value={`chapter-${chapter.num}`}
+                      className="border border-slate-500/20 rounded-lg px-4 bg-background/50 data-[state=open]:bg-slate-500/5"
+                      data-testid={`accordion-chapter-${chapter.num}`}
+                    >
+                      <AccordionTrigger className="hover:no-underline py-4" data-testid={`trigger-chapter-${chapter.num}`}>
+                        <div className="flex items-center gap-3 flex-wrap">
+                          <div className="flex items-center gap-3 shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-500 to-zinc-500 flex items-center justify-center shrink-0">
+                              <Icon className="w-5 h-5 text-white" />
+                            </div>
+                            <Badge variant="outline" className="shrink-0 bg-slate-500/10">Chapter {chapter.num}</Badge>
                           </div>
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </CardContent>
-              </Card>
-            );
-          })}
+                          <span className="text-lg font-semibold text-left">{chapter.title}</span>
+                          <Badge variant="secondary" className="ml-auto mr-2 shrink-0">
+                            {chapter.topics.length} topics
+                          </Badge>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-4">
+                        <Accordion type="multiple" className="space-y-2 mt-2">
+                          {chapter.topics.map((topic, topicIdx) => (
+                            <AccordionItem 
+                              key={topicIdx} 
+                              value={`topic-${chapter.num}-${topicIdx}`}
+                              className="border border-border/50 rounded-md px-3 bg-muted/30"
+                              data-testid={`accordion-topic-${chapter.num}-${topicIdx}`}
+                            >
+                              <AccordionTrigger className="hover:no-underline py-3 text-sm" data-testid={`trigger-topic-${chapter.num}-${topicIdx}`}>
+                                <div className="flex items-center gap-2">
+                                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                                  <span className="font-medium">{topic.name}</span>
+                                  <Badge variant="outline" className="ml-2 text-xs">
+                                    {topic.items.length} concepts
+                                  </Badge>
+                                </div>
+                              </AccordionTrigger>
+                              <AccordionContent className="pb-3">
+                                <div className="grid gap-2 mt-1">
+                                  {topic.items.map((item, itemIdx) => (
+                                    <div key={itemIdx} className="flex gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-slate-500/30 transition-colors">
+                                      <CheckCircle2 className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+                                      <div>
+                                        <span className="font-medium text-foreground text-sm">{item.title}</span>
+                                        <p className="text-muted-foreground text-sm mt-1">{item.desc}</p>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </AccordionContent>
+                            </AccordionItem>
+                          ))}
+                        </Accordion>
+                      </AccordionContent>
+                    </AccordionItem>
+                  );
+                })}
+              </Accordion>
+            </CardContent>
+          </Card>
         </div>
       </ContentPage>
     </PageLayout>
