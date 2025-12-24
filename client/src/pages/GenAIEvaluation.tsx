@@ -19,6 +19,15 @@ const metricComparison = [
   { metric: "LLM-as-Judge", measures: "Overall quality", bestFor: "General evaluation", limitations: "Requires capable judge", range: "Custom rubric" },
 ];
 
+const evaluationToolsComparison = [
+  { tool: "DeepEval", llmJudge: "Yes (14+ metrics)", openSource: "Yes (MIT)", pricing: "Free / Enterprise", highlights: "Fastest growing, Pytest integration, red teaming, CI/CD native", bestFor: "Dev teams, CI pipelines, comprehensive eval" },
+  { tool: "Confident AI", llmJudge: "Yes (via DeepEval)", openSource: "No (SaaS)", pricing: "Free tier + paid", highlights: "Cloud platform, observability, dataset management, team collaboration", bestFor: "Teams wanting managed platform, analytics" },
+  { tool: "Evidently AI", llmJudge: "Yes", openSource: "Yes (Apache 2.0)", pricing: "Free / Cloud", highlights: "ML monitoring focus, data drift detection, dashboards, reports", bestFor: "Production monitoring, drift detection" },
+  { tool: "Ragas", llmJudge: "Yes (RAG-focused)", openSource: "Yes", pricing: "Free", highlights: "RAG-specific: faithfulness, relevancy, context precision", bestFor: "RAG pipeline evaluation" },
+  { tool: "LangSmith", llmJudge: "Yes", openSource: "No (SaaS)", pricing: "Free tier + paid", highlights: "LangChain integration, tracing, playground, datasets", bestFor: "LangChain users, debugging chains" },
+  { tool: "Weights & Biases", llmJudge: "Via integrations", openSource: "No (SaaS)", pricing: "Free tier + paid", highlights: "Experiment tracking, prompts, model registry, team features", bestFor: "ML experiment tracking, prompt versioning" },
+];
+
 const benchmarkComparison = [
   { benchmark: "MMLU", tests: "57 subjects knowledge", gpt5Score: "91.4%", claudeOpus45Score: "~88-90%", gemini3Score: "~90%", difficulty: "Moderate", bestFor: "General knowledge - use for broad capability assessment" },
   { benchmark: "HumanEval", tests: "Python coding", gpt5Score: "~85%", claudeOpus45Score: "~88%", gemini3Score: "~82%", difficulty: "Moderate", bestFor: "Code generation - essential for dev tools" },
@@ -222,6 +231,43 @@ export default function GenAIEvaluation() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-evaluation-tools">
+            <CardHeader>
+              <CardTitle className="text-lg">LLM Evaluation Tools Comparison</CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">
+                Pre-built LLM-as-Judge pipelines for automated evaluation. These tools handle prompt templates, position bias mitigation, and score aggregation.
+              </p>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Tool</TableHead>
+                      <TableHead>LLM-as-Judge</TableHead>
+                      <TableHead>Open Source</TableHead>
+                      <TableHead>Pricing</TableHead>
+                      <TableHead>Key Features</TableHead>
+                      <TableHead>Best For</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {evaluationToolsComparison.map((row, idx) => (
+                      <TableRow key={idx} data-testid={`row-eval-tool-${idx}`}>
+                        <TableCell className="font-medium">{row.tool}</TableCell>
+                        <TableCell>{row.llmJudge}</TableCell>
+                        <TableCell>{row.openSource}</TableCell>
+                        <TableCell>{row.pricing}</TableCell>
+                        <TableCell className="text-sm">{row.highlights}</TableCell>
+                        <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </CardContent>
           </Card>
 
