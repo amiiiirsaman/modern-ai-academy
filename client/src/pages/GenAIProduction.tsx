@@ -35,6 +35,31 @@ const selfHostOptimizations = [
   { technique: "PagedAttention", reduction: "2-4x KV cache", speedup: "More concurrent users", qualityLoss: "None" },
 ];
 
+const quantizationComparison = [
+  { format: "FP32", bits: "32-bit", memoryVsBaseline: "1x (baseline)", throughput: "1x", qualityLoss: "None", useCase: "Research, maximum accuracy" },
+  { format: "FP16", bits: "16-bit", memoryVsBaseline: "2x reduction", throughput: "1.5-2x", qualityLoss: "None", useCase: "Production default, all GPUs" },
+  { format: "BF16", bits: "16-bit", memoryVsBaseline: "2x reduction", throughput: "1.5-2x", qualityLoss: "None", useCase: "Training, Ampere+ GPUs" },
+  { format: "INT8", bits: "8-bit", memoryVsBaseline: "4x reduction", throughput: "2-3x", qualityLoss: "1-2%", useCase: "Cost-sensitive production" },
+  { format: "INT4/GPTQ", bits: "4-bit", memoryVsBaseline: "8x reduction", throughput: "3-4x", qualityLoss: "2-5%", useCase: "Edge, consumer GPUs" },
+  { format: "GGUF/llama.cpp", bits: "2-8 bit", memoryVsBaseline: "Up to 16x", throughput: "CPU inference", qualityLoss: "Varies", useCase: "No GPU, M1/M2 Macs" },
+];
+
+const speculativeDecodingComparison = [
+  { technique: "Standard Decoding", draftModel: "None", speedup: "1x baseline", memory: "Single model", bestFor: "Simple deployments" },
+  { technique: "Speculative (Small Draft)", draftModel: "1-3B model", speedup: "2-3x", memory: "+5-10%", bestFor: "Production throughput" },
+  { technique: "Speculative (Quantized Draft)", draftModel: "INT4 same model", speedup: "1.5-2x", memory: "+20%", bestFor: "Quality-sensitive tasks" },
+  { technique: "Medusa", draftModel: "Multi-head prediction", speedup: "2-3x", memory: "+10%", bestFor: "vLLM deployments" },
+  { technique: "Lookahead Decoding", draftModel: "N-gram based", speedup: "1.5-2x", memory: "Minimal", bestFor: "Memory-constrained" },
+];
+
+const latencyMetrics = [
+  { percentile: "p50 (Median)", meaning: "50% of requests faster", typicalLLM: "500ms-2s", what: "Normal user experience" },
+  { percentile: "p75", meaning: "75% of requests faster", typicalLLM: "1-3s", what: "Majority of users" },
+  { percentile: "p95", meaning: "95% of requests faster", typicalLLM: "2-5s", what: "SLA target (common)" },
+  { percentile: "p99", meaning: "99% of requests faster", typicalLLM: "5-15s", what: "Tail latency, real users!" },
+  { percentile: "p99.9", meaning: "99.9% of requests faster", typicalLLM: "10-30s+", what: "Extreme outliers" },
+];
+
 const chapters = [
   {
     num: 24,
@@ -241,6 +266,104 @@ export default function GenAIProduction() {
                           {row.qualityLoss}
                         </Badge>
                       </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-purple-500/20 bg-purple-500/5" data-testid="table-quantization">
+            <CardHeader>
+              <CardTitle className="text-lg">Quantization Formats Comparison</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Format</TableHead>
+                    <TableHead>Bits</TableHead>
+                    <TableHead>Memory vs FP32</TableHead>
+                    <TableHead>Throughput</TableHead>
+                    <TableHead>Quality Loss</TableHead>
+                    <TableHead>Best Use Case</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {quantizationComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-quant-${idx}`}>
+                      <TableCell className="font-medium">{row.format}</TableCell>
+                      <TableCell>{row.bits}</TableCell>
+                      <TableCell>{row.memoryVsBaseline}</TableCell>
+                      <TableCell>{row.throughput}</TableCell>
+                      <TableCell>
+                        <Badge variant={row.qualityLoss === "None" ? "default" : "outline"} className="text-xs">
+                          {row.qualityLoss}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.useCase}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="table-speculative">
+            <CardHeader>
+              <CardTitle className="text-lg">Speculative Decoding Techniques</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Technique</TableHead>
+                    <TableHead>Draft Model</TableHead>
+                    <TableHead>Speedup</TableHead>
+                    <TableHead>Memory Overhead</TableHead>
+                    <TableHead>Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {speculativeDecodingComparison.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-spec-${idx}`}>
+                      <TableCell className="font-medium">{row.technique}</TableCell>
+                      <TableCell>{row.draftModel}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.speedup}</Badge>
+                      </TableCell>
+                      <TableCell>{row.memory}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-percentiles">
+            <CardHeader>
+              <CardTitle className="text-lg">Latency Percentiles (p50, p95, p99)</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Percentile</TableHead>
+                    <TableHead>Meaning</TableHead>
+                    <TableHead>Typical LLM Range</TableHead>
+                    <TableHead>Why It Matters</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {latencyMetrics.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-perc-${idx}`}>
+                      <TableCell className="font-medium">{row.percentile}</TableCell>
+                      <TableCell>{row.meaning}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className="text-xs">{row.typicalLLM}</Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.what}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
