@@ -13,17 +13,25 @@ import {
 
 const llmComparisonData = [
   { model: "GPT-5.2", provider: "OpenAI", contextWindow: "256K", inputCost: "$10.00", outputCost: "$30.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "GPT-5.1 Codex", provider: "OpenAI", contextWindow: "200K", inputCost: "$8.00", outputCost: "$24.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "GPT-4.1", provider: "OpenAI", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
   { model: "GPT-4o", provider: "OpenAI", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "o1", provider: "OpenAI", contextWindow: "200K", inputCost: "$15.00", outputCost: "$60.00", reasoning: "Best", multimodal: false, speed: "Slow" },
-  { model: "o1-mini", provider: "OpenAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "High", multimodal: false, speed: "Medium" },
+  { model: "o4-mini", provider: "OpenAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "Best", multimodal: false, speed: "Medium" },
+  { model: "o3", provider: "OpenAI", contextWindow: "200K", inputCost: "$15.00", outputCost: "$60.00", reasoning: "Best", multimodal: false, speed: "Slow" },
+  { model: "o3-mini", provider: "OpenAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "High", multimodal: false, speed: "Medium" },
   { model: "Claude 4.5 Opus", provider: "Anthropic", contextWindow: "200K", inputCost: "$15.00", outputCost: "$75.00", reasoning: "Best", multimodal: true, speed: "Medium" },
+  { model: "Claude 4.1 Opus", provider: "Anthropic", contextWindow: "200K", inputCost: "$12.00", outputCost: "$60.00", reasoning: "Best", multimodal: true, speed: "Medium" },
   { model: "Claude 4.5 Sonnet", provider: "Anthropic", contextWindow: "200K", inputCost: "$3.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
   { model: "Claude 4.5 Haiku", provider: "Anthropic", contextWindow: "200K", inputCost: "$0.80", outputCost: "$4.00", reasoning: "Good", multimodal: true, speed: "Very Fast" },
   { model: "Gemini 3 Ultra", provider: "Google", contextWindow: "2M", inputCost: "$7.00", outputCost: "$21.00", reasoning: "Best", multimodal: true, speed: "Fast" },
   { model: "Gemini 3 Pro", provider: "Google", contextWindow: "1M", inputCost: "$3.50", outputCost: "$10.50", reasoning: "High", multimodal: true, speed: "Fast" },
   { model: "Gemini 3 Flash", provider: "Google", contextWindow: "1M", inputCost: "$0.35", outputCost: "$1.05", reasoning: "Good", multimodal: true, speed: "Very Fast" },
+  { model: "Grok 4", provider: "xAI", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "Grok 3", provider: "xAI", contextWindow: "128K", inputCost: "$3.00", outputCost: "$9.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "Llama 4 Maverick", provider: "Meta", contextWindow: "128K", inputCost: "$1.50", outputCost: "$4.50", reasoning: "High", multimodal: true, speed: "Fast" },
   { model: "Llama 4 405B", provider: "Meta", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Medium" },
   { model: "Mistral Large 3", provider: "Mistral", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Fast" },
+  { model: "DeepSeek-V3.1", provider: "DeepSeek", contextWindow: "128K", inputCost: "$0.27", outputCost: "$1.10", reasoning: "High", multimodal: false, speed: "Fast" },
   { model: "DeepSeek-R1", provider: "DeepSeek", contextWindow: "64K", inputCost: "$0.14", outputCost: "$2.19", reasoning: "High", multimodal: false, speed: "Medium" },
 ];
 
@@ -39,8 +47,8 @@ const llmColumns = [
 ];
 
 const cloudComparisonData = [
-  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral, Cohere", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
-  { provider: "Azure OpenAI", models: "GPT-4o, GPT-5, o1, Phi-4, Llama", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Microsoft shops" },
+  { provider: "Azure AI Foundry", models: "GPT-5, Claude, Grok, DeepSeek, Llama, Mistral (50+)", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
+  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral, Cohere", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "AWS shops" },
   { provider: "Google Vertex", models: "Gemini 3, Model Garden (100+)", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
   { provider: "OpenAI API", models: "Full OpenAI lineup", rag: false, agents: true, guardrails: false, fineTuning: true, bestFor: "Startups" },
   { provider: "Anthropic API", models: "Claude family", rag: false, agents: false, guardrails: true, fineTuning: false, bestFor: "Safety focus" },
@@ -74,9 +82,10 @@ export default function GenAIModels() {
       >
         <TLDRBox points={[
           "GPT-5.2, Claude 4.5 Opus, and Gemini 3 Ultra are the current frontier models for complex reasoning",
-          "Claude 4.5 Haiku and Gemini 3 Flash offer best cost-efficiency for high-volume applications",
-          "DeepSeek-R1 provides reasoning capabilities at 96% lower cost than o1",
-          "Choose cloud provider based on existing infrastructure and model availability needs"
+          "Azure AI Foundry now offers 50+ models including GPT-5, Claude, Grok, DeepSeek - only cloud with both OpenAI & Anthropic",
+          "xAI Grok 4 (NEW) available on Azure - strong for finance, healthcare, and legal applications",
+          "DeepSeek-V3.1 and DeepSeek-R1 provide near-frontier capabilities at 90%+ lower cost",
+          "Model Router on Azure auto-selects optimal model per prompt for cost/quality optimization"
         ]} />
 
         <Tabs defaultValue="models" className="space-y-6">
@@ -105,21 +114,26 @@ export default function GenAIModels() {
                     </div>
                     <div>
                       <CardTitle className="text-lg">OpenAI</CardTitle>
-                      <CardDescription>GPT-5, o1 Series</CardDescription>
+                      <CardDescription>GPT-5, o3/o4 Series</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">GPT-5</span>
+                    <span className="text-sm text-muted-foreground">GPT-5.2</span>
                     <Badge className="bg-green-500/20 text-green-300">Flagship</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">256K context, native multimodal, best general reasoning. $10/$30 per 1M tokens.</p>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">o1 (Reasoning)</span>
-                    <Badge className="bg-purple-500/20 text-purple-300">Math/Code</Badge>
+                    <span className="text-sm text-muted-foreground">GPT-5.1 Codex</span>
+                    <Badge className="bg-cyan-500/20 text-cyan-300">Agentic Coding</Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground">Extended thinking for complex problems. 83% AIME accuracy. $15/$60 per 1M.</p>
+                  <p className="text-sm text-muted-foreground">Multimodal code reasoning, repo intelligence. GA Sep 2025. $8/$24 per 1M.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">o3 / o4-mini</span>
+                    <Badge className="bg-purple-500/20 text-purple-300">Reasoning</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Extended thinking for complex problems. o4-mini supports RFT fine-tuning. $3-15/$12-60 per 1M.</p>
                 </CardContent>
               </Card>
 
@@ -187,30 +201,35 @@ export default function GenAIModels() {
                   <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
                     <Layers className="w-5 h-5 text-white" />
                   </div>
-                  <CardTitle className="text-xl">Open Source Models</CardTitle>
+                  <CardTitle className="text-xl">Open Source & New Entrants</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">Llama 4 405B</h4>
+                    <h4 className="font-semibold mb-2">Llama 4 Maverick</h4>
                     <Badge className="mb-2">Meta</Badge>
-                    <p className="text-sm text-muted-foreground">Rivals GPT-4 performance. Open weights, permissive license. Great for self-hosting.</p>
+                    <p className="text-sm text-muted-foreground">17B 128E FP8-optimized. Fast, cost-efficient inference. Open weights.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">DeepSeek-V3.1</h4>
+                    <Badge className="mb-2 bg-green-500/20 text-green-300">Best Value</Badge>
+                    <p className="text-sm text-muted-foreground">Hybrid model with tool usage & thinking modes. Enhanced reasoning, function calling.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">DeepSeek-R1</h4>
+                    <Badge className="mb-2 bg-cyan-500/20 text-cyan-300">Reasoning</Badge>
+                    <p className="text-sm text-muted-foreground">Reasoning at fraction of o3 cost. Available on Azure. Open weights.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2">xAI Grok 4</h4>
+                    <Badge className="mb-2 bg-blue-500/20 text-blue-300">NEW</Badge>
+                    <p className="text-sm text-muted-foreground">Advanced reasoning & tool-use. Available on Azure AI Foundry. Finance, healthcare, law focus.</p>
                   </div>
                   <div className="p-4 rounded-lg border border-border/50 bg-background/50">
                     <h4 className="font-semibold mb-2">Mistral Large 3</h4>
                     <Badge className="mb-2">Mistral AI</Badge>
                     <p className="text-sm text-muted-foreground">Excellent performance-to-size ratio. Strong at code and European languages.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">DeepSeek-R1</h4>
-                    <Badge className="mb-2 bg-green-500/20 text-green-300">96% Cheaper</Badge>
-                    <p className="text-sm text-muted-foreground">Reasoning at fraction of o1 cost. Open weights available. Best value for reasoning.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">Qwen 2.5 Max</h4>
-                    <Badge className="mb-2">Alibaba</Badge>
-                    <p className="text-sm text-muted-foreground">Strong multilingual support especially Chinese. Competitive benchmarks.</p>
                   </div>
                 </div>
               </CardContent>
@@ -260,24 +279,26 @@ export default function GenAIModels() {
                       <Building2 className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">Azure OpenAI</CardTitle>
-                      <CardDescription>Microsoft AI Services</CardDescription>
+                      <CardTitle className="text-lg">Azure AI Foundry</CardTitle>
+                      <CardDescription>Microsoft's Unified AI Platform</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
-                    <h4 className="font-medium text-sm">Key Features</h4>
+                    <h4 className="font-medium text-sm">2024-2025 Model Expansion</h4>
                     <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Full GPT-5, o1, GPT-4o access</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Phi-4, Llama, Mistral models added</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Azure AI Studio for development</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Enterprise security & compliance</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> M365 & Copilot integration</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> GPT-5.2, GPT-5.1 Codex, o3, o4-mini</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Claude 4.5 Opus/Sonnet/Haiku (only cloud with both!)</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> xAI Grok 4, Grok 3 (NEW)</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> DeepSeek-R1, DeepSeek-V3.1</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Llama 4 Maverick, Mistral Large 3</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Model Router (auto-selects best model)</li>
+                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Sora video generation, GPT-image-1</li>
                     </ul>
                   </div>
-                  <p className="text-xs text-muted-foreground">Azure now hosts 20+ models including open-source. Phi-4 for efficient reasoning, Llama for self-hosting rights.</p>
-                  <Badge className="bg-blue-500/20 text-blue-300">Best for: Microsoft shops</Badge>
+                  <p className="text-xs text-muted-foreground">50+ models available. Only cloud offering both OpenAI and Anthropic frontier models. Model Router auto-selects optimal model per prompt.</p>
+                  <Badge className="bg-blue-500/20 text-blue-300">Best for: Enterprise & Microsoft shops</Badge>
                 </CardContent>
               </Card>
 
