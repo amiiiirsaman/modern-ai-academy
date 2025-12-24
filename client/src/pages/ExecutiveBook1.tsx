@@ -665,11 +665,17 @@ export default function ExecutiveBook1() {
                     const ChIcon = ch.icon;
                     const isSelected = ch.num === selectedChapter;
                     return (
-                      <Button
+                      <div
                         key={ch.num}
-                        variant={isSelected ? "secondary" : "ghost"}
-                        className={`w-full justify-start text-left h-auto py-3 px-3 ${isSelected ? 'bg-amber-500/20 border border-amber-500/30' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        className={`w-full cursor-pointer rounded-md py-3 px-3 transition-colors hover-elevate ${
+                          isSelected 
+                            ? 'bg-amber-500/20 border border-amber-500/30' 
+                            : 'bg-transparent border border-transparent hover:bg-muted/50'
+                        }`}
                         onClick={() => setSelectedChapter(ch.num)}
+                        onKeyDown={(e) => e.key === 'Enter' && setSelectedChapter(ch.num)}
                         data-testid={`btn-chapter-${ch.num}`}
                       >
                         <div className="flex items-start gap-3 w-full">
@@ -688,7 +694,7 @@ export default function ExecutiveBook1() {
                             </p>
                           </div>
                         </div>
-                      </Button>
+                      </div>
                     );
                   })}
                 </div>
