@@ -84,22 +84,22 @@ export default function GenAIExecutives() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Competitive Pressure</p>
                         <p className="text-xs text-muted-foreground">70% of enterprises are piloting GenAI. Non-adopters risk falling behind.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Productivity Gains</p>
                         <p className="text-xs text-muted-foreground">Early adopters report 20-40% productivity improvements in knowledge work.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Technology Maturity</p>
                         <p className="text-xs text-muted-foreground">Enterprise-grade security, compliance, and reliability now available.</p>
@@ -123,22 +123,22 @@ export default function GenAIExecutives() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <Zap className="w-5 h-5 text-yellow-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <Zap className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Developer Productivity</p>
                         <p className="text-xs text-muted-foreground">Code assistants show 30-55% faster task completion with high acceptance.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <Zap className="w-5 h-5 text-yellow-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <Zap className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Customer Service Automation</p>
                         <p className="text-xs text-muted-foreground">50-70% of tier-1 queries can be automated with proper guardrails.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <Zap className="w-5 h-5 text-yellow-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <Zap className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Content Creation</p>
                         <p className="text-xs text-muted-foreground">Marketing, documentation, and training content with human oversight.</p>
@@ -309,22 +309,22 @@ export default function GenAIExecutives() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <AlertTriangle className="w-5 h-5 text-red-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Data Privacy</p>
                         <p className="text-xs text-muted-foreground">Training data exposure, customer data in prompts, regulatory compliance.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <AlertTriangle className="w-5 h-5 text-orange-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Accuracy & Hallucination</p>
                         <p className="text-xs text-muted-foreground">AI can generate plausible but incorrect information. Human oversight required.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Vendor Lock-in</p>
                         <p className="text-xs text-muted-foreground">Dependency on single provider. Plan for portability and multi-vendor strategy.</p>
@@ -348,22 +348,22 @@ export default function GenAIExecutives() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">AI Ethics Board</p>
                         <p className="text-xs text-muted-foreground">Cross-functional oversight for AI initiatives and risk management.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Data Classification</p>
                         <p className="text-xs text-muted-foreground">Clear policies on what data can be used with AI systems.</p>
                       </div>
                     </div>
-                    <div className="flex gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-medium text-sm">Human-in-the-Loop</p>
                         <p className="text-xs text-muted-foreground">Required human review for high-stakes decisions and content.</p>
