@@ -1,7 +1,10 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Accordion,
@@ -13,11 +16,606 @@ import {
   Crown, Users, Brain, Target, Building2, Heart, 
   Bot, BarChart3, AlertTriangle, Globe, Handshake, 
   MessageSquare, Shield, Scale, Lightbulb, CheckCircle2, 
-  Sparkles, BookOpen, Quote, ListOrdered, ArrowRight
+  Sparkles, BookOpen, Quote, ListOrdered, ArrowRight,
+  ChevronRight
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
+const chapters = [
+  {
+    num: 1,
+    title: "Executive Presence & Leadership Fundamentals",
+    icon: Crown,
+    description: "Executive presence is the foundation of leadership effectiveness. It encompasses the ability to project confidence, inspire trust, and command respect in any situation.",
+    sections: [
+      {
+        id: "1.1",
+        title: "The Three Pillars of Executive Presence",
+        content: "Research consistently identifies three core components of executive presence: gravitas, communication, and appearance.",
+        points: [
+          { title: "Gravitas", desc: "The substance of your leadership—confidence, decisiveness, and emotional intelligence. Leaders with gravitas remain calm under pressure." },
+          { title: "Communication", desc: "Ability to articulate ideas clearly, listen actively, and adapt your message to different audiences." },
+          { title: "Appearance", desc: "Professional presentation that reinforces your message. Encompasses dress, grooming, body language, and demeanor." }
+        ]
+      },
+      {
+        id: "1.2",
+        title: "Emotional Intelligence for Executives",
+        content: "Emotional intelligence (EQ) is the ability to recognize, understand, and manage your own emotions while also recognizing and influencing the emotions of others.",
+        points: [
+          { title: "Self-Awareness", desc: "Understanding your emotional triggers, strengths, limitations, and impact on others." },
+          { title: "Self-Management", desc: "Controlling your emotional reactions and adapting your behavior to different situations." },
+          { title: "Social Awareness", desc: "Understanding others' emotions, perspectives, and needs." },
+          { title: "Relationship Management", desc: "Using emotional understanding to build productive relationships and influence outcomes." }
+        ]
+      },
+      {
+        id: "1.3",
+        title: "Managing Up, Down, and Across",
+        content: "Effective executives manage relationships in all directions—with superiors, direct reports, and peers.",
+        points: [
+          { title: "Managing Up", desc: "Understanding their priorities, communicating proactively, bringing solutions not problems." },
+          { title: "Managing Down", desc: "Setting clear expectations, providing feedback and coaching, removing obstacles for your team." },
+          { title: "Managing Across", desc: "Understanding peer objectives, finding win-win solutions, influencing without authority." }
+        ]
+      },
+      {
+        id: "1.4",
+        title: "Building Trust and Credibility",
+        content: "Trust is the foundation of leadership effectiveness. Without trust, even the most brilliant strategies fail to gain traction.",
+        points: [
+          { title: "Consistency", desc: "Aligning words and actions over time. Following through on commitments." },
+          { title: "Competence", desc: "Knowledge, skills, and judgment for your role. Sound decision-making and delivering results." },
+          { title: "Character", desc: "Integrity, values, and ethical standards. Honesty and courage to do right." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 2,
+    title: "Strategic Business Acumen & Quantifiable Impact",
+    icon: Target,
+    description: "Technical expertise in AI is necessary but insufficient for executive leadership. Successful AI executives must understand business fundamentals and quantify the impact of AI investments.",
+    sections: [
+      {
+        id: "2.1",
+        title: "Understanding Financial Statements",
+        content: "Every executive must understand how businesses create and capture value through financial literacy.",
+        points: [
+          { title: "Income Statement", desc: "Shows revenue, expenses, and profitability over a period. Key metrics: Revenue, Gross Margin, Operating Income, Net Income." },
+          { title: "Balance Sheet", desc: "Snapshot of assets, liabilities, and equity at a point in time. Understanding capital structure." },
+          { title: "Cash Flow Statement", desc: "How cash moves through the business. Operating, investing, and financing activities." }
+        ]
+      },
+      {
+        id: "2.2",
+        title: "AI Value Creation Framework",
+        content: "AI investments must be tied to measurable business outcomes. Understanding how AI creates value is essential.",
+        points: [
+          { title: "Revenue Enhancement", desc: "New products, improved pricing, increased conversion, customer lifetime value." },
+          { title: "Cost Reduction", desc: "Automation, efficiency gains, reduced errors, optimized resource allocation." },
+          { title: "Risk Mitigation", desc: "Fraud detection, predictive maintenance, compliance automation, quality assurance." },
+          { title: "Strategic Advantage", desc: "Market differentiation, speed to market, competitive moats, network effects." }
+        ]
+      },
+      {
+        id: "2.3",
+        title: "ROI Calculation for AI Projects",
+        content: "Quantifying AI ROI requires understanding costs, benefits, and realistic timelines.",
+        points: [
+          { title: "Direct Costs", desc: "Infrastructure, talent, data, tools, and ongoing operational expenses." },
+          { title: "Indirect Costs", desc: "Opportunity cost, change management, integration effort, risk of failure." },
+          { title: "Measurable Benefits", desc: "Revenue impact, cost savings, productivity gains, error reduction." },
+          { title: "Intangible Benefits", desc: "Employee satisfaction, customer experience, brand perception, strategic positioning." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 3,
+    title: "Strategic Thinking & Vision Development",
+    icon: Brain,
+    description: "Strategic thinking enables executives to see beyond day-to-day operations and shape the future direction of AI initiatives within their organizations.",
+    sections: [
+      {
+        id: "3.1",
+        title: "Systems Thinking for AI Leaders",
+        content: "Understanding how AI systems interact with broader organizational and market systems.",
+        points: [
+          { title: "Interconnections", desc: "How AI impacts different parts of the organization—processes, people, culture, technology." },
+          { title: "Feedback Loops", desc: "Understanding reinforcing and balancing loops in AI adoption and impact." },
+          { title: "Emergent Properties", desc: "Anticipating unexpected outcomes from complex AI system interactions." }
+        ]
+      },
+      {
+        id: "3.2",
+        title: "Developing AI Vision",
+        content: "Creating a compelling vision that aligns AI capabilities with organizational strategy.",
+        points: [
+          { title: "Current State Assessment", desc: "Honest evaluation of AI maturity, capabilities, and gaps." },
+          { title: "Future State Definition", desc: "What does AI-enabled success look like in 3-5 years?" },
+          { title: "Gap Analysis", desc: "What capabilities, talent, and investments are needed to bridge the gap?" },
+          { title: "Roadmap Creation", desc: "Prioritized sequence of initiatives with clear milestones." }
+        ]
+      },
+      {
+        id: "3.3",
+        title: "Scenario Planning",
+        content: "Preparing for multiple possible futures rather than betting on a single prediction.",
+        points: [
+          { title: "Technology Scenarios", desc: "How might AI capabilities evolve? What disruptions are possible?" },
+          { title: "Market Scenarios", desc: "How might competitive dynamics shift? New entrants? Industry convergence?" },
+          { title: "Regulatory Scenarios", desc: "What new regulations might emerge? How might they constrain or enable AI use?" }
+        ]
+      }
+    ]
+  },
+  {
+    num: 4,
+    title: "AI in Financial Services",
+    icon: Building2,
+    description: "Financial services is one of the most AI-intensive industries, with applications spanning trading, risk management, customer service, and compliance.",
+    sections: [
+      {
+        id: "4.1",
+        title: "Trading and Investment Applications",
+        content: "AI is transforming how financial markets operate and how investment decisions are made.",
+        points: [
+          { title: "Algorithmic Trading", desc: "High-frequency trading, market making, statistical arbitrage powered by ML." },
+          { title: "Portfolio Management", desc: "Robo-advisors, factor investing, alternative data analysis for alpha generation." },
+          { title: "Risk Modeling", desc: "Market risk, credit risk, and liquidity risk modeling using advanced ML techniques." }
+        ]
+      },
+      {
+        id: "4.2",
+        title: "Fraud Detection and Compliance",
+        content: "AI provides powerful tools for detecting fraud and ensuring regulatory compliance.",
+        points: [
+          { title: "Transaction Monitoring", desc: "Real-time fraud detection using pattern recognition and anomaly detection." },
+          { title: "AML/KYC", desc: "Automating anti-money laundering and know-your-customer processes." },
+          { title: "RegTech", desc: "Using AI to monitor regulatory changes and ensure ongoing compliance." }
+        ]
+      },
+      {
+        id: "4.3",
+        title: "Customer Experience",
+        content: "AI is reshaping how financial institutions interact with customers.",
+        points: [
+          { title: "Personalization", desc: "Tailored product recommendations, personalized pricing, targeted offers." },
+          { title: "Conversational AI", desc: "Chatbots and virtual assistants for customer service and account management." },
+          { title: "Claims Processing", desc: "Automated claims assessment and processing in insurance." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 5,
+    title: "AI in Healthcare & Life Sciences",
+    icon: Heart,
+    description: "Healthcare AI promises to improve patient outcomes, reduce costs, and accelerate drug discovery while navigating unique regulatory and ethical challenges.",
+    sections: [
+      {
+        id: "5.1",
+        title: "Clinical Applications",
+        content: "AI is being applied across the clinical care continuum from diagnosis to treatment.",
+        points: [
+          { title: "Diagnostic AI", desc: "Medical imaging analysis, pathology, radiology, dermatology using computer vision." },
+          { title: "Clinical Decision Support", desc: "Evidence-based recommendations, drug interaction alerts, treatment optimization." },
+          { title: "Predictive Analytics", desc: "Patient deterioration prediction, readmission risk, disease progression modeling." }
+        ]
+      },
+      {
+        id: "5.2",
+        title: "Drug Discovery and Development",
+        content: "AI is accelerating the pharmaceutical development pipeline.",
+        points: [
+          { title: "Target Discovery", desc: "Identifying drug targets using genomics, proteomics, and network analysis." },
+          { title: "Molecule Design", desc: "Generative AI for designing novel drug candidates with desired properties." },
+          { title: "Clinical Trials", desc: "Patient recruitment, trial design optimization, real-world evidence analysis." }
+        ]
+      },
+      {
+        id: "5.3",
+        title: "Healthcare Operations",
+        content: "AI improves operational efficiency across healthcare organizations.",
+        points: [
+          { title: "Capacity Management", desc: "Predicting patient flow, optimizing bed allocation, scheduling optimization." },
+          { title: "Revenue Cycle", desc: "Coding accuracy, claims denial prediction, prior authorization automation." },
+          { title: "Population Health", desc: "Risk stratification, care management, preventive intervention targeting." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 6,
+    title: "AI in Manufacturing & Supply Chain",
+    icon: Bot,
+    description: "Manufacturing and supply chain applications of AI range from predictive maintenance to autonomous logistics, delivering significant operational improvements.",
+    sections: [
+      {
+        id: "6.1",
+        title: "Smart Manufacturing",
+        content: "AI enables the transition from reactive to predictive and autonomous manufacturing.",
+        points: [
+          { title: "Predictive Maintenance", desc: "Equipment failure prediction, condition-based maintenance, downtime reduction." },
+          { title: "Quality Control", desc: "Computer vision for defect detection, statistical process control, root cause analysis." },
+          { title: "Process Optimization", desc: "Real-time process parameter optimization, energy efficiency, yield improvement." }
+        ]
+      },
+      {
+        id: "6.2",
+        title: "Supply Chain Intelligence",
+        content: "AI transforms supply chain management from reactive to predictive.",
+        points: [
+          { title: "Demand Forecasting", desc: "ML-based demand prediction incorporating external signals and market dynamics." },
+          { title: "Inventory Optimization", desc: "Multi-echelon inventory management, safety stock optimization, obsolescence prediction." },
+          { title: "Logistics Optimization", desc: "Route optimization, warehouse automation, last-mile delivery efficiency." }
+        ]
+      },
+      {
+        id: "6.3",
+        title: "Digital Twin Applications",
+        content: "Creating virtual representations of physical systems for simulation and optimization.",
+        points: [
+          { title: "Product Twins", desc: "Virtual product models for design optimization and performance simulation." },
+          { title: "Process Twins", desc: "Manufacturing process simulation for optimization and what-if analysis." },
+          { title: "Supply Chain Twins", desc: "End-to-end supply chain modeling for resilience and scenario planning." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 7,
+    title: "Human-AI Collaboration & Workforce Transformation",
+    icon: Users,
+    description: "The most successful AI implementations augment human capabilities rather than replace them. Understanding human-AI collaboration is essential for AI executives.",
+    sections: [
+      {
+        id: "7.1",
+        title: "Augmentation vs. Automation",
+        content: "Distinguishing between AI that replaces human work and AI that enhances human capabilities.",
+        points: [
+          { title: "Task Analysis", desc: "Breaking down jobs into tasks. Which are automatable? Which require human judgment?" },
+          { title: "Augmentation Design", desc: "Designing AI systems that amplify human strengths and compensate for limitations." },
+          { title: "Human-in-the-Loop", desc: "Keeping humans in control of critical decisions while leveraging AI assistance." }
+        ]
+      },
+      {
+        id: "7.2",
+        title: "Workforce Reskilling",
+        content: "Preparing the workforce for AI-augmented roles and new career paths.",
+        points: [
+          { title: "Skills Assessment", desc: "Understanding current workforce capabilities and future skill requirements." },
+          { title: "Learning Programs", desc: "Developing AI literacy, technical skills, and human skills that complement AI." },
+          { title: "Career Pathways", desc: "Creating new roles and career progressions in an AI-augmented organization." }
+        ]
+      },
+      {
+        id: "7.3",
+        title: "Change Management for AI",
+        content: "Leading organizational change as AI transforms work processes and culture.",
+        points: [
+          { title: "Communication Strategy", desc: "Transparent communication about AI's role, impact, and organizational commitment." },
+          { title: "Fear and Resistance", desc: "Addressing concerns about job displacement, skill obsolescence, and loss of control." },
+          { title: "Quick Wins", desc: "Demonstrating early value to build momentum and reduce resistance." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 8,
+    title: "AI Maturity Assessment & Roadmap Development",
+    icon: BarChart3,
+    description: "Understanding your organization's current AI maturity is essential for developing realistic and effective AI strategies.",
+    sections: [
+      {
+        id: "8.1",
+        title: "AI Maturity Frameworks",
+        content: "Assessing organizational readiness across multiple dimensions.",
+        points: [
+          { title: "Data Maturity", desc: "Data quality, accessibility, governance, and infrastructure readiness." },
+          { title: "Technical Maturity", desc: "AI/ML capabilities, tooling, infrastructure, and talent." },
+          { title: "Organizational Maturity", desc: "Culture, processes, leadership support, and cross-functional collaboration." },
+          { title: "Strategic Maturity", desc: "AI vision clarity, business alignment, and investment commitment." }
+        ]
+      },
+      {
+        id: "8.2",
+        title: "Building the AI Roadmap",
+        content: "Translating maturity assessment into actionable plans.",
+        points: [
+          { title: "Prioritization", desc: "Balancing quick wins with transformational initiatives. Value vs. feasibility analysis." },
+          { title: "Sequencing", desc: "Building capabilities progressively. Dependencies and prerequisites." },
+          { title: "Resource Planning", desc: "Talent, technology, and budget requirements across the roadmap timeline." }
+        ]
+      },
+      {
+        id: "8.3",
+        title: "Success Metrics and Governance",
+        content: "Measuring progress and maintaining accountability.",
+        points: [
+          { title: "Leading Indicators", desc: "Early signals of progress—talent acquisition, data quality improvements, pilot results." },
+          { title: "Lagging Indicators", desc: "Business outcomes—revenue impact, cost reduction, customer satisfaction." },
+          { title: "Governance Structure", desc: "Review cadence, decision rights, escalation paths, and course correction." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 9,
+    title: "Crisis Preparedness & AI Risk Management",
+    icon: AlertTriangle,
+    description: "AI systems can fail in unexpected ways. Executives must be prepared to manage AI-related crises and mitigate risks proactively.",
+    sections: [
+      {
+        id: "9.1",
+        title: "AI Risk Categories",
+        content: "Understanding the spectrum of risks associated with AI systems.",
+        points: [
+          { title: "Technical Risks", desc: "Model failures, data quality issues, security vulnerabilities, performance degradation." },
+          { title: "Ethical Risks", desc: "Bias, fairness concerns, privacy violations, lack of transparency." },
+          { title: "Operational Risks", desc: "Integration failures, dependency risks, scaling challenges, maintenance debt." },
+          { title: "Strategic Risks", desc: "Competitive disruption, technology obsolescence, regulatory changes." }
+        ]
+      },
+      {
+        id: "9.2",
+        title: "Crisis Response Planning",
+        content: "Preparing for AI-related incidents before they occur.",
+        points: [
+          { title: "Incident Classification", desc: "Severity levels, escalation criteria, and response protocols." },
+          { title: "Response Teams", desc: "Cross-functional teams with clear roles: technical, legal, communications, executive." },
+          { title: "Communication Plans", desc: "Stakeholder-specific messaging for customers, regulators, media, and employees." }
+        ]
+      },
+      {
+        id: "9.3",
+        title: "Building Resilience",
+        content: "Creating systems and organizations that can withstand and recover from AI failures.",
+        points: [
+          { title: "Redundancy", desc: "Fallback systems, human override capabilities, graceful degradation." },
+          { title: "Monitoring", desc: "Real-time performance monitoring, anomaly detection, early warning systems." },
+          { title: "Learning Culture", desc: "Post-incident reviews, blameless retrospectives, continuous improvement." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 10,
+    title: "Building and Leading High-Performance AI Teams",
+    icon: Users,
+    description: "The success of AI initiatives depends heavily on the quality and cohesion of the teams that build and deploy them.",
+    sections: [
+      {
+        id: "10.1",
+        title: "AI Team Composition",
+        content: "Building teams with the right mix of skills and perspectives.",
+        points: [
+          { title: "Core Technical Roles", desc: "Data scientists, ML engineers, data engineers, MLOps specialists." },
+          { title: "Supporting Roles", desc: "Product managers, UX designers, domain experts, ethics specialists." },
+          { title: "Team Structures", desc: "Centralized vs. embedded models. Hub-and-spoke. Federated approaches." }
+        ]
+      },
+      {
+        id: "10.2",
+        title: "Talent Acquisition and Retention",
+        content: "Competing for scarce AI talent requires compelling value propositions.",
+        points: [
+          { title: "Employer Branding", desc: "Technical reputation, interesting problems, impact visibility, culture." },
+          { title: "Compensation Strategy", desc: "Market competitive pay, equity, learning budgets, flexibility." },
+          { title: "Career Development", desc: "Technical and management tracks, growth opportunities, mentorship programs." }
+        ]
+      },
+      {
+        id: "10.3",
+        title: "Team Culture and Performance",
+        content: "Creating environments where AI teams thrive.",
+        points: [
+          { title: "Psychological Safety", desc: "Freedom to experiment, fail, and learn. Encouraging intellectual risk-taking." },
+          { title: "Collaboration", desc: "Cross-functional partnerships, knowledge sharing, breaking down silos." },
+          { title: "Purpose and Impact", desc: "Connecting AI work to business outcomes and societal benefit." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 11,
+    title: "Stakeholder Management & Executive Communication",
+    icon: MessageSquare,
+    description: "AI executives must communicate effectively with diverse stakeholders, from boards to frontline employees, translating technical concepts into business language.",
+    sections: [
+      {
+        id: "11.1",
+        title: "Board and C-Suite Communication",
+        content: "Presenting AI strategy and progress to senior leadership.",
+        points: [
+          { title: "Strategic Narrative", desc: "Connecting AI initiatives to business strategy, competitive positioning, and value creation." },
+          { title: "Risk Communication", desc: "Balanced presentation of AI risks and mitigation strategies without fear-mongering." },
+          { title: "Investment Cases", desc: "Clear articulation of costs, expected returns, and success metrics." }
+        ]
+      },
+      {
+        id: "11.2",
+        title: "Cross-Functional Partnerships",
+        content: "Building productive relationships with business unit leaders.",
+        points: [
+          { title: "Value Discovery", desc: "Collaborative identification of AI opportunities in business processes." },
+          { title: "Expectation Management", desc: "Realistic timelines, iterative approaches, and honest capability assessment." },
+          { title: "Joint Accountability", desc: "Shared ownership of outcomes, not just technology delivery." }
+        ]
+      },
+      {
+        id: "11.3",
+        title: "External Communication",
+        content: "Representing the organization's AI work to external audiences.",
+        points: [
+          { title: "Thought Leadership", desc: "Industry events, publications, and public commentary on AI trends." },
+          { title: "Regulatory Engagement", desc: "Proactive dialogue with regulators and policymakers." },
+          { title: "Media Relations", desc: "Responsible communication about AI capabilities and limitations." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 12,
+    title: "Personal Brand & Thought Leadership",
+    icon: Sparkles,
+    description: "Building a strong personal brand amplifies your influence and creates opportunities for career advancement and industry impact.",
+    sections: [
+      {
+        id: "12.1",
+        title: "Developing Your Brand",
+        content: "Defining and communicating your unique value proposition as an AI leader.",
+        points: [
+          { title: "Self-Assessment", desc: "Understanding your strengths, expertise, values, and differentiation." },
+          { title: "Target Audience", desc: "Who do you want to influence? Peers, employers, policymakers, industry?" },
+          { title: "Consistent Messaging", desc: "Aligning all communications with your brand identity and values." }
+        ]
+      },
+      {
+        id: "12.2",
+        title: "Thought Leadership Platforms",
+        content: "Channels for sharing your perspectives and building influence.",
+        points: [
+          { title: "Speaking Opportunities", desc: "Conferences, webinars, panels, podcasts. Building a speaking portfolio." },
+          { title: "Written Content", desc: "LinkedIn articles, blog posts, whitepapers, industry publications." },
+          { title: "Social Media", desc: "Strategic use of LinkedIn, Twitter, and other platforms for visibility." }
+        ]
+      },
+      {
+        id: "12.3",
+        title: "Network Building",
+        content: "Creating and nurturing professional relationships that advance your career.",
+        points: [
+          { title: "Industry Communities", desc: "Professional associations, AI-focused groups, executive networks." },
+          { title: "Mentorship", desc: "Both as mentor and mentee. Learning from others while giving back." },
+          { title: "Board Positions", desc: "Advisory roles, nonprofit boards, and corporate board opportunities." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 13,
+    title: "AI Governance Frameworks",
+    icon: Shield,
+    description: "Governance frameworks ensure AI systems are developed and deployed responsibly, with appropriate oversight and accountability.",
+    sections: [
+      {
+        id: "13.1",
+        title: "Governance Structure Design",
+        content: "Creating organizational structures for AI oversight.",
+        points: [
+          { title: "AI Ethics Board", desc: "Cross-functional body for reviewing high-risk AI applications and setting policy." },
+          { title: "Decision Rights", desc: "Clear accountability for AI development, deployment, and monitoring decisions." },
+          { title: "Policy Framework", desc: "Comprehensive policies covering data use, model development, and deployment standards." }
+        ]
+      },
+      {
+        id: "13.2",
+        title: "Model Risk Management",
+        content: "Managing risks throughout the AI model lifecycle.",
+        points: [
+          { title: "Model Inventory", desc: "Comprehensive catalog of AI models with risk classifications and ownership." },
+          { title: "Validation Standards", desc: "Independent validation of model performance, fairness, and robustness." },
+          { title: "Ongoing Monitoring", desc: "Performance drift detection, periodic revalidation, and deprecation policies." }
+        ]
+      },
+      {
+        id: "13.3",
+        title: "Documentation and Transparency",
+        content: "Maintaining clear records of AI system design and behavior.",
+        points: [
+          { title: "Model Cards", desc: "Standardized documentation of model purpose, training data, and limitations." },
+          { title: "Data Lineage", desc: "Tracking data sources, transformations, and quality throughout the pipeline." },
+          { title: "Audit Trails", desc: "Logging decisions, changes, and access for compliance and debugging." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 14,
+    title: "Regulatory Compliance & Legal Considerations",
+    icon: Scale,
+    description: "AI executives must navigate an evolving landscape of regulations and legal requirements that vary by jurisdiction and industry.",
+    sections: [
+      {
+        id: "14.1",
+        title: "Current Regulatory Landscape",
+        content: "Understanding existing and emerging AI regulations.",
+        points: [
+          { title: "EU AI Act", desc: "Risk-based framework with requirements for high-risk AI. Effective 2024-2026." },
+          { title: "US Approach", desc: "Sector-specific regulations, NIST framework, state-level legislation." },
+          { title: "Global Variation", desc: "Different approaches in China, UK, Canada, and other jurisdictions." }
+        ]
+      },
+      {
+        id: "14.2",
+        title: "Industry-Specific Requirements",
+        content: "Regulatory considerations for specific sectors.",
+        points: [
+          { title: "Financial Services", desc: "Model risk management (SR 11-7), fair lending, algorithmic trading rules." },
+          { title: "Healthcare", desc: "FDA software as medical device, HIPAA, clinical decision support regulations." },
+          { title: "Employment", desc: "EEOC guidance on AI hiring, NYC automated decision law, emerging state laws." }
+        ]
+      },
+      {
+        id: "14.3",
+        title: "Legal Risk Management",
+        content: "Managing legal exposure from AI systems.",
+        points: [
+          { title: "Liability Frameworks", desc: "Product liability, negligence, and contractual considerations for AI systems." },
+          { title: "IP Considerations", desc: "AI-generated content ownership, training data rights, patent eligibility." },
+          { title: "Contractual Protections", desc: "Vendor agreements, indemnification, and limitation of liability." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 15,
+    title: "Ethical AI Leadership",
+    icon: Heart,
+    description: "AI executives bear responsibility for ensuring AI systems are developed and deployed in ways that benefit society and respect human values.",
+    sections: [
+      {
+        id: "15.1",
+        title: "Ethical Frameworks for AI",
+        content: "Philosophical and practical approaches to AI ethics.",
+        points: [
+          { title: "Beneficence", desc: "AI should benefit individuals and society. Maximizing positive outcomes." },
+          { title: "Non-maleficence", desc: "AI should not harm. Identifying and mitigating potential negative impacts." },
+          { title: "Autonomy", desc: "Respecting human agency and decision-making. Avoiding manipulation." },
+          { title: "Justice", desc: "Fair distribution of AI benefits and burdens across society." }
+        ]
+      },
+      {
+        id: "15.2",
+        title: "Bias and Fairness",
+        content: "Addressing algorithmic bias and ensuring fair outcomes.",
+        points: [
+          { title: "Bias Sources", desc: "Historical bias in data, selection bias, measurement bias, aggregation bias." },
+          { title: "Fairness Metrics", desc: "Different definitions of fairness and their trade-offs." },
+          { title: "Mitigation Strategies", desc: "Pre-processing, in-processing, and post-processing approaches to bias reduction." }
+        ]
+      },
+      {
+        id: "15.3",
+        title: "Human-Centered AI",
+        content: "Designing AI systems that serve human needs and values.",
+        points: [
+          { title: "Stakeholder Inclusion", desc: "Involving affected communities in AI design and deployment decisions." },
+          { title: "Explainability", desc: "Making AI decisions understandable to those affected by them." },
+          { title: "Human Oversight", desc: "Ensuring appropriate human control over AI systems, especially for high-stakes decisions." }
+        ]
+      }
+    ]
+  }
+];
+
 export default function ExecutiveBook1() {
+  const [selectedChapter, setSelectedChapter] = useState(1);
+  const chapter = chapters.find(c => c.num === selectedChapter)!;
+  const Icon = chapter.icon;
+
   return (
     <PageLayout>
       <ContentPage
@@ -26,7 +624,6 @@ export default function ExecutiveBook1() {
         description="Chapters 1-15: Building your leadership foundation for AI executive roles. Master executive presence, develop strategic business acumen, and lead with ethical AI principles."
         gradientColors="from-amber-500 to-orange-500"
       >
-        {/* Diagrams Section */}
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
             title="Executive AI Leadership Journey"
@@ -52,994 +649,100 @@ export default function ExecutiveBook1() {
           />
         </div>
 
-        <LayeredDiagram
-          title="Book 1 Competency Stack"
-          layers={[
-            { title: "Governance & Ethics", subtitle: "Chapters 13-15", color: "from-red-500/20 to-red-600/20", items: ["AI Governance", "Regulatory Compliance", "Ethical AI"] },
-            { title: "Leadership & Influence", subtitle: "Chapters 10-12", color: "from-purple-500/20 to-purple-600/20", items: ["Team Building", "Stakeholder Mgmt", "Personal Brand"] },
-            { title: "Organizational Readiness", subtitle: "Chapters 7-9", color: "from-blue-500/20 to-blue-600/20", items: ["Human-AI Collab", "Maturity Assessment", "Crisis Prep"] },
-            { title: "Industry Expertise", subtitle: "Chapters 4-6", color: "from-green-500/20 to-green-600/20", items: ["Financial Services", "Healthcare", "Manufacturing"] },
-            { title: "Executive Foundation", subtitle: "Chapters 1-3", color: "from-amber-500/20 to-amber-600/20", items: ["Presence", "Business Acumen", "Strategic Thinking"] },
-          ]}
-        />
+        <div className="flex gap-6 mt-8">
+          <Card className="w-80 shrink-0 border-amber-500/20 bg-amber-500/5 h-fit sticky top-4" data-testid="chapter-nav">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-amber-400" />
+                Select a Chapter
+              </CardTitle>
+              <p className="text-xs text-muted-foreground">Click to view chapter content</p>
+            </CardHeader>
+            <CardContent className="p-2">
+              <ScrollArea className="h-[500px] pr-2">
+                <div className="space-y-1">
+                  {chapters.map((ch) => {
+                    const ChIcon = ch.icon;
+                    const isSelected = ch.num === selectedChapter;
+                    return (
+                      <Button
+                        key={ch.num}
+                        variant={isSelected ? "secondary" : "ghost"}
+                        className={`w-full justify-start text-left h-auto py-3 px-3 ${isSelected ? 'bg-amber-500/20 border border-amber-500/30' : ''}`}
+                        onClick={() => setSelectedChapter(ch.num)}
+                        data-testid={`btn-chapter-${ch.num}`}
+                      >
+                        <div className="flex items-start gap-3 w-full">
+                          <div className={`p-1.5 rounded-md shrink-0 ${isSelected ? 'bg-amber-500/30' : 'bg-muted'}`}>
+                            <ChIcon className={`w-4 h-4 ${isSelected ? 'text-amber-400' : 'text-muted-foreground'}`} />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline" className={`text-xs shrink-0 ${isSelected ? 'border-amber-500/50 text-amber-400' : ''}`}>
+                                Ch {ch.num}
+                              </Badge>
+                              {isSelected && <ChevronRight className="w-3 h-3 text-amber-400 ml-auto" />}
+                            </div>
+                            <p className={`text-xs mt-1 line-clamp-2 ${isSelected ? 'text-foreground' : 'text-muted-foreground'}`}>
+                              {ch.title}
+                            </p>
+                          </div>
+                        </div>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
 
-        {/* Part I Header */}
-        <div className="mt-12 mb-8">
-          <Badge variant="outline" className="mb-4 border-amber-500/50 text-amber-400">
-            Part I: Chapters 1-12
-          </Badge>
-          <h2 className="text-2xl font-bold mb-2">Executive Foundation & Leadership Presence</h2>
-          <p className="text-muted-foreground">
-            Master the foundational competencies required for senior AI and data leadership roles.
-          </p>
-        </div>
-
-        {/* Chapter 1 - Detailed with Accordion and Prose */}
-        <Card className="mb-8 border-amber-500/20" id="chapter-1" data-testid="chapter-1">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20">
-                <Crown className="w-5 h-5 text-amber-400" />
-              </div>
-              <Badge variant="outline" className="border-amber-500/30">Chapter 1</Badge>
-            </div>
-            <CardTitle className="text-xl">Executive Presence & Leadership Fundamentals</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Introduction Prose */}
-            <div className="prose prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                Executive presence is the foundation of leadership effectiveness. It encompasses the ability to project confidence, 
-                inspire trust, and command respect in any situation. For AI executives, presence is particularly important given 
-                the need to bridge technical complexity with business strategy while navigating organizational resistance to change.
-              </p>
-            </div>
-
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="section-1-1" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-1-1">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">1.1</Badge>
-                    <span>The Three Pillars of Executive Presence</span>
+          <div className="flex-1 min-w-0">
+            <Card className="border-amber-500/20" data-testid={`chapter-content-${selectedChapter}`}>
+              <CardHeader>
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20">
+                    <Icon className="w-5 h-5 text-amber-400" />
                   </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Research consistently identifies three core components of executive presence: gravitas, communication, 
-                    and appearance. While the relative importance of each may vary by context and culture, all three 
-                    contribute to how others perceive your leadership capability.
-                  </p>
-                  
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-amber-400 mb-2">Gravitas</h4>
-                      <p className="text-sm text-muted-foreground">
-                        The substance of your leadership—confidence, decisiveness, and emotional intelligence. 
-                        Leaders with gravitas remain calm under pressure and make difficult decisions with clarity.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-amber-400 mb-2">Communication</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Ability to articulate ideas clearly, listen actively, and adapt your message to different audiences. 
-                        For AI executives, this means translating technical concepts for business stakeholders.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-amber-400 mb-2">Appearance</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Professional presentation that reinforces your message. Encompasses dress, grooming, 
-                        body language, and overall demeanor in various professional contexts.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 p-4 rounded-lg border border-amber-500/20 bg-amber-500/5">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <ListOrdered className="w-4 h-4 text-amber-400" />
-                      Developing Gravitas: Key Practices
-                    </h4>
-                    <ol className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                      <li>Thorough preparation for high-stakes situations, anticipating questions and challenges</li>
-                      <li>Deep expertise in your domain while remaining intellectually humble about what you do not know</li>
-                      <li>Emotional regulation—managing reactions to stress, criticism, or unexpected developments</li>
-                      <li>Consistency between words and actions, building trust through reliability</li>
-                      <li>Thoughtful decision-making that balances speed with quality</li>
-                      <li>Confidence without arrogance, acknowledging uncertainty while providing direction</li>
-                    </ol>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="section-1-2" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-1-2">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">1.2</Badge>
-                    <span>Emotional Intelligence for Executives</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Emotional intelligence (EQ) is the ability to recognize, understand, and manage your own emotions 
-                    while also recognizing and influencing the emotions of others. Research shows that EQ becomes 
-                    increasingly important at senior levels, often differentiating good executives from great ones.
-                  </p>
-
-                  <Tabs defaultValue="self-awareness" className="w-full">
-                    <TabsList className="grid w-full grid-cols-4 bg-background/50">
-                      <TabsTrigger value="self-awareness" data-testid="tab-self-awareness">Self-Awareness</TabsTrigger>
-                      <TabsTrigger value="self-management" data-testid="tab-self-management">Self-Management</TabsTrigger>
-                      <TabsTrigger value="social-awareness" data-testid="tab-social-awareness">Social Awareness</TabsTrigger>
-                      <TabsTrigger value="relationship" data-testid="tab-relationship">Relationships</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="self-awareness" className="mt-4 space-y-3">
-                      <p className="text-muted-foreground text-sm">
-                        Understanding your emotional triggers, strengths, limitations, and impact on others. 
-                        AI executives with strong self-awareness:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
-                        <li>Recognize when technical enthusiasm clouds business judgment</li>
-                        <li>Acknowledge gaps in their knowledge and seek input</li>
-                        <li>Understand how their leadership style affects team dynamics</li>
-                        <li>Identify their emotional triggers and patterns</li>
-                        <li>Seek feedback actively and respond constructively</li>
-                      </ul>
-                    </TabsContent>
-                    <TabsContent value="self-management" className="mt-4 space-y-3">
-                      <p className="text-muted-foreground text-sm">
-                        Controlling your emotional reactions and adapting your behavior to different situations:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
-                        <li>Managing stress during AI project failures or setbacks</li>
-                        <li>Maintaining optimism when facing resistance to AI adoption</li>
-                        <li>Controlling frustration when explaining technical concepts repeatedly</li>
-                        <li>Demonstrating patience with organizational change processes</li>
-                        <li>Channeling competitive drive productively</li>
-                      </ul>
-                    </TabsContent>
-                    <TabsContent value="social-awareness" className="mt-4 space-y-3">
-                      <p className="text-muted-foreground text-sm">
-                        Understanding others' emotions, perspectives, and needs. For AI executives:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
-                        <li>Recognizing stakeholder concerns about AI risks (job displacement, bias, privacy)</li>
-                        <li>Understanding resistance to AI-driven changes</li>
-                        <li>Sensing team morale and engagement levels</li>
-                        <li>Reading room dynamics during presentations and negotiations</li>
-                        <li>Understanding cultural differences in global contexts</li>
-                      </ul>
-                    </TabsContent>
-                    <TabsContent value="relationship" className="mt-4 space-y-3">
-                      <p className="text-muted-foreground text-sm">
-                        Using emotional understanding to build productive relationships and influence outcomes:
-                      </p>
-                      <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
-                        <li>Inspiring teams around AI vision and possibilities</li>
-                        <li>Resolving conflicts between technical and business stakeholders</li>
-                        <li>Building coalitions for AI initiatives across the organization</li>
-                        <li>Providing effective feedback and coaching to team members</li>
-                        <li>Influencing without formal authority</li>
-                      </ul>
-                    </TabsContent>
-                  </Tabs>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="section-1-3" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-1-3">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">1.3</Badge>
-                    <span>Managing Up, Down, and Across</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Effective executives manage relationships in all directions—with superiors, direct reports, 
-                    and peers. Each requires different skills and approaches.
-                  </p>
-
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <Card className="border-blue-500/20 bg-blue-500/5">
-                      <CardContent className="pt-4">
-                        <h4 className="font-semibold text-blue-400 mb-2 flex items-center gap-2">
-                          <ArrowRight className="w-4 h-4 rotate-[-90deg]" />
-                          Managing Up
-                        </h4>
-                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>Understanding their priorities and pressures</li>
-                          <li>Communicating proactively with updates</li>
-                          <li>Bringing solutions, not just problems</li>
-                          <li>Knowing when to escalate</li>
-                          <li>Managing expectations about AI timelines</li>
-                        </ul>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-green-500/20 bg-green-500/5">
-                      <CardContent className="pt-4">
-                        <h4 className="font-semibold text-green-400 mb-2 flex items-center gap-2">
-                          <ArrowRight className="w-4 h-4 rotate-90" />
-                          Managing Down
-                        </h4>
-                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>Setting clear expectations and goals</li>
-                          <li>Providing regular feedback and coaching</li>
-                          <li>Removing obstacles for your team</li>
-                          <li>Developing future leaders</li>
-                          <li>Retaining top AI talent</li>
-                        </ul>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-purple-500/20 bg-purple-500/5">
-                      <CardContent className="pt-4">
-                        <h4 className="font-semibold text-purple-400 mb-2 flex items-center gap-2">
-                          <ArrowRight className="w-4 h-4" />
-                          Managing Across
-                        </h4>
-                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>Understanding peer objectives</li>
-                          <li>Finding win-win solutions</li>
-                          <li>Building trust through reliability</li>
-                          <li>Influencing without authority</li>
-                          <li>Cross-functional AI collaboration</li>
-                        </ul>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="section-1-4" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-1-4">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">1.4</Badge>
-                    <span>Building Trust and Credibility</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Trust is the foundation of leadership effectiveness. Without trust, even the most brilliant 
-                    strategies and compelling visions fail to gain traction.
-                  </p>
-
-                  <div className="p-4 rounded-lg border border-amber-500/20 bg-gradient-to-r from-amber-500/5 to-orange-500/5">
-                    <div className="flex items-start gap-3">
-                      <Quote className="w-5 h-5 text-amber-400 mt-1 flex-shrink-0" />
-                      <blockquote className="text-muted-foreground italic">
-                        "Trust is built slowly through consistent demonstration of competence, character, and care—but 
-                        can be destroyed quickly through a single breach. Protecting and nurturing trust should be a 
-                        constant priority for AI executives."
-                      </blockquote>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-3 mt-4">
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold mb-2">Consistency</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Aligning words and actions over time. Following through on commitments, maintaining values 
-                        across situations, and demonstrating predictable behavior.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold mb-2">Competence</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Knowledge, skills, and judgment for your role. Sound decision-making, solving complex problems, 
-                        continuous learning, and delivering results consistently.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold mb-2">Character</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Integrity, values, and ethical standards. Honesty, concern for others' welfare, courage to do 
-                        right, and humility to admit mistakes.
-                      </p>
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </CardContent>
-        </Card>
-
-        {/* Chapter 2 - Financial Acumen with Tables and Lists */}
-        <Card className="mb-8 border-amber-500/20" id="chapter-2" data-testid="chapter-2">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20">
-                <Target className="w-5 h-5 text-amber-400" />
-              </div>
-              <Badge variant="outline" className="border-amber-500/30">Chapter 2</Badge>
-            </div>
-            <CardTitle className="text-xl">Strategic Business Acumen & Quantifiable Impact</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="prose prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                Technical expertise in AI is necessary but insufficient for executive leadership. Successful AI executives 
-                must understand business fundamentals, think strategically about value creation, and quantify the impact 
-                of AI investments in language that resonates with business stakeholders and boards.
-              </p>
-            </div>
-
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="section-2-1" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-2-1">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">2.1</Badge>
-                    <span>Understanding Financial Statements and Business Models</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Every executive must understand how businesses create and capture value. This requires literacy 
-                    in financial statements and business model analysis.
-                  </p>
-
-                  <Tabs defaultValue="income" className="w-full">
-                    <TabsList className="grid w-full grid-cols-3 bg-background/50">
-                      <TabsTrigger value="income" data-testid="tab-income">Income Statement</TabsTrigger>
-                      <TabsTrigger value="balance" data-testid="tab-balance">Balance Sheet</TabsTrigger>
-                      <TabsTrigger value="cashflow" data-testid="tab-cashflow">Cash Flow</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="income" className="mt-4">
-                      <div className="space-y-3">
-                        <p className="text-sm text-muted-foreground">
-                          The Income Statement (P&L) shows revenue, expenses, and profitability over a period:
-                        </p>
-                        <div className="grid gap-2">
-                          {[
-                            { term: "Revenue (Top Line)", desc: "Total sales or income" },
-                            { term: "COGS", desc: "Direct costs of producing goods/services" },
-                            { term: "Gross Profit", desc: "Revenue minus COGS" },
-                            { term: "Operating Expenses", desc: "Sales, marketing, R&D, G&A costs" },
-                            { term: "Operating Income (EBIT)", desc: "Earnings before interest and taxes" },
-                            { term: "Net Income (Bottom Line)", desc: "Profit after all expenses" },
-                          ].map((item, i) => (
-                            <div key={i} className="flex items-center gap-3 p-2 rounded bg-card/30">
-                              <span className="font-medium text-amber-400 min-w-[160px]">{item.term}</span>
-                              <span className="text-sm text-muted-foreground">{item.desc}</span>
+                  <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10">Chapter {chapter.num}</Badge>
+                  <Badge variant="secondary" className="ml-auto">{chapter.sections.length} sections</Badge>
+                </div>
+                <CardTitle className="text-xl">{chapter.title}</CardTitle>
+                <p className="text-muted-foreground mt-2">{chapter.description}</p>
+              </CardHeader>
+              <CardContent>
+                <Accordion type="multiple" className="space-y-3" defaultValue={[`section-${chapter.sections[0]?.id}`]}>
+                  {chapter.sections.map((section) => (
+                    <AccordionItem 
+                      key={section.id} 
+                      value={`section-${section.id}`}
+                      className="border border-border/50 rounded-lg px-4 bg-muted/20"
+                      data-testid={`accordion-${section.id}`}
+                    >
+                      <AccordionTrigger className="hover:no-underline py-4" data-testid={`trigger-${section.id}`}>
+                        <div className="flex items-center gap-3">
+                          <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 shrink-0">{section.id}</Badge>
+                          <span className="text-left font-medium">{section.title}</span>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-4">
+                        <p className="text-muted-foreground mb-4">{section.content}</p>
+                        <div className="grid gap-3">
+                          {section.points.map((point, idx) => (
+                            <div key={idx} className="flex gap-3 p-3 rounded-md bg-background/80 border border-border/30 hover:border-amber-500/30 transition-colors">
+                              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                              <div>
+                                <span className="font-medium text-foreground text-sm">{point.title}</span>
+                                <p className="text-muted-foreground text-sm mt-1">{point.desc}</p>
+                              </div>
                             </div>
                           ))}
                         </div>
-                      </div>
-                    </TabsContent>
-                    <TabsContent value="balance" className="mt-4">
-                      <div className="space-y-3">
-                        <p className="text-sm text-muted-foreground">
-                          The Balance Sheet shows assets, liabilities, and equity at a point in time:
-                        </p>
-                        <div className="grid gap-4 md:grid-cols-3">
-                          <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-                            <h5 className="font-semibold text-green-400 mb-2">Assets</h5>
-                            <ul className="text-sm text-muted-foreground space-y-1">
-                              <li>Current (cash, receivables)</li>
-                              <li>Fixed (property, equipment)</li>
-                              <li>Intangible (patents, IP)</li>
-                            </ul>
-                          </div>
-                          <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-                            <h5 className="font-semibold text-red-400 mb-2">Liabilities</h5>
-                            <ul className="text-sm text-muted-foreground space-y-1">
-                              <li>Current (payables, short-term)</li>
-                              <li>Long-term (bonds, debt)</li>
-                            </ul>
-                          </div>
-                          <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                            <h5 className="font-semibold text-blue-400 mb-2">Equity</h5>
-                            <ul className="text-sm text-muted-foreground space-y-1">
-                              <li>Paid-in capital</li>
-                              <li>Retained earnings</li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </TabsContent>
-                    <TabsContent value="cashflow" className="mt-4">
-                      <div className="space-y-3">
-                        <p className="text-sm text-muted-foreground">
-                          The Cash Flow Statement tracks actual cash movement in three categories:
-                        </p>
-                        <div className="grid gap-4 md:grid-cols-3">
-                          <div className="p-3 rounded-lg bg-card/50 border border-border/50">
-                            <h5 className="font-semibold mb-2">Operating Activities</h5>
-                            <p className="text-sm text-muted-foreground">Cash from core business operations</p>
-                          </div>
-                          <div className="p-3 rounded-lg bg-card/50 border border-border/50">
-                            <h5 className="font-semibold mb-2">Investing Activities</h5>
-                            <p className="text-sm text-muted-foreground">Capital expenditures and acquisitions</p>
-                          </div>
-                          <div className="p-3 rounded-lg bg-card/50 border border-border/50">
-                            <h5 className="font-semibold mb-2">Financing Activities</h5>
-                            <p className="text-sm text-muted-foreground">Debt and equity transactions</p>
-                          </div>
-                        </div>
-                      </div>
-                    </TabsContent>
-                  </Tabs>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="section-2-2" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-2-2">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">2.2</Badge>
-                    <span>AI Value Creation Pathways</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    AI executives should understand how AI initiatives impact key financial line items across 
-                    revenue, costs, and capital efficiency.
-                  </p>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <Card className="border-green-500/20 bg-green-500/5">
-                      <CardContent className="pt-4">
-                        <h4 className="font-semibold text-green-400 mb-3">Revenue Growth Through AI</h4>
-                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>AI-enabled products and services</li>
-                          <li>Improved customer targeting and conversion</li>
-                          <li>Dynamic pricing optimization</li>
-                          <li>Enhanced customer experience driving retention</li>
-                        </ul>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-blue-500/20 bg-blue-500/5">
-                      <CardContent className="pt-4">
-                        <h4 className="font-semibold text-blue-400 mb-3">Cost Reduction Through AI</h4>
-                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>Process automation reducing labor costs</li>
-                          <li>Predictive maintenance minimizing downtime</li>
-                          <li>Supply chain optimization</li>
-                          <li>Fraud detection preventing losses</li>
-                        </ul>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="section-2-3" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-2-3">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">2.3</Badge>
-                    <span>Building Business Cases & ROI Analysis</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <p className="text-muted-foreground">
-                    Compelling business cases are essential for securing AI investments. Components include problem 
-                    definition, quantified benefits, comprehensive cost analysis, risk assessment, and implementation roadmap.
-                  </p>
-
-                  <div className="p-4 rounded-lg border border-amber-500/20 bg-amber-500/5">
-                    <h4 className="font-semibold mb-3">ROI Calculation Formula</h4>
-                    <div className="font-mono text-sm bg-background/50 p-3 rounded mb-3">
-                      NPV = Σ(Benefits - Costs) / (1+r)^t
-                    </div>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li><strong>r</strong> = discount rate (typically WACC or hurdle rate)</li>
-                      <li><strong>t</strong> = time period</li>
-                      <li><strong>IRR</strong> = discount rate that makes NPV = 0</li>
-                      <li><strong>Payback Period</strong> = time to recover initial investment</li>
-                    </ul>
-                  </div>
-
-                  <div className="mt-4">
-                    <h4 className="font-semibold mb-3">AI Initiative Targets</h4>
-                    <div className="grid gap-2">
-                      <div className="flex items-center justify-between p-2 rounded bg-card/30">
-                        <span className="text-muted-foreground">Payback Period</span>
-                        <Badge variant="outline">2-3 years</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-2 rounded bg-card/30">
-                        <span className="text-muted-foreground">IRR Target</span>
-                        <Badge variant="outline">10-15%+</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-2 rounded bg-card/30">
-                        <span className="text-muted-foreground">NPV</span>
-                        <Badge variant="outline">Positive at standard discount</Badge>
-                      </div>
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </CardContent>
-        </Card>
-
-        {/* Chapter 3 - Strategic Frameworks */}
-        <Card className="mb-8 border-amber-500/20" id="chapter-3" data-testid="chapter-3">
-          <CardHeader>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20">
-                <Brain className="w-5 h-5 text-amber-400" />
-              </div>
-              <Badge variant="outline" className="border-amber-500/30">Chapter 3</Badge>
-            </div>
-            <CardTitle className="text-xl">Strategic Thinking & Decision-Making Frameworks</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="prose prose-invert max-w-none">
-              <p className="text-muted-foreground leading-relaxed">
-                Strategic thinking enables executives to see beyond immediate challenges to long-term opportunities. 
-                Master key frameworks for analyzing competitive dynamics, making decisions under uncertainty, 
-                and positioning AI investments for maximum strategic impact.
-              </p>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              <Card className="border-blue-500/20">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg text-blue-400">Strategic Analysis Frameworks</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Porter's Five Forces</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Supplier power, buyer power, competitive rivalry, substitution threats, new entry barriers
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">SWOT Analysis</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Strengths, Weaknesses, Opportunities, Threats for strategic position assessment
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Value Chain Analysis</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Identify where AI creates competitive advantage across activities
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Blue Ocean Strategy</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Create uncontested market space with AI innovation
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-purple-500/20">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg text-purple-400">Decision-Making Under Uncertainty</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Expected Value Analysis</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Probability-weighted outcomes for AI project portfolio management
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Real Options Thinking</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Value flexibility in AI investments with stage-gate approaches
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Scenario Planning</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Multiple futures to stress-test strategies and build resilience
-                    </p>
-                  </div>
-                  <div className="p-3 rounded bg-card/50">
-                    <h5 className="font-medium mb-1">Decision Trees</h5>
-                    <p className="text-sm text-muted-foreground">
-                      Structured sequential decisions with uncertain outcomes
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Chapters 4-6: Industry Specialization */}
-        <div className="mb-8">
-          <Badge variant="outline" className="mb-4 border-green-500/50 text-green-400">
-            Chapters 4-6: Industry Specialization
-          </Badge>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card className="border-blue-500/20" id="chapter-4" data-testid="chapter-4">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Building2 className="w-5 h-5 text-blue-400" />
-                  <Badge variant="outline" className="border-blue-500/30">Ch 4</Badge>
-                </div>
-                <CardTitle className="text-lg">Financial Services</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  AI applications in banking, insurance, and wealth management with regulatory mastery.
-                </p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Fraud Detection & AML</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Credit Risk Modeling</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">SR 11-7 Compliance</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Fair Lending Requirements</span>
-                  </div>
-                </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
               </CardContent>
             </Card>
-
-            <Card className="border-red-500/20" id="chapter-5" data-testid="chapter-5">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Heart className="w-5 h-5 text-red-400" />
-                  <Badge variant="outline" className="border-red-500/30">Ch 5</Badge>
-                </div>
-                <CardTitle className="text-lg">Healthcare & Life Sciences</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Clinical AI, drug discovery, and precision medicine with FDA and HIPAA navigation.
-                </p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Diagnostic AI & Imaging</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Drug Discovery Acceleration</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">FDA SaMD Requirements</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">HIPAA Compliance</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-orange-500/20" id="chapter-6" data-testid="chapter-6">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Building2 className="w-5 h-5 text-orange-400" />
-                  <Badge variant="outline" className="border-orange-500/30">Ch 6</Badge>
-                </div>
-                <CardTitle className="text-lg">Manufacturing & Retail</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Predictive maintenance, quality control, and personalization at scale.
-                </p>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Predictive Maintenance</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Computer Vision QC</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Supply Chain Optimization</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span className="text-sm">Dynamic Pricing</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Chapters 7-9: Integration & Readiness */}
-        <div className="mb-8">
-          <Badge variant="outline" className="mb-4 border-blue-500/50 text-blue-400">
-            Chapters 7-9: Integration & Organizational Readiness
-          </Badge>
-          
-          <Card className="mb-4 border-blue-500/20" id="chapter-7" data-testid="chapter-7">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <Bot className="w-5 h-5 text-blue-400" />
-                <Badge variant="outline" className="border-blue-500/30">Chapter 7</Badge>
-              </div>
-              <CardTitle className="text-lg">Human-AI Collaboration Design & Workflow Optimization</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-blue-400">Collaboration Patterns</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li><strong>AI as Copilot:</strong> Human-in-the-loop augmentation</li>
-                    <li><strong>Automation Levels:</strong> Full human to full automation spectrum</li>
-                    <li><strong>Trust Calibration:</strong> Appropriate user trust in AI</li>
-                    <li><strong>Handoff Design:</strong> Seamless human-AI transitions</li>
-                  </ul>
-                </div>
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-blue-400">Workflow Integration</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li><strong>Process Analysis:</strong> Value stream mapping for AI</li>
-                    <li><strong>Change Management:</strong> Training and adoption</li>
-                    <li><strong>Performance Monitoring:</strong> Human-AI team metrics</li>
-                    <li><strong>Feedback Loops:</strong> Human corrections improve AI</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card className="border-purple-500/20" id="chapter-8" data-testid="chapter-8">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <BarChart3 className="w-5 h-5 text-purple-400" />
-                  <Badge variant="outline" className="border-purple-500/30">Ch 8</Badge>
-                </div>
-                <CardTitle className="text-lg">AI Maturity Assessment</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Assess organizational readiness across data, technical, and organizational dimensions.
-                </p>
-                <div className="space-y-2">
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Data Maturity:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Quality, accessibility, governance</span>
-                  </div>
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Technical Maturity:</span>
-                    <span className="text-sm text-muted-foreground ml-2">MLOps, infrastructure, tooling</span>
-                  </div>
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Org Maturity:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Skills, culture, governance</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-red-500/20" id="chapter-9" data-testid="chapter-9">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <AlertTriangle className="w-5 h-5 text-red-400" />
-                  <Badge variant="outline" className="border-red-500/30">Ch 9</Badge>
-                </div>
-                <CardTitle className="text-lg">Crisis Preparedness</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Rapid response protocols, stakeholder communication, and recovery planning.
-                </p>
-                <div className="space-y-2">
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Incident Response:</span>
-                    <span className="text-sm text-muted-foreground ml-2">AI failures, bias, security</span>
-                  </div>
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Communication:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Board, customers, regulators</span>
-                  </div>
-                  <div className="p-2 rounded bg-card/50">
-                    <span className="text-sm font-medium">Playbooks:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Documented response procedures</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Chapters 10-12: Leadership & Influence */}
-        <div className="mb-8">
-          <Badge variant="outline" className="mb-4 border-purple-500/50 text-purple-400">
-            Chapters 10-12: Leadership & Influence
-          </Badge>
-          
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card className="border-purple-500/20" id="chapter-10" data-testid="chapter-10">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Users className="w-5 h-5 text-purple-400" />
-                  <Badge variant="outline" className="border-purple-500/30">Ch 10</Badge>
-                </div>
-                <CardTitle className="text-lg">Team Leadership & Talent</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span>Building diverse AI teams</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span>Hiring excellence strategies</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span>Global distributed leadership</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span>Retention and development</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-green-500/20" id="chapter-11" data-testid="chapter-11">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Handshake className="w-5 h-5 text-green-400" />
-                  <Badge variant="outline" className="border-green-500/30">Ch 11</Badge>
-                </div>
-                <CardTitle className="text-lg">Stakeholder Management</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-green-400" />
-                  <span>Stakeholder mapping & analysis</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-green-400" />
-                  <span>Coalition building</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-green-400" />
-                  <span>Board communication</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-green-400" />
-                  <span>External stakeholder relations</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-amber-500/20" id="chapter-12" data-testid="chapter-12">
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <MessageSquare className="w-5 h-5 text-amber-400" />
-                  <Badge variant="outline" className="border-amber-500/30">Ch 12</Badge>
-                </div>
-                <CardTitle className="text-lg">Communication & Brand</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Executive communications</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Thought leadership</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Digital presence building</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Media relations</span>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Part II Header: Governance */}
-        <div className="mt-12 mb-8">
-          <Badge variant="outline" className="mb-4 border-red-500/50 text-red-400">
-            Part II: Chapters 13-15
-          </Badge>
-          <h2 className="text-2xl font-bold mb-2">AI Governance Foundations</h2>
-          <p className="text-muted-foreground">
-            Establish robust governance frameworks, navigate regulatory landscapes, and lead with ethical AI principles.
-          </p>
-        </div>
-
-        {/* Chapters 13-15: Governance */}
-        <div className="grid gap-4 md:grid-cols-3">
-          <Card className="border-red-500/20" id="chapter-13" data-testid="chapter-13">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <Shield className="w-5 h-5 text-red-400" />
-                <Badge variant="outline" className="border-red-500/30">Ch 13</Badge>
-              </div>
-              <CardTitle className="text-lg">AI Governance Frameworks</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                Establish cross-functional governance bodies, develop comprehensive policies, and implement audit programs.
-              </p>
-              <div className="space-y-2">
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Governance Committee:</strong> Clear mandates and authority
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Policy Framework:</strong> Development to monitoring
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Model Risk Mgmt:</strong> Lifecycle governance
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-blue-500/20" id="chapter-14" data-testid="chapter-14">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <Scale className="w-5 h-5 text-blue-400" />
-                <Badge variant="outline" className="border-blue-500/30">Ch 14</Badge>
-              </div>
-              <CardTitle className="text-lg">Regulatory Mastery</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                Navigate EU AI Act, US regulations, and global compliance requirements with confidence.
-              </p>
-              <div className="space-y-2">
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>EU AI Act:</strong> Risk-based framework
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>US Approach:</strong> Sector-specific rules
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Global:</strong> China, Canada, industry
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-green-500/20" id="chapter-15" data-testid="chapter-15">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <Lightbulb className="w-5 h-5 text-green-400" />
-                <Badge variant="outline" className="border-green-500/30">Ch 15</Badge>
-              </div>
-              <CardTitle className="text-lg">Ethical AI & Responsible Innovation</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-sm text-muted-foreground">
-                Embed fairness, transparency, privacy, and accountability into AI development.
-              </p>
-              <div className="space-y-2">
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Ethics by Design:</strong> Throughout lifecycle
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Stakeholder Engagement:</strong> Inclusive design
-                </div>
-                <div className="p-2 rounded bg-card/50 text-sm">
-                  <strong>Impact Assessment:</strong> Harm evaluation
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Navigation to Next Book */}
-        <div className="mt-12 p-6 rounded-lg border border-amber-500/20 bg-gradient-to-r from-amber-500/5 to-orange-500/5">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div>
-              <h3 className="font-semibold text-lg">Continue Your Journey</h3>
-              <p className="text-muted-foreground">
-                Next: Book 2 - Strategic Implementation & Risk (Chapters 16-30)
-              </p>
-            </div>
-            <a href="/executive/book2" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/20 text-amber-400 hover:bg-amber-500/30 transition-colors" data-testid="link-book-2">
-              Continue to Book 2
-              <ArrowRight className="w-4 h-4" />
-            </a>
           </div>
         </div>
       </ContentPage>
