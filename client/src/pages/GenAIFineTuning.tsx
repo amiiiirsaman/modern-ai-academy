@@ -166,12 +166,24 @@ const chapters = [
         ]
       },
       {
-        name: "Constitutional AI",
+        name: "Constitutional AI (RLAIF)",
         items: [
-          { title: "Concept", desc: "Train the model to follow a set of principles (a 'constitution') rather than specific examples. Used by Anthropic for Claude." },
-          { title: "Self-Critique", desc: "Model generates responses, then critiques them against the constitution, then revises. Iterative improvement without human labels for each example." },
-          { title: "Principles", desc: "Constitution includes rules like: be helpful, be honest, don't help with harmful activities, acknowledge uncertainty." },
-          { title: "Benefits", desc: "Scales better than pure RLHF (less human labeling). More transparent (principles are explicit). Easier to update." }
+          { title: "RLAIF = Constitutional AI", desc: "Reinforcement Learning from AI Feedback (RLAIF) is the technical term for Constitutional AI. Instead of human labelers providing preference feedback, an AI model critiques and ranks outputs based on a written constitution (set of principles). This enables scalable alignment without expensive human annotation." },
+          { title: "Concept", desc: "Train the model to follow a set of principles (a 'constitution') rather than specific examples. Used by Anthropic for Claude. The constitution is a document of ~10-50 rules that define acceptable behavior." },
+          { title: "Self-Critique Process", desc: "Model generates responses, then critiques them against the constitution, then revises. Iterative improvement without human labels for each example. Process: 1) Generate initial response, 2) AI asks 'Does this violate principle X?', 3) If yes, revise, 4) Repeat for all principles." },
+          { title: "Principles Examples", desc: "Constitution includes rules like: be helpful, be honest, don't help with harmful activities, acknowledge uncertainty, avoid deception, respect user privacy. Rules can be domain-specific: 'Never provide medical diagnoses' or 'Always cite sources for factual claims.'" },
+          { title: "RLAIF vs RLHF", desc: "RLHF: humans rank outputs (expensive, slow, ~$10-50 per comparison). RLAIF: AI ranks outputs using constitution (cheap, fast, ~$0.01 per comparison). Quality: RLAIF achieves 90-95% of RLHF quality at 1% of the cost. Best practice: use RLAIF for bulk training, RLHF for final polish." },
+          { title: "Benefits", desc: "Scales better than pure RLHF (less human labeling). More transparent (principles are explicit). Easier to update—change constitution, not retrain from scratch. Consistent enforcement of rules across all outputs." }
+        ]
+      },
+      {
+        name: "Meta-Learning",
+        items: [
+          { title: "Learn to Learn", desc: "Meta-learning trains models to rapidly adapt to new tasks with minimal examples. Instead of learning a single task, the model learns how to learn. This is the foundation of few-shot and zero-shot capabilities in modern LLMs." },
+          { title: "Few-Shot Adaptation", desc: "With meta-learning, a model can adapt to new tasks from just 1-10 examples (few-shot). Traditional models need thousands of examples. GPT-3's famous few-shot learning emerges from its training on diverse task formats." },
+          { title: "Transfer Learning", desc: "Meta-learning enables powerful transfer across tasks. A model trained on summarization, Q&A, and translation develops general 'task-solving' skills that transfer to unseen tasks like code review or legal analysis." },
+          { title: "MAML (Model-Agnostic Meta-Learning)", desc: "Classic meta-learning algorithm: train initial weights that can be quickly fine-tuned to any task with few gradient steps. Used in robotics and vision; LLMs achieve similar effects through in-context learning." },
+          { title: "In-Context Learning as Meta-Learning", desc: "LLMs perform meta-learning at inference time: examples in the prompt define the task, model 'learns' to perform it without weight updates. This is why few-shot prompting works—the model learned to learn during pretraining." }
         ]
       },
       {

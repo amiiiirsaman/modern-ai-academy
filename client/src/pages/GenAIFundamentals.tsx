@@ -126,6 +126,17 @@ const chapters = [
           { title: "Emergent Abilities", desc: "Certain capabilities appear suddenly at scale thresholds, not gradually. Chain-of-thought reasoning: emerges ~100B params. Multi-step math: emerges ~10B+ with CoT. In-context learning: emerges ~1B+. These thresholds guide 'capability planning' for new models." },
           { title: "Power Law Relationships", desc: "Performance vs. compute follows power laws: 10x compute ≈ 0.1 improvement in loss. This predictability enables planning: you can forecast model capabilities before training. Used by labs to justify billion-dollar training runs." }
         ]
+      },
+      {
+        name: "GPU Computing & CUDA",
+        items: [
+          { title: "Why GPUs for AI?", desc: "GPUs excel at parallel computation—thousands of cores executing the same operation on different data. Matrix multiplications (the core of neural networks) map perfectly to GPU architecture. A single A100 GPU delivers 312 TFLOPS, vs ~1 TFLOP for a high-end CPU." },
+          { title: "CUDA Ecosystem", desc: "CUDA is NVIDIA's comprehensive platform for GPU computing. It's a vast collection of hardware, software (CUDA Toolkit, libraries like cuDNN, TensorRT), tools (Nsight), and programming models (C++, Python, Fortran). CUDA abstracts complex GPU hardware for simplified AI development and deployment." },
+          { title: "cuDNN (Deep Neural Networks)", desc: "NVIDIA's GPU-accelerated library for deep learning primitives: convolutions, attention, normalization, activations. Highly optimized for each GPU generation. PyTorch, TensorFlow, JAX all use cuDNN under the hood. Critical for training and inference performance." },
+          { title: "TensorRT", desc: "NVIDIA's inference optimizer. Converts trained models to highly optimized engines. Techniques: layer fusion, precision calibration (FP16/INT8), kernel auto-tuning. Achieves 2-6x speedup over native framework inference. Essential for production deployment." },
+          { title: "GPU Memory Hierarchy", desc: "A100: 80GB HBM2e @ 2TB/s bandwidth. Memory is often the bottleneck for large models. Strategies: gradient checkpointing, mixed precision (FP16/BF16), model parallelism. 70B model needs ~140GB just for weights in FP32." },
+          { title: "Multi-GPU Training", desc: "Data parallelism: replicate model across GPUs, split batches. Model parallelism: split model layers across GPUs. Pipeline parallelism: split model stages, overlap computation. Libraries: DeepSpeed, FSDP, Megatron-LM. Training GPT-3 used thousands of GPUs." }
+        ]
       }
     ]
   },
