@@ -132,12 +132,42 @@ const chapters = [
         ]
       },
       {
-        name: "Quality Assurance",
+        name: "Retrieval Evaluation Metrics",
         items: [
-          { title: "Retrieval Evaluation", desc: "Measure precision@k, recall@k, MRR. Build test sets with known relevant documents. Automate evaluation." },
-          { title: "End-to-End Evaluation", desc: "Evaluate full RAG system: does it answer questions correctly? Use human evaluation or LLM-as-judge." },
-          { title: "Monitoring", desc: "Track retrieval latency, relevance scores, user feedback. Alert on degradation. Continuous improvement." },
-          { title: "Debugging", desc: "Log retrieved chunks for each query. When answers are wrong, check if correct documents were retrieved." }
+          { title: "Precision@k", desc: "What percentage of retrieved documents are relevant? Formula: (relevant docs in top-k) / k. Example: retrieve 10 docs, 7 are relevant = Precision@10 = 0.70 (70%). Use when you care about result quality - every irrelevant doc wastes context window and may confuse the LLM. Target: 0.8+ for production RAG systems." },
+          { title: "Recall@k", desc: "What percentage of all relevant documents did we retrieve? Formula: (relevant docs in top-k) / (total relevant docs). Example: 20 relevant docs exist, top-10 retrieval finds 8 = Recall@10 = 0.40 (40%). Critical when missing relevant info is costly (legal, medical). Trade-off with precision: higher k improves recall but may hurt precision." },
+          { title: "Mean Reciprocal Rank (MRR)", desc: "How high is the first relevant result ranked? Formula: 1/rank of first relevant doc, averaged across queries. Example: first relevant at position 3 = RR = 1/3 = 0.33. MRR of 0.5 means first relevant doc is typically at position 2. Ideal MRR = 1.0 (relevant doc always first). Use when users only look at top results." },
+          { title: "NDCG@k (Normalized DCG)", desc: "Measures ranking quality with graded relevance (not just binary relevant/not). Penalizes relevant docs appearing lower in results. Range 0-1, higher is better. Formula accounts for position bias: highly relevant docs at top matter more. Use when you have multi-level relevance judgments (very relevant, somewhat relevant, not relevant)." },
+          { title: "Hit Rate / Recall@1", desc: "Simplest metric: is a relevant doc in the top-k results? Binary: 1 if yes, 0 if no. Averaged across queries. Hit Rate of 0.85 means 85% of queries have at least one relevant doc retrieved. Good baseline metric, but doesn't capture ranking quality or precision." }
+        ]
+      },
+      {
+        name: "Building Evaluation Test Sets",
+        items: [
+          { title: "Golden Dataset Structure", desc: "Create pairs of (query, relevant_doc_ids). Minimum 50-100 query pairs for reliable metrics. Include diverse query types: factual, conceptual, multi-hop. Store as JSON: {query: 'How to...', relevant_ids: ['doc123', 'doc456']}. Version control your test sets." },
+          { title: "Manual Annotation", desc: "Subject matter experts label which docs are relevant for each query. Most accurate but expensive and slow. Target 100-200 annotated queries for production systems. Use pooling: only judge top-50 retrieved docs, not entire corpus. Track inter-annotator agreement (Cohen's kappa > 0.7)." },
+          { title: "Synthetic Test Generation", desc: "Use LLMs to generate query-document pairs automatically. Method: for each doc, ask GPT-4 'What questions could this doc answer?' Creates (query, doc_id) pairs at scale. 10x faster than manual annotation. Validate 10-20% manually for quality. Ragas library automates this process." },
+          { title: "User Feedback Mining", desc: "Extract test cases from production logs. Users who clicked/used a document = implicit relevance signal. Users who reformulated query = potential negative example. Combine with explicit thumbs up/down feedback. Most realistic test set, but biased toward successful queries." },
+          { title: "Test Set Maintenance", desc: "Update when documents change (new docs may be relevant to old queries). Re-annotate periodically (relevance judgments may shift). Track test set coverage: are all topics/doc types represented? Separate into dev set (tune retrieval) and held-out test set (final evaluation)." }
+        ]
+      },
+      {
+        name: "Automated Evaluation Pipelines",
+        items: [
+          { title: "CI/CD Integration", desc: "Run retrieval evaluation on every code change. Fail builds if metrics drop below threshold (e.g., Recall@10 < 0.75). Use tools: Ragas, DeepEval, LangSmith. Store metrics history for trend analysis. Alert on degradation." },
+          { title: "Ragas for RAG Evaluation", desc: "Open-source RAG evaluation framework. Metrics: context_precision, context_recall, faithfulness, answer_relevancy. Computes metrics using LLM-as-judge (no ground truth needed for some). Install: pip install ragas. Integrates with LangChain and LlamaIndex." },
+          { title: "A/B Testing Retrieval", desc: "Compare retrieval strategies in production. Route 50% of traffic to each variant. Measure: answer quality, user satisfaction, latency. Statistical significance testing before declaring winner. Iterate on hybrid weights, re-ranking, chunking strategies." },
+          { title: "Continuous Monitoring", desc: "Track metrics over time: retrieval latency (p50, p95, p99), relevance scores distribution, cache hit rates. Alert on anomalies: sudden drop in avg similarity scores, latency spikes. Dashboard: Grafana, DataDog, or custom. Weekly metric reviews with team." },
+          { title: "Evaluation Automation Script", desc: "Python script pattern: 1) Load test set (query, relevant_ids). 2) Run retrieval for each query. 3) Compute precision@k, recall@k, MRR. 4) Output JSON report with per-query and aggregate metrics. 5) Compare to baseline, flag regressions. Schedule daily/weekly runs." }
+        ]
+      },
+      {
+        name: "End-to-End RAG Quality",
+        items: [
+          { title: "Answer Correctness", desc: "Does the full RAG system answer questions correctly? Beyond retrieval: tests prompt, LLM, and synthesis. Use LLM-as-judge: 'Is this answer correct given the context?' Or compare to ground truth answers. The ultimate metric: user success rate." },
+          { title: "Faithfulness", desc: "Is the answer grounded in retrieved context (not hallucinated)? LLM-as-judge checks if claims are supported by context. Ragas faithfulness metric automates this. Critical for enterprise: answers must cite sources." },
+          { title: "Debugging Failures", desc: "When answers are wrong, diagnose: 1) Did retrieval find relevant docs? (check retrieval metrics) 2) Was context sufficient? (check chunk content) 3) Did LLM synthesize correctly? (compare context to answer). Log retrieved chunks for every query in production." },
+          { title: "Human Evaluation", desc: "Periodic human review of answer quality. Sample 100 production queries weekly. Rate: correctness, helpfulness, safety. Compare to automated metrics - calibrate LLM-as-judge. Gold standard for final validation before major releases." }
         ]
       }
     ]
