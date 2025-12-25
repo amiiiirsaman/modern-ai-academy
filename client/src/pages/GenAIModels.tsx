@@ -126,10 +126,20 @@ export default function GenAIModels() {
                   </div>
                   <p className="text-sm text-muted-foreground">256K context, native multimodal, best general reasoning. $10/$30 per 1M tokens.</p>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">GPT-5.1 Codex</span>
+                    <span className="text-sm text-muted-foreground">GPT-5.1 Codex / Codex-Max</span>
                     <Badge className="bg-cyan-500/20 text-cyan-300">Agentic Coding</Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground">Multimodal code reasoning, repo intelligence. GA Sep 2025. $8/$24 per 1M.</p>
+                  <p className="text-sm text-muted-foreground">Project-scale agentic coding model. Context compaction across millions of tokens. 30% fewer thinking tokens than base. Available via Codex CLI, GitHub Copilot, and API. $8/$24 per 1M.</p>
+                  <div className="mt-2 p-3 rounded-md bg-cyan-500/10 border border-cyan-500/20">
+                    <p className="text-xs font-medium text-cyan-300 mb-1">Key Capabilities:</p>
+                    <ul className="text-xs text-muted-foreground space-y-1">
+                      <li>Multi-hour agent loops for deep debugging and refactors</li>
+                      <li>PR creation, code review, frontend coding, Q&A</li>
+                      <li>Windows native support (first OpenAI model)</li>
+                      <li>SWE-Bench Verified: 80% (GPT-5.2 Codex)</li>
+                      <li>Install: npm i -g @openai/codex</li>
+                    </ul>
+                  </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">o3 / o4-mini</span>
                     <Badge className="bg-purple-500/20 text-purple-300">Reasoning</Badge>
