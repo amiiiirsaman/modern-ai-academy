@@ -1,0 +1,88 @@
+Core inference parameters you can tune
+Most LLM APIs expose some subset of these:
+
+Temperature
+
+Controls randomness of sampling: lower → more deterministic, higher → more creative/varied.
+​
+
+Typical range: 0–2, with 0–0.3 for deterministic tools, 0.7–1.0 for creative text.
+
+Top‑p (nucleus sampling)
+
+Keep only the smallest set of tokens whose cumulative probability ≥ top_p, then sample from that set.
+​
+
+Range: 0–1; lower values narrow the candidate set, higher values broaden.
+
+Top‑k
+
+Consider only the top‑k most probable tokens and sample among them.
+​
+
+Often used in local/open‑source stacks; some hosted APIs hide it.
+
+Max tokens / max_new_tokens
+
+Hard cap on how many tokens the model can generate in one call.
+​
+
+Trade‑off between latency/cost and completeness of answer.
+
+Stop sequences
+
+Strings or token patterns that, when generated, terminate output (e.g., “\n\nHuman:”).
+​
+
+Crucial for tools/agents and for bounding outputs.
+
+Frequency / presence penalties (or repetition penalties)
+
+Penalize tokens that have already appeared to reduce repetition or encourage new topics.
+​
+
+Names differ: “frequency_penalty”, “presence_penalty”, “repetition_penalty”, etc.
+
+Seed / deterministic mode
+
+Fix random seed to make sampling reproducible, where supported.
+​
+
+System / role / tool settings (not numeric but still “config”)
+
+System prompt, tools/function definitions, tool_choice, response format/JSON mode, logit bias or token‑level biases.
+​
+
+How it differs by FM and vendor
+Yes, it differs from FM to FM and provider to provider, even though concepts are shared.
+​
+
+Common across most
+
+temperature, max_tokens, some form of top_p, and stop‑style controls are nearly universal (OpenAI, Anthropic, Google, Bedrock, Azure, etc.).
+​
+
+Model‑ or provider‑specific behavior
+
+Some reasoning models (e.g., o‑series, extended‑thinking modes) may ignore or clip certain ranges (e.g., temperature locked low, internal thinking budget instead).
+​
+
+Some platforms add provider‑specific flags: JSON‑only mode, safety profile, tool routing, or “thinking budget” for extended‑reasoning models.
+​
+
+Local / OSS stacks
+
+Libraries like vLLM or HF generate expose more low‑level knobs (top_k, typical_p, beam search, repetition_penalty, length_penalty, etc.).
+​
+
+You also tune system‑level inference “hyperparameters” like batch size, max concurrency, KV cache size, which affect throughput/latency rather than semantics.
+​
+
+Training vs inference hyperparameters
+Training hyperparameters (set when training or fine‑tuning): learning rate, batch size, weight decay, number of epochs, LR schedule, etc.
+​
+
+Inference hyperparameters (set when calling the model): temperature, top_p, top_k, max_tokens, repetition penalties, stop sequences, etc.
+​
+
+As a rule of thumb: when you are just calling an FM from Bedrock/Azure/OpenAI/Gemini, you mostly control sampling and decoding parameters + some behavioral scaffolding, not the deeper training knobs, and the exact surface area of those controls is indeed slightly different for each FM and vendor.

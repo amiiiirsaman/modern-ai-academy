@@ -235,6 +235,30 @@ const chapters = [
           { title: "Code Generation", desc: "LLMs can write, debug, and explain code in dozens of programming languages. GitHub Copilot suggestions are accepted ~30% of the time." },
           { title: "Multilingual Capabilities", desc: "Large LLMs handle 100+ languages, can translate between them, and even learn new languages from limited examples in the prompt." }
         ]
+      },
+      {
+        name: "Core Inference Parameters",
+        items: [
+          { title: "Temperature", desc: "Controls randomness of sampling: lower values (0-0.3) = deterministic/focused outputs, higher values (0.7-1.0) = creative/varied. Range: 0-2. Use low for factual tasks, high for brainstorming. Default: ~0.7." },
+          { title: "Top-p (Nucleus Sampling)", desc: "Keep only the smallest set of tokens whose cumulative probability ≥ top_p, then sample from that set. Range: 0-1. Lower values (0.1-0.5) narrow candidates for focused output; higher (0.9-1.0) broaden for diversity. Often used with temperature." },
+          { title: "Top-k", desc: "Consider only the top-k most probable tokens and sample among them. Common in local/open-source stacks (vLLM, HuggingFace). Some hosted APIs hide this parameter. Lower k = more deterministic, higher k = more variety." },
+          { title: "Max Tokens / max_new_tokens", desc: "Hard cap on how many tokens the model can generate in one call. Trade-off: higher = more complete answers but increased latency and cost. GPT-4 Turbo allows up to 4,096 output tokens; Claude 3 allows up to 4,096." },
+          { title: "Stop Sequences", desc: "Strings or token patterns that terminate output when generated (e.g., '\\n\\nHuman:', '</response>'). Crucial for agents/tools and bounding outputs. Prevents runaway generation and enforces structured responses." },
+          { title: "Frequency/Presence Penalties", desc: "Penalize tokens that have already appeared to reduce repetition. Frequency penalty: scales with count (more repeats = higher penalty). Presence penalty: flat penalty if token appeared at all. Range: -2.0 to 2.0. Positive = discourage repeats." },
+          { title: "Seed / Deterministic Mode", desc: "Fix random seed to make sampling reproducible where supported. Same seed + same prompt = same output. Useful for testing, debugging, and reproducible experiments. Not all providers support this." },
+          { title: "System & Tool Settings", desc: "Not numeric but critical config: system prompt (sets behavior/persona), tools/function definitions, tool_choice (auto/required/none), response_format (JSON mode), logit_bias (token-level probability adjustments)." }
+        ]
+      },
+      {
+        name: "Parameter Differences by Provider",
+        items: [
+          { title: "Universal Parameters", desc: "Temperature, max_tokens, top_p, and stop sequences are nearly universal across OpenAI, Anthropic, Google, Bedrock, and Azure. These form the baseline API surface for all major providers." },
+          { title: "Reasoning Model Quirks", desc: "Some reasoning models (OpenAI o-series, extended-thinking modes) ignore or clip certain ranges. Temperature may be locked low. Internal 'thinking budget' replaces some sampling controls. Check model-specific docs." },
+          { title: "Provider-Specific Flags", desc: "JSON-only mode (OpenAI), safety profiles (Google), tool routing options (Anthropic), thinking budget for extended-reasoning models. Each vendor adds unique behavioral controls beyond the standard set." },
+          { title: "Local/OSS Stacks", desc: "Libraries like vLLM or HuggingFace expose more knobs: top_k, typical_p, beam search, repetition_penalty, length_penalty. Plus system-level params: batch size, max concurrency, KV cache size (affect throughput/latency, not output semantics)." },
+          { title: "Training vs Inference Params", desc: "Training hyperparameters (learning rate, batch size, weight decay, epochs) are set when training/fine-tuning. Inference hyperparameters (temperature, top_p, max_tokens) are set when calling the model. API users control inference params only." },
+          { title: "Practical Guidance", desc: "For factual/deterministic: temp=0.1-0.3, top_p=0.9. For creative: temp=0.7-1.0, top_p=0.95. For code: temp=0.2-0.4. Always test with your specific use case—optimal settings vary by task and model." }
+        ]
       }
     ]
   }
