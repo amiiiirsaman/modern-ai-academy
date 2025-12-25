@@ -375,12 +375,12 @@ export default function GenAIModels() {
                   <p className="text-sm text-muted-foreground">Centralize LLM access with a unified gateway that handles routing, rate limiting, and cost tracking.</p>
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">Components</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- API Gateway with authentication</li>
-                      <li>- Model router for intelligent selection</li>
-                      <li>- Cost tracking and budget enforcement</li>
-                      <li>- Fallback and retry logic</li>
-                      <li>- Response caching layer</li>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>API Gateway with authentication</li>
+                      <li>Model router for intelligent selection</li>
+                      <li>Cost tracking and budget enforcement</li>
+                      <li>Fallback and retry logic</li>
+                      <li>Response caching layer</li>
                     </ul>
                   </div>
                 </CardContent>
@@ -394,11 +394,11 @@ export default function GenAIModels() {
                   <p className="text-sm text-muted-foreground">Use different models for different tasks to optimize cost and performance.</p>
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">Routing Strategy</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>- Simple queries → Haiku/Flash ($0.35-0.80)</li>
-                      <li>- Standard tasks → Sonnet/Pro ($3)</li>
-                      <li>- Complex reasoning → Opus/Ultra ($7-15)</li>
-                      <li>- Math/Code → o1/DeepSeek-R1 ($3-15)</li>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Simple queries → Haiku/Flash ($0.35-0.80)</li>
+                      <li>Standard tasks → Sonnet/Pro ($3)</li>
+                      <li>Complex reasoning → Opus/Ultra ($7-15)</li>
+                      <li>Math/Code → o1/DeepSeek-R1 ($3-15)</li>
                     </ul>
                   </div>
                 </CardContent>
