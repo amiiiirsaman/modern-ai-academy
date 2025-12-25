@@ -1,0 +1,84 @@
+For frontier models, “parameters” and “weights” are exactly the same objects you already know from deep learning; the key difference is just scale and where they live (embeddings, attention, MLPs) plus the Chinchilla‑style guidance on how many tokens they should see. The “20 tokens per parameter” rule is simply telling you how much data a given number of weights should be trained on to be compute‑optimal, not anything fundamentally new about what a parameter is.
+​
+
+Here’s a concise mental model tuned for frontier LLMs.
+
+1. What a “parameter” is here
+In LLMs, parameters = learned scalar values (weights + biases) in:
+
+Token embeddings (input/output matrices).
+
+Self‑attention (query/key/value/output projections).
+
+Feed‑forward / MLP layers (two big linear layers per block).
+
+These are identical in nature to weights in any deep net: training adjusts them via gradient descent to reduce loss, and they encode language, world knowledge, and behavior patterns.
+​
+
+So “a 70B parameter model” literally means ~70 billion scalar weights/biases across all those matrices; “400B frontier model” is the same concept, just more capacity and compute cost.
+​
+
+2. How parameters are structured in frontier LLMs
+Conceptually split the weights into:
+
+Embedding parameters
+
+A matrix of size roughly vocab_size × d_model mapping tokens to vectors (and often reused as the LM head).
+​
+
+For a 100k vocab and 8k‑dim embeddings, that’s ~0.8B parameters just here.
+
+Transformer block parameters (repeated L times)
+
+Attention: query/key/value/output projections, each roughly d_model × d_model (sometimes with head reshaping).
+
+MLP: two big linear layers d_model × d_ff and d_ff × d_model, often dominating the parameter count.
+
+Norms and biases are relatively minor in count.
+​
+
+Head / output layer parameters
+
+Often the transposed embedding matrix (weight tying), so not new parameters but a reuse.
+​
+
+Frontier models mostly scale parameter count by increasing depth (more layers), width (larger d_model, d_ff), or both; these choices determine total N and thus memory and compute.
+​
+
+3. What “20 tokens per parameter” is actually saying
+Given your background, the key thing:
+
+Chinchilla‑style work says: for a given budget, test loss scales best when #tokens ≈ 20 × #parameters for decoder‑only LMs trained in that regime.
+​
+
+Example: a 70B model should see ~1.4T tokens for data‑optimal or compute‑optimal training.
+
+Intuition: each parameter needs enough distinct gradients from data to “earn its keep”; too few tokens per parameter → undertrained; too many → you’d be better off with more parameters.
+​
+
+This does not change what a parameter is; it’s just a guideline for how much data to feed a given N to sit on the scaling‑law sweet spot.
+​
+
+4. Why parameter count matters practically
+For frontier models:
+
+Capacity & expressivity
+
+More parameters → can represent more complex conditional distributions over text, capture long‑tail patterns, and support better in‑context learning/emergent reasoning behaviors once trained well.
+​
+
+Compute & memory
+
+Training FLOPs scale ~
+6
+N
+D
+6ND; inference FLOPs per token scale roughly with N; VRAM scales with N and activations.
+​
+
+Regulatory/definition angle
+
+Policy frameworks often define “frontier models” partly by parameter count (tens/hundreds of billions) plus data scale, because that correlates with systemic risk and capability.
+​
+
+If you want, next step can be to walk a single example (say, “imagine a 100B‑parameter dense transformer with d_model X, layers Y”) and budget its parameters across embeddings, attention, and MLPs so the counts feel concrete rather than abstract.

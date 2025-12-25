@@ -168,6 +168,20 @@ const chapters = [
         ]
       },
       {
+        name: "Parameters & Weights in Frontier LLMs",
+        items: [
+          { title: "What is a Parameter?", desc: "In LLMs, parameters = learned scalar values (weights + biases) in: token embeddings (input/output matrices), self-attention (Q/K/V/output projections), and feed-forward/MLP layers (two big linear layers per block). Identical to weights in any deep net—training adjusts them via gradient descent." },
+          { title: "70B = 70 Billion Scalars", desc: "A '70B parameter model' literally means ~70 billion scalar weights/biases across all matrices. A '400B frontier model' is the same concept, just more capacity and compute cost. These encode language, world knowledge, and behavior patterns." },
+          { title: "Embedding Parameters", desc: "Matrix of size vocab_size × d_model mapping tokens to vectors (often reused as LM head). For a 100K vocab and 8K-dim embeddings, that's ~0.8B parameters just in embeddings. This is where token meanings are stored." },
+          { title: "Transformer Block Parameters", desc: "Repeated L times: Attention (Q/K/V/output projections, each ~d_model × d_model) + MLP (two big linear layers d_model × d_ff and d_ff × d_model). MLPs often dominate parameter count. Norms and biases are relatively minor." },
+          { title: "Head/Output Layer", desc: "Often the transposed embedding matrix (weight tying), so not new parameters but a reuse. This projects final hidden states back to vocabulary logits for next-token prediction." },
+          { title: "How Frontier Models Scale", desc: "Increase parameter count by: more depth (more layers L), more width (larger d_model, d_ff), or both. These choices determine total N and thus memory and compute requirements. GPT-3: 96 layers, 12288 d_model. GPT-4: estimated 128 layers." },
+          { title: "20 Tokens Per Parameter Rule", desc: "Chinchilla scaling says: test loss scales best when #tokens ≈ 20 × #parameters for decoder-only LMs. A 70B model should see ~1.4T tokens for compute-optimal training. This doesn't change what a parameter is—it's guidance for how much data to feed." },
+          { title: "Intuition Behind the Ratio", desc: "Each parameter needs enough distinct gradients from data to 'earn its keep.' Too few tokens per parameter → undertrained (weights don't see enough variety). Too many tokens → you'd be better off adding more parameters. Sweet spot ≈ 20:1." },
+          { title: "Why Parameter Count Matters", desc: "Capacity: More params → more complex distributions, better long-tail patterns, stronger in-context learning/emergent reasoning. Compute: Training FLOPs scale ~6×N×D; inference per token scales with N; VRAM scales with N. Policy: Frontier definitions often use param count (tens/hundreds of billions) as risk proxy." }
+        ]
+      },
+      {
         name: "AI Hardware Comparison",
         items: [
           { title: "NVIDIA H100", desc: "Flagship AI GPU (Hopper architecture). 80GB HBM3, 3.35 TB/s bandwidth, ~3,958 TFLOPS FP8, 700W power. Purchase: $25K-$30K. Cloud: $2.99-$9.98/hr. Widest software ecosystem (CUDA), proven reliability. Best for: production workloads, broad compatibility." },
