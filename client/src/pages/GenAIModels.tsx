@@ -187,7 +187,7 @@ export default function GenAIModels() {
                     </div>
                     <div>
                       <CardTitle className="text-lg">Google</CardTitle>
-                      <CardDescription>Gemini 3 Family</CardDescription>
+                      <CardDescription>Gemini 3 + Model Garden</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
@@ -202,6 +202,21 @@ export default function GenAIModels() {
                     <Badge className="bg-green-500/20 text-green-300">Cost Leader</Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">Best cost-efficiency. $0.35/$1.05 per 1M. Great for high-volume applications.</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Model Garden</span>
+                    <Badge className="bg-purple-500/20 text-purple-300">200+ Models</Badge>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Unified hub for Google, partner (Claude, Llama, Mistral), and open-source models.</p>
+                  <div className="mt-2 p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
+                    <p className="text-xs font-medium text-blue-300 mb-1">Model Garden Features:</p>
+                    <ul className="text-xs text-muted-foreground space-y-1">
+                      <li>20+ Google models (Gemini, Imagen 4, Veo 3, Codey)</li>
+                      <li>15+ partner models (Claude, Llama 4, DeepSeek, Kimi K2)</li>
+                      <li>50+ open-source (Gemma 3n, Qwen3, Stable Diffusion)</li>
+                      <li>1-click deploy to Vertex AI or GKE</li>
+                      <li>Hugging Face integration - deploy HF models directly</li>
+                    </ul>
+                  </div>
                 </CardContent>
               </Card>
             </div>
