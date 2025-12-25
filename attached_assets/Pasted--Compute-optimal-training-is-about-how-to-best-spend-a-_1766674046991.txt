@@ -1,0 +1,160 @@
+“Compute‑optimal training” is about how to best spend a fixed training compute budget by balancing model size 
+N
+N (parameters) and data size 
+D
+D (tokens) so you get the most performance per dollar, instead of just making the model arbitrarily bigger or training on arbitrarily more data.
+​
+
+What the formula means
+The rule of thumb you quoted,
+
+C
+≈
+6
+×
+N
+×
+D
+C≈6×N×D
+is a simplified way of saying “training FLOPs scale roughly with model parameters times number of tokens, up to a constant factor.”
+​
+
+C
+C: total training compute in FLOPs (your fixed budget).
+
+N
+N: number of model parameters.
+
+D
+D: number of training tokens.
+
+Given fixed 
+C
+C, you can’t increase 
+N
+N without reducing 
+D
+D, or vice versa, because 
+N
+×
+D
+N×D has to stay roughly constant.
+​
+
+Undertrained vs over-small
+Within that fixed 
+C
+C:
+
+Too large model (big 
+N
+N, small 
+D
+D)
+
+Many parameters, not enough data → the model is undertrained; it can’t fully learn useful patterns, so test loss and downstream performance are worse than they could be for the same compute.
+​
+
+Too small model (small 
+N
+N, big 
+D
+D)
+
+Lots of data, but limited capacity → the model “sees” many tokens but can’t represent all structure; you waste compute pushing a small network through too much data.
+​
+
+Sweet spot (compute‑optimal)
+
+There exists a pair 
+(
+N
+opt
+,
+D
+opt
+)
+(N 
+opt
+ ,D 
+opt
+ ) for your budget 
+C
+C where performance (loss) is best; empirically, Chinchilla found this corresponds to roughly 20 tokens per parameter for large LMs.
+​
+
+Practical takeaway
+When planning pretraining:
+
+Don’t just “max out parameters.”
+
+Choose 
+N
+N and 
+D
+D so that:
+
+N
+×
+D
+N×D matches your budget via 
+C
+≈
+6
+N
+D
+C≈6ND, and
+
+the tokens‑per‑parameter ratio is near the empirically good regime (≈ 20:1 for Chinchilla‑style transformers).
+
+That is what “compute‑optimal training” and that formula are summarizing: for a fixed pot of FLOPs, there is an optimal balance of model size and training data that gives the best accuracy per dollar.
+​
+
+what is C's unit why multiplied by 6
+Reviewed 20 sources
+C
+C is measured in floating point operations (FLOPs), i.e., the total number of math operations you perform during training across all tokens and all parameters.
+​
+
+What is the unit of C?
+C
+C = total training compute
+
+Unit: FLOPs (often reported as 
+10
+15
+10 
+15
+  FLOPs = 1 petaFLOP, or petaFLOP‑days when combined with time).
+​
+
+It counts all multiplications/additions during forward + backward passes over the whole training run.
+
+Why is there a factor of 6?
+The “6” comes from an approximate cost per parameter per token for training a transformer:
+
+Empirically/theoretically, it takes about 6 FLOPs to train one parameter on one token in these models.
+​
+
+Decomposed roughly:
+
+Forward pass through the network: ~1–2 FLOPs per parameter per token.
+
+Backward pass (gradients wrt activations and weights): ≈ 2–3× the forward cost.
+
+Add some overhead from optimizer updates, etc.
+
+Summed and rounded, Kaplan et al. and follow‑up work model this as:
+
+C
+≈
+6
+×
+N
+×
+D
+C≈6×N×D
+where the “6” is a constant from this cost model, not a fundamental law of physics.
+​
+
+Different architectures, precisions, or training tricks can shift this constant (e.g., some analyses note checkpointing can effectively raise it, or precision scaling can lower it), but “6” is the standard rule‑of‑thumb used in the Chinchilla / Kaplan scaling-law literature.
