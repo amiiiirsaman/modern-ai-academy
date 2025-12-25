@@ -135,6 +135,18 @@ const chapters = [
           { title: "RAG vs Fine-Tuning", desc: "For factual knowledge, RAG is often better than fine-tuning. Fine-tuning for behavior/style; RAG for knowledge retrieval." },
           { title: "Maintenance Burden", desc: "Fine-tuned models need retraining when base model updates. Consider the ongoing cost of maintaining custom models." }
         ]
+      },
+      {
+        name: "LoRA/QLoRA Fine-Tuning Costs",
+        items: [
+          { title: "Cost Drivers", desc: "Fine-tuning costs are dominated by data quality and people, not compute. GPU costs ($50-$3,000) are typically dwarfed by labeling/curation ($2K-$200K) and engineering ($7K-$90K). This holds across LoRA and QLoRA for most use cases." },
+          { title: "Internal Team Assistant", desc: "Use case: Domain-aware assistant for one team (support macros, sales drafting, Q&A). Data: 1K-3K instruction-response pairs. Labeling: $2K-$10K staff time. GPU: $50-$200. Engineering: 0.5-1 FTE-month ($7K-$15K). Total: $10K-$25K one-off." },
+          { title: "Customer-Facing Product Bot", desc: "Use case: Public chatbot tuned to product docs, tone, policies. Data: 3K-10K pairs + negative examples. Labeling: $10K-$40K (auto-drafts + human edits). GPU: $100-$500. Engineering: 2-3 FTE-months ($30K-$45K). Total: $40K-$90K initial." },
+          { title: "Org-Wide Code Assistant", desc: "Use case: Model specialized on your codebase, APIs, patterns. Data: 10K-50K code examples (completions, refactors, tests). Labeling: $30K-$150K (mining + engineer review). GPU: $300-$1,500. Engineering: 3-5 FTE-months ($45K-$75K). Total: $100K-$250K/year ongoing." },
+          { title: "High-Stakes Decision Support", desc: "Use case: Finance, healthcare triage, compliance (humans-in-loop). Data: 5K-50K examples + preference data. SME labeling: $50K-$200K/year. GPU: $500-$3,000 (SFT + DPO). Engineering: 3-6 FTE-months ($45K-$90K). Eval/governance: $50K-$200K/year. Total: $150K-$500K/year." },
+          { title: "Cost Summary Table", desc: "Internal assistant: 1K-3K examples, $10K-$25K. Product bot: 3K-10K examples, $40K-$90K. Code assistant: 10K-50K examples, $100K-$250K/year. Decision support: 5K-50K + prefs, $150K-$500K/year. Labels + people dominate in all scenarios." },
+          { title: "Key Insight", desc: "LoRA/QLoRA dramatically reduce GPU costs but don't change that data curation and expert time are 80-90% of total fine-tuning investment. Full fine-tuning increases compute but the data/people ratio remains similar." }
+        ]
       }
     ]
   },

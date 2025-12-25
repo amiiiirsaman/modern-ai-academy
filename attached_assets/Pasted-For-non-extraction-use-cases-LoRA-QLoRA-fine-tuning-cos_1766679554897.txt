@@ -1,0 +1,128 @@
+For non‑extraction use cases, LoRA/QLoRA fine‑tuning costs are still dominated by data quality and people, but the label intensity per example can be lower than 150‑field extraction. Below are four generic scenarios and ballpark fine‑tuning costs in USD.
+​
+
+1. Internal Assistant for One Team
+Use case: A domain‑aware assistant for a single team (e.g., support macros, sales email drafting, internal Q&A).
+
+Data
+
+1,000–3,000 instruction–response pairs (e.g., “Draft X given Y”).
+
+Labeling / curation
+
+Mostly done by internal staff (repurposed tickets/emails + light cleanup).
+
+Effective cost: $2k–$10k of staff time.
+
+Fine‑tuning (LoRA/QLoRA)
+
+GPU: $50–$200 (a few short runs).
+​
+
+Engineering: 0.5–1 FTE‑month → $7k–$15k.
+
+Total one‑off FT cost
+
+~$10k–$25k.
+
+Risks
+
+Overfitting to one team’s style; needs refresh if workflows change.
+
+2. Customer‑Facing Chatbot for One Product
+Use case: Public chatbot tuned to a product’s docs, tone, and policies.
+
+Data
+
+3,000–10,000 instruction–response pairs plus some negative examples (“what not to say”).
+
+Labeling / authoring
+
+Mix of auto‑generated drafts + human edits; content/CS team involvement.
+
+Effective cost: $10k–$40k.
+
+Fine‑tuning (LoRA/QLoRA)
+
+GPU: $100–$500 across iterations.
+​
+
+Engineering: 2–3 FTE‑months → $30k–$45k.
+
+Total FT cost (initial)
+
+~$40k–$90k.
+
+Risks
+
+Brand/policy drift if product or legal guidelines change; requires regular evaluation and small refreshes.
+
+3. Code Assistant for an Engineering Org
+Use case: Model specialized on your tech stack, codebase patterns, and internal APIs.
+
+Data
+
+10k–50k code‑related examples (completion, refactor, unit tests, bug‑fixing), often mined + filtered from existing repos and PRs.
+
+Labeling / curation
+
+Heavy automation (mining), but engineer time for cleaning/evaluating prompts.
+
+Effective cost: $30k–$150k, depending on depth.
+
+Fine‑tuning (LoRA/QLoRA)
+
+GPU: $300–$1,500 (bigger datasets, more runs).
+​
+
+Engineering: 3–5 FTE‑months → $45k–$75k.
+
+Total annual FT program cost
+
+~$100k–$250k (including iteration and internal eval), often treated as an ongoing capability not a one‑off.
+
+Risks
+
+Codebase and best practices evolve → need continuous data refresh; risk of learning bad legacy patterns if not curated.
+
+4. High‑Stakes Decision Support (e.g., finance, healthcare triage, compliance)
+Use case: Model helps with decisions but humans remain in the loop; requires strong alignment and guardrails.
+
+Data
+
+5k–50k instruction examples + preference data: good vs bad answers, escalation rules.
+
+Labeling / preference collection
+
+SMEs rating or comparing outputs; cost per labeled example higher.
+
+Typical yearly budget: $50k–$200k in SME time.
+​
+
+Fine‑tuning + alignment (LoRA/QLoRA + SFT/DPO)
+
+GPU: $500–$3,000 across multiple runs and DPO passes.
+​
+
+Engineering + ML: 3–6 FTE‑months → $45k–$90k.
+
+Extra evaluation & governance
+
+Test suites, safety checks, monitoring → $50k–$200k/year additional.
+​
+
+Total annual cost for a serious program
+
+~$150k–$500k/year.
+
+Risks
+
+Regulatory scrutiny, need for explainability, and sensitivity to base‑model updates.
+
+Quick table (non‑extraction use cases)
+Scenario	Typical data size	One‑off / annual FT cost (ballpark)
+Internal team assistant	1k–3k examples	$10k–$25k
+Single‑product customer bot	3k–10k examples	$40k–$90k
+Org‑wide code assistant	10k–50k examples	$100k–$250k/year
+High‑stakes decision support	5k–50k + prefs/evals	$150k–$500k/year
+These assume you’re fine‑tuning a hosted or open model with LoRA/QLoRA; full fine‑tuning on very large models pushes compute costs up but usually doesn’t change that labels + people dominate the budget.
