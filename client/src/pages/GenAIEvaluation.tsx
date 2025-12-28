@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap, ChevronRight, Sparkles } from "lucide-react";
+import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap, ChevronRight, Sparkles, Code, Calculator, Brain, FileText, MessageSquare, Shield, Globe, Cpu } from "lucide-react";
 
 const tips = [
   { icon: Lightbulb, title: "LLM-as-Judge", desc: "Use GPT-5 or Claude Opus 4.5 to evaluate outputs - correlates 85-95% with human judgment", color: "text-violet-400" },
@@ -36,6 +36,142 @@ const benchmarkComparison = [
   { benchmark: "GSM8K", tests: "Math word problems", gpt5Score: "~96%", claudeOpus45Score: "~95%", gemini3Score: "~95%", difficulty: "Easy", bestFor: "Basic reasoning - minimum bar for assistants" },
   { benchmark: "MATH", tests: "Competition math", gpt5Score: "~75%", claudeOpus45Score: "~70%", gemini3Score: "~72%", difficulty: "Hard", bestFor: "Advanced reasoning - R&D, tutoring apps" },
   { benchmark: "GPQA Diamond", tests: "Graduate science", gpt5Score: "~70%", claudeOpus45Score: "~68%", gemini3Score: "~75%", difficulty: "Very Hard", bestFor: "Expert knowledge - scientific applications" },
+];
+
+// Frontier Model Strengths Comparison
+const frontierModelStrengths = [
+  {
+    category: "Coding & Software Engineering",
+    icon: Code,
+    leader: "Claude Opus 4.5",
+    leaderColor: "text-orange-400",
+    summary: "Claude leads in real-world coding tasks",
+    details: [
+      { model: "Claude Opus 4.5", score: "72.7%", benchmark: "SWE-bench Verified", notes: "Best at multi-file refactoring, agentic coding" },
+      { model: "GPT-5", score: "~65%", benchmark: "SWE-bench Verified", notes: "Strong overall, good API integration" },
+      { model: "Gemini 3", score: "~60%", benchmark: "SWE-bench Verified", notes: "Improving rapidly, good codebase understanding" },
+    ],
+    userReports: "Developers report Claude excels at understanding large codebases, following complex instructions, and producing production-ready code with fewer iterations."
+  },
+  {
+    category: "Advanced Mathematics & Reasoning",
+    icon: Calculator,
+    leader: "GPT-5 / o1",
+    leaderColor: "text-green-400",
+    summary: "OpenAI reasoning models lead on competition math",
+    details: [
+      { model: "o1-preview", score: "83%", benchmark: "AIME", notes: "Chain-of-thought reasoning specialist" },
+      { model: "GPT-5", score: "~75%", benchmark: "MATH", notes: "Strong competition-level math" },
+      { model: "Gemini 3", score: "~72%", benchmark: "MATH", notes: "Good at step-by-step solutions" },
+      { model: "Claude Opus 4.5", score: "~70%", benchmark: "MATH", notes: "Reliable but not specialized" },
+    ],
+    userReports: "For competition math, tutoring, and research applications, OpenAI's o1 reasoning model significantly outperforms general-purpose models. GPT-5 is best for everyday math tasks."
+  },
+  {
+    category: "Scientific Knowledge & Research",
+    icon: Brain,
+    leader: "Gemini 3",
+    leaderColor: "text-blue-400",
+    summary: "Gemini leads on graduate-level science",
+    details: [
+      { model: "Gemini 3", score: "~75%", benchmark: "GPQA Diamond", notes: "PhD-level physics, chemistry, biology" },
+      { model: "GPT-5", score: "~70%", benchmark: "GPQA Diamond", notes: "Strong general science" },
+      { model: "Claude Opus 4.5", score: "~68%", benchmark: "GPQA Diamond", notes: "Good reasoning, less specialized" },
+    ],
+    userReports: "Researchers report Gemini excels at complex scientific reasoning, literature synthesis, and technical explanations. Best for R&D applications."
+  },
+  {
+    category: "General Knowledge & MMLU",
+    icon: Globe,
+    leader: "GPT-5",
+    leaderColor: "text-green-400",
+    summary: "GPT-5 leads on broad knowledge benchmarks",
+    details: [
+      { model: "GPT-5", score: "91.4%", benchmark: "MMLU", notes: "Highest across 57 subjects" },
+      { model: "Gemini 3", score: "~90%", benchmark: "MMLU", notes: "Close second, strong on technical subjects" },
+      { model: "Claude Opus 4.5", score: "~88-90%", benchmark: "MMLU", notes: "Consistent across all domains" },
+    ],
+    userReports: "For general-purpose assistants and broad Q&A, all three models perform well. GPT-5 has slight edge in factual recall."
+  },
+  {
+    category: "Long-Form Writing & Creative",
+    icon: FileText,
+    leader: "Claude Opus 4.5",
+    leaderColor: "text-orange-400",
+    summary: "Claude preferred for nuanced, long-form content",
+    details: [
+      { model: "Claude Opus 4.5", score: "1st", benchmark: "LMSYS Arena (Writing)", notes: "Best prose quality, maintains context" },
+      { model: "GPT-5", score: "2nd", benchmark: "LMSYS Arena (Writing)", notes: "Good creativity, sometimes verbose" },
+      { model: "Gemini 3", score: "3rd", benchmark: "LMSYS Arena (Writing)", notes: "Improving, good technical writing" },
+    ],
+    userReports: "Users consistently prefer Claude for essays, reports, and creative writing. Claude's 200K context helps maintain coherence in long documents."
+  },
+  {
+    category: "Conversation & Instruction Following",
+    icon: MessageSquare,
+    leader: "Tie (Claude/GPT-5)",
+    leaderColor: "text-purple-400",
+    summary: "Both lead in LMSYS Arena for chat quality",
+    details: [
+      { model: "Claude Opus 4.5", score: "~1320", benchmark: "LMSYS Arena ELO", notes: "Nuanced, follows complex instructions" },
+      { model: "GPT-5", score: "~1310", benchmark: "LMSYS Arena ELO", notes: "Reliable, good at formatting" },
+      { model: "Gemini 3", score: "~1290", benchmark: "LMSYS Arena ELO", notes: "Fast, good for casual chat" },
+    ],
+    userReports: "For customer service and assistant applications, Claude and GPT-5 are both excellent. Gemini offers better latency for real-time applications."
+  },
+  {
+    category: "Safety & Harmlessness",
+    icon: Shield,
+    leader: "Claude Opus 4.5",
+    leaderColor: "text-orange-400",
+    summary: "Claude most reliable for safety-critical applications",
+    details: [
+      { model: "Claude Opus 4.5", score: "Lowest", benchmark: "Jailbreak Rate", notes: "Constitutional AI, robust guardrails" },
+      { model: "GPT-5", score: "Low", benchmark: "Jailbreak Rate", notes: "Strong moderation, occasional gaps" },
+      { model: "Gemini 3", score: "Low", benchmark: "Jailbreak Rate", notes: "Conservative, sometimes over-refuses" },
+    ],
+    userReports: "For healthcare, legal, and enterprise applications, Claude is often preferred for predictable safety behavior and lower hallucination rates."
+  },
+  {
+    category: "Multimodal & Vision",
+    icon: Globe,
+    leader: "Gemini 3",
+    leaderColor: "text-blue-400",
+    summary: "Gemini leads in native multimodal understanding",
+    details: [
+      { model: "Gemini 3", score: "Native", benchmark: "Multimodal Tasks", notes: "Built multimodal, video, audio, images" },
+      { model: "GPT-5", score: "Strong", benchmark: "Vision Tasks", notes: "Excellent image understanding" },
+      { model: "Claude Opus 4.5", score: "Good", benchmark: "Vision Tasks", notes: "Strong vision, no audio/video" },
+    ],
+    userReports: "For video understanding, complex image analysis, and multimodal workflows, Gemini has architectural advantages. GPT-5 vision is excellent for single images."
+  },
+];
+
+const modelSummaryCards = [
+  {
+    model: "GPT-5",
+    provider: "OpenAI",
+    color: "green",
+    strengths: ["General knowledge (MMLU 91.4%)", "Math reasoning with o1", "API ecosystem & tools", "Broad capability baseline"],
+    bestFor: ["General-purpose assistants", "Math tutoring (with o1)", "Enterprise applications", "Function calling workflows"],
+    considerations: ["Higher latency for complex tasks", "Rate limits at scale", "Pricing at volume"]
+  },
+  {
+    model: "Claude Opus 4.5",
+    provider: "Anthropic",
+    color: "orange",
+    strengths: ["Software engineering (SWE-bench 72.7%)", "Long-form writing", "200K context window", "Safety & reliability"],
+    bestFor: ["Agentic coding", "Document analysis", "Enterprise with safety needs", "Creative writing"],
+    considerations: ["Smaller API ecosystem", "Less specialized for math", "Higher cost per token"]
+  },
+  {
+    model: "Gemini 3",
+    provider: "Google",
+    color: "blue",
+    strengths: ["Scientific reasoning (GPQA 75%)", "Native multimodal", "2M context window", "Speed & efficiency"],
+    bestFor: ["Scientific research", "Video/audio processing", "Ultra-long documents", "Real-time applications"],
+    considerations: ["Newer ecosystem", "Writing quality behind leaders", "Regional availability"]
+  },
 ];
 
 const chapters = [
@@ -233,6 +369,145 @@ export default function GenAIEvaluation() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="frontier-model-summary">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-yellow-400" />
+                Frontier Model Comparison: Which Model for Which Task?
+              </CardTitle>
+              <p className="text-sm text-muted-foreground mt-1">
+                Based on benchmarks and user reports (Dec 2025). Each model has distinct strengths - choose based on your use case.
+              </p>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid gap-4 md:grid-cols-3">
+                {modelSummaryCards.map((card, idx) => (
+                  <div 
+                    key={idx} 
+                    className={`p-4 rounded-lg border border-${card.color}-500/30 bg-${card.color}-500/5`}
+                    data-testid={`card-model-summary-${idx}`}
+                  >
+                    <div className="flex items-center gap-2 mb-3">
+                      <Cpu className={`w-5 h-5 text-${card.color}-400`} />
+                      <div>
+                        <h4 className="font-semibold">{card.model}</h4>
+                        <p className="text-xs text-muted-foreground">{card.provider}</p>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div>
+                        <p className={`text-xs font-medium text-${card.color}-400 mb-1`}>Strengths</p>
+                        <ul className="text-xs text-muted-foreground space-y-1">
+                          {card.strengths.map((s, i) => (
+                            <li key={i} className="flex items-start gap-1">
+                              <CheckCircle2 className="w-3 h-3 mt-0.5 text-green-400 shrink-0" />
+                              <span>{s}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className={`text-xs font-medium text-${card.color}-400 mb-1`}>Best For</p>
+                        <ul className="text-xs text-muted-foreground space-y-1">
+                          {card.bestFor.map((b, i) => (
+                            <li key={i} className="flex items-start gap-1">
+                              <Zap className="w-3 h-3 mt-0.5 text-yellow-400 shrink-0" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium text-muted-foreground mb-1">Considerations</p>
+                        <ul className="text-xs text-muted-foreground/70 space-y-1">
+                          {card.considerations.map((c, i) => (
+                            <li key={i} className="flex items-start gap-1">
+                              <AlertTriangle className="w-3 h-3 mt-0.5 text-amber-400/70 shrink-0" />
+                              <span>{c}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-semibold flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-violet-400" />
+                  Category-by-Category Breakdown
+                </h4>
+                <div className="grid gap-3">
+                  {frontierModelStrengths.map((category, idx) => {
+                    const Icon = category.icon;
+                    return (
+                      <div 
+                        key={idx} 
+                        className="p-4 rounded-lg border border-border/50 bg-background/50"
+                        data-testid={`category-${idx}`}
+                      >
+                        <div className="flex flex-col md:flex-row md:items-start gap-4">
+                          <div className="flex items-center gap-3 md:w-1/4 shrink-0">
+                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center shrink-0">
+                              <Icon className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                              <p className="font-medium text-sm">{category.category}</p>
+                              <p className={`text-xs ${category.leaderColor}`}>Leader: {category.leader}</p>
+                            </div>
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-sm text-muted-foreground mb-2">{category.summary}</p>
+                            <div className="grid gap-1 text-xs">
+                              {category.details.map((detail, i) => (
+                                <div key={i} className="flex flex-wrap items-center gap-2">
+                                  <Badge 
+                                    className={`text-xs ${
+                                      detail.model.includes("Claude") ? "bg-orange-500/20 text-orange-300" :
+                                      detail.model.includes("GPT") || detail.model.includes("o1") ? "bg-green-500/20 text-green-300" :
+                                      "bg-blue-500/20 text-blue-300"
+                                    }`}
+                                  >
+                                    {detail.model}
+                                  </Badge>
+                                  <span className="font-mono text-muted-foreground">{detail.score}</span>
+                                  <span className="text-muted-foreground/70">({detail.benchmark})</span>
+                                  <span className="text-muted-foreground hidden md:inline">- {detail.notes}</span>
+                                </div>
+                              ))}
+                            </div>
+                            <p className="text-xs text-muted-foreground/70 mt-2 italic">
+                              User reports: {category.userReports}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="p-4 rounded-md bg-gradient-to-r from-violet-500/10 to-purple-500/10 border border-violet-500/20">
+                <p className="text-sm font-medium mb-2">Quick Decision Guide</p>
+                <div className="grid gap-2 md:grid-cols-3 text-sm text-muted-foreground">
+                  <div className="flex items-start gap-2">
+                    <Badge className="bg-orange-500/20 text-orange-300 shrink-0">Claude</Badge>
+                    <span>Coding, writing, safety-critical, agentic tasks</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Badge className="bg-green-500/20 text-green-300 shrink-0">GPT-5</Badge>
+                    <span>General assistant, math (o1), broad knowledge, tools</span>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <Badge className="bg-blue-500/20 text-blue-300 shrink-0">Gemini</Badge>
+                    <span>Science, multimodal, long context, speed</span>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
