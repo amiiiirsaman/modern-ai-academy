@@ -318,6 +318,71 @@ export default function GenAIChatbots() {
               layout="horizontal"
             />
 
+            <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-architecture-steps">
+              <CardHeader>
+                <CardTitle className="text-lg">Architecture Flow: Step by Step</CardTitle>
+                <CardDescription>How a message flows through the chatbot system from input to response</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 font-bold text-sm shrink-0">1</div>
+                    <div>
+                      <h4 className="font-semibold text-sm flex items-center gap-2">
+                        <Globe className="w-4 h-4 text-cyan-400" />
+                        User Input
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">User sends message via web chat, mobile app, voice, or messaging platform (Slack, Teams, WhatsApp). Input is normalized to text format. For voice, STT converts speech to text first.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 font-bold text-sm shrink-0">2</div>
+                    <div>
+                      <h4 className="font-semibold text-sm flex items-center gap-2">
+                        <Brain className="w-4 h-4 text-purple-400" />
+                        NLP / Intent Classification
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">Parse user message to extract intent (what they want) and entities (key details). Examples: intent="book_flight", entities=[destination: "NYC", date: "tomorrow"]. Can use rule-based, ML classifiers, or LLM-based extraction.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 font-bold text-sm shrink-0">3</div>
+                    <div>
+                      <h4 className="font-semibold text-sm flex items-center gap-2">
+                        <Database className="w-4 h-4 text-blue-400" />
+                        Memory Retrieval
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">Fetch relevant context: conversation history (last 10-20 messages), user profile and preferences, similar past conversations via vector search, and any relevant knowledge base articles (RAG).</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-green-500/20 text-green-400 font-bold text-sm shrink-0">4</div>
+                    <div>
+                      <h4 className="font-semibold text-sm flex items-center gap-2">
+                        <Bot className="w-4 h-4 text-green-400" />
+                        LLM Response Generation
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">Construct prompt with system instructions, retrieved context, and user message. Send to LLM (GPT-4, Claude, etc.). Apply guardrails to filter unsafe content. Stream response for lower perceived latency.</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-orange-500/20 text-orange-400 font-bold text-sm shrink-0">5</div>
+                    <div>
+                      <h4 className="font-semibold text-sm flex items-center gap-2">
+                        <MessageSquare className="w-4 h-4 text-orange-400" />
+                        Multi-Channel Delivery
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-1">Format response for target channel (rich cards for web, plain text for SMS, TTS for voice). Log interaction for analytics. Update memory systems with new context. Handle follow-up actions if needed.</p>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             <div className="grid gap-6 md:grid-cols-2">
               <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-memory">
                 <CardHeader>
