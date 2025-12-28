@@ -145,15 +145,15 @@ export default function ExecutiveFrameworks() {
           />
           <ComparisonDiagram
             title="When to Use Each Framework"
-            headers={["Scenario", "Recommended Framework"]}
-            headerColors={["text-amber-400", "text-orange-400"]}
+            headers={["Scenario", "Framework", "Why This Framework"]}
+            headerColors={["text-amber-400", "text-orange-400", "text-yellow-400"]}
             items={[
-              { label: "Federal AI hiring", values: ["OPM Competency Model"] },
-              { label: "Curriculum design", values: ["UNESCO Framework"] },
-              { label: "Board presentations", values: ["McKinsey AI Playbook"] },
-              { label: "Budget planning", values: ["BCG 10-20-70"] },
-              { label: "CAIO job description", values: ["CAIO Industry Model"] },
-              { label: "Career development", values: ["All frameworks combined"] },
+              { label: "Federal AI hiring", values: ["OPM Competency Model", "Official govt competency standards, required for federal roles"] },
+              { label: "Curriculum design", values: ["UNESCO Framework", "Global education standards, human-centered AI ethics focus"] },
+              { label: "Board presentations", values: ["McKinsey AI Playbook", "Business-focused ROI metrics, executive-friendly language"] },
+              { label: "Budget planning", values: ["BCG 10-20-70", "Clear resource allocation ratios, proven implementation model"] },
+              { label: "CAIO job description", values: ["CAIO Industry Model", "Role-specific competencies, industry-validated requirements"] },
+              { label: "Career development", values: ["All frameworks combined", "Comprehensive skill coverage, multi-perspective growth"] },
             ]}
           />
         </div>
