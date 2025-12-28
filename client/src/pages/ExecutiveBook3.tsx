@@ -237,6 +237,31 @@ export default function ExecutiveBook3() {
           </CardContent>
         </Card>
 
+        <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-violet-500/10 to-blue-500/10 border border-violet-500/20">
+          <h4 className="font-semibold text-violet-400 mb-3 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Executive Tips: Architecture Excellence (Ch 31-32)
+          </h4>
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-violet-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Design for failure:</strong> Assume every component will fail—build redundancy and graceful degradation from day one.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-violet-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Multi-cloud ≠ complexity:</strong> Use abstraction layers (Terraform, K8s) to manage complexity—don't manually configure each cloud.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Feature stores are essential:</strong> Centralize feature engineering—reuse across models reduces time-to-production by 40-60%.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Keep sensitive data on-prem:</strong> Hybrid architecture lets you use cloud AI services while keeping PII/PHI in your data center.</span>
+            </div>
+          </div>
+        </div>
+
         <Card className="mb-8 border-green-500/20" id="chapter-33" data-testid="chapter-33">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
@@ -371,6 +396,31 @@ export default function ExecutiveBook3() {
           </Card>
         </div>
 
+        <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-cyan-500/10 border border-green-500/20">
+          <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Executive Tips: Consulting Excellence (Ch 33-36)
+          </h4>
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Hypothesis-first:</strong> Start with an answer, then validate—don't boil the ocean with open-ended analysis.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>MECE everything:</strong> Ensure your categories are mutually exclusive and collectively exhaustive—no gaps, no overlaps.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>80/20 rule:</strong> 80% of value comes from 20% of analysis—focus on highest-impact questions first.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Pyramid principle:</strong> Lead with the answer, then support with evidence—executives don't have time for mystery novels.</span>
+            </div>
+          </div>
+        </div>
+
         <div className="mb-8">
           <Badge variant="outline" className="mb-4 border-blue-500/50 text-blue-400">
             Chapters 37-40: Business Development & Transformation
@@ -428,6 +478,31 @@ export default function ExecutiveBook3() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+
+          <div className="mt-4 p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20">
+            <h4 className="font-semibold text-blue-400 mb-3 flex items-center gap-2">
+              <Lightbulb className="w-4 h-4" />
+              Executive Tips: Business Development (Ch 37-40)
+            </h4>
+            <div className="grid gap-2 md:grid-cols-2">
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Sell the problem, not the solution:</strong> Clients buy when they feel the pain—quantify the cost of inaction.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>3-5 win themes per proposal:</strong> More than 5 themes dilutes your message—fewer feels incomplete.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Quick wins in first 90 days:</strong> Transformation success depends on early visible victories—build momentum.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Stage-gate governance:</strong> Don't commit resources until each phase proves value—kill early, kill often.</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -558,6 +633,31 @@ export default function ExecutiveBook3() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+
+          <div className="mt-4 p-4 rounded-lg bg-gradient-to-r from-amber-500/10 to-indigo-500/10 border border-amber-500/20">
+            <h4 className="font-semibold text-amber-400 mb-3 flex items-center gap-2">
+              <Lightbulb className="w-4 h-4" />
+              Executive Tips: Analytics & Leadership (Ch 41-45)
+            </h4>
+            <div className="grid gap-2 md:grid-cols-2">
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Data governance first:</strong> Without clean, governed data, AI projects fail 80%+ of the time—invest early.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Innovation portfolio:</strong> Balance horizon 1 (core), horizon 2 (adjacent), horizon 3 (transformational) at 70-20-10 ratio.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-pink-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Executive sponsors matter:</strong> Every major initiative needs a C-level champion who will fight for resources and remove blockers.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Thought leadership builds pipeline:</strong> 1 article/talk per quarter positions you as the expert clients seek out.</span>
+              </div>
+            </div>
           </div>
         </div>
 
