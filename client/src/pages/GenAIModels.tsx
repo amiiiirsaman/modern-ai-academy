@@ -159,6 +159,142 @@ const architectureColumns = [
   { key: "maturity", label: "Maturity", type: "badge" as const },
 ];
 
+// Efficient Attention Methods Comparison
+const attentionMethodsData = [
+  {
+    method: "Standard MHA",
+    fullName: "Multi-Head Attention",
+    complexity: "O(n²)",
+    kvCacheSize: "100% (H heads)",
+    speedup: "Baseline",
+    qualityLoss: "None",
+    memoryUsage: "High (grows with seq²)",
+    bestFor: "Maximum quality",
+    usedBy: "GPT-4, Claude, Gemini (base)",
+    maturity: "Standard"
+  },
+  {
+    method: "Flash Attention 2",
+    fullName: "IO-Aware Exact Attention",
+    complexity: "O(n²) compute, O(n) memory",
+    kvCacheSize: "100%",
+    speedup: "2-4x",
+    qualityLoss: "0% (exact)",
+    memoryUsage: "5-20x less",
+    bestFor: "All production LLMs",
+    usedBy: "Llama 3, Claude, Mistral, GPT-4",
+    maturity: "Standard"
+  },
+  {
+    method: "Flash Attention 3",
+    fullName: "H100-Optimized Attention",
+    complexity: "O(n²) compute, O(n) memory",
+    kvCacheSize: "100%",
+    speedup: "2-4x over FA2",
+    qualityLoss: "0% (exact)",
+    memoryUsage: "Optimal on H100",
+    bestFor: "Hopper GPUs (H100/H200)",
+    usedBy: "Latest frontier models",
+    maturity: "New"
+  },
+  {
+    method: "GQA",
+    fullName: "Grouped-Query Attention",
+    complexity: "O(n²)",
+    kvCacheSize: "12.5-25% (G groups)",
+    speedup: "2-4x inference",
+    qualityLoss: "1-2%",
+    memoryUsage: "4-8x less KV cache",
+    bestFor: "Production serving",
+    usedBy: "Llama 3, Mistral, Qwen",
+    maturity: "Standard"
+  },
+  {
+    method: "MQA",
+    fullName: "Multi-Query Attention",
+    complexity: "O(n²)",
+    kvCacheSize: "3% (1 KV head)",
+    speedup: "4-10x inference",
+    qualityLoss: "3-5%",
+    memoryUsage: "Minimal KV cache",
+    bestFor: "Edge, high throughput",
+    usedBy: "Falcon 40B, PaLM",
+    maturity: "Mature"
+  },
+  {
+    method: "MLA",
+    fullName: "Multi-Head Latent Attention",
+    complexity: "O(n²)",
+    kvCacheSize: "5-10% (compressed)",
+    speedup: "3-5x inference",
+    qualityLoss: "<1%",
+    memoryUsage: "Latent compression",
+    bestFor: "Quality + efficiency",
+    usedBy: "DeepSeek-V2/V3",
+    maturity: "New"
+  },
+  {
+    method: "Sliding Window",
+    fullName: "Local Window Attention",
+    complexity: "O(n × w)",
+    kvCacheSize: "Fixed window only",
+    speedup: "Linear scaling",
+    qualityLoss: "2-5% (context limited)",
+    memoryUsage: "O(w) per layer",
+    bestFor: "Very long contexts",
+    usedBy: "Mistral (4K window)",
+    maturity: "Standard"
+  },
+  {
+    method: "Linear Attention",
+    fullName: "Kernel-Approximated Attention",
+    complexity: "O(n × d²)",
+    kvCacheSize: "Constant (d²)",
+    speedup: "2-24x throughput",
+    qualityLoss: "5-10%",
+    memoryUsage: "Constant O(d²)",
+    bestFor: "Ultra-long sequences",
+    usedBy: "TransNormerLLM, BASED",
+    maturity: "Research"
+  },
+  {
+    method: "Ring Attention",
+    fullName: "Distributed Sequence Attention",
+    complexity: "O(n/d) per device",
+    kvCacheSize: "Distributed",
+    speedup: "Scales with devices",
+    qualityLoss: "0%",
+    memoryUsage: "Split across GPUs",
+    bestFor: "1M+ token training",
+    usedBy: "Gemini, research",
+    maturity: "Research"
+  },
+  {
+    method: "Infini-Attention",
+    fullName: "Infinite Context Attention",
+    complexity: "O(n) with compression",
+    kvCacheSize: "Compressive memory",
+    speedup: "Infinite context",
+    qualityLoss: "Varies",
+    memoryUsage: "Bounded",
+    bestFor: "Streaming, infinite context",
+    usedBy: "Google Research",
+    maturity: "Research"
+  },
+];
+
+const attentionMethodsColumns = [
+  { key: "method", label: "Method", sortable: true },
+  { key: "fullName", label: "Full Name" },
+  { key: "complexity", label: "Complexity", sortable: true },
+  { key: "kvCacheSize", label: "KV Cache" },
+  { key: "speedup", label: "Speedup" },
+  { key: "qualityLoss", label: "Quality Loss" },
+  { key: "bestFor", label: "Best For" },
+  { key: "usedBy", label: "Used By" },
+  { key: "maturity", label: "Status", type: "badge" as const },
+];
+
 const architectureNodes = [
   { id: "user", label: "User Query", icon: Globe, color: "cyan" },
   { id: "gateway", label: "API Gateway", icon: Lock, color: "purple" },
@@ -365,6 +501,219 @@ export default function GenAIModels() {
               data={architectureComparisonData}
               highlightColumn="architecture"
             />
+
+            <ComparisonTable
+              title="Efficient Attention Methods Comparison"
+              description="Compare attention optimization techniques used in modern LLMs. Frontier models combine multiple methods: Flash Attention for compute efficiency, GQA/MQA for KV cache reduction, and sliding window for long contexts."
+              columns={attentionMethodsColumns}
+              data={attentionMethodsData}
+              highlightColumn="method"
+            />
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-flash-attention">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Flash Attention (v2/v3)</CardTitle>
+                      <CardDescription>IO-Aware Exact Attention</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Reorders attention computation to minimize GPU memory transfers. Mathematically exact - no approximation, no quality loss.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">How It Works</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Tiles attention into blocks that fit in SRAM (fast)</li>
+                      <li>Minimizes reads/writes to HBM (slow)</li>
+                      <li>Recomputes softmax on-the-fly vs storing</li>
+                      <li>FA-3: Async compute on H100 Hopper GPUs</li>
+                    </ul>
+                  </div>
+                  <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
+                    <p className="text-xs font-medium text-green-400 mb-1">Performance (A100)</p>
+                    <p className="text-xs text-muted-foreground">FA-2: 230 TFLOPs/s (vs 124 baseline). FA-3 on H100: additional 2-4x.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-gqa-mqa">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                      <Layers className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">GQA / MQA / MLA</CardTitle>
+                      <CardDescription>KV Cache Reduction Methods</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Reduce KV cache by sharing Key-Value heads across Query heads. Trade small quality loss for massive memory savings.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-blue-400">Method Comparison</h4>
+                    <div className="space-y-2 text-sm text-muted-foreground">
+                      <div className="flex justify-between"><span>MHA: 32 Q, 32 KV</span><Badge className="bg-purple-500/20 text-purple-300">100% cache</Badge></div>
+                      <div className="flex justify-between"><span>GQA-8: 32 Q, 8 KV</span><Badge className="bg-blue-500/20 text-blue-300">25% cache</Badge></div>
+                      <div className="flex justify-between"><span>MQA: 32 Q, 1 KV</span><Badge className="bg-green-500/20 text-green-300">3% cache</Badge></div>
+                      <div className="flex justify-between"><span>MLA: Latent compress</span><Badge className="bg-cyan-500/20 text-cyan-300">5-10% cache</Badge></div>
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
+                    <p className="text-xs font-medium text-blue-400 mb-1">Industry Standard (2024)</p>
+                    <p className="text-xs text-muted-foreground">GQA-8 (32 Q heads, 8 KV heads): Llama 3, Mistral, Qwen. 2-4x faster with less than 2% quality loss.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-sliding-window">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                      <BarChart3 className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Sliding Window Attention</CardTitle>
+                      <CardDescription>Local Context Optimization</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Each token only attends to a fixed window of neighbors. O(n × w) instead of O(n²). Multi-layer stacking provides indirect global context.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-orange-400">Window Sizes</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Small models: 256-512 tokens</li>
+                      <li>Mistral 7B: 4,096 tokens</li>
+                      <li>Receptive field: window × num_layers</li>
+                    </ul>
+                  </div>
+                  <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
+                    <p className="text-xs font-medium text-orange-400 mb-1">Trade-off</p>
+                    <p className="text-xs text-muted-foreground">Linear memory scaling, but limited direct long-range attention. Works well when local context matters most.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-linear-ring">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <Sparkles className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Linear & Ring Attention</CardTitle>
+                      <CardDescription>Next-Gen Research Methods</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Emerging techniques for extreme efficiency or scale. Linear approximates attention, Ring distributes across devices.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-purple-400">Linear Attention</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Kernel approximation: exp(QK) → φ(Q)φ(K)</li>
+                      <li>Constant memory, 2-24x throughput</li>
+                      <li>Weaker at associative recall</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-pink-400">Ring Attention</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Sequence split across GPU ring</li>
+                      <li>O(n/d) per device, enables 1M+ training</li>
+                      <li>Used for Gemini's long context</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-attention-stack">
+              <CardHeader>
+                <CardTitle>Production Attention Stack: What Frontier Models Use</CardTitle>
+                <CardDescription>Modern LLMs combine multiple attention optimizations for maximum efficiency</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-green-500/20 text-green-300">Llama 3</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>GQA: 32 Q heads, 8 KV heads</li>
+                      <li>Flash Attention 2</li>
+                      <li>RoPE positional encoding</li>
+                      <li>128K context with scaling</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-orange-500/20 text-orange-300">Mistral</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>GQA: 32 Q heads, 8 KV heads</li>
+                      <li>Sliding Window: 4K tokens</li>
+                      <li>Flash Attention 2</li>
+                      <li>128K effective context</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-blue-500/20 text-blue-300">DeepSeek-V3</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>MLA: Multi-Head Latent Attention</li>
+                      <li>5-10% KV cache of MHA</li>
+                      <li>Less than 1% quality loss</li>
+                      <li>3-5x faster inference</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-purple-500/20 text-purple-300">GPT-4</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>MHA (full attention)</li>
+                      <li>Flash Attention variants</li>
+                      <li>Proprietary optimizations</li>
+                      <li>128K-1M context</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-cyan-500/20 text-cyan-300">Gemini</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Ring Attention for training</li>
+                      <li>Flash Attention inference</li>
+                      <li>2M token context</li>
+                      <li>Multi-modal attention</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Badge className="bg-pink-500/20 text-pink-300">Qwen 3</Badge>
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>GQA-8 standard config</li>
+                      <li>YaRN context extension</li>
+                      <li>Flash Attention 2</li>
+                      <li>128K context</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="p-4 rounded-md bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
+                  <p className="text-sm font-medium mb-2">Key Insight: Stack Multiple Optimizations</p>
+                  <p className="text-sm text-muted-foreground">Flash Attention + GQA + RoPE is the current industry standard. Flash handles compute efficiency (2-4x), GQA handles memory (4-8x less KV cache), and RoPE enables context extension. Combined: 10x+ efficiency gains over naive MHA.</p>
+                </div>
+              </CardContent>
+            </Card>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-transformer">
