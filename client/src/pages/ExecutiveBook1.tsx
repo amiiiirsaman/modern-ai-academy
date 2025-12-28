@@ -17,7 +17,7 @@ import {
   Bot, BarChart3, AlertTriangle, Globe, Handshake, 
   MessageSquare, Shield, Scale, Lightbulb, CheckCircle2, 
   Sparkles, BookOpen, Quote, ListOrdered, ArrowRight,
-  ChevronRight
+  ChevronRight, ArrowDown, DollarSign
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
@@ -80,11 +80,17 @@ const chapters = [
       {
         id: "2.1",
         title: "Understanding Financial Statements",
-        content: "Every executive must understand how businesses create and capture value through financial literacy.",
+        content: "Every executive must understand how businesses create and capture value through financial literacy. Think in levels of profit, not always strict 'greater than' numbers.",
         points: [
-          { title: "Income Statement", desc: "Shows revenue, expenses, and profitability over a period. Key metrics: Revenue, Gross Margin, Operating Income, Net Income." },
+          { title: "Income Statement", desc: "Shows revenue, expenses, and profitability over a period. Key metrics flow: Revenue → Gross Profit → Operating Income → Net Income." },
           { title: "Balance Sheet", desc: "Snapshot of assets, liabilities, and equity at a point in time. Understanding capital structure." },
           { title: "Cash Flow Statement", desc: "How cash moves through the business. Operating, investing, and financing activities." }
+        ],
+        profitLevels: [
+          { level: "Revenue", formula: "Total sales or income from business operations", arrow: true },
+          { level: "Gross Profit", formula: "Revenue − COGS (direct costs like materials, labor)", arrow: true },
+          { level: "Operating Income", formula: "Gross Profit − Operating Expenses (salaries, rent, marketing)", arrow: true },
+          { level: "Net Income", formula: "Operating Income − Interest, Taxes, and Non-Operating Items", arrow: false }
         ]
       },
       {
@@ -736,6 +742,32 @@ export default function ExecutiveBook1() {
                             </div>
                           ))}
                         </div>
+                        {section.profitLevels && (
+                          <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20">
+                            <h5 className="font-semibold text-sm mb-4 flex items-center gap-2">
+                              <DollarSign className="w-4 h-4 text-amber-400" />
+                              Financial Metrics Hierarchy (Profit Levels)
+                            </h5>
+                            <div className="flex flex-col gap-2">
+                              {section.profitLevels.map((item: { level: string; formula: string; arrow: boolean }, idx: number) => (
+                                <div key={idx}>
+                                  <div className="flex items-start gap-3 p-3 rounded-md bg-background/60 border border-border/30">
+                                    <div className="w-2 h-2 rounded-full bg-amber-400 mt-2 shrink-0" />
+                                    <div className="flex-1">
+                                      <span className="font-semibold text-amber-400">{item.level}</span>
+                                      <p className="text-sm text-muted-foreground mt-1">{item.formula}</p>
+                                    </div>
+                                  </div>
+                                  {item.arrow && (
+                                    <div className="flex justify-center py-1">
+                                      <ArrowDown className="w-4 h-4 text-amber-400/60" />
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
