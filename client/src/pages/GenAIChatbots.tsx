@@ -32,24 +32,48 @@ const chatbotColumns = [
   { key: "bestFor", label: "Best For", type: "badge" as const },
 ];
 
-const voiceProviderData = [
-  { provider: "OpenAI Whisper", type: "STT", latency: "Low", languages: "99+", accuracy: "Best", pricing: "$0.006/min" },
-  { provider: "OpenAI TTS", type: "TTS", latency: "Low", languages: "50+", accuracy: "Best", pricing: "$15/1M chars" },
-  { provider: "ElevenLabs", type: "TTS", latency: "Low", languages: "29+", accuracy: "Best", pricing: "$0.30/1K chars" },
-  { provider: "AWS Transcribe", type: "STT", latency: "Low", languages: "40+", accuracy: "High", pricing: "$0.024/min" },
-  { provider: "AWS Polly", type: "TTS", latency: "Very Low", languages: "60+", accuracy: "High", pricing: "$4/1M chars" },
-  { provider: "Google STT", type: "STT", latency: "Very Low", languages: "125+", accuracy: "Best", pricing: "$0.024/min" },
-  { provider: "Google TTS", type: "TTS", latency: "Very Low", languages: "40+", accuracy: "High", pricing: "$16/1M chars" },
-  { provider: "Deepgram", type: "STT", latency: "Ultra Low", languages: "36+", accuracy: "High", pricing: "$0.0043/min" },
+// Speech-to-Text (STT) Providers
+const sttProviderData = [
+  { provider: "OpenAI Whisper", model: "whisper-1", latency: "Low", languages: "99+", accuracy: "Best", realtime: "No", pricing: "$0.006/min", bestFor: "Accuracy, multilingual" },
+  { provider: "Deepgram", model: "Nova-2", latency: "Ultra Low", languages: "36+", accuracy: "High", realtime: "Yes", pricing: "$0.0043/min", bestFor: "Real-time, low cost" },
+  { provider: "Google STT", model: "Chirp 2", latency: "Very Low", languages: "125+", accuracy: "Best", realtime: "Yes", pricing: "$0.024/min", bestFor: "Language coverage" },
+  { provider: "AWS Transcribe", model: "Standard", latency: "Low", languages: "40+", accuracy: "High", realtime: "Yes", pricing: "$0.024/min", bestFor: "AWS integration" },
+  { provider: "Azure Speech", model: "v3.2", latency: "Low", languages: "100+", accuracy: "High", realtime: "Yes", pricing: "$0.016/min", bestFor: "Microsoft stack" },
+  { provider: "AssemblyAI", model: "Universal-2", latency: "Low", languages: "50+", accuracy: "Best", realtime: "Yes", pricing: "$0.015/min", bestFor: "Speaker diarization" },
 ];
 
-const voiceColumns = [
+const sttColumns = [
   { key: "provider", label: "Provider", sortable: true },
-  { key: "type", label: "Type", type: "badge" as const },
+  { key: "model", label: "Model" },
   { key: "latency", label: "Latency", type: "badge" as const },
   { key: "languages", label: "Languages" },
   { key: "accuracy", label: "Quality", type: "badge" as const },
+  { key: "realtime", label: "Real-time", type: "badge" as const },
   { key: "pricing", label: "Pricing" },
+  { key: "bestFor", label: "Best For" },
+];
+
+// Text-to-Speech (TTS) Providers
+const ttsProviderData = [
+  { provider: "ElevenLabs", model: "Multilingual v2", latency: "Low", languages: "29+", quality: "Best", voices: "1000+", cloning: "Yes", pricing: "$0.30/1K chars", bestFor: "Voice cloning, quality" },
+  { provider: "OpenAI TTS", model: "tts-1-hd", latency: "Low", languages: "50+", quality: "Best", voices: "6", cloning: "No", pricing: "$15/1M chars", bestFor: "Cost, simplicity" },
+  { provider: "AWS Polly", model: "Neural", latency: "Very Low", languages: "60+", quality: "High", voices: "60+", cloning: "No", pricing: "$4/1M chars", bestFor: "Low latency, AWS" },
+  { provider: "Google TTS", model: "WaveNet", latency: "Very Low", languages: "40+", quality: "High", voices: "380+", cloning: "No", pricing: "$16/1M chars", bestFor: "Voice variety" },
+  { provider: "Azure Speech", model: "Neural", latency: "Low", languages: "100+", quality: "High", voices: "400+", cloning: "Yes", pricing: "$16/1M chars", bestFor: "Enterprise, SSML" },
+  { provider: "PlayHT", model: "PlayHT 2.0", latency: "Low", languages: "30+", quality: "Best", voices: "800+", cloning: "Yes", pricing: "$0.20/1K chars", bestFor: "Voice cloning alt" },
+  { provider: "Cartesia", model: "Sonic", latency: "Ultra Low", languages: "10+", quality: "High", voices: "50+", cloning: "Yes", pricing: "Custom", bestFor: "Real-time streaming" },
+];
+
+const ttsColumns = [
+  { key: "provider", label: "Provider", sortable: true },
+  { key: "model", label: "Model" },
+  { key: "latency", label: "Latency", type: "badge" as const },
+  { key: "languages", label: "Languages" },
+  { key: "quality", label: "Quality", type: "badge" as const },
+  { key: "voices", label: "Voices" },
+  { key: "cloning", label: "Voice Clone", type: "badge" as const },
+  { key: "pricing", label: "Pricing" },
+  { key: "bestFor", label: "Best For" },
 ];
 
 const architectureNodes = [
@@ -184,10 +208,18 @@ export default function GenAIChatbots() {
 
           <TabsContent value="voice" className="space-y-6">
             <ComparisonTable
-              title="Voice AI Provider Comparison"
-              description="Compare Speech-to-Text (STT) and Text-to-Speech (TTS) providers for voice-enabled chatbots."
-              columns={voiceColumns}
-              data={voiceProviderData}
+              title="Speech-to-Text (STT) Providers"
+              description="Convert spoken audio to text. Key factors: latency for real-time apps, accuracy for transcription quality, and language support."
+              columns={sttColumns}
+              data={sttProviderData}
+              highlightColumn="provider"
+            />
+
+            <ComparisonTable
+              title="Text-to-Speech (TTS) Providers"
+              description="Generate spoken audio from text. Key factors: voice quality, voice cloning capabilities, and latency for real-time streaming."
+              columns={ttsColumns}
+              data={ttsProviderData}
               highlightColumn="provider"
             />
 
@@ -196,22 +228,26 @@ export default function GenAIChatbots() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Mic className="w-5 h-5 text-green-400" />
-                    Speech-to-Text (STT)
+                    STT Selection Guide
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">OpenAI Whisper</h4>
-                      <p className="text-xs text-muted-foreground">Best accuracy, 99+ languages. $0.006/min. Works great for most use cases.</p>
+                    <div className="p-3 rounded-lg border border-green-500/20 bg-green-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-green-400">Best Accuracy</h4>
+                      <p className="text-xs text-muted-foreground">OpenAI Whisper or AssemblyAI. Whisper supports 99+ languages. AssemblyAI has best speaker diarization.</p>
                     </div>
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">Deepgram</h4>
-                      <p className="text-xs text-muted-foreground">Ultra-low latency for real-time. $0.0043/min. Best for live conversations.</p>
+                    <div className="p-3 rounded-lg border border-cyan-500/20 bg-cyan-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-cyan-400">Lowest Latency (Real-time)</h4>
+                      <p className="text-xs text-muted-foreground">Deepgram Nova-2 at $0.0043/min. Ultra-low latency for live conversations and voice agents.</p>
                     </div>
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">AWS Transcribe</h4>
-                      <p className="text-xs text-muted-foreground">Custom vocabularies, speaker ID. Best for call centers and medical.</p>
+                    <div className="p-3 rounded-lg border border-blue-500/20 bg-blue-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-blue-400">Most Languages</h4>
+                      <p className="text-xs text-muted-foreground">Google STT Chirp 2 with 125+ languages. Best for global applications.</p>
+                    </div>
+                    <div className="p-3 rounded-lg border border-orange-500/20 bg-orange-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-orange-400">Cloud Integration</h4>
+                      <p className="text-xs text-muted-foreground">AWS Transcribe for AWS, Azure Speech for Microsoft stack. Custom vocabularies and speaker ID.</p>
                     </div>
                   </div>
                 </CardContent>
@@ -221,27 +257,57 @@ export default function GenAIChatbots() {
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center gap-2">
                     <MessageSquare className="w-5 h-5 text-purple-400" />
-                    Text-to-Speech (TTS)
+                    TTS Selection Guide
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">ElevenLabs</h4>
-                      <p className="text-xs text-muted-foreground">Most natural voices, voice cloning. Premium pricing but unmatched quality.</p>
+                    <div className="p-3 rounded-lg border border-purple-500/20 bg-purple-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-purple-400">Best Quality + Voice Cloning</h4>
+                      <p className="text-xs text-muted-foreground">ElevenLabs Multilingual v2. 1000+ voices, custom voice cloning. Premium at $0.30/1K chars.</p>
                     </div>
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">OpenAI TTS</h4>
-                      <p className="text-xs text-muted-foreground">Simple API, good quality. 6 voices. Best for quick integration.</p>
+                    <div className="p-3 rounded-lg border border-green-500/20 bg-green-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-green-400">Best Value</h4>
+                      <p className="text-xs text-muted-foreground">OpenAI TTS at $15/1M chars. Simple API, 6 high-quality voices. Great for quick integration.</p>
                     </div>
-                    <div className="p-3 rounded-lg border border-border/50 bg-background/50">
-                      <h4 className="font-semibold text-sm mb-1">AWS Polly</h4>
-                      <p className="text-xs text-muted-foreground">Cost-effective, SSML control. 60+ languages. Best for AWS shops.</p>
+                    <div className="p-3 rounded-lg border border-cyan-500/20 bg-cyan-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-cyan-400">Ultra-Low Latency</h4>
+                      <p className="text-xs text-muted-foreground">Cartesia Sonic for real-time streaming. AWS Polly Neural also very fast at $4/1M chars.</p>
+                    </div>
+                    <div className="p-3 rounded-lg border border-orange-500/20 bg-orange-500/5">
+                      <h4 className="font-semibold text-sm mb-1 text-orange-400">Voice Variety</h4>
+                      <p className="text-xs text-muted-foreground">Azure Speech (400+ voices) or Google WaveNet (380+ voices). Best for diverse character needs.</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
+
+            <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-voice-stack">
+              <CardHeader>
+                <CardTitle className="text-lg">Recommended Voice Stacks</CardTitle>
+                <CardDescription>Common STT + TTS combinations for different use cases</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <Badge className="bg-green-500/20 text-green-300 mb-2">Voice Agents / Real-time</Badge>
+                    <p className="text-sm font-medium mb-1">Deepgram + Cartesia</p>
+                    <p className="text-xs text-muted-foreground">Ultra-low latency for conversational AI. Sub-200ms round-trip.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <Badge className="bg-purple-500/20 text-purple-300 mb-2">Premium Quality</Badge>
+                    <p className="text-sm font-medium mb-1">Whisper + ElevenLabs</p>
+                    <p className="text-xs text-muted-foreground">Best accuracy + most natural voices. Higher cost, best experience.</p>
+                  </div>
+                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
+                    <Badge className="bg-blue-500/20 text-blue-300 mb-2">Cost-Effective</Badge>
+                    <p className="text-sm font-medium mb-1">Deepgram + AWS Polly</p>
+                    <p className="text-xs text-muted-foreground">Lowest cost at scale. $0.0043/min + $4/1M chars.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="architecture" className="space-y-6">
