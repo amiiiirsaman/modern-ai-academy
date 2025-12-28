@@ -59,6 +59,12 @@ import GenAIEmerging from "@/pages/GenAIEmerging";
 import GenAIApplications from "@/pages/GenAIApplications";
 import GenAIHealthcare from "@/pages/GenAIHealthcare";
 import HITLWorkflows from "@/pages/HITLWorkflows";
+import LegalCompliance from "@/pages/LegalCompliance";
+import ExecutiveBook1CaseStudies from "@/pages/ExecutiveBook1CaseStudies";
+import ExecutiveBook2CaseStudies from "@/pages/ExecutiveBook2CaseStudies";
+import ExecutiveBook3CaseStudies from "@/pages/ExecutiveBook3CaseStudies";
+import ExecutiveBook4CaseStudies from "@/pages/ExecutiveBook4CaseStudies";
+import ExecutiveBook5CaseStudies from "@/pages/ExecutiveBook5CaseStudies";
 import GenAIPlayground from "@/pages/GenAIPlayground";
 import GenAIExecutives from "@/pages/GenAIExecutives";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
@@ -147,6 +153,12 @@ function Router() {
       <Route path="/executive/book3" component={ExecutiveBook3} />
       <Route path="/executive/book4" component={ExecutiveBook4} />
       <Route path="/executive/book5" component={ExecutiveBook5} />
+      <Route path="/executive/book1/cases" component={ExecutiveBook1CaseStudies} />
+      <Route path="/executive/book2/cases" component={ExecutiveBook2CaseStudies} />
+      <Route path="/executive/book3/cases" component={ExecutiveBook3CaseStudies} />
+      <Route path="/executive/book4/cases" component={ExecutiveBook4CaseStudies} />
+      <Route path="/executive/book5/cases" component={ExecutiveBook5CaseStudies} />
+      <Route path="/operations/legal" component={LegalCompliance} />
       <Route component={NotFound} />
     </Switch>
   );
