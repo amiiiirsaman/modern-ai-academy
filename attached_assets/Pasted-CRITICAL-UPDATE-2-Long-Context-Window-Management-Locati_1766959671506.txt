@@ -1,0 +1,108 @@
+CRITICAL UPDATE #2: Long-Context Window Management
+
+Location: Part III: Working with LLMs → Chapter 7: Advanced Prompt Engineering
+
+Action: Add a new major section titled "Managing Long-Context Windows"
+
+Content Outline:
+
+Section 1: The Long-Context Revolution
+
+•
+Explain the evolution from 4K tokens (GPT-3) to 128K (GPT-4 Turbo), 200K (Claude 3 Opus), and 2M (Gemini 1.5 Pro)
+
+•
+Describe new possibilities: analyzing entire codebases, financial reports, legal documents in a single prompt
+
+•
+Provide context window comparison table for major models
+
+Section 2: The "Needle in a Haystack" Problem
+
+•
+Explain that models don't have perfect recall across long contexts
+
+•
+Reference the "lost in the middle" phenomenon: information buried in the middle of a long prompt is often ignored
+
+•
+Show benchmark results demonstrating this effect
+
+Section 3: Best Practices for Long-Context Prompts
+
+Instruction Placement:
+
+•
+Always place critical instructions at the very beginning or very end of the prompt
+
+•
+The model pays more attention to these positions
+
+Document Formatting:
+
+•
+Use clear structural markers: XML tags (<document>, </document>), headings, triple-dashed separators (---)
+
+•
+Example structure:
+
+Plain Text
+
+
+<instructions>
+Your task is to analyze the following documents and answer questions.
+</instructions>
+
+<document id="1">
+[Document content]
+</document>
+
+<document id="2">
+[Document content]
+</document>
+
+<question>
+What is the main difference between document 1 and document 2?
+</question>
+
+
+Explicit Retrieval:
+
+•
+Instruct the model to explicitly find and quote relevant passages before answering
+
+•
+Example: "First, find all mentions of 'revenue' in the documents and quote them. Then, summarize the revenue trend."
+
+Section 4: Token Optimization Strategies
+
+Summarization Cascade:
+
+•
+Use a cheaper, faster model (GPT-4.1-mini, Claude 3 Haiku) to summarize long documents first
+
+•
+Feed the summary to a more powerful model for final analysis
+
+•
+Show cost comparison: Full document with GPT-4 vs. Summarized with Haiku → Analyzed with GPT-4
+
+Selective Retrieval (RAG):
+
+•
+Explain that even with long context, RAG is often still better
+
+•
+RAG retrieves only the most relevant chunks, reducing noise and cost
+
+•
+Provide decision matrix: When to use long context vs. when to use RAG
+
+Context Window Monitoring:
+
+•
+Show how to count tokens before sending a prompt
+
+•
+Provide code examples using tiktoken (OpenAI) or anthropic.count_tokens()
+

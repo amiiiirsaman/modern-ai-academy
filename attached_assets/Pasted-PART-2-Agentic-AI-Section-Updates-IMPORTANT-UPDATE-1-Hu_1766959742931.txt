@@ -1,0 +1,100 @@
+PART 2: Agentic AI Section Updates
+
+IMPORTANT UPDATE #1: Human-in-the-Loop (HITL) Workflows
+
+Location: PRODUCTION & OPS Category
+
+Action: Add a new page titled "Human-in-the-Loop (HITL) Workflows"
+
+Content Outline:
+
+Section 1: Why HITL is Essential for Agents
+
+•
+Explain that for high-stakes tasks, full autonomy is a risk
+
+•
+HITL provides a safety net, ensures quality, and builds trust
+
+•
+Use cases where HITL is critical:
+
+•
+Financial transactions (approving wire transfers)
+
+•
+Medical diagnoses (doctor reviews AI recommendations)
+
+•
+Legal contract review (lawyer approves AI-drafted clauses)
+
+•
+Critical infrastructure changes (engineer approves AI-generated code deployments)
+
+
+
+Section 2: Common HITL Design Patterns
+
+Pattern 1: Review & Approve
+
+•
+The agent proposes an action or generates a final output
+
+•
+A human reviews and must explicitly approve before execution
+
+•
+Example: An AI agent drafts a customer refund email, but a support manager must click "Send"
+
+Pattern 2: Exception Handling
+
+•
+The agent operates autonomously but escalates to a human when:
+
+•
+Confidence score is below a threshold
+
+•
+An error occurs
+
+•
+An edge case is detected that the agent wasn't trained for
+
+
+
+•
+Example: A customer service bot handles routine questions but escalates complex billing disputes to a human agent
+
+Pattern 3: Active Learning
+
+•
+Human corrections and feedback are collected
+
+•
+This feedback is used to create fine-tuning datasets
+
+•
+The agent improves over time based on human input
+
+•
+Example: A code review agent learns from developer corrections and becomes more accurate
+
+Section 3: Implementing HITL in AgentCore
+
+•
+Show how to use AgentCore's gateway and policy controls to enforce HITL
+
+•
+Provide code example: Setting up an approval workflow where certain agent actions require human confirmation
+
+Section 4: Tools & Platforms for HITL
+
+•
+Annotation Platforms: Labelbox, Scale AI, Prodigy for creating feedback datasets
+
+•
+Review Queues: Building simple UIs (e.g., using Streamlit, Retool) where humans can review and approve agent outputs
+
+•
+Audit Trails: Importance of logging all human decisions for compliance and continuous improvement
+

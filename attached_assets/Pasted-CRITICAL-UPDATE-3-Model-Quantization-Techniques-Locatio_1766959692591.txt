@@ -1,0 +1,134 @@
+CRITICAL UPDATE #3: Model Quantization Techniques
+
+Location: Part VIII: Advanced Topics → Chapter 33: Hardware, Efficiency, and Green AI
+
+Action: Rename chapter to "Model Optimization, Efficiency, and Green AI" and add a major new section on "Model Quantization Techniques"
+
+Content Outline:
+
+Section 1: What is Quantization?
+
+•
+Define quantization as reducing the precision of model weights (e.g., from FP16 to INT4)
+
+•
+Explain the trade-off: smaller model size and faster inference vs. slight quality loss
+
+•
+Provide visual comparison: A 7B parameter model at FP16 (14GB) vs. INT4 (3.5GB)
+
+Section 2: Common Quantization Formats
+
+GGUF (GPT-Generated Unified Format):
+
+•
+The standard for running models on CPU
+
+•
+Used with llama.cpp for local inference
+
+•
+Show example: Downloading a GGUF model from Hugging Face and running it locally
+
+GPTQ (Generative Pre-trained Transformer Quantization):
+
+•
+A popular post-training quantization method for GPUs
+
+•
+Preserves quality better than naive quantization
+
+•
+Show example using the auto-gptq library
+
+AWQ (Activation-aware Weight Quantization):
+
+•
+An advanced method that protects "salient" weights (those most important for model quality)
+
+•
+Often achieves better quality than GPTQ at the same bit level
+
+•
+Mention that it's supported by vLLM and TGI for production inference
+
+bitsandbytes:
+
+•
+A library that enables on-the-fly quantization during model loading
+
+•
+Show example:
+
+Python
+
+
+from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained(
+    "meta-llama/Llama-2-7b-hf",
+    load_in_4bit=True,
+    device_map="auto"
+)
+
+
+Section 3: Parameter-Efficient Fine-Tuning (PEFT)
+
+LoRA (Low-Rank Adaptation):
+
+•
+Explain that LoRA freezes the original model weights and injects small, trainable "adapter" layers
+
+•
+Key benefit: Fine-tune a 7B model with only ~10MB of adapter weights
+
+•
+Show the math: Instead of updating all 7 billion parameters, LoRA updates only a few million
+
+QLoRA (Quantized LoRA):
+
+•
+The breakthrough technique: Combine a quantized 4-bit base model with LoRA adapters
+
+•
+Allows fine-tuning of 70B models on a single consumer GPU (24GB VRAM)
+
+•
+Show code example using Hugging Face peft library:
+
+Python
+
+
+from peft import LoraConfig, get_peft_model
+
+lora_config = LoraConfig(
+    r=16,  # LoRA rank
+    lora_alpha=32,
+    target_modules=["q_proj", "v_proj"],
+    lora_dropout=0.05,
+    bias="none",
+    task_type="CAUSAL_LM"
+)
+
+model = get_peft_model(base_model, lora_config)
+
+
+Section 4: Quantization Quality Benchmarks
+
+•
+Provide a table comparing model quality (perplexity, benchmark scores) at different quantization levels
+
+•
+Show that INT4 typically loses only 1-2% quality vs. FP16
+
+Section 5: Edge Deployment Strategies
+
+•
+Explain how quantization enables running LLMs on mobile devices and edge hardware
+
+•
+Mention frameworks: ONNX Runtime, TensorFlow Lite, Core ML
+
+•
+Provide a decision tree: When to use cloud inference vs. on-device inference
+

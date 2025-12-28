@@ -99,40 +99,88 @@ export default function ExecutiveBook3() {
                 <AccordionContent className="pt-4 space-y-4">
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-violet-400 mb-2">Modularity & Composability</h4>
-                      <ul className="list-disc list-inside text-sm text-muted-foreground">
-                        <li>Teams work independently</li>
-                        <li>Facilitates testing and debugging</li>
-                        <li>Enables component reuse</li>
-                        <li>Simplifies maintenance</li>
-                      </ul>
+                      <h4 className="font-semibold text-violet-400 mb-3">Modularity & Composability</h4>
+                      <div className="space-y-2">
+                        <div className="text-sm">
+                          <span className="font-medium">Microservices architecture:</span>
+                          <span className="text-muted-foreground ml-1">Break monoliths into independent services—each team owns 1-3 services with clear API contracts.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Independent deployment:</span>
+                          <span className="text-muted-foreground ml-1">Deploy services without coordinating with other teams—reduces release cycles from months to hours.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Reusable ML components:</span>
+                          <span className="text-muted-foreground ml-1">Feature stores, model serving endpoints, and data pipelines shared across teams—reduces duplication by 40-60%.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Isolated testing:</span>
+                          <span className="text-muted-foreground ml-1">Test each component independently with contract tests—catch integration issues before production.</span>
+                        </div>
+                      </div>
                     </div>
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-violet-400 mb-2">Scalability & Performance</h4>
-                      <ul className="list-disc list-inside text-sm text-muted-foreground">
-                        <li>Horizontal and vertical scaling</li>
-                        <li>Elastic compute resources</li>
-                        <li>Distributed processing</li>
-                        <li>Global distribution</li>
-                      </ul>
+                      <h4 className="font-semibold text-violet-400 mb-3">Scalability & Performance</h4>
+                      <div className="space-y-2">
+                        <div className="text-sm">
+                          <span className="font-medium">Horizontal scaling (scale-out):</span>
+                          <span className="text-muted-foreground ml-1">Add more instances to handle load—preferred for stateless ML inference services.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Vertical scaling (scale-up):</span>
+                          <span className="text-muted-foreground ml-1">Add more CPU/GPU/RAM to existing instances—use for training jobs requiring large memory.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Auto-scaling policies:</span>
+                          <span className="text-muted-foreground ml-1">K8s HPA scales on CPU/memory; custom metrics (queue depth, latency) for ML workloads.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Global edge deployment:</span>
+                          <span className="text-muted-foreground ml-1">CDN for static assets, edge inference for latency-sensitive models (sub-50ms response times).</span>
+                        </div>
+                      </div>
                     </div>
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-violet-400 mb-2">Reliability & Resilience</h4>
-                      <ul className="list-disc list-inside text-sm text-muted-foreground">
-                        <li>No single point of failure</li>
-                        <li>Graceful degradation</li>
-                        <li>Automatic failover</li>
-                        <li>Circuit breakers</li>
-                      </ul>
+                      <h4 className="font-semibold text-violet-400 mb-3">Reliability & Resilience</h4>
+                      <div className="space-y-2">
+                        <div className="text-sm">
+                          <span className="font-medium">Eliminate single points of failure:</span>
+                          <span className="text-muted-foreground ml-1">Multi-AZ deployments, replicated databases, load balancers in front of every service.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Graceful degradation:</span>
+                          <span className="text-muted-foreground ml-1">When ML models fail, fall back to rule-based systems or cached predictions—never show blank screens.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Circuit breakers:</span>
+                          <span className="text-muted-foreground ml-1">Stop calling failing services after 5 failures in 30 seconds—prevents cascade failures across systems.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Health checks & auto-healing:</span>
+                          <span className="text-muted-foreground ml-1">Liveness/readiness probes restart unhealthy pods automatically—target 99.9% uptime (8.7 hrs/year downtime).</span>
+                        </div>
+                      </div>
                     </div>
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-violet-400 mb-2">Security & Privacy</h4>
-                      <ul className="list-disc list-inside text-sm text-muted-foreground">
-                        <li>Defense in depth</li>
-                        <li>Least privilege access</li>
-                        <li>Encryption everywhere</li>
-                        <li>Adversarial protection</li>
-                      </ul>
+                      <h4 className="font-semibold text-violet-400 mb-3">Security & Privacy</h4>
+                      <div className="space-y-2">
+                        <div className="text-sm">
+                          <span className="font-medium">Defense in depth:</span>
+                          <span className="text-muted-foreground ml-1">Multiple security layers—network firewalls, WAF, API gateway auth, service mesh mTLS, app-level encryption.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Least privilege access:</span>
+                          <span className="text-muted-foreground ml-1">IAM roles with minimal permissions, short-lived tokens (1hr), just-in-time access for production.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Encryption everywhere:</span>
+                          <span className="text-muted-foreground ml-1">TLS 1.3 in transit, AES-256 at rest, model weights encrypted, secrets in Vault/KMS.</span>
+                        </div>
+                        <div className="text-sm">
+                          <span className="font-medium">Adversarial ML protection:</span>
+                          <span className="text-muted-foreground ml-1">Input validation, model watermarking, anomaly detection for prompt injection/data poisoning attacks.</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </AccordionContent>
@@ -154,38 +202,74 @@ export default function ExecutiveBook3() {
                     </TabsList>
                     <TabsContent value="batch" className="mt-4">
                       <div className="grid gap-2">
-                        {["Data ingestion from various sources", "Data lake and warehouse storage", 
-                          "Feature engineering pipelines", "Model training infrastructure",
-                          "Model registry and versioning"].map((item, i) => (
-                          <div key={i} className="flex items-center gap-2 p-2 rounded bg-card/30 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-green-400" />
-                            <span className="text-muted-foreground">{item}</span>
-                          </div>
-                        ))}
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Data ingestion:</span><span className="text-muted-foreground ml-1">Apache Airflow/Dagster orchestrates ETL from databases, APIs, files, streaming sources—schedule hourly/daily/weekly jobs.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Data lake + warehouse:</span><span className="text-muted-foreground ml-1">Store raw data in S3/GCS (Parquet/Delta Lake), transform into Snowflake/BigQuery/Redshift for analytics—lakehouse pattern combines both.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Feature engineering:</span><span className="text-muted-foreground ml-1">Feast/Tecton feature stores compute and serve features consistently between training (batch) and inference (real-time).</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Training infrastructure:</span><span className="text-muted-foreground ml-1">Distributed training on GPU clusters (Ray, Horovod)—scale from single GPU to 1000s for large models.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Model registry:</span><span className="text-muted-foreground ml-1">MLflow/Weights & Biases tracks model versions, metrics, artifacts—enables reproducibility and rollback.</span></div>
+                        </div>
                       </div>
                     </TabsContent>
                     <TabsContent value="realtime" className="mt-4">
                       <div className="grid gap-2">
-                        {["Event streaming (Kafka, Kinesis)", "Real-time feature computation",
-                          "Model serving infrastructure", "API gateway and load balancing",
-                          "Caching and monitoring"].map((item, i) => (
-                          <div key={i} className="flex items-center gap-2 p-2 rounded bg-card/30 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                            <span className="text-muted-foreground">{item}</span>
-                          </div>
-                        ))}
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Event streaming:</span><span className="text-muted-foreground ml-1">Kafka/Kinesis/Pulsar handles millions of events/sec—decouple producers from consumers, enable real-time pipelines.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Real-time features:</span><span className="text-muted-foreground ml-1">Compute features on the fly (Flink, Spark Streaming)—e.g., "purchases in last 30 minutes" for fraud detection.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Model serving:</span><span className="text-muted-foreground ml-1">TensorFlow Serving, Triton, Seldon Core, or BentoML—target p99 latency under 100ms for production inference.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">API gateway:</span><span className="text-muted-foreground ml-1">Kong/AWS API Gateway handles auth, rate limiting, request routing—load balancer distributes traffic across inference pods.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Caching layer:</span><span className="text-muted-foreground ml-1">Redis/Memcached caches frequent predictions (80%+ hit rate possible)—reduces inference costs by 5-10x.</span></div>
+                        </div>
                       </div>
                     </TabsContent>
                     <TabsContent value="mlops" className="mt-4">
                       <div className="grid gap-2">
-                        {["Version control for code and data", "CI/CD pipelines for ML",
-                          "Experiment tracking", "Model registry and deployment",
-                          "Drift detection and retraining"].map((item, i) => (
-                          <div key={i} className="flex items-center gap-2 p-2 rounded bg-card/30 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                            <span className="text-muted-foreground">{item}</span>
-                          </div>
-                        ))}
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Code + data versioning:</span><span className="text-muted-foreground ml-1">Git for code, DVC/LakeFS for data—reproduce any experiment from any point in time.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">ML CI/CD pipelines:</span><span className="text-muted-foreground ml-1">GitHub Actions/GitLab CI triggers training on data changes, runs validation tests, auto-deploys if metrics pass.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Experiment tracking:</span><span className="text-muted-foreground ml-1">MLflow/W&B logs hyperparameters, metrics, artifacts—compare 100s of runs to find best configuration.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Model deployment:</span><span className="text-muted-foreground ml-1">Blue-green or canary deployments—route 5% traffic to new model, monitor metrics, gradually increase or rollback.</span></div>
+                        </div>
+                        <div className="flex items-start gap-2 p-2 rounded bg-card/30 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <div><span className="font-medium">Drift detection:</span><span className="text-muted-foreground ml-1">Monitor data drift (Evidently, Whylogs) and model drift—trigger automated retraining when accuracy drops below threshold.</span></div>
+                        </div>
                       </div>
                     </TabsContent>
                   </Tabs>
@@ -213,13 +297,25 @@ export default function ExecutiveBook3() {
             <div className="grid gap-4 md:grid-cols-2">
               <Card className="border-green-500/20 bg-green-500/5">
                 <CardContent className="pt-4">
-                  <h4 className="font-semibold text-green-400 mb-2">Multi-Cloud Benefits</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li>Best-of-breed AI services</li>
-                    <li>Reduced vendor lock-in</li>
-                    <li>Geographic compliance</li>
-                    <li>Cost optimization</li>
-                  </ul>
+                  <h4 className="font-semibold text-green-400 mb-3">Multi-Cloud Benefits</h4>
+                  <div className="space-y-2">
+                    <div className="text-sm">
+                      <span className="font-medium">Best-of-breed services:</span>
+                      <span className="text-muted-foreground ml-1">AWS SageMaker for training, Azure OpenAI for GPT-4, GCP Vertex for AutoML—use each cloud's strengths.</span>
+                    </div>
+                    <div className="text-sm">
+                      <span className="font-medium">Reduced vendor lock-in:</span>
+                      <span className="text-muted-foreground ml-1">No single cloud controls your roadmap—negotiate better pricing with credible alternatives (20-40% savings typical).</span>
+                    </div>
+                    <div className="text-sm">
+                      <span className="font-medium">Geographic compliance:</span>
+                      <span className="text-muted-foreground ml-1">EU data in Azure Germany, APAC in AWS Singapore—meet GDPR, data sovereignty, and local regulations.</span>
+                    </div>
+                    <div className="text-sm">
+                      <span className="font-medium">Cost optimization:</span>
+                      <span className="text-muted-foreground ml-1">Spot/preemptible instances across clouds, reserved capacity where stable—FinOps practices reduce spend 25-35%.</span>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
               <Card className="border-blue-500/20 bg-blue-500/5">
@@ -434,23 +530,47 @@ export default function ExecutiveBook3() {
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <h4 className="font-semibold text-green-400">Structured Problem-Solving</h4>
-                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                  <li>MECE Principle (Mutually Exclusive, Collectively Exhaustive)</li>
-                  <li>Issue trees and hypothesis trees</li>
-                  <li>80/20 analysis and prioritization</li>
-                  <li>Synthesis and recommendations</li>
-                </ul>
+                <div className="space-y-2">
+                  <div className="text-sm">
+                    <span className="font-medium">MECE Principle:</span>
+                    <span className="text-muted-foreground ml-1">Categories must be Mutually Exclusive (no overlaps) and Collectively Exhaustive (no gaps)—the foundation of clear thinking.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">Issue trees:</span>
+                    <span className="text-muted-foreground ml-1">Break complex problems into 3-5 sub-issues, then break those down recursively until each node is testable.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">80/20 analysis:</span>
+                    <span className="text-muted-foreground ml-1">Focus on the 20% of factors driving 80% of impact—don't waste time on low-value analysis.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">Synthesis:</span>
+                    <span className="text-muted-foreground ml-1">Answer "So what?" (insight) and "Now what?" (action)—every analysis must lead to actionable recommendations.</span>
+                  </div>
+                </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <h4 className="font-semibold text-green-400">Client Engagement</h4>
-                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                  <li>Stakeholder management</li>
-                  <li>Executive communication</li>
-                  <li>Change management</li>
-                  <li>Value realization tracking</li>
-                </ul>
+                <div className="space-y-2">
+                  <div className="text-sm">
+                    <span className="font-medium">Stakeholder mapping:</span>
+                    <span className="text-muted-foreground ml-1">Identify decision-makers, influencers, blockers—tailor messaging to each audience's priorities and concerns.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">Executive communication:</span>
+                    <span className="text-muted-foreground ml-1">Pyramid principle—lead with the answer, support with evidence. Executives have 5-10 minutes, not 60.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">Change management:</span>
+                    <span className="text-muted-foreground ml-1">Use ADKAR (Awareness, Desire, Knowledge, Ability, Reinforcement)—70% of transformations fail without it.</span>
+                  </div>
+                  <div className="text-sm">
+                    <span className="font-medium">Value tracking:</span>
+                    <span className="text-muted-foreground ml-1">Define leading indicators (adoption, NPS) and lagging indicators (revenue, cost savings)—review quarterly.</span>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>
@@ -703,25 +823,25 @@ export default function ExecutiveBook3() {
               <CardContent className="space-y-3">
                 <p className="text-xs text-muted-foreground">Build the data foundation that enables AI success.</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Governance:</strong> Data stewards, quality metrics, lineage</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                    <span><strong>Governance:</strong> Assign data stewards per domain, define quality metrics (accuracy 99%+, freshness under 24hrs), track lineage from source to model.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Architecture:</strong> Lakehouse, mesh, catalog</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                    <span><strong>Architecture:</strong> Lakehouse combines data lake flexibility with warehouse performance—pair with data mesh for domain ownership and data catalog for discovery.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Products:</strong> Self-service analytics, ML features</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                    <span><strong>Data products:</strong> Self-service BI (Tableau, Looker), curated datasets with SLAs, feature stores for ML—treat data as a product with consumers and quality guarantees.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Quality:</strong> Accuracy, completeness, timeliness</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                    <span><strong>Quality dimensions:</strong> Accuracy (correct values), completeness (no missing fields), timeliness (fresh data), consistency (no conflicts across systems).</span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-teal-500/10 border border-teal-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> Poor data quality costs organizations $12.9M annually on average.</p>
+                  <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> Poor data quality costs organizations $12.9M annually on average. Data-driven companies are 23x more likely to acquire customers.</p>
                 </div>
               </CardContent>
             </Card>
@@ -737,25 +857,25 @@ export default function ExecutiveBook3() {
               <CardContent className="space-y-3">
                 <p className="text-xs text-muted-foreground">Systematically identify, evaluate, and scale AI innovations.</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Horizons:</strong> H1 core (70%), H2 adjacent (20%), H3 transformational (10%)</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                    <span><strong>Three horizons:</strong> H1 core business (70% of resources)—optimize existing. H2 adjacent (20%)—extend capabilities. H3 transformational (10%)—bet on future.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Scouting:</strong> Analyst reports, conferences, startup ecosystems</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                    <span><strong>Technology scouting:</strong> Track Gartner Hype Cycle, attend NeurIPS/ICML, partner with accelerators (Y Combinator, Techstars)—build startup deal flow pipeline.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Pilots:</strong> 4-8 week PoCs with clear success criteria</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                    <span><strong>Rapid pilots:</strong> 4-8 week PoCs with defined success criteria (accuracy, latency, cost)—kill fast if metrics don't hit, scale if they do.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Scale:</strong> Industrialization playbook for proven innovations</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                    <span><strong>Industrialization:</strong> Proven pilots get production hardening—security review, monitoring, documentation, training—takes 2-4x longer than PoC.</span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-orange-500/10 border border-orange-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>BCG:</strong> Companies with innovation portfolios outperform peers by 2.4x.</p>
+                  <p className="text-xs text-muted-foreground"><strong>BCG:</strong> Companies with balanced innovation portfolios outperform peers by 2.4x in TSR (Total Shareholder Return).</p>
                 </div>
               </CardContent>
             </Card>
@@ -771,25 +891,25 @@ export default function ExecutiveBook3() {
               <CardContent className="space-y-3">
                 <p className="text-xs text-muted-foreground">Build lasting relationships that drive repeat business and referrals.</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Relationship:</strong> Trusted advisor vs transactional vendor</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400 mt-0.5 shrink-0" />
+                    <span><strong>Trusted advisor:</strong> Move beyond vendor transactions—proactively share industry insights, anticipate client needs, tell hard truths when necessary.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Accounts:</strong> Strategic (top 10), growth, maintenance tiers</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400 mt-0.5 shrink-0" />
+                    <span><strong>Account tiering:</strong> Strategic (top 10, 60% of revenue)—partner-level attention. Growth (next 30)—expansion focus. Maintenance—efficient service, upsell potential.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Sponsors:</strong> Develop 2-3 executive champions per account</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400 mt-0.5 shrink-0" />
+                    <span><strong>Executive sponsors:</strong> Cultivate 2-3 C-level champions per strategic account—they fight for budget, remove blockers, and provide references.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>QBRs:</strong> Quarterly reviews with value delivered + next steps</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400 mt-0.5 shrink-0" />
+                    <span><strong>QBRs:</strong> Quarterly Business Reviews—show value delivered vs promised, review satisfaction, plan next quarter initiatives together.</span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-pink-500/10 border border-pink-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>Key metric:</strong> Net Promoter Score (NPS) above 50 = excellent client relationships.</p>
+                  <p className="text-xs text-muted-foreground"><strong>Key metric:</strong> NPS above 50 = excellent. Track CSAT after each engagement. Renewal rate above 90% indicates healthy relationships.</p>
                 </div>
               </CardContent>
             </Card>
@@ -807,25 +927,25 @@ export default function ExecutiveBook3() {
               <CardContent className="space-y-3">
                 <p className="text-sm text-muted-foreground">Position yourself and your organization as AI experts clients seek out.</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                    <span><strong>Speaking:</strong> Target 4-6 conferences/year, keynotes preferred</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                    <span><strong>Speaking circuit:</strong> Target 4-6 conferences/year (NeurIPS, AI Summit, Gartner Data & Analytics). Keynotes build brand; panels build network. Abstract submissions 6 months ahead.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                    <span><strong>Writing:</strong> 1 article/month in industry publications or LinkedIn</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                    <span><strong>Publishing strategy:</strong> 1 article/month on LinkedIn or HBR, MIT Sloan, Forbes Tech. Share original insights, not summaries—data and frameworks make content shareable.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                    <span><strong>Social:</strong> 3-5 posts/week, engage with industry conversations</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                    <span><strong>Social presence:</strong> 3-5 posts/week on LinkedIn. Comment on industry news, share takes on new research, amplify your network. Consistency matters more than virality.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                    <span><strong>Research:</strong> Annual reports, whitepapers, benchmarks</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                    <span><strong>Original research:</strong> Annual industry reports with benchmarks (survey 200+ companies), whitepapers on emerging trends—creates citation backlinks and media coverage.</span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>ROI:</strong> Thought leaders generate 3x more inbound leads than cold outreach.</p>
+                  <p className="text-xs text-muted-foreground"><strong>ROI:</strong> Thought leaders generate 3x more inbound leads than cold outreach. LinkedIn's algorithm rewards consistency—post at same time daily.</p>
                 </div>
               </CardContent>
             </Card>
@@ -841,25 +961,25 @@ export default function ExecutiveBook3() {
               <CardContent className="space-y-3">
                 <p className="text-sm text-muted-foreground">Build strategic relationships that open doors and create opportunities.</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Networks:</strong> YPO, Vistage, industry associations, alumni</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                    <span><strong>Executive networks:</strong> YPO (Young Presidents Organization), Vistage, Chief—peer CEO groups. Industry associations (TDWI, CDO Club). University alumni networks (Wharton, MIT Sloan).</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Boards:</strong> Advisory roles build credibility and connections</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                    <span><strong>Advisory boards:</strong> Join 2-3 startup advisory boards (0.1-0.5% equity). Builds credibility, exposes you to innovation, creates investment opportunities and deal flow.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Give first:</strong> Make introductions, share insights freely</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                    <span><strong>Give-first mindset:</strong> Make introductions without asking for anything. Share insights and opportunities freely. Build reputation as connector—reciprocity follows naturally.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Nurture:</strong> Monthly touchpoints with top 50 relationships</span>
+                  <div className="flex items-start gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                    <span><strong>Relationship CRM:</strong> Track your top 50 relationships. Monthly touchpoints (coffee, article shares, intros). Use tools like Clay or Notion to remember context and preferences.</span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>Rule of 5:</strong> Spend 5 hours/week on relationship building—it compounds.</p>
+                  <p className="text-xs text-muted-foreground"><strong>Rule of 5:</strong> Spend 5 hours/week on relationship building. Relationships compound—the ROI shows up years later as introductions, opportunities, and insights.</p>
                 </div>
               </CardContent>
             </Card>
