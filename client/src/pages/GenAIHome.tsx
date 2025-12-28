@@ -145,7 +145,7 @@ const genaiParts = [
       { num: 30, title: "Generative AI Economics and Costs", items: 25 },
       { num: 31, title: "Synthetic Data Generation", items: 23 },
       { num: 32, title: "Self-Adapting and Continual Learning", items: 20 },
-      { num: 33, title: "Hardware, Efficiency, and Green AI", items: 20 },
+      { num: 33, title: "Model Optimization, Efficiency, and Green AI", items: 32 },
       { num: 34, title: "Beyond Tokenizers", items: 20 },
       { num: 35, title: "Generative AI in Robotics", items: 20 }
     ]

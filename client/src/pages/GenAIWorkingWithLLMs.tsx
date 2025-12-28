@@ -149,6 +149,20 @@ const chapters = [
           { title: "ReAct Pattern", desc: "Reason-Act-Observe loop where the model reasons about what to do, takes an action (like a tool call), observes the result, and continues." },
           { title: "Prompt Caching", desc: "Reuse common prompt prefixes across requests. Anthropic and other providers offer prompt caching for cost savings on repeated contexts." }
         ]
+      },
+      {
+        name: "Managing Long-Context Windows",
+        items: [
+          { title: "The Long-Context Revolution", desc: "Context windows have grown from 4K tokens (GPT-3) to 128K (GPT-4 Turbo), 200K (Claude 3 Opus), and 2M (Gemini 1.5 Pro). This enables analyzing entire codebases, financial reports, and legal documents in a single prompt—previously impossible workflows are now routine." },
+          { title: "Context Window Comparison", desc: "GPT-4: 8K/32K. GPT-4 Turbo/GPT-4o: 128K. Claude 3 Sonnet/Opus: 200K. Gemini 1.5 Pro: 2M tokens. Llama 3.1: 128K. Longer context = more cost per request, but enables document-scale analysis." },
+          { title: "Needle in a Haystack Problem", desc: "Models don't have perfect recall across long contexts. The 'lost in the middle' phenomenon: information buried in the middle of a long prompt is often ignored. Models attend best to the beginning and end of context. Benchmarks show 10-30% recall degradation for mid-document facts." },
+          { title: "Instruction Placement", desc: "Always place critical instructions at the very beginning or very end of the prompt. The model pays more attention to these positions. For multi-document analysis, repeat key instructions after documents. This simple technique improves accuracy by 15-25% on long-context tasks." },
+          { title: "Document Formatting", desc: "Use clear structural markers: XML tags (<document>, </document>), headings, triple-dashed separators (---). Example: <instructions>Your task...</instructions><document id='1'>...</document><question>...</question>. Clear structure helps the model navigate long contexts." },
+          { title: "Explicit Retrieval Prompting", desc: "Instruct the model to explicitly find and quote relevant passages before answering. Example: 'First, find all mentions of revenue in the documents and quote them. Then, summarize the revenue trend.' This forces the model to ground answers in specific text, reducing hallucinations." },
+          { title: "Summarization Cascade", desc: "Use a cheaper, faster model (GPT-4o-mini, Claude 3 Haiku) to summarize long documents first. Feed the summary to a more powerful model for final analysis. Cost comparison: Full document with GPT-4 ($30/1M tokens) vs. Summarized with Haiku ($0.25/1M) then analyzed with GPT-4—80%+ savings." },
+          { title: "Long Context vs RAG Decision", desc: "Even with long context, RAG is often still better. RAG retrieves only the most relevant chunks, reducing noise and cost. Use long context when: you need cross-document reasoning, context is under 50K tokens, or retrieval quality is low. Use RAG when: documents exceed context limits, you need specific facts, or cost is critical." },
+          { title: "Token Counting", desc: "Count tokens before sending a prompt to avoid errors. OpenAI: tiktoken library (import tiktoken; enc.encode(text)). Anthropic: anthropic.count_tokens(). Google: count_tokens() method. Always leave 20-30% headroom for model response. Monitor token usage for cost control." }
+        ]
       }
     ]
   }

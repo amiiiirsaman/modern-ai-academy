@@ -80,7 +80,7 @@ const chapters = [
   },
   {
     num: 33,
-    title: "Hardware, Efficiency, and Green AI",
+    title: "Model Optimization, Efficiency, and Green AI",
     icon: Cpu,
     topics: [
       {
@@ -94,21 +94,51 @@ const chapters = [
         ]
       },
       {
+        name: "Model Quantization Techniques",
+        items: [
+          { title: "What is Quantization?", desc: "Quantization reduces the precision of model weights (e.g., from FP16 to INT4). Trade-off: smaller model size and faster inference vs. slight quality loss. Visual comparison: A 7B parameter model at FP16 (14GB) vs. INT4 (3.5GB)—75% memory reduction." },
+          { title: "GGUF Format", desc: "GPT-Generated Unified Format—the standard for running models on CPU. Used with llama.cpp for local inference. Download from Hugging Face: TheBloke/Llama-2-7B-GGUF. Run locally without GPU. Q4_K_M variant offers best quality/size trade-off for most users." },
+          { title: "GPTQ (Generative Pre-trained Transformer Quantization)", desc: "Popular post-training quantization method for GPUs. Preserves quality better than naive quantization by calibrating on sample data. Use auto-gptq library: model = AutoGPTQForCausalLM.from_quantized('model-GPTQ'). Typically 4-bit weights with minimal perplexity increase." },
+          { title: "AWQ (Activation-aware Weight Quantization)", desc: "Advanced method that protects 'salient' weights—those most important for model quality. Often achieves better quality than GPTQ at the same bit level. Supported by vLLM and TGI for production inference. Use for deployment when quality matters." },
+          { title: "bitsandbytes Library", desc: "Enables on-the-fly quantization during model loading. Code: model = AutoModelForCausalLM.from_pretrained('llama-7b', load_in_4bit=True, device_map='auto'). No pre-quantization needed. Supports both 4-bit and 8-bit modes. Ideal for experimentation and quick deployment." },
+          { title: "Quantization Quality Benchmarks", desc: "INT8: typically loses only 0.5-1% quality vs FP16. INT4: loses 1-3% quality. GPTQ 4-bit: ~2% perplexity increase. AWQ 4-bit: ~1.5% perplexity increase. For most applications, INT4 quality loss is imperceptible to users." }
+        ]
+      },
+      {
+        name: "Parameter-Efficient Fine-Tuning (PEFT)",
+        items: [
+          { title: "LoRA (Low-Rank Adaptation)", desc: "Freezes original model weights and injects small, trainable 'adapter' layers. Key benefit: Fine-tune a 7B model with only ~10MB of adapter weights. Instead of updating all 7 billion parameters, LoRA updates only a few million. Training cost reduced by 90%+." },
+          { title: "How LoRA Works", desc: "Decomposes weight updates into low-rank matrices. Original weight W (d×k) updated by W + BA where B is d×r and A is r×k. Rank r is typically 8-64 (much smaller than d or k). Mathematically equivalent to full fine-tuning but far more efficient. Adapters can be swapped at inference time." },
+          { title: "QLoRA (Quantized LoRA)", desc: "The breakthrough technique: Combine a quantized 4-bit base model with LoRA adapters. Allows fine-tuning of 70B models on a single consumer GPU (24GB VRAM). Published by Dettmers et al. 2023. Democratizes fine-tuning of large models—previously required 8xA100 GPUs, now works on RTX 4090." },
+          { title: "QLoRA Code Example", desc: "from peft import LoraConfig, get_peft_model. Config: LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'], lora_dropout=0.05, bias='none', task_type='CAUSAL_LM'). Apply: model = get_peft_model(base_model, lora_config). Train normally—only LoRA weights update." },
+          { title: "Adapter Selection", desc: "Target modules matter: q_proj, v_proj for attention (most common). Add k_proj, o_proj for more capacity. Include down_proj, up_proj, gate_proj for MLP layers. More modules = more capacity but larger adapters. Start with attention-only, add if needed." }
+        ]
+      },
+      {
         name: "Efficiency Techniques",
         items: [
-          { title: "Quantization", desc: "Reduce precision from FP32 → FP16 → INT8 → INT4. FP16: 2x memory reduction, minimal quality loss. INT8: 4x reduction, ~1% quality loss. INT4/GPTQ/AWQ: 8x reduction, 2-5% loss. GGUF format popular for local deployment." },
           { title: "Sparsity", desc: "Skip zero-valued or unimportant computations. Structured sparsity: remove entire neurons/heads. Unstructured: prune individual weights. Sparse attention (e.g., BigBird, Longformer): O(n) instead of O(n²). Hardware like H100 has native 2:4 sparsity support for 2x speedup." },
           { title: "Distillation", desc: "Train small 'student' model on large 'teacher' model outputs. Student learns soft probability distributions, not just labels. DistilBERT: 40% smaller, 60% faster, 97% of BERT performance. TinyLlama (1.1B) trained on Llama outputs. Compress frontier knowledge into deployable models." },
-          { title: "Dynamic Inference", desc: "Early exit: simple queries exit at early layers, saving compute. Speculative decoding: small model drafts, large model verifies. Adaptive compute: route easy tokens through fewer experts. Match computational resources to input difficulty—2-3x speedup on average queries." }
+          { title: "Dynamic Inference", desc: "Early exit: simple queries exit at early layers, saving compute. Speculative decoding: small model drafts, large model verifies. Adaptive compute: route easy tokens through fewer experts. Match computational resources to input difficulty—2-3x speedup on average queries." },
+          { title: "Pruning", desc: "Remove weights, neurons, or attention heads that contribute least to output quality. Magnitude pruning: remove smallest weights. Movement pruning: remove weights moving toward zero during training. Can achieve 50-90% sparsity with minimal quality loss." }
+        ]
+      },
+      {
+        name: "Edge Deployment Strategies",
+        items: [
+          { title: "Why Edge Deployment?", desc: "Run models on mobile devices and edge hardware for privacy (no data leaves device), latency (no network round-trip), and offline capability. Trade-off: limited compute/memory requires aggressive optimization." },
+          { title: "Edge Frameworks", desc: "ONNX Runtime: Cross-platform inference, supports quantized models. TensorFlow Lite: Google's mobile/embedded framework, strong Android support. Core ML: Apple's framework for iOS/macOS, Neural Engine acceleration. llama.cpp: CPU-optimized inference for LLMs." },
+          { title: "Cloud vs Edge Decision Tree", desc: "Use Cloud when: model > 3B params, accuracy is critical, device has network access, batch processing. Use Edge when: privacy required, latency < 100ms needed, offline capability required, simple tasks (classification, small LLMs)." },
+          { title: "Model Selection for Edge", desc: "Phi-3 Mini (3.8B): Best small LLM for edge. Gemma 2B: Google's efficient model. Llama 3.2 1B/3B: Meta's mobile-optimized models. TinyLlama (1.1B): Community favorite. All fit in 4-8GB RAM when quantized to 4-bit." }
         ]
       },
       {
         name: "Sustainable AI",
         items: [
-          { title: "Carbon Footprint", desc: "Track and report AI energy usage. Carbon-aware training scheduling. Offset programs." },
-          { title: "Efficient Model Design", desc: "Consider efficiency in architecture choices. MoE, efficient attention. Quality per watt." },
-          { title: "Reuse Over Retrain", desc: "Use pre-trained models. Fine-tune instead of train from scratch. Amortize training cost." },
-          { title: "Data Center Efficiency", desc: "PUE improvements, renewable energy, water-efficient cooling. Cloud providers leading." }
+          { title: "Carbon Footprint", desc: "GPT-3 training: ~500 tons CO2. GPT-4 estimated: 5,000+ tons. Track and report AI energy usage. Carbon-aware training: schedule jobs during high renewable energy availability. Major labs publishing sustainability reports." },
+          { title: "Efficient Model Design", desc: "Consider efficiency in architecture choices. MoE uses 10x fewer FLOPs than dense models of same capacity. Efficient attention mechanisms (Flash Attention, Multi-Query Attention). Quality per watt should be a design metric." },
+          { title: "Reuse Over Retrain", desc: "Use pre-trained models—training cost already paid. Fine-tune instead of train from scratch: 1000x cheaper. Amortize training cost across many users. Open models (Llama, Mistral) democratize access without duplicate training." },
+          { title: "Data Center Efficiency", desc: "PUE (Power Usage Effectiveness) improvements: Google data centers at 1.1 PUE. Renewable energy: Microsoft, Google, Amazon committed to 100% renewable. Water-efficient cooling: Microsoft testing underwater data centers. Location matters: Iceland, Nordic countries offer natural cooling + renewable power." }
         ]
       }
     ]
