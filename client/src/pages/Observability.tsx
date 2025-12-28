@@ -189,19 +189,43 @@ const llmOpsTools = [
     ],
     strengths: ["Zero-code setup", "Best cost tracking", "Built-in caching", "Rate limiting"],
     weaknesses: ["No deep tracing (spans)", "Limited evaluation", "Proxy adds latency (~10-20ms)"]
+  },
+  {
+    name: "OpenTelemetry",
+    provider: "CNCF",
+    badge: "Industry Standard",
+    color: "cyan",
+    description: "The vendor-neutral, open-source observability framework adopted as the industry standard. Provides traces, metrics, and logs with semantic conventions for GenAI. Maximum flexibility but requires infrastructure setup.",
+    pricing: "Free (Apache 2.0). Backend costs depend on chosen storage (Jaeger, Grafana, Datadog, etc.)",
+    specs: [
+      { category: "Tracing", feature: "Trace Model", value: "Spans, contexts, baggage (W3C Trace Context)" },
+      { category: "Tracing", feature: "GenAI Semantic Conventions", value: "gen_ai.* attributes: model, tokens, prompts" },
+      { category: "Tracing", feature: "Auto-Instrumentation", value: "Python, JS, Go, Java SDKs + contrib libs" },
+      { category: "Tracing", feature: "Exporters", value: "OTLP, Jaeger, Zipkin, Prometheus, custom" },
+      { category: "Metrics", feature: "Metric Types", value: "Counters, gauges, histograms" },
+      { category: "Metrics", feature: "GenAI Metrics", value: "Token counts, latency, cost (custom)" },
+      { category: "Metrics", feature: "Aggregation", value: "Delta, cumulative, exponential histograms" },
+      { category: "Collector", feature: "OTel Collector", value: "Receive, process, export pipeline" },
+      { category: "Collector", feature: "Processors", value: "Batch, filter, attributes, tail sampling" },
+      { category: "Collector", feature: "Backends", value: "Jaeger, Grafana Tempo, X-Ray, Datadog, Honeycomb" },
+      { category: "Ecosystem", feature: "Vendor Support", value: "All major APM vendors accept OTLP" },
+      { category: "Ecosystem", feature: "Community", value: "CNCF graduated, 1000+ contributors" },
+    ],
+    strengths: ["Vendor neutral", "Industry standard", "Maximum flexibility", "No lock-in", "Works with any backend"],
+    weaknesses: ["Requires infrastructure setup", "No built-in UI", "No evaluators", "Steeper learning curve"]
   }
 ];
 
 const toolComparisonData = [
-  { feature: "Open Source", langsmith: "No", langfuse: "Yes (MIT)", weave: "No", phoenix: "Yes (Apache 2)", helicone: "Partial" },
-  { feature: "Self-Hosting", langsmith: "Enterprise only", langfuse: "Yes", weave: "No", phoenix: "Yes", helicone: "No" },
-  { feature: "LangChain Integration", langsmith: "Native (best)", langfuse: "Good", weave: "Good", phoenix: "Good", helicone: "Basic" },
-  { feature: "OpenAI SDK Integration", langsmith: "Good", langfuse: "Native", weave: "Native", phoenix: "Native", helicone: "Native (proxy)" },
-  { feature: "Built-in Evaluators", langsmith: "15+", langfuse: "8+", weave: "5+", phoenix: "10+", helicone: "None" },
-  { feature: "Prompt Management", langsmith: "Excellent", langfuse: "Good", weave: "Good", phoenix: "Basic", helicone: "None" },
-  { feature: "Cost Tracking", langsmith: "Good", langfuse: "Excellent", weave: "Good", phoenix: "Good", helicone: "Excellent" },
-  { feature: "Caching", langsmith: "No", langfuse: "No", weave: "No", phoenix: "No", helicone: "Yes" },
-  { feature: "Free Tier", langsmith: "5K traces/mo", langfuse: "50K obs/mo", weave: "100 hrs", phoenix: "Unlimited (OSS)", helicone: "100K req/mo" },
+  { feature: "Open Source", langsmith: "No", langfuse: "Yes (MIT)", weave: "No", phoenix: "Yes (Apache 2)", helicone: "Partial", otel: "Yes (Apache 2)" },
+  { feature: "Self-Hosting", langsmith: "Enterprise only", langfuse: "Yes", weave: "No", phoenix: "Yes", helicone: "No", otel: "Yes (required)" },
+  { feature: "LangChain Integration", langsmith: "Native (best)", langfuse: "Good", weave: "Good", phoenix: "Good", helicone: "Basic", otel: "Manual" },
+  { feature: "OpenAI SDK Integration", langsmith: "Good", langfuse: "Native", weave: "Native", phoenix: "Native", helicone: "Native (proxy)", otel: "Manual" },
+  { feature: "Built-in Evaluators", langsmith: "15+", langfuse: "8+", weave: "5+", phoenix: "10+", helicone: "None", otel: "None (BYO)" },
+  { feature: "Prompt Management", langsmith: "Excellent", langfuse: "Good", weave: "Good", phoenix: "Basic", helicone: "None", otel: "None" },
+  { feature: "Cost Tracking", langsmith: "Good", langfuse: "Excellent", weave: "Good", phoenix: "Good", helicone: "Excellent", otel: "BYO metrics" },
+  { feature: "Caching", langsmith: "No", langfuse: "No", weave: "No", phoenix: "No", helicone: "Yes", otel: "No" },
+  { feature: "Free Tier", langsmith: "5K traces/mo", langfuse: "50K obs/mo", weave: "100 hrs", phoenix: "Unlimited (OSS)", helicone: "100K req/mo", otel: "Unlimited (OSS)" },
 ];
 
 const evaluatorCode = `# AgentCore Evaluations - 13 Pre-built Evaluators
@@ -246,6 +270,7 @@ function LLMOpsToolsSection() {
       yellow: { border: "border-yellow-500/30", bg: "bg-yellow-500/5", badge: "bg-yellow-500/20 text-yellow-300", text: "text-yellow-400" },
       orange: { border: "border-orange-500/30", bg: "bg-orange-500/5", badge: "bg-orange-500/20 text-orange-300", text: "text-orange-400" },
       blue: { border: "border-blue-500/30", bg: "bg-blue-500/5", badge: "bg-blue-500/20 text-blue-300", text: "text-blue-400" },
+      cyan: { border: "border-cyan-500/30", bg: "bg-cyan-500/5", badge: "bg-cyan-500/20 text-cyan-300", text: "text-cyan-400" },
     };
     return colorMap[color] || colorMap.purple;
   };
@@ -383,12 +408,13 @@ function LLMOpsToolsSection() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[180px]">Feature</TableHead>
+                  <TableHead className="w-[150px]">Feature</TableHead>
                   <TableHead>LangSmith</TableHead>
                   <TableHead>Langfuse</TableHead>
                   <TableHead>W&B Weave</TableHead>
                   <TableHead>Phoenix</TableHead>
                   <TableHead>Helicone</TableHead>
+                  <TableHead>OpenTelemetry</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -400,6 +426,7 @@ function LLMOpsToolsSection() {
                     <TableCell className="text-muted-foreground">{row.weave}</TableCell>
                     <TableCell className="text-muted-foreground">{row.phoenix}</TableCell>
                     <TableCell className="text-muted-foreground">{row.helicone}</TableCell>
+                    <TableCell className="text-muted-foreground">{row.otel}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
