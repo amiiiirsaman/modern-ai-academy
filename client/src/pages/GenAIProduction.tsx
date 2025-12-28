@@ -95,6 +95,42 @@ const chapters = [
         ]
       },
       {
+        name: "Understanding Latency Percentiles",
+        items: [
+          { title: "What is a Percentile?", desc: "Sort all request latencies from fastest to slowest. p50 = the value where 50% are faster. p95 = the value where 95% are faster. p99 = the value where 99% are faster. If you have 1000 requests: p50 is the 500th fastest, p95 is the 950th, p99 is the 990th." },
+          { title: "Why Not Use Average?", desc: "Average hides outliers. Example: 99 requests at 1s + 1 request at 60s = 1.6s average. Looks fine! But 1 in 100 users waits a full minute. With 10K users/day, 100 people have terrible experience. p99 = 60s reveals the problem immediately." },
+          { title: "p50 (Median)", desc: "The 'typical' experience. Half of users are faster, half are slower. LLM typical range: 500ms-2s for chat, 2-5s for complex reasoning. Use p50 for capacity planning and baseline monitoring. If p50 is slow, most users are affected." },
+          { title: "p95", desc: "The 'almost everyone' experience. 95% of users are faster than this. Catches most slow requests before they become p99 outliers. LLM typical range: 2-5s. Common SLA target. Alert threshold: when p95 exceeds your target, investigate." },
+          { title: "p99", desc: "The 'tail latency' experience. 1 in 100 users hits this. These are real people having bad experiences! LLM typical range: 5-15s. Often caused by: cold starts, rate limiting, retries, long prompts. p99 is the hardest to optimize but most impactful for user trust." },
+          { title: "p99.9 and Beyond", desc: "1 in 1000 users. Important at scale: 1M requests/day = 1000 users hitting p99.9. Often caused by: infrastructure issues, provider outages, edge cases. Diminishing returns to optimize, but monitor for catastrophic failures." },
+          { title: "LLM-Specific Latency Factors", desc: "Input tokens: more context = longer prompt processing. Output tokens: 30-100 tokens/second generation rate. Model size: GPT-4 slower than GPT-3.5. Provider load: varies by time of day. Streaming: TTFT matters more than total time for UX." }
+        ]
+      },
+      {
+        name: "Latency SLAs for LLM Applications",
+        items: [
+          { title: "Defining Your SLA", desc: "SLA = Service Level Agreement. Example: 'p95 latency under 3 seconds for 99.9% uptime'. Must be measurable, achievable, and meaningful to users. Include: percentile target, latency threshold, measurement window, excluded scenarios." },
+          { title: "Chatbot SLA Example", desc: "Target: p95 TTFT < 500ms, p95 total < 3s. Why TTFT: users expect immediate feedback. Why 3s total: conversation feels responsive. Streaming required to hit TTFT target. Alert if p95 > 4s for 5 minutes." },
+          { title: "Batch Processing SLA Example", desc: "Target: p99 < 30s per document. Higher tolerance (no user waiting). Throughput matters more than latency. SLA: process 10K documents in 1 hour. Alert on queue depth, not individual latency." },
+          { title: "Multi-Step Agent SLA", desc: "Agents with tool calls have variable latency. Set per-step budgets: LLM call < 2s, tool execution < 5s, total < 30s. Track: steps per request, time per step type. Alert on step count (runaway loops) and total time." },
+          { title: "Setting Realistic Targets", desc: "Measure baseline for 1-2 weeks before setting SLA. Account for: model provider variability, peak hours, prompt complexity. Start conservative (p95 < 5s), tighten after optimization. Never promise what you can't control (provider uptime)." },
+          { title: "Error Budgets", desc: "SLA: p95 < 3s for 99% of time. Error budget: 1% of time can exceed. Monthly budget: 7.2 hours of SLA breach allowed. When budget exhausted: freeze changes, focus on reliability. Balances velocity with stability." },
+          { title: "Alerting Strategy", desc: "Warning: p95 > 80% of target for 5 min. Critical: p95 > 100% of target for 2 min. Page on-call: p99 > 2x target OR error rate > 5%. Avoid alert fatigue: tune thresholds to actionable events only." }
+        ]
+      },
+      {
+        name: "Measuring and Improving Latency",
+        items: [
+          { title: "Where to Measure", desc: "Client-side: includes network, most accurate for UX. Server-side: excludes network, easier to instrument. Provider-side: what the LLM API reports. Measure all three to identify bottlenecks. Discrepancy = network or client issues." },
+          { title: "Instrumentation", desc: "Wrap every LLM call with timing. Record: start time, TTFT, end time, token counts. Use structured logging: {latency_ms, input_tokens, output_tokens, model, status}. Aggregate with percentile-aware tools (not just averages)." },
+          { title: "Tools for Percentile Tracking", desc: "Prometheus: histogram_quantile() for percentiles. Datadog: Distribution metrics with p50/p95/p99. CloudWatch: Extended statistics. Grafana: Histogram panels. LangSmith/Langfuse: Built-in latency percentiles." },
+          { title: "Diagnosing p99 Issues", desc: "Common causes: Cold starts (first request after idle). Rate limiting (429s trigger retries). Long prompts (variable input length). Provider issues (check status page). Queue backup (batch processing). Fix: warm-up requests, retry budgets, prompt length limits." },
+          { title: "Reducing p50", desc: "Affects all users. Strategies: Use faster models (GPT-3.5 vs GPT-4). Shorter prompts (remove redundant context). Streaming (lower perceived latency). Caching (instant for cache hits). Expected improvement: 2-5x." },
+          { title: "Reducing p95/p99", desc: "Fixes outliers. Strategies: Retry with timeout (kill slow requests). Fallback models (if primary slow, use backup). Request hedging (send to multiple providers). Circuit breakers (fail fast when provider is slow). Expected improvement: 50-80% reduction in tail." },
+          { title: "Continuous Improvement", desc: "Review percentiles weekly. Set quarterly improvement targets. A/B test latency optimizations. Document what works for your workload. Latency budgets: allocate ms to each component." }
+        ]
+      },
+      {
         name: "Cost Management",
         items: [
           { title: "Cost Tracking", desc: "Monitor spend by model, application, team, customer. Allocate costs appropriately. Budget alerts." },
