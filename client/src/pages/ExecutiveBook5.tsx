@@ -13,8 +13,10 @@ import {
   Globe, BarChart3, DollarSign, Users, Heart, Shield,
   UserPlus, Brain, Cpu, Atom, Building2, Scale,
   Award, Rocket, CheckCircle2, Sparkles, ArrowRight,
-  Quote, ListOrdered, Lightbulb, BookOpen, Target
+  Quote, ListOrdered, Lightbulb, BookOpen, Target, FileText
 } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 export default function ExecutiveBook5() {
@@ -49,6 +51,16 @@ export default function ExecutiveBook5() {
               { label: "Executive Development", values: ["Legacy & Growth", "Ch 74, 75"] },
             ]}
           />
+        </div>
+
+        <div className="flex justify-center mb-8">
+          <Link href="/executive/book5/cases">
+            <Button variant="outline" className="border-cyan-500/50 text-cyan-400 gap-2" data-testid="link-case-studies">
+              <FileText className="w-4 h-4" />
+              Case Studies & Exercises
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <LayeredDiagram

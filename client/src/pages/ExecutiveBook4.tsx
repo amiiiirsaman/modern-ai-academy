@@ -15,6 +15,8 @@ import {
   Rocket, Globe, Building2, CheckCircle2, Sparkles, ArrowRight,
   Quote, ListOrdered, Scale, PieChart, Target
 } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 export default function ExecutiveBook4() {
@@ -49,6 +51,16 @@ export default function ExecutiveBook4() {
               { label: "Org Design", values: ["Structure, Teams", "Ch 59, 60"] },
             ]}
           />
+        </div>
+
+        <div className="flex justify-center mb-8">
+          <Link href="/executive/book4/cases">
+            <Button variant="outline" className="border-rose-500/50 text-rose-400 gap-2" data-testid="link-case-studies">
+              <FileText className="w-4 h-4" />
+              Case Studies & Exercises
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <LayeredDiagram

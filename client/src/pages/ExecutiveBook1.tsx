@@ -17,8 +17,9 @@ import {
   Bot, BarChart3, AlertTriangle, Globe, Handshake, 
   MessageSquare, Shield, Scale, Lightbulb, CheckCircle2, 
   Sparkles, BookOpen, Quote, ListOrdered, ArrowRight,
-  ChevronRight, ArrowDown, DollarSign
+  ChevronRight, ArrowDown, DollarSign, FileText
 } from "lucide-react";
+import { Link } from "wouter";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 const chapters = [
@@ -653,6 +654,16 @@ export default function ExecutiveBook1() {
               { label: "BCG Deploy-Reshape", values: ["Industry Applications", "Ch 4, 5, 6"] },
             ]}
           />
+        </div>
+
+        <div className="flex justify-center mb-8">
+          <Link href="/executive/book1/cases">
+            <Button variant="outline" className="border-amber-500/50 text-amber-400 gap-2" data-testid="link-case-studies">
+              <FileText className="w-4 h-4" />
+              Case Studies & Exercises
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <div className="flex gap-6 mt-8">

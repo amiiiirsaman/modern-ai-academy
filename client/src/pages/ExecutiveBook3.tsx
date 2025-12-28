@@ -13,8 +13,10 @@ import {
   Server, Cloud, Briefcase, GitBranch, FileSearch, Users,
   Presentation, Rocket, RefreshCw, Database, Lightbulb, Network,
   CheckCircle2, Sparkles, ArrowRight, Quote, ListOrdered,
-  Building2, Target, Globe, Handshake, MessageSquare, Layers, Code, Shield
+  Building2, Target, Globe, Handshake, MessageSquare, Layers, Code, Shield, FileText
 } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 export default function ExecutiveBook3() {
@@ -49,6 +51,16 @@ export default function ExecutiveBook3() {
               { label: "Thought Leadership", values: ["Positioning & Influence", "Ch 44, 45"] },
             ]}
           />
+        </div>
+
+        <div className="flex justify-center mb-8">
+          <Link href="/executive/book3/cases">
+            <Button variant="outline" className="border-violet-500/50 text-violet-400 gap-2" data-testid="link-case-studies">
+              <FileText className="w-4 h-4" />
+              Case Studies & Exercises
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <LayeredDiagram

@@ -16,6 +16,8 @@ import {
   Quote, ListOrdered, ArrowRight, Building2, DollarSign,
   Layers, GitBranch, Scale, PieChart
 } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
 export default function ExecutiveBook2() {
@@ -51,6 +53,16 @@ export default function ExecutiveBook2() {
               { label: "ESG Frameworks", values: ["Sustainable AI", "Ch 16"] },
             ]}
           />
+        </div>
+
+        <div className="flex justify-center mb-8">
+          <Link href="/executive/book2/cases">
+            <Button variant="outline" className="border-emerald-500/50 text-emerald-400 gap-2" data-testid="link-case-studies">
+              <FileText className="w-4 h-4" />
+              Case Studies & Exercises
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
 
         <LayeredDiagram
