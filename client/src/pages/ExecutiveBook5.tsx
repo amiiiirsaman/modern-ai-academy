@@ -92,22 +92,54 @@ export default function ExecutiveBook5() {
               <Card className="border-blue-500/20 bg-blue-500/5">
                 <CardContent className="pt-4">
                   <h4 className="font-semibold text-blue-400 mb-2">Talent Landscape</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li>Global AI talent supply and demand</li>
-                    <li>Geographic talent hotspots</li>
-                    <li>Employer branding for AI roles</li>
-                    <li>Talent pipeline development</li>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>
+                      <span className="font-medium text-foreground">Global AI talent supply and demand</span>
+                      <p className="text-xs mt-0.5">• Only ~300K ML engineers globally vs 1M+ roles—10:1 demand/supply ratio</p>
+                      <p className="text-xs">• PhD vs industry-trained: both valuable, different strengths</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Geographic talent hotspots</span>
+                      <p className="text-xs mt-0.5">• US: Bay Area, Seattle, NYC, Austin. EU: London, Berlin, Paris</p>
+                      <p className="text-xs">• Emerging: Toronto, Tel Aviv, Singapore, Bangalore—often 40-60% lower cost</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Employer branding for AI roles</span>
+                      <p className="text-xs mt-0.5">• Technical blog, open source contributions, conference talks = credibility</p>
+                      <p className="text-xs">• Highlight interesting problems, not just compensation</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Talent pipeline development</span>
+                      <p className="text-xs mt-0.5">• University partnerships: sponsor research, hire interns 6 months pre-graduation</p>
+                      <p className="text-xs">• Bootcamp grads: often more practical skills, lower cost, high motivation</p>
+                    </li>
                   </ul>
                 </CardContent>
               </Card>
               <Card className="border-green-500/20 bg-green-500/5">
                 <CardContent className="pt-4">
                   <h4 className="font-semibold text-green-400 mb-2">Acquisition Excellence</h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                    <li>Effective recruiting processes</li>
-                    <li>Technical skill assessment</li>
-                    <li>Candidate experience optimization</li>
-                    <li>Competitive offer development</li>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>
+                      <span className="font-medium text-foreground">Effective recruiting processes</span>
+                      <p className="text-xs mt-0.5">• Time-to-hire under 3 weeks or lose candidates—AI market moves fast</p>
+                      <p className="text-xs">• Dedicated AI recruiters who understand technical requirements</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Technical skill assessment</span>
+                      <p className="text-xs mt-0.5">• Take-home projects (4-6 hours max) + live discussion beats whiteboard coding</p>
+                      <p className="text-xs">• Assess problem-solving, not memorization—allow documentation access</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Candidate experience optimization</span>
+                      <p className="text-xs mt-0.5">• Respond within 24 hours, max 4 interview rounds, same-day feedback</p>
+                      <p className="text-xs">• Senior engineers in interviews—candidates evaluate you too</p>
+                    </li>
+                    <li>
+                      <span className="font-medium text-foreground">Competitive offer development</span>
+                      <p className="text-xs mt-0.5">• Total comp = base + equity + signing + benefits. AI premium: 20-40% above market</p>
+                      <p className="text-xs">• Exploding offers backfire—give candidates 1 week minimum</p>
+                    </li>
                   </ul>
                 </CardContent>
               </Card>
@@ -124,22 +156,38 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">Performance Management</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>OKRs and goal setting</span>
+            <CardContent className="space-y-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>OKRs and goal setting</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• 3-5 objectives per quarter with 2-3 measurable key results each</p>
+                <p className="text-xs text-muted-foreground ml-6">• 70% achievement = good stretch; 100% = targets too easy</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Continuous feedback</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Continuous feedback</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Weekly 1:1s (30 min), quarterly check-ins, real-time recognition</p>
+                <p className="text-xs text-muted-foreground ml-6">• SBI model: Situation-Behavior-Impact for constructive feedback</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Career development</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Career development</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Dual career ladder: IC track through Principal/Fellow, management track</p>
+                <p className="text-xs text-muted-foreground ml-6">• Career conversations quarterly—not just at review time</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Mentorship programs</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Mentorship programs</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Pair senior AI talent with 2-3 mentees; 1hr/month minimum</p>
+                <p className="text-xs text-muted-foreground ml-6">• Reverse mentoring: junior staff teach seniors new tech trends</p>
               </div>
             </CardContent>
           </Card>
@@ -152,22 +200,38 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">Compensation & Equity</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Market positioning</span>
+            <CardContent className="space-y-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Market positioning</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Target 75th percentile for AI talent; 50th for general roles</p>
+                <p className="text-xs text-muted-foreground ml-6">• Refresh benchmarks annually—AI salaries shift 15-25%/year</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Equity program design</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Equity program design</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• 4-year vesting with 1-year cliff standard; refreshers at 2 years</p>
+                <p className="text-xs text-muted-foreground ml-6">• RSUs for public companies; ISOs/NSOs mix for startups</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Total rewards strategy</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Total rewards strategy</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Cash + equity + benefits + perks + development opportunities</p>
+                <p className="text-xs text-muted-foreground ml-6">• Conference budget ($5-10K), learning stipend ($2-5K/year)</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Benefits optimization</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Benefits optimization</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Remote work flexibility, mental health coverage, parental leave</p>
+                <p className="text-xs text-muted-foreground ml-6">• Unlimited PTO fails—mandate minimum 3 weeks taken</p>
               </div>
             </CardContent>
           </Card>
@@ -180,22 +244,38 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">Succession Planning</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>High-potential identification</span>
+            <CardContent className="space-y-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>High-potential identification</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• 9-box grid: Performance × Potential; focus on top-right quadrant</p>
+                <p className="text-xs text-muted-foreground ml-6">• Look for learning agility, not just current performance</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Leadership pipeline</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Leadership pipeline</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• 2-3 ready-now candidates for every critical role</p>
+                <p className="text-xs text-muted-foreground ml-6">• Include external candidates in pipeline—avoid insular thinking</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Development programs</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Development programs</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• Rotational programs: 6-12 months in different areas builds breadth</p>
+                <p className="text-xs text-muted-foreground ml-6">• Executive education: sponsor MBA/exec programs for top talent</p>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Transition management</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Transition management</strong></span>
+                </div>
+                <p className="text-xs text-muted-foreground ml-6">• 90-day transition playbook: first 30 (learn), next 30 (plan), final 30 (execute)</p>
+                <p className="text-xs text-muted-foreground ml-6">• Former leader available as advisor for 6 months post-transition</p>
               </div>
             </CardContent>
           </Card>
@@ -214,14 +294,30 @@ export default function ExecutiveBook5() {
               <p className="text-sm text-muted-foreground">
                 Define and nurture organizational culture while advancing diversity, equity, inclusion, and belonging.
               </p>
-              <div className="grid gap-2">
-                <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Culture:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Values, norms, leading by example</span>
+              <div className="grid gap-3">
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">Culture:</span>
+                    <span className="text-sm text-muted-foreground ml-2">Values, norms, leading by example</span>
+                  </div>
+                  <div className="ml-3 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Define 3-5 core values—more than 5 and nobody remembers them</p>
+                    <p>• Behavior-based values: "We ship fast" not "We value speed"</p>
+                    <p>• Leaders must model values—culture = what you tolerate</p>
+                    <p>• Culture fit ≠ hiring people like you; focus on values alignment</p>
+                  </div>
                 </div>
-                <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">DEIB:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Inclusive leadership, bias mitigation</span>
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">DEIB:</span>
+                    <span className="text-sm text-muted-foreground ml-2">Inclusive leadership, bias mitigation</span>
+                  </div>
+                  <div className="ml-3 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Set representation goals: 30% women, 15% URMs in AI roles by 2026</p>
+                    <p>• Structured interviews with rubrics reduce bias 40%+</p>
+                    <p>• ERGs (Employee Resource Groups) with executive sponsors and budget</p>
+                    <p>• Pay equity audits annually—correct gaps within 1 quarter</p>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -239,14 +335,30 @@ export default function ExecutiveBook5() {
               <p className="text-sm text-muted-foreground">
                 Design employee experiences that drive engagement and build learning organizations.
               </p>
-              <div className="grid gap-2">
-                <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Engagement:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Experience design, retention</span>
+              <div className="grid gap-3">
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">Engagement:</span>
+                    <span className="text-sm text-muted-foreground ml-2">Experience design, retention</span>
+                  </div>
+                  <div className="ml-3 text-xs text-muted-foreground space-y-0.5">
+                    <p>• eNPS (Employee Net Promoter Score) quarterly—target 40+</p>
+                    <p>• Stay interviews: "What keeps you here? What might make you leave?"</p>
+                    <p>• Autonomy + mastery + purpose = intrinsic motivation (Pink's Drive)</p>
+                    <p>• Top drivers: meaningful work, growth opportunities, good manager</p>
+                  </div>
                 </div>
-                <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Learning:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Knowledge mgmt, innovation culture</span>
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">Learning:</span>
+                    <span className="text-sm text-muted-foreground ml-2">Knowledge mgmt, innovation culture</span>
+                  </div>
+                  <div className="ml-3 text-xs text-muted-foreground space-y-0.5">
+                    <p>• 70-20-10: 70% on-the-job, 20% mentoring, 10% formal training</p>
+                    <p>• Internal tech talks: weekly brown bags, demo days, paper clubs</p>
+                    <p>• Document everything: runbooks, post-mortems, decision logs</p>
+                    <p>• 20% time or hack weeks for exploration and innovation</p>
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -373,22 +485,46 @@ export default function ExecutiveBook5() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-xs text-muted-foreground">Track breakthrough technologies that will reshape AI capabilities in the next 3-5 years.</p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span><strong>Multimodal:</strong> GPT-4V, Gemini—text, image, audio, video unified</span>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Multimodal:</strong> GPT-4V, Gemini—text, image, audio, video unified</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Real-time video understanding + generation coming 2025-2026</p>
+                    <p>• Native multimodal beats pipeline of specialized models</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span><strong>Embodied AI:</strong> Robotics + LLMs = physical world intelligence</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Embodied AI:</strong> Robotics + LLMs = physical world intelligence</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Figure, 1X, Tesla Optimus—humanoid robots with LLM "brains"</p>
+                    <p>• Warehouse automation ROI: 18-month payback typical</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span><strong>Neuromorphic:</strong> Brain-inspired chips, 1000x energy efficiency</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Neuromorphic:</strong> Brain-inspired chips, 1000x energy efficiency</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Intel Loihi, IBM TrueNorth—event-driven, low-power computing</p>
+                    <p>• Edge AI applications: drones, IoT, wearables</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span><strong>AI4Science:</strong> AlphaFold, drug discovery, materials science</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <span><strong>AI4Science:</strong> AlphaFold, drug discovery, materials science</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• AlphaFold: 200M protein structures; drug discovery 4x faster</p>
+                    <p>• Climate AI: weather prediction, carbon capture optimization</p>
+                  </div>
                 </div>
               </div>
               <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
@@ -407,22 +543,46 @@ export default function ExecutiveBook5() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-xs text-muted-foreground">Understand quantum's potential to revolutionize AI optimization and cryptography.</p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span><strong>QML:</strong> Quantum kernels, variational circuits for ML speedups</span>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-purple-400" />
+                    <span><strong>QML:</strong> Quantum kernels, variational circuits for ML speedups</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Potential exponential speedups for specific problem classes</p>
+                    <p>• Current NISQ devices: too noisy for production ML (2024)</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span><strong>Optimization:</strong> QAOA, annealing for NP-hard problems</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-purple-400" />
+                    <span><strong>Optimization:</strong> QAOA, annealing for NP-hard problems</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Portfolio optimization, logistics routing, drug molecule simulation</p>
+                    <p>• D-Wave annealing: 5,000+ qubits, production for specific use cases</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span><strong>Hybrid:</strong> Classical preprocessing + quantum core + classical post</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-purple-400" />
+                    <span><strong>Hybrid:</strong> Classical preprocessing + quantum core + classical post</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Near-term practical approach: use quantum for specific subroutines</p>
+                    <p>• Cloud quantum: IBM, Google, IonQ, Amazon Braket—experiment today</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-purple-400" />
-                  <span><strong>Security:</strong> Post-quantum cryptography migration by 2030</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-purple-400" />
+                    <span><strong>Security:</strong> Post-quantum cryptography migration by 2030</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• "Harvest now, decrypt later"—adversaries storing encrypted data</p>
+                    <p>• NIST PQC standards finalized 2024; start migration planning now</p>
+                  </div>
                 </div>
               </div>
               <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
@@ -441,22 +601,46 @@ export default function ExecutiveBook5() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-xs text-muted-foreground">Navigate the broader implications of AI on society, economy, and democracy.</p>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-rose-400" />
-                  <span><strong>Jobs:</strong> 300M jobs affected globally (McKinsey)—reskilling critical</span>
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                    <span><strong>Jobs:</strong> 300M jobs affected globally (McKinsey)—reskilling critical</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• 60% of jobs will be augmented, not replaced—focus on upskilling</p>
+                    <p>• New roles emerging: prompt engineers, AI trainers, ethics specialists</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-rose-400" />
-                  <span><strong>Inequality:</strong> Winner-take-all dynamics, digital divide risks</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                    <span><strong>Inequality:</strong> Winner-take-all dynamics, digital divide risks</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• AI benefits concentrated in tech hubs; rural/developing regions lag</p>
+                    <p>• Wage polarization: high-skill AI jobs pay 3-5x median wages</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-rose-400" />
-                  <span><strong>Democracy:</strong> Deepfakes, misinformation, algorithmic influence</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                    <span><strong>Democracy:</strong> Deepfakes, misinformation, algorithmic influence</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Synthetic media threatens trust; watermarking and provenance essential</p>
+                    <p>• Algorithmic amplification: engagement optimization spreads extremism</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-rose-400" />
-                  <span><strong>Governance:</strong> EU AI Act, NIST framework, global coordination</span>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                    <span><strong>Governance:</strong> EU AI Act, NIST framework, global coordination</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• EU AI Act: risk-based regulation, high-risk AI requires audits</p>
+                    <p>• US Executive Order (Oct 2023): safety testing, watermarking requirements</p>
+                  </div>
                 </div>
               </div>
               <div className="p-2 rounded bg-rose-500/10 border border-rose-500/20">
