@@ -225,6 +225,42 @@ const chapters = [
           { title: "KV Cache Optimization", desc: "Store key-value pairs from previous tokens. Without cache: recompute all tokens every step (quadratic). With cache: only compute new token (linear). Quantize KV cache to INT8 for 2x memory savings. vLLM, TGI handle this automatically." },
           { title: "Inference Server Comparison", desc: "vLLM: Best throughput, production-ready, PagedAttention. TGI (HuggingFace): Easy setup, good features, Rust-based. Ollama: Simplest local setup, good for dev. llama.cpp: CPU/hybrid, edge deployment. TensorRT-LLM: Maximum NVIDIA performance." }
         ]
+      },
+      {
+        name: "Speculative Decoding Techniques",
+        items: [
+          { title: "The Problem It Solves", desc: "LLMs generate one token at a time (autoregressive). Each token requires a full forward pass through billions of parameters. A 70B model: ~1 second per token. 500 tokens = 500 forward passes = 500 seconds. GPU is memory-bound, not compute-bound—most capacity is wasted waiting for memory." },
+          { title: "The Core Insight", desc: "Verification is cheaper than generation. Given N candidate tokens, the large model can verify all N in a single forward pass (parallel). Generation: N forward passes. Verification: 1 forward pass. If we can guess tokens correctly, we skip most forward passes." },
+          { title: "How It Works", desc: "Step 1: Small 'draft' model generates N tokens quickly (e.g., 5 tokens). Step 2: Large 'target' model runs one forward pass on all N tokens. Step 3: Compare draft vs target probabilities. Step 4: Accept longest matching prefix, reject from first disagreement. Step 5: Repeat from accepted position." },
+          { title: "Acceptance Rate", desc: "Key metric: what % of draft tokens does target accept? Typical: 60-80% acceptance rate. Higher acceptance = more speedup. Depends on: draft model quality, task type, temperature settings. Easy text (common phrases): 90%+ acceptance. Hard text (technical, creative): 50-60% acceptance." },
+          { title: "Speedup Math", desc: "Without speculation: 1 token per forward pass. With speculation (5 draft tokens, 70% acceptance): Average 3.5 tokens per target forward pass. Draft model is 10-50x faster than target. Net speedup: 2-3x typical. Best case (high acceptance): 4-5x. Worst case (low acceptance): 1.2x (still faster)." },
+          { title: "Draft Model Selection", desc: "Same architecture family works best (Llama 70B + Llama 7B). Draft should be 5-20x smaller than target. Too small: low acceptance rate. Too large: draft overhead cancels gains. Fine-tuned draft on target's training data improves acceptance. Some use quantized version of target as draft." },
+          { title: "Rejection Sampling", desc: "When draft token is rejected, don't just use target's token. Use rejection sampling to maintain exact target distribution. Compare: P_target(token) vs P_draft(token). Accept with probability min(1, P_target/P_draft). Ensures output is statistically identical to target-only generation. Zero quality loss guaranteed." }
+        ]
+      },
+      {
+        name: "Speculative Decoding Variants",
+        items: [
+          { title: "Standard Speculative Decoding", desc: "Separate draft model (e.g., 7B) + target model (e.g., 70B). Both must be loaded in memory. Best for: dedicated inference servers with enough VRAM. Implementation: vLLM --speculative-model, TGI speculation. Typical speedup: 2-3x." },
+          { title: "Self-Speculative Decoding", desc: "Use early layers of target model as draft. No separate model needed. Exit after layer 8 for draft, full 32 layers for verify. Saves memory (one model). Slightly lower acceptance rate. Good for memory-constrained setups." },
+          { title: "Medusa", desc: "Add multiple 'heads' to target model that predict future tokens. Each head predicts token at position +1, +2, +3, etc. No separate draft model—heads are tiny (<1% params). Tree-structured verification for multiple candidates. Integrated into vLLM. 2-3x speedup with minimal memory overhead." },
+          { title: "Lookahead Decoding", desc: "Use n-gram statistics from generated text to predict next tokens. Draft based on patterns already seen in current generation. No neural draft model at all. Lower acceptance rate but zero additional memory/compute for draft. Good for repetitive or structured text." },
+          { title: "EAGLE (Extrapolation Algorithm)", desc: "Train small model to predict target's hidden states directly. Draft in hidden space, not token space. Higher acceptance rates than token-level drafting. More complex training but better speedup. State-of-the-art for some benchmarks." },
+          { title: "Staged Speculative Decoding", desc: "Multiple draft stages: tiny → small → medium → target. Each stage verifies previous stage's output. Example: 1B → 7B → 70B. More complex but handles varying difficulty. Easy tokens: caught by tiny model. Hard tokens: escalate to larger models." },
+          { title: "Parallel Decoding (SpecInfer)", desc: "Multiple draft models generate candidates in parallel. Target verifies best candidates from each draft. Better GPU utilization for multi-GPU setups. More complex orchestration. Best for high-throughput serving." }
+        ]
+      },
+      {
+        name: "Speculative Decoding Implementation",
+        items: [
+          { title: "vLLM Implementation", desc: "Enable with: --speculative-model draft_model_name --num-speculative-tokens 5. Automatically handles acceptance/rejection. Supports Medusa with: --speculative-model [medusa]. Monitor acceptance rate in logs. Tune num-speculative-tokens based on your acceptance rate." },
+          { title: "HuggingFace TGI", desc: "Use --speculate N flag (N = number of speculative tokens). Requires compatible draft model. Automatic fallback if speculation fails. Check /health endpoint for speculation stats. Works with quantized models." },
+          { title: "llama.cpp", desc: "Use --draft-model flag with GGUF draft model. Set --draft N for number of speculative tokens. Works with CPU inference too. Good for local development. Example: ./main -m llama-70b.gguf --draft-model llama-7b.gguf --draft 8" },
+          { title: "Tuning Parameters", desc: "num_speculative_tokens: Start with 4-5, increase if high acceptance. Draft model size: 5-20x smaller than target. Temperature: Lower temp = higher acceptance. Batch size: Speculation works best with batch=1 or small batches. Monitor: acceptance rate, tokens/second, latency." },
+          { title: "When to Use", desc: "Best for: Single/few concurrent requests, latency-sensitive applications, interactive chat. Less beneficial for: High-throughput batch processing (batching already parallelizes), very short outputs, high-temperature creative generation (low acceptance)." },
+          { title: "Memory Requirements", desc: "Standard: target VRAM + draft VRAM. Example: 70B (35GB INT4) + 7B (3.5GB INT4) = 38.5GB. Medusa: target + ~1% for heads. Self-speculative: same as target only. Consider memory vs speedup trade-off for your hardware." },
+          { title: "Combining with Other Optimizations", desc: "Speculative + Quantization: INT4 target + INT4 draft works great. Speculative + Continuous Batching: Some conflict, tune carefully. Speculative + KV Cache: Works well together. Speculative + Tensor Parallel: Supported in vLLM. Stack optimizations for maximum throughput." }
+        ]
       }
     ]
   }
