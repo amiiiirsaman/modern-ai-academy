@@ -347,22 +347,28 @@ export default function ExecutiveBook3() {
               </div>
               <CardTitle className="text-lg">Case Interview Mastery</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Market sizing</span>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">Master the structured problem-solving frameworks used by top consulting firms.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                  <span><strong>Market sizing:</strong> Top-down vs bottom-up estimation</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                  <span><strong>Profitability:</strong> Revenue × Margin decomposition</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                  <span><strong>M&A:</strong> Synergies, valuation, integration</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                  <span><strong>Operations:</strong> Lean, Six Sigma, process mining</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Profitability analysis</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>M&A evaluation</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Operations improvement</span>
+              <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/20 mt-2">
+                <p className="text-xs text-muted-foreground"><strong>Pro tip:</strong> Practice 50+ cases before client-facing work. Use frameworks as guides, not scripts.</p>
               </div>
             </CardContent>
           </Card>
@@ -375,22 +381,28 @@ export default function ExecutiveBook3() {
               </div>
               <CardTitle className="text-lg">AI Strategy Consulting</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>AI opportunity assessment</span>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">Develop AI strategies that align with business objectives and deliver measurable value.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Opportunity scan:</strong> Identify 20-30 use cases, shortlist 5-7</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Prioritization:</strong> Value × Feasibility × Strategic fit matrix</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Roadmap:</strong> 90-day, 1-year, 3-year horizons</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Value tracking:</strong> Leading & lagging KPIs per use case</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Use case prioritization</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Roadmap development</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Value capture planning</span>
+              <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20 mt-2">
+                <p className="text-xs text-muted-foreground"><strong>Pro tip:</strong> 70% of AI projects fail to reach production. Start with high-value, low-complexity wins first.</p>
               </div>
             </CardContent>
           </Card>
@@ -436,19 +448,27 @@ export default function ExecutiveBook3() {
                 <CardTitle className="text-lg">Business Development & Proposals</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">Build a systematic approach to winning AI engagements and growing client relationships.</p>
                 <div className="grid gap-2">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Pipeline:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Lead generation, qualification</span>
+                    <span className="text-sm text-muted-foreground ml-2">Qualify with BANT (Budget, Authority, Need, Timeline)</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Proposals:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Win themes, pricing strategy</span>
+                    <span className="text-sm text-muted-foreground ml-2">Executive summary + 3-5 win themes + pricing options</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Value Props:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Differentiation, proof points</span>
+                    <span className="text-sm text-muted-foreground ml-2">Quantified ROI with case studies and references</span>
                   </div>
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">Pricing:</span>
+                    <span className="text-sm text-muted-foreground ml-2">T&M vs fixed-price vs outcome-based models</span>
+                  </div>
+                </div>
+                <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>Key metric:</strong> Target 30-40% proposal win rate. Below 20% = qualify better. Above 50% = bid more aggressively.</p>
                 </div>
               </CardContent>
             </Card>
@@ -462,19 +482,27 @@ export default function ExecutiveBook3() {
                 <CardTitle className="text-lg">Digital Transformation Leadership</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">Lead enterprise-wide AI transformations with proven change management frameworks.</p>
                 <div className="grid gap-2">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Vision:</span>
-                    <span className="text-sm text-muted-foreground ml-2">North star, roadmap</span>
+                    <span className="text-sm text-muted-foreground ml-2">Define 3-year north star with quarterly milestones</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Governance:</span>
-                    <span className="text-sm text-muted-foreground ml-2">PMO, stage gates</span>
+                    <span className="text-sm text-muted-foreground ml-2">Steering committee, stage-gates, kill criteria</span>
+                  </div>
+                  <div className="p-2 rounded bg-card/50">
+                    <span className="text-sm font-medium">Change Mgmt:</span>
+                    <span className="text-sm text-muted-foreground ml-2">ADKAR model: Awareness, Desire, Knowledge, Ability, Reinforcement</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Enablement:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Communication, training</span>
+                    <span className="text-sm text-muted-foreground ml-2">Champions network, training academy, self-service tools</span>
                   </div>
+                </div>
+                <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>McKinsey stat:</strong> 70% of transformations fail. Success requires visible leadership, quick wins, and relentless communication.</p>
                 </div>
               </CardContent>
             </Card>
@@ -520,18 +548,28 @@ export default function ExecutiveBook3() {
                 </div>
                 <CardTitle className="text-lg">Data Strategy</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-teal-400" />
-                  <span>Data governance</span>
+              <CardContent className="space-y-3">
+                <p className="text-xs text-muted-foreground">Build the data foundation that enables AI success.</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400" />
+                    <span><strong>Governance:</strong> Data stewards, quality metrics, lineage</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400" />
+                    <span><strong>Architecture:</strong> Lakehouse, mesh, catalog</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400" />
+                    <span><strong>Products:</strong> Self-service analytics, ML features</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-teal-400" />
+                    <span><strong>Quality:</strong> Accuracy, completeness, timeliness</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-teal-400" />
-                  <span>Analytics architecture</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-teal-400" />
-                  <span>Data products</span>
+                <div className="p-2 rounded bg-teal-500/10 border border-teal-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> Poor data quality costs organizations $12.9M annually on average.</p>
                 </div>
               </CardContent>
             </Card>
@@ -544,18 +582,28 @@ export default function ExecutiveBook3() {
                 </div>
                 <CardTitle className="text-lg">Innovation Management</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-orange-400" />
-                  <span>Innovation process</span>
+              <CardContent className="space-y-3">
+                <p className="text-xs text-muted-foreground">Systematically identify, evaluate, and scale AI innovations.</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400" />
+                    <span><strong>Horizons:</strong> H1 core (70%), H2 adjacent (20%), H3 transformational (10%)</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400" />
+                    <span><strong>Scouting:</strong> Analyst reports, conferences, startup ecosystems</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400" />
+                    <span><strong>Pilots:</strong> 4-8 week PoCs with clear success criteria</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-orange-400" />
+                    <span><strong>Scale:</strong> Industrialization playbook for proven innovations</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-orange-400" />
-                  <span>Technology scouting</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-orange-400" />
-                  <span>Startup partnerships</span>
+                <div className="p-2 rounded bg-orange-500/10 border border-orange-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>BCG:</strong> Companies with innovation portfolios outperform peers by 2.4x.</p>
                 </div>
               </CardContent>
             </Card>
@@ -568,18 +616,28 @@ export default function ExecutiveBook3() {
                 </div>
                 <CardTitle className="text-lg">Client Excellence</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-pink-400" />
-                  <span>Relationship building</span>
+              <CardContent className="space-y-3">
+                <p className="text-xs text-muted-foreground">Build lasting relationships that drive repeat business and referrals.</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400" />
+                    <span><strong>Relationship:</strong> Trusted advisor vs transactional vendor</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400" />
+                    <span><strong>Accounts:</strong> Strategic (top 10), growth, maintenance tiers</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400" />
+                    <span><strong>Sponsors:</strong> Develop 2-3 executive champions per account</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-pink-400" />
+                    <span><strong>QBRs:</strong> Quarterly reviews with value delivered + next steps</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-pink-400" />
-                  <span>Account management</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Sparkles className="w-4 h-4 text-pink-400" />
-                  <span>Executive sponsorship</span>
+                <div className="p-2 rounded bg-pink-500/10 border border-pink-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>Key metric:</strong> Net Promoter Score (NPS) above 50 = excellent client relationships.</p>
                 </div>
               </CardContent>
             </Card>
@@ -594,18 +652,28 @@ export default function ExecutiveBook3() {
                 </div>
                 <CardTitle className="text-lg">Thought Leadership</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                  <span>Conference speaking</span>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">Position yourself and your organization as AI experts clients seek out.</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                    <span><strong>Speaking:</strong> Target 4-6 conferences/year, keynotes preferred</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                    <span><strong>Writing:</strong> 1 article/month in industry publications or LinkedIn</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                    <span><strong>Social:</strong> 3-5 posts/week, engage with industry conversations</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                    <span><strong>Research:</strong> Annual reports, whitepapers, benchmarks</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                  <span>Published articles</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
-                  <span>Social media presence</span>
+                <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>ROI:</strong> Thought leaders generate 3x more inbound leads than cold outreach.</p>
                 </div>
               </CardContent>
             </Card>
@@ -618,18 +686,28 @@ export default function ExecutiveBook3() {
                 </div>
                 <CardTitle className="text-lg">Executive Networking</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Strategic networks</span>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-muted-foreground">Build strategic relationships that open doors and create opportunities.</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Networks:</strong> YPO, Vistage, industry associations, alumni</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Boards:</strong> Advisory roles build credibility and connections</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Give first:</strong> Make introductions, share insights freely</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                    <span><strong>Nurture:</strong> Monthly touchpoints with top 50 relationships</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Board participation</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Industry influence</span>
+                <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
+                  <p className="text-xs text-muted-foreground"><strong>Rule of 5:</strong> Spend 5 hours/week on relationship building—it compounds.</p>
                 </div>
               </CardContent>
             </Card>
