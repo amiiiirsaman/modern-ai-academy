@@ -193,6 +193,31 @@ export default function ExecutiveBook2() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-emerald-500/10 to-green-500/10 border border-emerald-500/20">
+              <h4 className="font-semibold text-emerald-400 mb-3 flex items-center gap-2">
+                <Lightbulb className="w-4 h-4" />
+                Executive Tips: Sustainable AI
+              </h4>
+              <div className="grid gap-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Track carbon footprint:</strong> Include AI carbon metrics in quarterly ESG reports—investors increasingly demand this transparency.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Right-size models:</strong> Start with smaller models (7B-13B params) before scaling—often 90% of value at 10% of compute cost.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Choose green regions:</strong> AWS Oregon, GCP Iowa, Azure Sweden run on 90%+ renewable energy—no performance penalty.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Leverage sustainability as differentiator:</strong> 73% of consumers prefer sustainable brands—market your green AI initiatives.</span>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -366,6 +391,31 @@ export default function ExecutiveBook2() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-red-500/10 to-orange-500/10 border border-red-500/20">
+              <h4 className="font-semibold text-red-400 mb-3 flex items-center gap-2">
+                <Lightbulb className="w-4 h-4" />
+                Executive Tips: Risk Management
+              </h4>
+              <div className="grid gap-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Quantify risks in dollars:</strong> Present AI risks as potential financial impact ($1-5M data breach, $500K/day downtime) to get board attention.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Monthly model audits:</strong> Schedule automated drift detection—models degrade 15-30% within 6 months without monitoring.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Map to existing ERM:</strong> Don't create parallel risk frameworks—integrate AI risks into existing enterprise risk register.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Insurance gap analysis:</strong> Review cyber insurance policies for AI exclusions—many don't cover algorithmic discrimination claims.</span>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -505,6 +555,31 @@ export default function ExecutiveBook2() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/20">
+              <h4 className="font-semibold text-orange-400 mb-3 flex items-center gap-2">
+                <Lightbulb className="w-4 h-4" />
+                Executive Tips: Crisis Response
+              </h4>
+              <div className="grid gap-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>First 60 minutes are critical:</strong> Have pre-drafted statements and a 24/7 on-call rotation—delays erode trust exponentially.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Run tabletop exercises quarterly:</strong> Simulate AI failures with cross-functional teams—stress-test your playbooks before real crises.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Build "kill switch" capabilities:</strong> Every production AI needs ability to gracefully degrade or disable within minutes.</span>
+                </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span className="text-muted-foreground"><strong>Document everything in real-time:</strong> Crisis logs become legal evidence—assign someone to chronicle decisions and rationale.</span>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -567,6 +642,31 @@ export default function ExecutiveBook2() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20">
+          <h4 className="font-semibold text-blue-400 mb-3 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Executive Tips: Privacy & Board Oversight (Ch 19-20)
+          </h4>
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Privacy by design:</strong> Build consent management and data minimization into architecture from day one—retrofitting costs 10x more.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Board AI committee:</strong> Establish dedicated AI oversight subcommittee—don't burden full board with technical details.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Quarterly AI briefings:</strong> 15-min executive summaries covering risks, value delivered, and strategic initiatives—avoid technical jargon.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>GDPR/CCPA audits:</strong> Annual third-party privacy audits—regulators are increasing AI-specific enforcement actions.</span>
+            </div>
+          </div>
         </div>
 
         {/* Part III Header */}
@@ -667,6 +767,31 @@ export default function ExecutiveBook2() {
           </Card>
         </div>
 
+        <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-purple-500/10 border border-green-500/20">
+          <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Executive Tips: Strategy & Scalability (Ch 21-23)
+          </h4>
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Start with 3-5 use cases:</strong> Don't boil the ocean—prioritize by business value × feasibility. Quick wins build momentum.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>90-day sprints:</strong> Break annual roadmaps into quarterly sprints—technology moves too fast for year-long plans.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Test pricing early:</strong> Before building AI products, validate customers will pay—many AI features become table stakes quickly.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Design for 10x scale:</strong> Build infrastructure that can handle 10x current load—AI usage often spikes unpredictably.</span>
+            </div>
+          </div>
+        </div>
+
         {/* Chapters 24-26: Vendor & Portfolio */}
         <div className="grid gap-4 md:grid-cols-3 mb-8">
           <Card className="border-amber-500/20" id="chapter-24" data-testid="chapter-24">
@@ -740,6 +865,31 @@ export default function ExecutiveBook2() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-amber-500/10 to-teal-500/10 border border-amber-500/20">
+          <h4 className="font-semibold text-amber-400 mb-3 flex items-center gap-2">
+            <Lightbulb className="w-4 h-4" />
+            Executive Tips: Vendors & Portfolio (Ch 24-26)
+          </h4>
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Avoid single-vendor lock-in:</strong> Use abstraction layers (LangChain, LiteLLM)—AI providers change pricing and capabilities constantly.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Negotiate data rights:</strong> Ensure contracts explicitly state your data won't be used to train vendor models.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>PoC before commitment:</strong> Always run 2-4 week proof of concept with real data before signing annual contracts.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Portfolio balance:</strong> Allocate 70% to proven tech, 20% to emerging, 10% to experimental—matches BCG 10-20-70 rule.</span>
+            </div>
+          </div>
         </div>
 
         {/* Chapters 27-30: Change & Value */}
@@ -816,6 +966,33 @@ export default function ExecutiveBook2() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+
+          <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-purple-500/10 to-amber-500/10 border border-purple-500/20">
+            <h4 className="font-semibold text-purple-400 mb-3 flex items-center gap-2">
+              <Lightbulb className="w-4 h-4" />
+              Executive Tips: Change & Value (Ch 27-30)
+            </h4>
+            <div className="grid gap-2 md:grid-cols-2">
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Executive sponsors are mandatory:</strong> Each AI initiative needs a C-level champion—70% of transformations fail without visible leadership.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Early wins matter:</strong> Celebrate and publicize quick wins within first 90 days—momentum creates more momentum.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Tie KPIs to compensation:</strong> If AI adoption isn't in performance reviews, it won't be prioritized.</span>
+              </div>
+              <div className="flex items-start gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                <span className="text-muted-foreground"><strong>Executive dashboard weekly:</strong> One-page view: value delivered, risks, blockers, next milestones—no more than 5 minutes to read.</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Navigation */}
         <div className="mt-12 p-6 rounded-lg border border-emerald-500/20 bg-gradient-to-r from-emerald-500/5 to-teal-500/5">
@@ -831,8 +1008,6 @@ export default function ExecutiveBook2() {
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
-        </div>
-        </div>
         </div>
       </ContentPage>
     </PageLayout>
