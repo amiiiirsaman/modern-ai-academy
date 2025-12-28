@@ -65,6 +65,100 @@ const cloudColumns = [
   { key: "bestFor", label: "Best For", type: "badge" as const },
 ];
 
+// Architecture comparison data: Transformers vs SSMs
+const architectureComparisonData = [
+  { 
+    architecture: "Transformer", 
+    type: "Attention-Based", 
+    complexity: "O(n²)", 
+    memory: "KV Cache grows with sequence", 
+    contextLength: "Up to 2M (expensive)", 
+    inferenceSpeed: "Baseline", 
+    trainingSpeed: "Parallel (fast)", 
+    retrieval: "Excellent", 
+    icl: "Excellent",
+    maturity: "Production",
+    examples: "GPT-4, Claude, Gemini, Llama"
+  },
+  { 
+    architecture: "Mamba 1", 
+    type: "Selective SSM", 
+    complexity: "O(n)", 
+    memory: "Fixed state (no KV cache)", 
+    contextLength: "1M+ (efficient)", 
+    inferenceSpeed: "5x faster", 
+    trainingSpeed: "Parallel scan", 
+    retrieval: "Limited", 
+    icl: "Moderate",
+    maturity: "Research",
+    examples: "Mamba-3B, Codestral Mamba"
+  },
+  { 
+    architecture: "Mamba 2", 
+    type: "SSD (State Space Duality)", 
+    complexity: "O(n)", 
+    memory: "16x larger state (64-256)", 
+    contextLength: "1M+ (efficient)", 
+    inferenceSpeed: "5x faster", 
+    trainingSpeed: "2-8x faster than Mamba 1", 
+    retrieval: "Improved", 
+    icl: "Improved",
+    maturity: "Research",
+    examples: "Mamba2-2.7B"
+  },
+  { 
+    architecture: "RWKV", 
+    type: "RNN-Transformer Hybrid", 
+    complexity: "O(n)", 
+    memory: "O(1) constant (no cache)", 
+    contextLength: "Unlimited (theoretically)", 
+    inferenceSpeed: "Very fast (RNN mode)", 
+    trainingSpeed: "Parallel (like Transformer)", 
+    retrieval: "Weaker", 
+    icl: "Moderate",
+    maturity: "Production",
+    examples: "RWKV-7 Goose (14B)"
+  },
+  { 
+    architecture: "Hyena", 
+    type: "Convolutional", 
+    complexity: "O(n log n)", 
+    memory: "Moderate", 
+    contextLength: "100K+ efficient", 
+    inferenceSpeed: "2-100x faster at long seq", 
+    trainingSpeed: "Fast (FFT convolutions)", 
+    retrieval: "Moderate", 
+    icl: "Moderate",
+    maturity: "Research",
+    examples: "StripedHyena-7B"
+  },
+  { 
+    architecture: "Jamba", 
+    type: "Hybrid (Mamba + Attention)", 
+    complexity: "O(n) SSM + O(n²) attention", 
+    memory: "Reduced (fewer attention layers)", 
+    contextLength: "256K", 
+    inferenceSpeed: "8x faster generation", 
+    trainingSpeed: "Fast hybrid", 
+    retrieval: "Good (attention layers)", 
+    icl: "Good",
+    maturity: "Production",
+    examples: "Jamba 1.5 Mini/Large"
+  },
+];
+
+const architectureColumns = [
+  { key: "architecture", label: "Architecture", sortable: true },
+  { key: "type", label: "Type" },
+  { key: "complexity", label: "Complexity", sortable: true },
+  { key: "memory", label: "Memory Usage" },
+  { key: "contextLength", label: "Context Length" },
+  { key: "inferenceSpeed", label: "Inference Speed" },
+  { key: "retrieval", label: "Retrieval", type: "badge" as const },
+  { key: "icl", label: "In-Context Learning", type: "badge" as const },
+  { key: "maturity", label: "Maturity", type: "badge" as const },
+];
+
 const architectureNodes = [
   { id: "user", label: "User Query", icon: Globe, color: "cyan" },
   { id: "gateway", label: "API Gateway", icon: Lock, color: "purple" },
@@ -90,10 +184,11 @@ export default function GenAIModels() {
         ]} />
 
         <Tabs defaultValue="models" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid" data-testid="models-tabs">
+          <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid" data-testid="models-tabs">
             <TabsTrigger value="models" data-testid="tab-models">LLM Comparison</TabsTrigger>
+            <TabsTrigger value="architectures" data-testid="tab-architectures">Model Architectures</TabsTrigger>
             <TabsTrigger value="providers" data-testid="tab-providers">Cloud Providers</TabsTrigger>
-            <TabsTrigger value="architecture" data-testid="tab-architecture">Architecture</TabsTrigger>
+            <TabsTrigger value="architecture" data-testid="tab-architecture">Deployment</TabsTrigger>
             <TabsTrigger value="selection" data-testid="tab-selection">Selection Guide</TabsTrigger>
           </TabsList>
 
@@ -256,6 +351,281 @@ export default function GenAIModels() {
                     <h4 className="font-semibold mb-2">Mistral Large 3</h4>
                     <Badge className="mb-2">Mistral AI</Badge>
                     <p className="text-sm text-muted-foreground">Excellent performance-to-size ratio. Strong at code and European languages.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="architectures" className="space-y-6">
+            <ComparisonTable
+              title="Model Architecture Comparison: Transformers vs State Space Models"
+              description="Compare Transformer architecture used by frontier models with emerging alternatives like Mamba, RWKV, Hyena, and Jamba. These new architectures offer linear complexity O(n) vs quadratic O(n²) for handling longer contexts more efficiently."
+              columns={architectureColumns}
+              data={architectureComparisonData}
+              highlightColumn="architecture"
+            />
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-transformer">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <Brain className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Transformer</CardTitle>
+                      <CardDescription>The Foundation (2017)</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Self-attention mechanism looks at every token pair. Powers GPT-4, Claude, Gemini, Llama - all frontier models.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Strengths</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Excellent at retrieval and in-context learning</li>
+                      <li>Battle-tested at trillion-token scale</li>
+                      <li>Rich ecosystem (vLLM, TensorRT-LLM)</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-red-400">Weaknesses</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>O(n²) complexity - 10x input = 100x compute</li>
+                      <li>KV cache grows with sequence length</li>
+                      <li>Memory-bound at inference time</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-mamba">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Mamba 1 & 2</CardTitle>
+                      <CardDescription>Selective State Space (2023-24)</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Selective SSM with data-dependent parameters. Linear O(n) complexity. Mamba 2 adds SSD framework for 2-8x faster training.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Key Innovations</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Selective mechanism filters irrelevant info</li>
+                      <li>Fixed-size state (no KV cache growth)</li>
+                      <li>Mamba 2: 16x larger state, tensor core matmuls</li>
+                      <li>5x faster inference than Transformers</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-yellow-400">Trade-offs</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Weaker at exact copying/retrieval tasks</li>
+                      <li>Less established ecosystem</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-green-500/20 text-green-300">github.com/state-spaces/mamba</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-rwkv">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
+                      <Cpu className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">RWKV</CardTitle>
+                      <CardDescription>RNN-Transformer Hybrid (2023-24)</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Trains like Transformer (parallel), runs like RNN (sequential). O(1) constant memory at inference. Up to RWKV-7 "Goose" with 14B params.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Key Features</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Unlimited theoretical context length</li>
+                      <li>10-100x less compute for long contexts</li>
+                      <li>Linux Foundation project - production ready</li>
+                      <li>Shipped to 1.5B Windows devices</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-cyan-400">RWKV-7 Improvements</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Meta-in-context learning</li>
+                      <li>Surpasses TC0 complexity limitation</li>
+                      <li>Comparable to Qwen2.5, Llama 3.2</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-cyan-500/20 text-cyan-300">github.com/BlinkDL/RWKV-LM</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-hyena">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                      <Layers className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Hyena</CardTitle>
+                      <CardDescription>Convolutional (2023)</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">No attention at all - uses implicit long convolutions + data-controlled gating. O(n log n) via FFT.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Performance</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>2x faster than optimized attention at 8K</li>
+                      <li>100x faster at 64K sequence length</li>
+                      <li>Matches Transformer with 20% less compute</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-yellow-400">StripedHyena-7B</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Hybrid: Hyena + some attention layers</li>
+                      <li>Handles 128K context</li>
+                      <li>50%+ reduced memory footprint</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-orange-500/20 text-orange-300">hazyresearch.stanford.edu</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-jamba">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                      <Sparkles className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">Jamba</CardTitle>
+                      <CardDescription>Hybrid SSM-Transformer (2024)</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">AI21 Labs hybrid combining Mamba SSM blocks + Transformer attention layers. Best of both worlds.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Architecture</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>58 SSM layers + 6 attention layers</li>
+                      <li>SSM for efficiency, attention for retrieval</li>
+                      <li>8x faster generation than pure Transformer</li>
+                      <li>256K context window</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-blue-400">Available Models</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Jamba 1.5 Mini: Fast, efficient</li>
+                      <li>Jamba 1.5 Large: High quality</li>
+                      <li>Available via AI21 Studio API</li>
+                    </ul>
+                  </div>
+                  <Badge className="bg-blue-500/20 text-blue-300">ai21.com/jamba</Badge>
+                </CardContent>
+              </Card>
+
+              <Card className="border-pink-500/20 bg-pink-500/5" data-testid="card-future">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center">
+                      <BarChart3 className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">The Future</CardTitle>
+                      <CardDescription>Hybrid Architectures</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Research converging on hybrids that mix SSM efficiency with Transformer expressiveness.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-purple-400">Key Insight</h4>
+                    <p className="text-sm text-muted-foreground">Pure architectures are suboptimal. Best results come from mixing:</p>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>SSM layers for long-range dependencies</li>
+                      <li>Sparse attention for critical reasoning</li>
+                      <li>Convolutions for sequence mixing</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-pink-400">Decision Guide</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Short context + retrieval → Transformer</li>
+                      <li>Very long sequences → Mamba/RWKV</li>
+                      <li>Balance quality + efficiency → Jamba</li>
+                      <li>Edge deployment → RWKV (O(1) memory)</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-gradient-to-r from-purple-500/20 to-blue-500/20" data-testid="card-architecture-details">
+              <CardHeader>
+                <CardTitle>Technical Deep Dive: Why Architecture Matters</CardTitle>
+                <CardDescription>Understanding the complexity trade-offs for production deployment</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Complexity Explained</h4>
+                    <div className="space-y-3 text-sm text-muted-foreground">
+                      <div className="p-3 rounded-md bg-red-500/10 border border-red-500/20">
+                        <p className="font-medium text-red-400 mb-1">O(n²) Transformer</p>
+                        <p>10x longer input = 100x more compute. 100K tokens requires ~10 billion attention operations. This is why long-context inference is expensive.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
+                        <p className="font-medium text-green-400 mb-1">O(n) Mamba/RWKV</p>
+                        <p>10x longer input = 10x more compute. Linear scaling makes million-token contexts practical. Memory stays constant.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-yellow-500/10 border border-yellow-500/20">
+                        <p className="font-medium text-yellow-400 mb-1">O(n log n) Hyena</p>
+                        <p>Uses FFT for efficient convolutions. Middle ground between O(n) and O(n²). Excellent for very long sequences.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Production Considerations</h4>
+                    <div className="space-y-3 text-sm text-muted-foreground">
+                      <div className="p-3 rounded-md border border-border/50">
+                        <p className="font-medium mb-1">Maturity Levels</p>
+                        <ul className="list-disc list-inside space-y-1">
+                          <li><span className="text-green-400">Production:</span> Transformer, RWKV, Jamba</li>
+                          <li><span className="text-yellow-400">Research:</span> Mamba 1/2, Hyena</li>
+                        </ul>
+                      </div>
+                      <div className="p-3 rounded-md border border-border/50">
+                        <p className="font-medium mb-1">Inference Serving</p>
+                        <ul className="list-disc list-inside space-y-1">
+                          <li>Transformers: vLLM, TGI, TensorRT-LLM</li>
+                          <li>Mamba: mamba-ssm, limited vLLM support</li>
+                          <li>RWKV: RWKV.cpp, HuggingFace</li>
+                        </ul>
+                      </div>
+                      <div className="p-3 rounded-md border border-border/50">
+                        <p className="font-medium mb-1">Use Case Match</p>
+                        <ul className="list-disc list-inside space-y-1">
+                          <li>Chatbots, RAG: Transformer (best retrieval)</li>
+                          <li>Long documents: Mamba/RWKV</li>
+                          <li>Genomics, audio: Mamba (linear scaling)</li>
+                          <li>Edge devices: RWKV (constant memory)</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </CardContent>
