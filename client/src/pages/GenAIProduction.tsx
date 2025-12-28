@@ -177,6 +177,54 @@ const chapters = [
           { title: "Speculative Decoding", desc: "Use small 'draft' model to generate candidates, large model only verifies. 2-3x speedup with zero quality loss. Example: 1B draft + 70B verifier. Requires both models loaded. Supported by vLLM, TGI." },
           { title: "Continuous Batching", desc: "Process multiple requests simultaneously, adding new requests as old ones finish. vLLM, TGI implementations. 3-5x throughput improvement over naive batching. Pairs with PagedAttention for memory efficiency." }
         ]
+      },
+      {
+        name: "What is Quantization?",
+        items: [
+          { title: "The Core Idea", desc: "Neural network weights are numbers (floats). FP32 uses 32 bits per number. Quantization represents the same weights with fewer bits: 16, 8, or 4. Fewer bits = less memory, faster math. The trick: maintain accuracy while using less precise numbers." },
+          { title: "Why It Matters", desc: "A 70B parameter model in FP32 = 70B × 4 bytes = 280GB. Won't fit on any single GPU. In FP16 = 140GB. Still needs multiple A100s. In INT4 = 35GB. Fits on a single A100 80GB or two consumer GPUs. Quantization makes large models accessible." },
+          { title: "How FP32 to FP16 Works", desc: "FP32: 1 sign bit + 8 exponent bits + 23 mantissa bits. FP16: 1 sign bit + 5 exponent bits + 10 mantissa bits. Smaller range and precision, but neural networks are robust to this. Hardware (Tensor Cores) is optimized for FP16. Virtually lossless for inference." },
+          { title: "How INT8 Works", desc: "Map floating point weights to 8-bit integers (-128 to 127). Find min/max of weight tensor. Scale: (max - min) / 255. Quantize: int8_weight = round((fp_weight - min) / scale). Dequantize at inference: fp = int8 × scale + min. Per-tensor or per-channel scaling for better accuracy." },
+          { title: "How INT4 Works", desc: "Same principle as INT8 but with only 16 possible values (-8 to 7 or 0 to 15). Much coarser representation. Group quantization: quantize in groups of 32-128 weights with separate scales. AWQ (Activation-aware): preserve weights that matter most to activations. GPTQ: layer-by-layer optimization to minimize error." },
+          { title: "Weight-Only vs Full Quantization", desc: "Weight-only: quantize weights, compute in FP16. Lower memory, same compute speed. Full quantization: quantize weights AND activations. Faster compute (INT8 ops) but harder to maintain accuracy. Weight-only is more common for LLMs." },
+          { title: "Calibration Data", desc: "Some quantization methods need sample data to calibrate. GPTQ: runs ~128 samples through model to measure weight importance. AWQ: uses activation patterns to determine which weights to preserve. PTQ (Post-Training Quantization): no retraining, just calibration." }
+        ]
+      },
+      {
+        name: "INT8 Quantization How-To",
+        items: [
+          { title: "When to Use INT8", desc: "Production deployments where cost matters. 2x memory reduction vs FP16 with 1-2% quality loss. Good middle ground: significant savings, minimal risk. Widely supported by all inference frameworks." },
+          { title: "bitsandbytes (Easiest)", desc: "HuggingFace Transformers integration. One-line change: model = AutoModelForCausalLM.from_pretrained(model_id, load_in_8bit=True). Automatic quantization on load. No pre-quantized model needed. Works with any HuggingFace model." },
+          { title: "LLM.int8() Method", desc: "bitsandbytes uses LLM.int8() paper technique. Key insight: outlier features (0.1% of values) cause quality loss. Solution: identify outliers, keep them in FP16, quantize the rest to INT8. Mixed-precision: 99.9% INT8 + 0.1% FP16." },
+          { title: "GPTQ INT8", desc: "Pre-quantize model offline for faster loading. Uses calibration data for accuracy. Available on HuggingFace: search 'GPTQ' or 'int8'. Load with: AutoModelForCausalLM.from_pretrained(model_id, device_map='auto'). Faster inference than bitsandbytes." },
+          { title: "vLLM INT8", desc: "Production inference server with INT8 support. Command: python -m vllm.entrypoints.openai.api_server --model model_id --quantization int8. Or use pre-quantized AWQ models. Best for high-throughput production." },
+          { title: "TensorRT-LLM INT8", desc: "NVIDIA's optimized inference. Highest performance for NVIDIA GPUs. Build quantized engine: trtllm-build with --int8_kv_cache. SmoothQuant for weight+activation quantization. More setup but best speed." },
+          { title: "Quality Benchmarking", desc: "Always test on YOUR tasks before deploying. Compare: perplexity on held-out text, task-specific accuracy, human evaluation samples. Typical INT8 results: <1% perplexity increase, often unnoticeable in practice." }
+        ]
+      },
+      {
+        name: "INT4 Quantization How-To",
+        items: [
+          { title: "When to Use INT4", desc: "Maximum memory efficiency. 4x reduction vs FP16. Run 70B on single 24GB GPU (with offloading). Consumer hardware (RTX 3090, 4090). Edge deployment. Accept 2-5% quality trade-off." },
+          { title: "GGUF Format (llama.cpp)", desc: "Most popular for local/edge. Download pre-quantized: TheBloke on HuggingFace. Variants: Q4_K_M (recommended balance), Q4_K_S (smaller), Q4_0 (fastest). Run with: ./llama.cpp -m model.gguf. CPU + GPU hybrid inference." },
+          { title: "AWQ (Activation-aware)", desc: "High-quality INT4 for GPUs. Key idea: not all weights equally important. Preserve weights that affect activations most. 1% of weights kept at higher precision. Better quality than naive INT4. Use with vLLM: --quantization awq." },
+          { title: "GPTQ INT4", desc: "Layer-by-layer quantization optimization. Uses calibration data to minimize reconstruction error. Pre-quantized models on HuggingFace. Load with AutoGPTQ or native Transformers. Good balance of speed and quality." },
+          { title: "bitsandbytes 4-bit", desc: "One-line: load_in_4bit=True. Uses NF4 (NormalFloat4) data type. Optimized for normally-distributed weights. QLoRA uses this for fine-tuning. Good for experimentation, AWQ better for production inference." },
+          { title: "ExLlamaV2", desc: "Fastest INT4 inference for consumer GPUs. Optimized CUDA kernels for RTX cards. Supports GPTQ and EXL2 formats. 2-3x faster than llama.cpp on GPU. Best for local chatbots and dev environments." },
+          { title: "Choosing INT4 Format", desc: "llama.cpp/GGUF: CPU inference, Mac M1/M2, memory-constrained. AWQ: Production GPU inference, vLLM serving. GPTQ: Wide compatibility, good quality. EXL2: Gaming GPUs, local apps. Test quality on your specific tasks." }
+        ]
+      },
+      {
+        name: "Advanced Self-Hosting",
+        items: [
+          { title: "PagedAttention (vLLM)", desc: "KV cache is the memory bottleneck for concurrent users. Traditional: pre-allocate max sequence length per request (wasteful). PagedAttention: allocate KV cache in pages, like OS virtual memory. 2-4x more concurrent users on same GPU. Enabled by default in vLLM." },
+          { title: "Speculative Decoding Deep Dive", desc: "Draft model generates N tokens speculatively. Target model verifies all N in parallel (one forward pass). Accept correct prefix, reject from first wrong token. Example: draft suggests 'The quick brown fox', target accepts 'The quick brown' (3/4). 2-3x speedup, zero quality loss." },
+          { title: "Tensor Parallelism", desc: "Split model across multiple GPUs horizontally. Each GPU holds part of each layer. Requires fast GPU-to-GPU connection (NVLink). vLLM: --tensor-parallel-size 2. Use for models that don't fit on single GPU." },
+          { title: "Pipeline Parallelism", desc: "Split model across GPUs vertically (by layers). GPU 1: layers 0-15, GPU 2: layers 16-31. Works with slower interconnects than tensor parallelism. Higher latency but simpler setup. DeepSpeed, Accelerate support this." },
+          { title: "Flash Attention", desc: "Optimized attention implementation. 2-4x faster, 5-20x less memory for long contexts. IO-aware: minimizes GPU memory transfers. Standard in all modern inference servers. Enables 32K-128K context windows." },
+          { title: "KV Cache Optimization", desc: "Store key-value pairs from previous tokens. Without cache: recompute all tokens every step (quadratic). With cache: only compute new token (linear). Quantize KV cache to INT8 for 2x memory savings. vLLM, TGI handle this automatically." },
+          { title: "Inference Server Comparison", desc: "vLLM: Best throughput, production-ready, PagedAttention. TGI (HuggingFace): Easy setup, good features, Rust-based. Ollama: Simplest local setup, good for dev. llama.cpp: CPU/hybrid, edge deployment. TensorRT-LLM: Maximum NVIDIA performance." }
+        ]
       }
     ]
   }
