@@ -13,7 +13,7 @@ import {
   Server, Cloud, Briefcase, GitBranch, FileSearch, Users,
   Presentation, Rocket, RefreshCw, Database, Lightbulb, Network,
   CheckCircle2, Sparkles, ArrowRight, Quote, ListOrdered,
-  Building2, Target, Globe, Handshake, MessageSquare
+  Building2, Target, Globe, Handshake, MessageSquare, Layers, Code, Shield
 } from "lucide-react";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
@@ -234,6 +234,136 @@ export default function ExecutiveBook3() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* Expanded Key Patterns Section */}
+            <div className="mt-6 space-y-4">
+              <h4 className="font-semibold text-lg flex items-center gap-2">
+                <Layers className="w-5 h-5 text-blue-400" />
+                Key Patterns Deep Dive
+              </h4>
+              
+              <div className="grid gap-4 md:grid-cols-2">
+                {/* Abstraction Layer */}
+                <Card className="border-violet-500/20 bg-violet-500/5">
+                  <CardContent className="pt-4 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Code className="w-5 h-5 text-violet-400" />
+                      <h5 className="font-semibold text-violet-400">Abstraction Layer</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Infrastructure-as-Code (IaC) tools provide cloud-agnostic deployment, reducing vendor lock-in and enabling consistent environments.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Terraform:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Declarative IaC for 3,000+ providers (AWS, Azure, GCP). State management, drift detection, modular configs.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Kubernetes (K8s):</span>
+                        <span className="text-sm text-muted-foreground ml-2">Container orchestration across clouds. Auto-scaling, self-healing, rolling updates for ML workloads.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Pulumi/Crossplane:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Alternative IaC using general-purpose languages (Python, TypeScript) for complex logic.</span>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded bg-violet-500/10 border border-violet-500/20">
+                      <p className="text-xs text-muted-foreground"><strong>ROI:</strong> Teams using IaC deploy 200x more frequently with 3x fewer failures (DORA metrics).</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Data Fabric */}
+                <Card className="border-cyan-500/20 bg-cyan-500/5">
+                  <CardContent className="pt-4 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Database className="w-5 h-5 text-cyan-400" />
+                      <h5 className="font-semibold text-cyan-400">Data Fabric Across Clouds</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Unified data layer that provides consistent access, governance, and lineage across hybrid/multi-cloud environments.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Data Catalog:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Unified metadata management (DataHub, Collibra, Alation). Know where all data lives.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Query Federation:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Trino, Presto, Dremio—query across S3, BigQuery, Snowflake without data movement.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Data Mesh:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Domain-owned data products with federated governance. Scales with organizational complexity.</span>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded bg-cyan-500/10 border border-cyan-500/20">
+                      <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> By 2025, 70% of organizations will shift from centralized data lakes to data fabric.</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Service Mesh */}
+                <Card className="border-green-500/20 bg-green-500/5">
+                  <CardContent className="pt-4 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Network className="w-5 h-5 text-green-400" />
+                      <h5 className="font-semibold text-green-400">Service Mesh</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Infrastructure layer handling service-to-service communication with observability, security, and traffic management.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Istio:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Full-featured mesh with Envoy proxies. mTLS, traffic splitting, circuit breakers. Higher complexity, rich features.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Linkerd:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Lightweight, CNCF graduated. Lower resource overhead (~100MB RAM/proxy), simpler operations.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Key Capabilities:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Zero-trust security, canary deployments, latency tracking, retry/timeout policies.</span>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded bg-green-500/10 border border-green-500/20">
+                      <p className="text-xs text-muted-foreground"><strong>Use case:</strong> A/B testing ML models—route 5% traffic to new model, measure latency and accuracy before full rollout.</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Federated Learning */}
+                <Card className="border-amber-500/20 bg-amber-500/5">
+                  <CardContent className="pt-4 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-5 h-5 text-amber-400" />
+                      <h5 className="font-semibold text-amber-400">Federated Learning</h5>
+                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Train ML models across decentralized data without centralizing sensitive information—privacy-preserving AI at scale.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">How it works:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Models train locally, only gradients/weights shared. Data never leaves source devices or data centers.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Frameworks:</span>
+                        <span className="text-sm text-muted-foreground ml-2">TensorFlow Federated, PySyft, NVIDIA FLARE, Flower. Production-ready for healthcare, finance.</span>
+                      </div>
+                      <div className="p-2 rounded bg-card/50">
+                        <span className="text-sm font-medium">Use cases:</span>
+                        <span className="text-sm text-muted-foreground ml-2">Cross-hospital medical AI, on-device personalization (Apple/Google), multi-bank fraud detection.</span>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
+                      <p className="text-xs text-muted-foreground"><strong>Privacy:</strong> Combine with differential privacy (add noise to gradients) for mathematical privacy guarantees (epsilon 1-10).</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -258,6 +388,22 @@ export default function ExecutiveBook3() {
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
               <span className="text-muted-foreground"><strong>Keep sensitive data on-prem:</strong> Hybrid architecture lets you use cloud AI services while keeping PII/PHI in your data center.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Start service mesh small:</strong> Begin with observability (metrics, tracing), add mTLS next—don't enable all features at once.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Linkerd for simpler needs:</strong> If you don't need Istio's advanced traffic policies, Linkerd uses 50% fewer resources.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Federated learning ROI:</strong> Enables AI on data you couldn't otherwise access—often the only option for regulated industries.</span>
+            </div>
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+              <span className="text-muted-foreground"><strong>Data fabric first:</strong> Before building multi-cloud AI, solve data discovery and governance—most projects fail here.</span>
             </div>
           </div>
         </div>
