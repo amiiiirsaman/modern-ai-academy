@@ -85,6 +85,42 @@ const chapters = [
         ]
       },
       {
+        name: "A/B Testing Prompt Variants",
+        items: [
+          { title: "What are Prompt Variants?", desc: "Different versions of the same prompt that accomplish the same goal. Variant A: 'Summarize this article in 3 bullet points.' Variant B: 'You are a professional editor. Extract the 3 most important takeaways from this article.' Same task, different phrasing, potentially different results." },
+          { title: "Why A/B Test Prompts?", desc: "Small wording changes can cause 10-30% quality differences. Intuition often wrong about which prompt is better. Production traffic reveals edge cases you didn't anticipate. Data-driven decisions beat guesswork. Continuous improvement over time." },
+          { title: "What to Vary", desc: "Instruction phrasing: 'Summarize' vs 'Extract key points'. Persona/role: 'You are an expert' vs no role. Output format: bullets vs paragraphs vs JSON. Few-shot examples: 0 vs 2 vs 5 examples. Constraints: 'Be concise' vs 'Be thorough'. Temperature: 0.3 vs 0.7 for same prompt." },
+          { title: "Traffic Splitting", desc: "Random assignment: 50/50 split for equal comparison. Gradual rollout: 10% new prompt, 90% baseline (safer). User-sticky: same user always sees same variant. Session-sticky: consistent within conversation. Tools: LaunchDarkly, Split.io, custom random routing." },
+          { title: "Metrics to Measure", desc: "Quality: LLM-as-judge scores (1-5), human ratings, task success rate. Latency: Does new prompt add/remove tokens? Cost: Token count changes (longer prompts = higher cost). User behavior: Thumbs up/down, regeneration rate, conversation length, abandonment." },
+          { title: "Statistical Significance", desc: "Don't declare winner too early. Need enough samples: typically 100-1000 per variant. Use p-value < 0.05 or 95% confidence interval. Watch out for novelty effects (new = temporarily better). Run for 1-2 weeks minimum to capture variance." },
+          { title: "Example A/B Test", desc: "Hypothesis: Adding 'Think step by step' improves math accuracy. Variant A (control): 'Solve this math problem: {problem}'. Variant B (treatment): 'Think step by step. Solve this math problem: {problem}'. Metric: % correct answers. Result: B is 15% more accurate, 20% more tokens. Decision: Use B for math, A for simple queries." }
+        ]
+      },
+      {
+        name: "Prompt Variant Strategies",
+        items: [
+          { title: "Persona Variants", desc: "Test different role assignments. 'You are a helpful assistant' vs 'You are a senior software engineer' vs 'You are a concise technical writer'. Different personas excel at different tasks. Measure: accuracy, tone appropriateness, user preference." },
+          { title: "Instruction Style Variants", desc: "Direct: 'Summarize this in 3 sentences.' Elaborate: 'Read the following article carefully. Identify the main theme and key supporting points. Write a 3-sentence summary.' Test which style your model/task responds to better." },
+          { title: "Few-Shot Example Variants", desc: "Zero-shot: No examples, just instruction. One-shot: Single example of input/output. Few-shot: 2-5 examples. Trade-off: More examples = more accurate but more tokens/cost. Test optimal number for your specific task." },
+          { title: "Output Format Variants", desc: "Free-form text vs structured (bullets, numbered). JSON vs natural language. Short (tweet-length) vs long (paragraph). Format affects both quality and downstream processing. Test what users prefer AND what's easiest to parse." },
+          { title: "Chain-of-Thought Variants", desc: "Direct answer: 'What is 15% of 340?' With reasoning: 'Show your work step by step, then give the final answer.' Hidden reasoning: 'Think through this carefully in your head, then give only the final answer.' Different accuracy/latency/cost trade-offs." },
+          { title: "Constraint Variants", desc: "Length: 'Be concise' vs 'Be thorough' vs 'Maximum 50 words'. Tone: 'Professional' vs 'Friendly' vs 'Casual'. Audience: 'Explain to a beginner' vs 'Assume technical expertise'. Test which constraints improve output for your use case." },
+          { title: "Multi-Variate Testing", desc: "Test multiple dimensions simultaneously. Example: Persona × Format × Length = 8 variants. Requires more traffic but finds interactions. Use fractional factorial designs to reduce combinations. Tools: Optimizely, custom experiment frameworks." }
+        ]
+      },
+      {
+        name: "Implementing Prompt A/B Tests",
+        items: [
+          { title: "Infrastructure Setup", desc: "Prompt registry: Store variants with version IDs. Router: Assign users/requests to variants. Logger: Record variant ID with every request. Metrics pipeline: Aggregate outcomes by variant. Dashboard: Visualize results in real-time." },
+          { title: "LangSmith A/B Testing", desc: "Create prompt versions in Prompt Hub. Use LangSmith SDK to fetch by version. Log runs with metadata: {prompt_version: 'v2'}. Filter analytics by prompt_version. Compare metrics across versions." },
+          { title: "Custom Implementation", desc: "Store prompts in database with version IDs. Hash user_id % 100 for deterministic assignment. Log: {user_id, variant, input, output, quality_score}. Query: GROUP BY variant, compute avg(quality_score). Statistical test: scipy.stats.ttest_ind()." },
+          { title: "Evaluation Pipeline", desc: "Automated: LLM-as-judge rates every response. Sampled: Human reviews random 5% of responses. Implicit: Track user behavior (regenerate, thumbs down). Explicit: Prompt users for feedback. Combine multiple signals for robust decisions." },
+          { title: "Rollout Process", desc: "1. Develop variants in staging with test cases. 2. Shadow mode: run both, log results, don't show B. 3. Small rollout: 5% traffic to new variant. 4. Monitor for regressions (quality, latency, errors). 5. Increase to 50/50 if no issues. 6. Declare winner after statistical significance. 7. 100% rollout to winner." },
+          { title: "Common Pitfalls", desc: "Ending test too early (random noise looks like signal). Not accounting for user segments (variant B better for experts, worse for beginners). Ignoring cost (better quality but 2x tokens). Prompt injection risks with new variants. Not testing on diverse inputs." },
+          { title: "Documentation", desc: "Record for every test: Hypothesis, variants tested, metrics measured, sample size, duration, winner, magnitude of improvement. Build institutional knowledge. Some 'obvious' improvements fail; document why." }
+        ]
+      },
+      {
         name: "Monitoring and Observability",
         items: [
           { title: "Logging", desc: "Log all inputs, outputs, latency, tokens, cost. Essential for debugging and optimization. Privacy-aware logging: hash or redact PII. Structured logs (JSON) for easy querying. Retention: 30-90 days typical." },
