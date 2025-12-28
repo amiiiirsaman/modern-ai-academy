@@ -78,6 +78,7 @@ import ExecutiveTechnicalLiteracy from "@/pages/ExecutiveTechnicalLiteracy";
 import ExecutiveAgenticAI from "@/pages/ExecutiveAgenticAI";
 import ExecutiveDataStrategy from "@/pages/ExecutiveDataStrategy";
 import ExecutiveAIProduct from "@/pages/ExecutiveAIProduct";
+import ExecutiveNetwork from "@/pages/ExecutiveNetwork";
 import ExecutiveBook2 from "@/pages/ExecutiveBook2";
 import ExecutiveBook3 from "@/pages/ExecutiveBook3";
 import ExecutiveBook4 from "@/pages/ExecutiveBook4";
@@ -164,6 +165,7 @@ function Router() {
       <Route path="/executive/book2/ai-product" component={ExecutiveAIProduct} />
       <Route path="/executive/book3/cases" component={ExecutiveBook3CaseStudies} />
       <Route path="/executive/book4/cases" component={ExecutiveBook4CaseStudies} />
+      <Route path="/executive/book4/network" component={ExecutiveNetwork} />
       <Route path="/executive/book5/cases" component={ExecutiveBook5CaseStudies} />
       <Route path="/executive/book5/agentic-ai" component={ExecutiveAgenticAI} />
       <Route path="/operations/legal" component={LegalCompliance} />
