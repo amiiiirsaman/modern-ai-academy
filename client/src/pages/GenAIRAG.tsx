@@ -3,7 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers } from "lucide-react";
+import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers, BookOpen } from "lucide-react";
 import { FlowDiagram, ComparisonDiagram } from "@/components/FlowDiagram";
 
 const vectorStoresComparison = [
@@ -392,6 +392,102 @@ export default function GenAIRAG() {
                   ))}
                 </TableBody>
               </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-purple-500/20 bg-purple-500/5 mb-10" data-testid="glossary-acronyms">
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-purple-400" />
+              RAG Glossary: Key Acronyms and Metrics
+            </CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Quick reference for technical terms and evaluation metrics used in RAG systems.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="space-y-3">
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Embedding & Retrieval Metrics</h4>
+                <div className="space-y-2">
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-purple-400">MTEB Score</p>
+                    <p className="text-xs text-muted-foreground">Massive Text Embedding Benchmark. A comprehensive benchmark evaluating embedding models across 56+ tasks including retrieval, classification, clustering, and semantic similarity. Scores range 0-100; higher is better. Industry standard for comparing embedding quality.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-purple-400">MRR (Mean Reciprocal Rank)</p>
+                    <p className="text-xs text-muted-foreground">Measures how high the first relevant result appears. Formula: average of 1/rank across queries. MRR of 0.5 means relevant docs typically at position 2. Perfect score is 1.0.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-purple-400">NDCG (Normalized Discounted Cumulative Gain)</p>
+                    <p className="text-xs text-muted-foreground">Measures ranking quality with graded relevance. Penalizes relevant results appearing lower. Range 0-1, considers position bias. Use when you have multi-level relevance judgments.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-purple-400">Precision@k / Recall@k</p>
+                    <p className="text-xs text-muted-foreground">Precision: % of top-k results that are relevant. Recall: % of all relevant docs found in top-k. Trade-off: higher k improves recall but may hurt precision.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Model & Architecture Acronyms</h4>
+                <div className="space-y-2">
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-blue-400">BGE (BAAI General Embedding)</p>
+                    <p className="text-xs text-muted-foreground">Open-source embedding models from Beijing Academy of AI. BGE-large-en-v1.5 achieves top MTEB scores. Free to self-host, supports multiple languages.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-blue-400">E5 (Embeddings from bidirectional Encoder representations)</p>
+                    <p className="text-xs text-muted-foreground">Microsoft's text embedding models. Strong zero-shot retrieval performance. E5-large-v2 competitive with commercial APIs.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-blue-400">GTE (Generalist Text Embedding)</p>
+                    <p className="text-xs text-muted-foreground">Alibaba DAMO Academy's universal embedding model. Single model for retrieval, clustering, classification. Strong multilingual support, especially Chinese/English.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-blue-400">BM25 (Best Matching 25)</p>
+                    <p className="text-xs text-muted-foreground">Classic keyword-based ranking function. Uses term frequency and document length. Foundation of hybrid search (combined with dense vectors).</p>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Retrieval Techniques</h4>
+                <div className="space-y-2">
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-green-400">HyDE (Hypothetical Document Embeddings)</p>
+                    <p className="text-xs text-muted-foreground">Query transformation technique. LLM generates hypothetical answer, embed that instead of query. Bridges vocabulary gap between queries and documents.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-green-400">RRF (Reciprocal Rank Fusion)</p>
+                    <p className="text-xs text-muted-foreground">Algorithm to merge results from multiple retrieval methods. Score = 1/(k + rank). Combines keyword and semantic search results effectively.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-green-400">ColBERT (Contextualized Late Interaction over BERT)</p>
+                    <p className="text-xs text-muted-foreground">Reranking architecture with token-level matching. Enables fine-grained relevance scoring. Faster than cross-encoders with similar quality.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Infrastructure Terms</h4>
+                <div className="space-y-2">
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-orange-400">k-NN (k-Nearest Neighbors)</p>
+                    <p className="text-xs text-muted-foreground">Algorithm finding k most similar vectors. Foundation of vector search. Approximate k-NN (ANN) trades accuracy for speed at scale.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-orange-400">HNSW (Hierarchical Navigable Small World)</p>
+                    <p className="text-xs text-muted-foreground">Graph-based ANN algorithm. Fast search with high recall. Used by Qdrant, pgvector, Weaviate. Memory-intensive but very fast.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-orange-400">IVF (Inverted File Index)</p>
+                    <p className="text-xs text-muted-foreground">Clustering-based ANN algorithm. Partitions vectors into clusters, searches only relevant clusters. Lower memory than HNSW, slightly lower recall.</p>
+                  </div>
+                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
+                    <p className="text-sm font-medium text-orange-400">OCU (OpenSearch Compute Unit)</p>
+                    <p className="text-xs text-muted-foreground">AWS billing unit for OpenSearch Serverless. Combines CPU, memory, storage. Priced ~$0.24/OCU-hour for search/indexing operations.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
