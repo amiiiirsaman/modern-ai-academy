@@ -121,6 +121,34 @@ const chapters = [
         ]
       },
       {
+        name: "What is Streaming?",
+        items: [
+          { title: "The Latency Problem", desc: "LLMs generate tokens sequentially at 30-100 tokens/second. A 500-token response takes 5-15 seconds. Without streaming, users stare at a blank screen until the entire response is ready. This feels broken, even if the model is working perfectly." },
+          { title: "Streaming Defined", desc: "Streaming sends each token to the client immediately after generation, instead of waiting for the complete response. User sees text appear word-by-word in real-time. Time-to-first-token (TTFT) becomes the perceived latency: typically 100-500ms instead of 5-15s." },
+          { title: "How It Works (SSE)", desc: "Server-Sent Events (SSE): HTTP connection stays open. Server pushes 'data: {token}' events as tokens generate. Client appends each token to the UI. Connection closes when 'data: [DONE]' is received. All major APIs support SSE: OpenAI, Anthropic, Google, Azure." },
+          { title: "How It Works (WebSockets)", desc: "WebSockets: Bidirectional, persistent connection. Better for real-time apps with user interruption. Higher complexity than SSE. Used by some self-hosted solutions. Overkill for simple request-response patterns." },
+          { title: "Implementation (OpenAI)", desc: "Set stream=true in API call. Response is a generator/async iterator. Each chunk contains delta.content (the new token). Concatenate deltas to build full response. Handle [DONE] signal to close connection. Example: 'for chunk in client.chat.completions.create(..., stream=True)'." },
+          { title: "Implementation (Anthropic)", desc: "Use client.messages.stream() method. Returns MessageStream with events. Listen for 'content_block_delta' events. Each event has delta.text (the new token). Handle 'message_stop' event for completion. Supports streaming tool use results too." },
+          { title: "Frontend Patterns", desc: "React: useState for accumulated text, useEffect for stream handling. Append each token: setText(prev => prev + newToken). Show typing indicator during TTFT. Handle errors gracefully (network drops, rate limits). Consider debouncing rapid updates for performance." },
+          { title: "Streaming with Tools/Functions", desc: "Tool calls can also stream. First: function name streams in. Then: function arguments stream as JSON. Parse partial JSON carefully (use streaming JSON parsers). Execute tool when arguments complete. Stream tool result back to model for final response." },
+          { title: "When NOT to Stream", desc: "Batch processing (no user watching). When you need full response for validation before showing. Structured output that must be complete JSON. Very short responses (overhead not worth it). Backend-to-backend calls where latency isn't perceived." },
+          { title: "Streaming Metrics", desc: "TTFT (Time to First Token): 100-500ms ideal. User perceives response as 'instant'. TPOT (Time Per Output Token): 20-50ms typical. Determines how fast text appears. Total time = TTFT + (tokens × TPOT). Monitor both for performance optimization." }
+        ]
+      },
+      {
+        name: "Advanced Latency Techniques",
+        items: [
+          { title: "Semantic Caching", desc: "Cache responses for semantically similar queries, not just exact matches. Use embeddings to find similar past queries. If similarity > threshold (0.95+), return cached response. Tools: GPTCache, LangChain cache, Redis with vector search. 50-90% cost reduction for repetitive workloads." },
+          { title: "Prompt Compression", desc: "Reduce prompt tokens without losing meaning. LLMLingua: 2-10x compression with minimal quality loss. Selective context: only include relevant chunks from RAG. Summarize long documents before including. Benchmark quality vs. latency trade-off for your use case." },
+          { title: "Model Cascading", desc: "Route queries to smallest capable model. Simple queries: GPT-3.5/Claude Haiku (50-100ms). Medium: GPT-4o-mini/Claude Sonnet (200-500ms). Complex: GPT-4/Claude Opus (1-3s). Use classifier to predict complexity. 70% of queries often handleable by fast models." },
+          { title: "Parallel Generation", desc: "For multi-part responses, generate sections in parallel. Example: Generate intro, body, conclusion simultaneously. Merge results. 3x speedup for 3-section documents. Requires careful prompt design for consistency. Use same system prompt across parallel calls." },
+          { title: "Speculative Execution", desc: "Predict likely follow-up queries and pre-compute responses. User asks about topic A → pre-generate responses for related topics B, C. Show cached result if prediction correct. Increases cost but dramatically reduces perceived latency for predicted paths." },
+          { title: "Edge Deployment", desc: "Run smaller models at edge (Cloudflare Workers AI, Lambda, etc.). 10-50ms network latency vs 100-200ms to central cloud. Use quantized models (INT4) that fit in limited memory. Best for: classification, simple extraction, low-latency requirements." },
+          { title: "Connection Pooling", desc: "Reuse HTTP connections to API providers. Avoid TLS handshake overhead (50-100ms per new connection). Most HTTP clients support this automatically. Configure keep-alive settings. Critical for high-throughput applications." },
+          { title: "Request Prioritization", desc: "Queue management with priority levels. Interactive requests: highest priority, immediate processing. Background tasks: lower priority, can wait. Implement fair queuing to prevent starvation. Tools: Redis with sorted sets, custom priority queues." }
+        ]
+      },
+      {
         name: "Throughput Scaling",
         items: [
           { title: "Horizontal Scaling", desc: "Multiple API keys, multiple providers. Load balance across endpoints. Handle rate limits gracefully." },
