@@ -74,6 +74,7 @@ import Dashboard from "@/pages/Dashboard";
 import Kiro from "@/pages/Kiro";
 import ExecutiveHome from "@/pages/ExecutiveHome";
 import ExecutiveBook1 from "@/pages/ExecutiveBook1";
+import ExecutiveTechnicalLiteracy from "@/pages/ExecutiveTechnicalLiteracy";
 import ExecutiveBook2 from "@/pages/ExecutiveBook2";
 import ExecutiveBook3 from "@/pages/ExecutiveBook3";
 import ExecutiveBook4 from "@/pages/ExecutiveBook4";
@@ -154,6 +155,7 @@ function Router() {
       <Route path="/executive/book4" component={ExecutiveBook4} />
       <Route path="/executive/book5" component={ExecutiveBook5} />
       <Route path="/executive/book1/cases" component={ExecutiveBook1CaseStudies} />
+      <Route path="/executive/book1/technical-literacy" component={ExecutiveTechnicalLiteracy} />
       <Route path="/executive/book2/cases" component={ExecutiveBook2CaseStudies} />
       <Route path="/executive/book3/cases" component={ExecutiveBook3CaseStudies} />
       <Route path="/executive/book4/cases" component={ExecutiveBook4CaseStudies} />
