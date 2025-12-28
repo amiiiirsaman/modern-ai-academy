@@ -798,6 +798,352 @@ export default function ExecutiveBook2() {
           </Card>
         </div>
 
+        {/* Chapter 22 Expanded: Case Studies in AI-Native Business Models */}
+        <Card className="mb-8 border-blue-500/20" id="chapter-22-cases" data-testid="chapter-22-cases">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20">
+                <DollarSign className="w-5 h-5 text-blue-400" />
+              </div>
+              <Badge variant="outline" className="border-blue-500/30">Chapter 22 Extended</Badge>
+            </div>
+            <CardTitle className="text-xl">Case Studies in AI-Native Business Models</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              Understanding how successful AI companies have built their business models provides actionable insights 
+              for executives designing AI monetization strategies. These three case studies represent fundamentally 
+              different approaches: platform/API-first, community-driven freemium, and vertical SaaS.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="case-openai" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-openai">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Case 1</Badge>
+                    <span>OpenAI — Platform Strategy & Usage-Based Pricing</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-green-400 mb-2">Business Model Overview</h4>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        OpenAI operates a dual-track model: consumer products (ChatGPT) and developer platform (API). 
+                        The API-first approach creates an ecosystem where thousands of applications are built on OpenAI 
+                        infrastructure, generating usage-based revenue at scale.
+                      </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400" />
+                          <span><strong>Revenue model:</strong> Usage-based pricing per token (input/output)</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400" />
+                          <span><strong>Consumer:</strong> ChatGPT Plus at $20/month subscription</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-green-400" />
+                          <span><strong>Enterprise:</strong> ChatGPT Enterprise with SSO, compliance, custom pricing</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-blue-400 mb-2">Platform Strategy</h4>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <span><strong>API-first:</strong> RESTful APIs with clear documentation, enabling any developer to integrate</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <span><strong>Model variety:</strong> GPT-4, GPT-3.5-turbo, embeddings, DALL-E, Whisper—one platform, many capabilities</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <span><strong>Ecosystem lock-in:</strong> Fine-tuning, custom GPTs, plugin marketplace create switching costs</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                          <span><strong>Tiered pricing:</strong> Lower prices for smaller/older models encourage experimentation</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
+                    <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4" />
+                      Pricing Deep Dive
+                    </h4>
+                    <div className="grid gap-3 md:grid-cols-3">
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">GPT-4 Turbo</p>
+                        <p className="text-sm text-muted-foreground">$10/1M input tokens</p>
+                        <p className="text-sm text-muted-foreground">$30/1M output tokens</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">GPT-3.5 Turbo</p>
+                        <p className="text-sm text-muted-foreground">$0.50/1M input tokens</p>
+                        <p className="text-sm text-muted-foreground">$1.50/1M output tokens</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Embeddings</p>
+                        <p className="text-sm text-muted-foreground">$0.13/1M tokens</p>
+                        <p className="text-sm text-muted-foreground">(text-embedding-3-large)</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
+                      <Lightbulb className="w-4 h-4" />
+                      Key Lessons for Executives
+                    </h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>• <strong>API-first creates distribution:</strong> 2M+ developers using OpenAI APIs, each a potential sales channel</li>
+                      <li>• <strong>Usage-based aligns value:</strong> Customers pay proportionally to value received</li>
+                      <li>• <strong>Model diversity = stickiness:</strong> Multiple models on one platform reduces switching</li>
+                      <li>• <strong>Consumer drives awareness, API drives revenue:</strong> ChatGPT is marketing for the platform</li>
+                    </ul>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="case-midjourney" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-midjourney">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/30">Case 2</Badge>
+                    <span>Midjourney — Community-Driven Freemium Model</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-purple-400 mb-2">Business Model Overview</h4>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Midjourney built a massively successful AI image generation business with only ~40 employees and 
+                        no external funding. Their secret: a community-first approach using Discord as the primary interface, 
+                        creating viral growth through shared creations.
+                      </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                          <span><strong>Revenue model:</strong> Subscription tiers with generation limits</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                          <span><strong>Platform:</strong> Discord-native (initially), now web app</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                          <span><strong>Growth:</strong> Viral through shared galleries and community</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-blue-400 mb-2">Community Strategy</h4>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li className="flex items-start gap-2">
+                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <span><strong>Discord-first:</strong> 16M+ users on Discord server, built-in community and support</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <span><strong>Public galleries:</strong> All generations visible by default, creating discovery and inspiration</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <span><strong>Prompt sharing:</strong> Community shares and iterates on prompts, improving output quality</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                          <span><strong>Creator economy:</strong> Artists share workflows, driving adoption</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                    <h4 className="font-semibold text-purple-400 mb-3 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4" />
+                      Subscription Tiers
+                    </h4>
+                    <div className="grid gap-3 md:grid-cols-4">
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Basic</p>
+                        <p className="text-lg text-purple-400">$10/mo</p>
+                        <p className="text-xs text-muted-foreground">~200 generations</p>
+                        <p className="text-xs text-muted-foreground">Limited concurrent jobs</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Standard</p>
+                        <p className="text-lg text-purple-400">$30/mo</p>
+                        <p className="text-xs text-muted-foreground">15 GPU-hours</p>
+                        <p className="text-xs text-muted-foreground">Unlimited relaxed mode</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Pro</p>
+                        <p className="text-lg text-purple-400">$60/mo</p>
+                        <p className="text-xs text-muted-foreground">30 GPU-hours</p>
+                        <p className="text-xs text-muted-foreground">Stealth mode (private)</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Mega</p>
+                        <p className="text-lg text-purple-400">$120/mo</p>
+                        <p className="text-xs text-muted-foreground">60 GPU-hours</p>
+                        <p className="text-xs text-muted-foreground">12 concurrent fast jobs</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
+                      <Lightbulb className="w-4 h-4" />
+                      Key Lessons for Executives
+                    </h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>• <strong>Community as moat:</strong> 16M Discord users create network effects competitors can't replicate</li>
+                      <li>• <strong>Low overhead = profitability:</strong> ~$200M ARR with 40 employees = ~$5M revenue per employee</li>
+                      <li>• <strong>Privacy as premium feature:</strong> "Stealth mode" at higher tiers drives upgrades</li>
+                      <li>• <strong>Platform arbitrage:</strong> Discord eliminated need for custom infrastructure initially</li>
+                    </ul>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="case-harvey" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-harvey">
+                  <div className="flex items-center gap-3">
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">Case 3</Badge>
+                    <span>Harvey AI — Vertical SaaS & Professional Services</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-4">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-cyan-400 mb-2">Business Model Overview</h4>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        Harvey AI represents the vertical SaaS approach: building deep, specialized AI for a specific 
+                        industry (legal) rather than horizontal capabilities. This enables premium pricing, defensible 
+                        expertise, and high switching costs.
+                      </p>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                          <span><strong>Revenue model:</strong> Seat-based licensing + professional services</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                          <span><strong>Target:</strong> AmLaw 200 firms, corporate legal departments</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                          <span><strong>Valuation:</strong> $1.5B (as of 2024), backed by Sequoia</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-blue-400 mb-2">Vertical Strategy</h4>
+                      <ul className="space-y-2 text-sm text-muted-foreground">
+                        <li className="flex items-start gap-2">
+                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                          <span><strong>Domain expertise:</strong> Fine-tuned on legal documents, case law, contracts</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                          <span><strong>Compliance:</strong> Built for attorney-client privilege, SOC 2, legal ethics rules</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                          <span><strong>Workflow integration:</strong> Connects to legal practice management, document systems</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                          <span><strong>White-glove service:</strong> Implementation, training, ongoing customer success</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
+                    <h4 className="font-semibold text-cyan-400 mb-3 flex items-center gap-2">
+                      <DollarSign className="w-4 h-4" />
+                      Pricing Structure (Estimated)
+                    </h4>
+                    <div className="grid gap-3 md:grid-cols-3">
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Per Seat</p>
+                        <p className="text-lg text-cyan-400">$100-500/user/mo</p>
+                        <p className="text-xs text-muted-foreground">Varies by firm size</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Enterprise</p>
+                        <p className="text-lg text-cyan-400">$1M+/year</p>
+                        <p className="text-xs text-muted-foreground">Large firm deployments</p>
+                      </div>
+                      <div className="p-3 rounded bg-background/50">
+                        <p className="font-medium text-foreground">Services</p>
+                        <p className="text-lg text-cyan-400">20-30% of ACV</p>
+                        <p className="text-xs text-muted-foreground">Implementation, customization</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
+                      <Lightbulb className="w-4 h-4" />
+                      Key Lessons for Executives
+                    </h4>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      <li>• <strong>Vertical = premium pricing:</strong> Legal-specific AI commands 10x higher prices than generic tools</li>
+                      <li>• <strong>Compliance as moat:</strong> Legal ethics, security requirements exclude general-purpose AI</li>
+                      <li>• <strong>Services drive stickiness:</strong> Implementation investment creates switching costs</li>
+                      <li>• <strong>Enterprise sales motion:</strong> Long sales cycles (6-12 mo) but large contracts ($500K-$5M)</li>
+                    </ul>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+
+            <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20">
+              <h4 className="font-semibold text-blue-400 mb-3 flex items-center gap-2">
+                <Lightbulb className="w-4 h-4" />
+                Choosing Your Business Model
+              </h4>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="p-3 rounded bg-background/50 border border-green-500/20">
+                  <h5 className="font-medium text-green-400 mb-2">Choose Platform/API-First When:</h5>
+                  <ul className="text-xs text-muted-foreground space-y-1">
+                    <li>• Building foundational AI capabilities</li>
+                    <li>• Developer ecosystem is key to strategy</li>
+                    <li>• Usage scales with customer value</li>
+                    <li>• You can achieve model leadership</li>
+                  </ul>
+                </div>
+                <div className="p-3 rounded bg-background/50 border border-purple-500/20">
+                  <h5 className="font-medium text-purple-400 mb-2">Choose Community/Freemium When:</h5>
+                  <ul className="text-xs text-muted-foreground space-y-1">
+                    <li>• Product benefits from viral sharing</li>
+                    <li>• Community can drive product improvement</li>
+                    <li>• Low marginal cost per user</li>
+                    <li>• Clear upgrade triggers exist</li>
+                  </ul>
+                </div>
+                <div className="p-3 rounded bg-background/50 border border-cyan-500/20">
+                  <h5 className="font-medium text-cyan-400 mb-2">Choose Vertical SaaS When:</h5>
+                  <ul className="text-xs text-muted-foreground space-y-1">
+                    <li>• Industry has specific requirements</li>
+                    <li>• Compliance is a barrier to entry</li>
+                    <li>• Customers value domain expertise</li>
+                    <li>• Enterprise sales motion fits your team</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-purple-500/10 border border-green-500/20">
           <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">
             <Lightbulb className="w-4 h-4" />
