@@ -124,22 +124,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Consulting Interview Mastery</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>MBB case interviews</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Excel in MBB-style interviews for consulting roles and AI leadership positions.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span><strong>Case prep:</strong> 50+ practice cases, use Victor Cheng's LOMS framework</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span><strong>Behavioral:</strong> STAR format with 10-12 polished stories</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span><strong>Partner fit:</strong> Show leadership presence and coachability</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <span><strong>Networking:</strong> 3-5 informational calls before each interview</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Behavioral excellence</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Partner interviews</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Network building</span>
+              <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Success rate:</strong> Top candidates do 100+ practice cases. Quality over quantity after first 30.</p>
               </div>
             </CardContent>
           </Card>
@@ -152,22 +158,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Executive Communication</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Board presentations</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Communicate with boards, media, and stakeholders with clarity and impact.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Boards:</strong> 10-slide max, lead with recommendations, backup in appendix</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Storytelling:</strong> Context → Conflict → Resolution → Call to action</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Media:</strong> 3 key messages, bridge technique, never say "no comment"</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                  <span><strong>Visuals:</strong> One idea per slide, 30pt minimum font, minimal text</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Storytelling for impact</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Media training</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Visual design mastery</span>
+              <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
+                <p className="text-xs text-muted-foreground"><strong>McKinsey rule:</strong> If the headline doesn't tell the story, the slide fails.</p>
               </div>
             </CardContent>
           </Card>
@@ -180,22 +192,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Negotiation Excellence</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Principled negotiation</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Master principled negotiation from Harvard's "Getting to Yes" methodology.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>BATNA:</strong> Know your walk-away point before entering any negotiation</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Interests:</strong> Focus on interests, not positions—expand the pie</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Vendors:</strong> Never single-source, always have 2-3 alternatives</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-green-400" />
+                  <span><strong>Comp:</strong> Research market rates, negotiate total package not just base</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>BATNA development</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Vendor negotiations</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Compensation negotiation</span>
+              <div className="p-2 rounded bg-green-500/10 border border-green-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Key insight:</strong> The side with more options has more power. Always create alternatives.</p>
               </div>
             </CardContent>
           </Card>
@@ -210,18 +228,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Decision-Making Under Uncertainty</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>Decision frameworks</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Make high-stakes decisions with incomplete information using proven frameworks.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span><strong>Expected value:</strong> Probability × Outcome for each option</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span><strong>Pre-mortem:</strong> Imagine failure, then work backward to prevent it</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span><strong>Bias checks:</strong> Confirmation, anchoring, sunk cost, availability</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span><strong>Reversibility:</strong> Two-way doors move fast, one-way doors go slow</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>Probabilistic thinking</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>Cognitive bias management</span>
+              <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Bezos rule:</strong> Most decisions should be made with 70% of info. Waiting for 90% is too slow.</p>
               </div>
             </CardContent>
           </Card>
@@ -234,18 +262,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Political Savvy</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Org politics navigation</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Navigate organizational dynamics ethically while building influence and coalitions.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Stakeholder map:</strong> Power vs. interest grid for every initiative</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Coalitions:</strong> Build alliances before you need them</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Timing:</strong> Right idea, wrong time = failure. Patience matters</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Credit sharing:</strong> Give credit publicly, take blame privately</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Coalition building</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Ethical influence</span>
+              <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Golden rule:</strong> Never surprise your boss. Never surprise your boss's boss.</p>
               </div>
             </CardContent>
           </Card>
@@ -258,18 +296,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Executive Resilience</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-pink-400" />
-                <span>Stress management</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Sustain peak performance through stress management and energy optimization.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-pink-400" />
+                  <span><strong>Sleep:</strong> 7-8 hours non-negotiable—cognitive decline at 6 hours</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-pink-400" />
+                  <span><strong>Recovery:</strong> Full disconnect for 1 day/week minimum</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-pink-400" />
+                  <span><strong>Energy:</strong> Match task difficulty to energy levels throughout day</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-pink-400" />
+                  <span><strong>Support:</strong> Executive coach, peer group, mentors—not optional</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-pink-400" />
-                <span>Work-life integration</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-pink-400" />
-                <span>Energy management</span>
+              <div className="p-2 rounded bg-pink-500/10 border border-pink-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Research:</strong> Burned-out executives make 40% more errors. Sustainability beats sprints.</p>
               </div>
             </CardContent>
           </Card>
@@ -396,17 +444,24 @@ export default function ExecutiveBook4() {
               </p>
               <div className="grid gap-2">
                 <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Problem Definition:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Clear opportunity sizing</span>
+                  <span className="text-sm font-medium">Problem:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Quantify current pain ($M lost, hours wasted)</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Benefit Quantification:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Revenue, cost, efficiency</span>
+                  <span className="text-sm font-medium">Benefits:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Conservative, expected, optimistic scenarios</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">ROI Calculation:</span>
-                  <span className="text-sm text-muted-foreground ml-2">NPV, IRR, payback</span>
+                  <span className="text-sm font-medium">ROI:</span>
+                  <span className="text-sm text-muted-foreground ml-2">NPV with 10-15% discount rate, 3-5 year horizon</span>
                 </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Risks:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Technical, adoption, regulatory risk factors</span>
+                </div>
+              </div>
+              <div className="p-2 rounded bg-green-500/10 border border-green-500/20">
+                <p className="text-xs text-muted-foreground"><strong>CFO tip:</strong> Show payback period under 18 months for easier approval. Include sensitivity analysis.</p>
               </div>
             </CardContent>
           </Card>
@@ -425,17 +480,24 @@ export default function ExecutiveBook4() {
               </p>
               <div className="grid gap-2">
                 <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Target Identification:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Strategic fit assessment</span>
+                  <span className="text-sm font-medium">Strategy:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Buy vs build vs partner decision matrix</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
-                  <span className="text-sm font-medium">Technical DD:</span>
-                  <span className="text-sm text-muted-foreground ml-2">AI capabilities, tech stack</span>
+                  <span className="text-sm font-medium">Tech DD:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Code quality, model performance, tech debt</span>
+                </div>
+                <div className="p-2 rounded bg-card/50">
+                  <span className="text-sm font-medium">Talent:</span>
+                  <span className="text-sm text-muted-foreground ml-2">Key person risk, retention packages, culture fit</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Integration:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Talent, technology, culture</span>
+                  <span className="text-sm text-muted-foreground ml-2">100-day plan, synergy tracking, communication</span>
                 </div>
+              </div>
+              <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
+                <p className="text-xs text-muted-foreground"><strong>M&A reality:</strong> 70-90% of tech acquisitions fail to deliver expected value. Integration is everything.</p>
               </div>
             </CardContent>
           </Card>
@@ -450,18 +512,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Fundraising & IR</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Investor pitch development</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Raise capital and manage investor relationships effectively.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Pitch:</strong> Problem → Solution → Market → Traction → Team → Ask</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Valuation:</strong> Revenue multiples, comps, DCF for later stages</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>IR:</strong> Quarterly updates, proactive communication</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Terms:</strong> Understand liquidation preferences, anti-dilution</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Valuation understanding</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Investor relations</span>
+              <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
+                <p className="text-xs text-muted-foreground"><strong>VC tip:</strong> Target 100 meetings to get 10 term sheets to close 1-2 deals.</p>
               </div>
             </CardContent>
           </Card>
@@ -474,18 +546,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">P&L Management</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-teal-400" />
-                <span>Budget ownership</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Own your budget and drive profitable growth.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-teal-400" />
+                  <span><strong>Revenue:</strong> Pipeline coverage 3-4x of target, track conversion</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-teal-400" />
+                  <span><strong>Costs:</strong> Fixed vs variable, unit economics at scale</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-teal-400" />
+                  <span><strong>Forecasting:</strong> Rolling 12-month, reforecast quarterly</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-teal-400" />
+                  <span><strong>Variance:</strong> Explain ±5% deviations, action plans for gaps</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-teal-400" />
-                <span>Cost optimization</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-teal-400" />
-                <span>Revenue accountability</span>
+              <div className="p-2 rounded bg-teal-500/10 border border-teal-500/20">
+                <p className="text-xs text-muted-foreground"><strong>CFO expectation:</strong> Know your numbers cold. Surprises destroy credibility.</p>
               </div>
             </CardContent>
           </Card>
@@ -498,18 +580,28 @@ export default function ExecutiveBook4() {
               </div>
               <CardTitle className="text-lg">Operational Excellence</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-orange-400" />
-                <span>Process optimization</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Drive continuous improvement and operational efficiency.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400" />
+                  <span><strong>Lean:</strong> Eliminate waste—waiting, defects, overprocessing</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400" />
+                  <span><strong>Six Sigma:</strong> DMAIC for process improvement (Define, Measure, Analyze, Improve, Control)</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400" />
+                  <span><strong>KPIs:</strong> Lead time, throughput, quality rate, utilization</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400" />
+                  <span><strong>Kaizen:</strong> Small daily improvements compound to big gains</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-orange-400" />
-                <span>Lean methodologies</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-orange-400" />
-                <span>Continuous improvement</span>
+              <div className="p-2 rounded bg-orange-500/10 border border-orange-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Toyota principle:</strong> 1% improvement daily = 37x improvement per year.</p>
               </div>
             </CardContent>
           </Card>
@@ -531,16 +623,23 @@ export default function ExecutiveBook4() {
               <div className="grid gap-2">
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Cultural intelligence</span>
+                  <span><strong>Time zones:</strong> Overlap hours (4+ hours shared), async-first culture</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Remote collaboration</span>
+                  <span><strong>Culture:</strong> Hofstede dimensions—power distance, individualism, uncertainty</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                  <span>Knowledge sharing</span>
+                  <span><strong>Communication:</strong> Document everything, video for relationship building</span>
                 </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Inclusion:</strong> Rotate meeting times, celebrate diverse holidays</span>
+                </div>
+              </div>
+              <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Remote rule:</strong> If one person is remote, everyone is remote. Hybrid meetings disadvantage remote participants.</p>
               </div>
             </CardContent>
           </Card>
@@ -560,16 +659,23 @@ export default function ExecutiveBook4() {
               <div className="grid gap-2">
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-pink-400" />
-                  <span>Centralized vs. federated</span>
+                  <span><strong>Centralized:</strong> Shared services, economies of scale, consistency</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-pink-400" />
-                  <span>Center of excellence</span>
+                  <span><strong>Federated:</strong> Embedded in BUs, faster execution, domain expertise</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-pink-400" />
-                  <span>Agile at scale</span>
+                  <span><strong>CoE:</strong> Center of Excellence for standards, training, governance</span>
                 </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-pink-400" />
+                  <span><strong>Agile:</strong> Squads, tribes, chapters, guilds (Spotify model)</span>
+                </div>
+              </div>
+              <div className="p-2 rounded bg-pink-500/10 border border-pink-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Best practice:</strong> Start centralized for consistency, then federate as capabilities mature.</p>
               </div>
             </CardContent>
           </Card>
