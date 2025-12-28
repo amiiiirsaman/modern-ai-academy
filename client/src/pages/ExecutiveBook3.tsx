@@ -319,22 +319,28 @@ export default function ExecutiveBook3() {
               </div>
               <CardTitle className="text-lg">MECE & Problem Solving</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Problem definition</span>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">Apply McKinsey's structured approach to break down complex AI challenges.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                  <span><strong>MECE:</strong> Mutually Exclusive, Collectively Exhaustive—no gaps, no overlaps</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                  <span><strong>Issue trees:</strong> Break problems into 3-5 sub-issues recursively</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                  <span><strong>Hypothesis:</strong> "Day 1 answer"—start with a thesis, then validate</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                  <span><strong>Synthesis:</strong> "So what?" → "Now what?" → actionable recommendations</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Hypothesis generation</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Analysis design</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span>Synthesis</span>
+              <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20 mt-2">
+                <p className="text-xs text-muted-foreground"><strong>McKinsey rule:</strong> If you can't explain it in 30 seconds, you don't understand it well enough.</p>
               </div>
             </CardContent>
           </Card>
