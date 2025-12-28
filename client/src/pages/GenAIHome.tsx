@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { 
   Brain, Cpu, Wand2, Database, MessageSquare, Shield, 
   TrendingUp, Zap, Code, BookOpen, ArrowRight, Sparkles,
-  Layers, Settings, BarChart3, Building2
+  Layers, Settings, BarChart3, Building2, Heart
 } from "lucide-react";
 
 const genaiParts = [
@@ -148,6 +148,15 @@ const genaiParts = [
       { num: 33, title: "Model Optimization, Efficiency, and Green AI", items: 32 },
       { num: 34, title: "Beyond Tokenizers", items: 20 },
       { num: 35, title: "Generative AI in Robotics", items: 20 }
+    ]
+  },
+  {
+    part: "XVII",
+    title: "Domain-Specific Applications",
+    icon: Heart,
+    color: "pink",
+    chapters: [
+      { num: 44, title: "GenAI in Healthcare", items: 24 }
     ]
   }
 ];
