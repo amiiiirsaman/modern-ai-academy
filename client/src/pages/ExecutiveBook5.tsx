@@ -332,6 +332,33 @@ export default function ExecutiveBook5() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border border-blue-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-blue-400">Executive Tips: AI-Human Collaboration</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Augment first:</strong> Start with AI tools that enhance human work before automating roles entirely</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Reskilling budget:</strong> Allocate 1-2% of AI savings to workforce transition programs</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Human-in-the-loop:</strong> Design AI systems where humans make final decisions for high-stakes outputs</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Change management:</strong> 70% of AI failures are adoption, not technology—invest in people</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -344,22 +371,28 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">Emerging AI Technologies</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Multimodal AI systems</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Track breakthrough technologies that will reshape AI capabilities in the next 3-5 years.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Multimodal:</strong> GPT-4V, Gemini—text, image, audio, video unified</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Embodied AI:</strong> Robotics + LLMs = physical world intelligence</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>Neuromorphic:</strong> Brain-inspired chips, 1000x energy efficiency</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <span><strong>AI4Science:</strong> AlphaFold, drug discovery, materials science</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Embodied AI and robotics</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>Neuromorphic computing</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>AI for scientific discovery</span>
+              <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Gartner tip:</strong> Follow the Hype Cycle—invest at "Trough of Disillusionment" for best ROI.</p>
               </div>
             </CardContent>
           </Card>
@@ -372,22 +405,28 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">Quantum Computing & AI</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Quantum ML algorithms</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Understand quantum's potential to revolutionize AI optimization and cryptography.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>QML:</strong> Quantum kernels, variational circuits for ML speedups</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Optimization:</strong> QAOA, annealing for NP-hard problems</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Hybrid:</strong> Classical preprocessing + quantum core + classical post</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span><strong>Security:</strong> Post-quantum cryptography migration by 2030</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Quantum optimization</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Hybrid quantum-classical</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>Quantum cryptography</span>
+              <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Timeline:</strong> Enterprise quantum advantage 2027-2030. Start learning now, invest cautiously.</p>
               </div>
             </CardContent>
           </Card>
@@ -400,22 +439,28 @@ export default function ExecutiveBook5() {
               </div>
               <CardTitle className="text-lg">AI and Societal Impact</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-rose-400" />
-                <span>Labor market effects</span>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">Navigate the broader implications of AI on society, economy, and democracy.</p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-rose-400" />
+                  <span><strong>Jobs:</strong> 300M jobs affected globally (McKinsey)—reskilling critical</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-rose-400" />
+                  <span><strong>Inequality:</strong> Winner-take-all dynamics, digital divide risks</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-rose-400" />
+                  <span><strong>Democracy:</strong> Deepfakes, misinformation, algorithmic influence</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-rose-400" />
+                  <span><strong>Governance:</strong> EU AI Act, NIST framework, global coordination</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-rose-400" />
-                <span>Economic inequality</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-rose-400" />
-                <span>Democratic implications</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm">
-                <Sparkles className="w-4 h-4 text-rose-400" />
-                <span>AI governance</span>
+              <div className="p-2 rounded bg-rose-500/10 border border-rose-500/20">
+                <p className="text-xs text-muted-foreground"><strong>Leadership duty:</strong> AI leaders shape society. Consider 2nd and 3rd order effects of decisions.</p>
               </div>
             </CardContent>
           </Card>
@@ -482,6 +527,37 @@ export default function ExecutiveBook5() {
                   Example: Declining a profitable AI application because it could enable surveillance 
                   or harm vulnerable populations, even when competitors pursue it.
                 </p>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-green-400">Executive Tips: Responsible AI Stewardship</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Ethics board:</strong> Establish independent AI ethics committee with external members</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Red team:</strong> Regularly test AI systems for misuse, bias, and failure modes</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Transparency:</strong> Publish annual AI responsibility reports with metrics and incidents</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Kill switches:</strong> Every AI system needs a documented shutdown procedure for emergencies</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Long-term KPIs:</strong> Track 5-10 year societal impact, not just quarterly revenue</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>
@@ -630,6 +706,37 @@ export default function ExecutiveBook5() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border border-amber-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-amber-400">Executive Tips: Building Your Legacy</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Write it down:</strong> Document your leadership philosophy—it clarifies thinking and guides successors</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Mentor ratio:</strong> Actively mentor 3-5 high-potential leaders at any time</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Institution test:</strong> Ask "Would this succeed without me?" If no, you haven't built an institution</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Industry contribution:</strong> Publish, speak, and share learnings—lift the entire field</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Succession plan:</strong> Always have 2-3 people ready to take your role within 6 months</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
@@ -764,6 +871,41 @@ export default function ExecutiveBook5() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-cyan-400">Executive Tips: Continuous Development</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Learning budget:</strong> Dedicate 5-10 hours/week to reading, courses, and experimentation</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Peer network:</strong> Join 2-3 executive communities for cross-industry insights</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Executive coach:</strong> 85% of Fortune 500 executives use coaches—invest in yourself</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>360 feedback:</strong> Conduct annual reviews from peers, reports, and stakeholders</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Teach to learn:</strong> Teaching forces mastery—mentor, write, and present regularly</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Stay hands-on:</strong> Build a small AI project annually—maintain technical intuition</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
 
