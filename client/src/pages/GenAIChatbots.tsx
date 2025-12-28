@@ -32,14 +32,14 @@ const chatbotColumns = [
   { key: "bestFor", label: "Best For", type: "badge" as const },
 ];
 
-// Speech-to-Text (STT) Providers
+// Speech-to-Text (STT) Providers - All pricing in $/min
 const sttProviderData = [
-  { provider: "OpenAI Whisper", model: "whisper-1", latency: "Low", languages: "99+", accuracy: "Best", realtime: "No", pricing: "$0.006/min", bestFor: "Accuracy, multilingual" },
-  { provider: "Deepgram", model: "Nova-2", latency: "Ultra Low", languages: "36+", accuracy: "High", realtime: "Yes", pricing: "$0.0043/min", bestFor: "Real-time, low cost" },
-  { provider: "Google STT", model: "Chirp 2", latency: "Very Low", languages: "125+", accuracy: "Best", realtime: "Yes", pricing: "$0.024/min", bestFor: "Language coverage" },
-  { provider: "AWS Transcribe", model: "Standard", latency: "Low", languages: "40+", accuracy: "High", realtime: "Yes", pricing: "$0.024/min", bestFor: "AWS integration" },
-  { provider: "Azure Speech", model: "v3.2", latency: "Low", languages: "100+", accuracy: "High", realtime: "Yes", pricing: "$0.016/min", bestFor: "Microsoft stack" },
-  { provider: "AssemblyAI", model: "Universal-2", latency: "Low", languages: "50+", accuracy: "Best", realtime: "Yes", pricing: "$0.015/min", bestFor: "Speaker diarization" },
+  { provider: "OpenAI Whisper", model: "whisper-1", latency: "Low", languages: "99+", accuracy: "Best", realtime: "No", pricing: "$0.006", bestFor: "Accuracy, multilingual" },
+  { provider: "Deepgram", model: "Nova-2", latency: "Ultra Low", languages: "36+", accuracy: "High", realtime: "Yes", pricing: "$0.0043", bestFor: "Real-time, low cost" },
+  { provider: "Google STT", model: "Chirp 2", latency: "Very Low", languages: "125+", accuracy: "Best", realtime: "Yes", pricing: "$0.024", bestFor: "Language coverage" },
+  { provider: "AWS Transcribe", model: "Standard", latency: "Low", languages: "40+", accuracy: "High", realtime: "Yes", pricing: "$0.024", bestFor: "AWS integration" },
+  { provider: "Azure Speech", model: "v3.2", latency: "Low", languages: "100+", accuracy: "High", realtime: "Yes", pricing: "$0.016", bestFor: "Microsoft stack" },
+  { provider: "AssemblyAI", model: "Universal-2", latency: "Low", languages: "50+", accuracy: "Best", realtime: "Yes", pricing: "$0.015", bestFor: "Speaker diarization" },
 ];
 
 const sttColumns = [
@@ -49,18 +49,18 @@ const sttColumns = [
   { key: "languages", label: "Languages" },
   { key: "accuracy", label: "Quality", type: "badge" as const },
   { key: "realtime", label: "Real-time", type: "badge" as const },
-  { key: "pricing", label: "Pricing" },
+  { key: "pricing", label: "$/min" },
   { key: "bestFor", label: "Best For" },
 ];
 
-// Text-to-Speech (TTS) Providers
+// Text-to-Speech (TTS) Providers - All pricing in $/1K chars
 const ttsProviderData = [
-  { provider: "ElevenLabs", model: "Multilingual v2", latency: "Low", languages: "29+", quality: "Best", voices: "1000+", cloning: "Yes", pricing: "$0.30/1K chars", bestFor: "Voice cloning, quality" },
-  { provider: "OpenAI TTS", model: "tts-1-hd", latency: "Low", languages: "50+", quality: "Best", voices: "6", cloning: "No", pricing: "$15/1M chars", bestFor: "Cost, simplicity" },
-  { provider: "AWS Polly", model: "Neural", latency: "Very Low", languages: "60+", quality: "High", voices: "60+", cloning: "No", pricing: "$4/1M chars", bestFor: "Low latency, AWS" },
-  { provider: "Google TTS", model: "WaveNet", latency: "Very Low", languages: "40+", quality: "High", voices: "380+", cloning: "No", pricing: "$16/1M chars", bestFor: "Voice variety" },
-  { provider: "Azure Speech", model: "Neural", latency: "Low", languages: "100+", quality: "High", voices: "400+", cloning: "Yes", pricing: "$16/1M chars", bestFor: "Enterprise, SSML" },
-  { provider: "PlayHT", model: "PlayHT 2.0", latency: "Low", languages: "30+", quality: "Best", voices: "800+", cloning: "Yes", pricing: "$0.20/1K chars", bestFor: "Voice cloning alt" },
+  { provider: "ElevenLabs", model: "Multilingual v2", latency: "Low", languages: "29+", quality: "Best", voices: "1000+", cloning: "Yes", pricing: "$0.30", bestFor: "Voice cloning, quality" },
+  { provider: "OpenAI TTS", model: "tts-1-hd", latency: "Low", languages: "50+", quality: "Best", voices: "6", cloning: "No", pricing: "$0.015", bestFor: "Cost, simplicity" },
+  { provider: "AWS Polly", model: "Neural", latency: "Very Low", languages: "60+", quality: "High", voices: "60+", cloning: "No", pricing: "$0.004", bestFor: "Low latency, AWS" },
+  { provider: "Google TTS", model: "WaveNet", latency: "Very Low", languages: "40+", quality: "High", voices: "380+", cloning: "No", pricing: "$0.016", bestFor: "Voice variety" },
+  { provider: "Azure Speech", model: "Neural", latency: "Low", languages: "100+", quality: "High", voices: "400+", cloning: "Yes", pricing: "$0.016", bestFor: "Enterprise, SSML" },
+  { provider: "PlayHT", model: "PlayHT 2.0", latency: "Low", languages: "30+", quality: "Best", voices: "800+", cloning: "Yes", pricing: "$0.20", bestFor: "Voice cloning alt" },
   { provider: "Cartesia", model: "Sonic", latency: "Ultra Low", languages: "10+", quality: "High", voices: "50+", cloning: "Yes", pricing: "Custom", bestFor: "Real-time streaming" },
 ];
 
@@ -72,7 +72,7 @@ const ttsColumns = [
   { key: "quality", label: "Quality", type: "badge" as const },
   { key: "voices", label: "Voices" },
   { key: "cloning", label: "Voice Clone", type: "badge" as const },
-  { key: "pricing", label: "Pricing" },
+  { key: "pricing", label: "$/1K chars" },
   { key: "bestFor", label: "Best For" },
 ];
 
