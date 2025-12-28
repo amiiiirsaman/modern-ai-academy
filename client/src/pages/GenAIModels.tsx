@@ -295,6 +295,117 @@ const attentionMethodsColumns = [
   { key: "maturity", label: "Status", type: "badge" as const },
 ];
 
+// Quantization Methods Comparison
+const quantizationMethodsData = [
+  {
+    method: "FP32",
+    fullName: "32-bit Floating Point",
+    bitsPerWeight: "32 bits",
+    memorySavings: "Baseline",
+    qualityLoss: "None",
+    inferenceSpeed: "Slowest",
+    calibrationNeeded: "No",
+    hardware: "Any GPU/CPU",
+    bestFor: "Training only",
+    examples: "70B = 280GB VRAM"
+  },
+  {
+    method: "FP16 / BF16",
+    fullName: "16-bit Floating Point",
+    bitsPerWeight: "16 bits",
+    memorySavings: "2x",
+    qualityLoss: "None",
+    inferenceSpeed: "Fast",
+    calibrationNeeded: "No",
+    hardware: "Modern GPUs",
+    bestFor: "Standard inference",
+    examples: "70B = 140GB VRAM"
+  },
+  {
+    method: "INT8",
+    fullName: "8-bit Integer",
+    bitsPerWeight: "8 bits",
+    memorySavings: "4x",
+    qualityLoss: "<1%",
+    inferenceSpeed: "Faster",
+    calibrationNeeded: "Sometimes",
+    hardware: "Most GPUs",
+    bestFor: "Production serving",
+    examples: "70B = 70GB VRAM"
+  },
+  {
+    method: "GPTQ",
+    fullName: "GPT Quantization",
+    bitsPerWeight: "2-8 bits (usually 4)",
+    memorySavings: "4-8x",
+    qualityLoss: "1-3%",
+    inferenceSpeed: "Fast on GPU",
+    calibrationNeeded: "Yes (128-1024 samples)",
+    hardware: "NVIDIA GPU required",
+    bestFor: "GPU inference, vLLM",
+    examples: "70B = 35GB (4-bit)"
+  },
+  {
+    method: "AWQ",
+    fullName: "Activation-Aware Weight Quantization",
+    bitsPerWeight: "4 bits",
+    memorySavings: "4x (from FP16)",
+    qualityLoss: "0.5-2%",
+    inferenceSpeed: "Fastest 4-bit",
+    calibrationNeeded: "Yes (activation-aware)",
+    hardware: "NVIDIA GPU required",
+    bestFor: "Production GPU, vLLM",
+    examples: "Better quality than GPTQ"
+  },
+  {
+    method: "GGUF/GGML",
+    fullName: "GPT-Generated Unified Format",
+    bitsPerWeight: "2-8 bits (Q4_K_M common)",
+    memorySavings: "4-16x",
+    qualityLoss: "1-5%",
+    inferenceSpeed: "Fast CPU/hybrid",
+    calibrationNeeded: "No (pre-quantized)",
+    hardware: "CPU, Apple Silicon, GPU",
+    bestFor: "Local/edge, llama.cpp",
+    examples: "70B = 35-40GB (Q4)"
+  },
+  {
+    method: "EXL2",
+    fullName: "ExLlamaV2 Format",
+    bitsPerWeight: "2-8 bits (variable)",
+    memorySavings: "4-8x",
+    qualityLoss: "0.5-2%",
+    inferenceSpeed: "Fastest consumer GPU",
+    calibrationNeeded: "Yes",
+    hardware: "NVIDIA GPU (RTX)",
+    bestFor: "Local GPU inference",
+    examples: "Optimized CUDA kernels"
+  },
+  {
+    method: "bitsandbytes",
+    fullName: "Dynamic Quantization",
+    bitsPerWeight: "4-8 bits",
+    memorySavings: "2-4x",
+    qualityLoss: "1-2%",
+    inferenceSpeed: "Moderate",
+    calibrationNeeded: "No (on-the-fly)",
+    hardware: "NVIDIA GPU",
+    bestFor: "Fine-tuning (QLoRA)",
+    examples: "HuggingFace integrated"
+  },
+];
+
+const quantizationColumns = [
+  { key: "method", label: "Method", sortable: true },
+  { key: "bitsPerWeight", label: "Bits/Weight" },
+  { key: "memorySavings", label: "Memory Savings" },
+  { key: "qualityLoss", label: "Quality Loss" },
+  { key: "inferenceSpeed", label: "Speed" },
+  { key: "calibrationNeeded", label: "Calibration" },
+  { key: "hardware", label: "Hardware" },
+  { key: "bestFor", label: "Best For" },
+];
+
 const architectureNodes = [
   { id: "user", label: "User Query", icon: Globe, color: "cyan" },
   { id: "gateway", label: "API Gateway", icon: Lock, color: "purple" },
@@ -633,6 +744,224 @@ export default function GenAIModels() {
                 </CardContent>
               </Card>
             </div>
+
+            <ComparisonTable
+              title="Quantization Methods Comparison: GPTQ vs AWQ vs GGUF"
+              description="Compare weight quantization formats for running large models on limited hardware. Quantization reduces precision from 32/16 bits to 4-8 bits, cutting memory 2-8x with minimal quality loss."
+              columns={quantizationColumns}
+              data={quantizationMethodsData}
+              highlightColumn="method"
+            />
+
+            <div className="grid gap-6 md:grid-cols-3">
+              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-gptq">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <Cpu className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">GPTQ</CardTitle>
+                      <CardDescription>GPU Quantization Standard</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Post-training quantization using second-order optimization (Hessian-based). Requires calibration data but produces high-quality 4-bit models.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-purple-400">How It Works</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Analyzes weight importance via Hessian matrix</li>
+                      <li>Quantizes least important weights first</li>
+                      <li>Compensates errors layer-by-layer</li>
+                      <li>Requires 128-1024 calibration samples</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Pros</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Excellent GPU inference speed</li>
+                      <li>Wide ecosystem support (vLLM, TGI)</li>
+                      <li>Many pre-quantized models available</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>NVIDIA GPU required</li>
+                      <li>Slightly lower quality than AWQ</li>
+                      <li>Calibration can be slow</li>
+                    </ul>
+                  </div>
+                  <div className="p-3 rounded-md bg-purple-500/10 border border-purple-500/20">
+                    <p className="text-xs font-medium text-purple-400 mb-1">Usage</p>
+                    <p className="text-xs text-muted-foreground font-mono">vllm serve model-GPTQ --quantization gptq</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-awq">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">AWQ</CardTitle>
+                      <CardDescription>Activation-Aware Quantization</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Preserves weights that significantly impact activations. Generally produces better quality than GPTQ at same bit-width.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">How It Works</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Analyzes activation magnitudes, not just weights</li>
+                      <li>Protects weights with high activation impact</li>
+                      <li>Per-channel scaling for better precision</li>
+                      <li>Hardware-friendly 4-bit groups</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-cyan-400">Advantages over GPTQ</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>0.5-1% better accuracy at same bits</li>
+                      <li>Faster quantization process</li>
+                      <li>Better generalization to new tasks</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>NVIDIA GPU required</li>
+                      <li>Fewer pre-quantized models than GPTQ</li>
+                    </ul>
+                  </div>
+                  <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
+                    <p className="text-xs font-medium text-green-400 mb-1">Recommended for Production</p>
+                    <p className="text-xs text-muted-foreground font-mono">vllm serve model-AWQ --quantization awq</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-gguf">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
+                      <Layers className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">GGUF / GGML</CardTitle>
+                      <CardDescription>CPU & Hybrid Inference</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">Unified format for llama.cpp. Runs on CPU, Apple Silicon, or GPU. Perfect for local deployment without dedicated NVIDIA hardware.</p>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-orange-400">Quantization Variants</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Q4_0: Basic 4-bit, fastest, lowest quality</li>
+                      <li>Q4_K_M: 4-bit K-quants, best balance</li>
+                      <li>Q5_K_M: 5-bit, higher quality</li>
+                      <li>Q8_0: 8-bit, near-FP16 quality</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-green-400">Pros</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>No GPU required (CPU works!)</li>
+                      <li>Apple M1/M2/M3 optimized</li>
+                      <li>Huge model library on HuggingFace</li>
+                      <li>Easy local deployment</li>
+                    </ul>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                      <li>Slower than GPTQ/AWQ on GPU</li>
+                      <li>Not ideal for production serving</li>
+                    </ul>
+                  </div>
+                  <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
+                    <p className="text-xs font-medium text-orange-400 mb-1">Usage</p>
+                    <p className="text-xs text-muted-foreground font-mono">./llama-cli -m model-Q4_K_M.gguf</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-quantization-decision">
+              <CardHeader>
+                <CardTitle>Quantization Decision Guide</CardTitle>
+                <CardDescription>Choose the right quantization method based on your hardware and use case</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Memory Calculation</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="p-3 rounded-md bg-background/50 border border-border/50">
+                        <p className="font-medium mb-2">Formula: VRAM = (params × bits) / 8 + overhead</p>
+                        <div className="space-y-1 text-muted-foreground">
+                          <p>70B model at FP32: 70B × 32 / 8 = <span className="text-red-400">280GB</span></p>
+                          <p>70B model at FP16: 70B × 16 / 8 = <span className="text-orange-400">140GB</span></p>
+                          <p>70B model at INT8: 70B × 8 / 8 = <span className="text-yellow-400">70GB</span></p>
+                          <p>70B model at INT4: 70B × 4 / 8 = <span className="text-green-400">35GB</span></p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="font-semibold">Quality vs Size Trade-off</h4>
+                      <div className="space-y-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-green-500/20 text-green-300">Best Quality</Badge>
+                          <span>FP16 → INT8 → AWQ-4 → GPTQ-4 → GGUF-Q4</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-blue-500/20 text-blue-300">Best Size</Badge>
+                          <span>GGUF-Q2 → GPTQ-3 → AWQ-4 → INT8 → FP16</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Recommendation by Scenario</h4>
+                    <div className="space-y-2">
+                      <div className="p-3 rounded-md bg-purple-500/10 border border-purple-500/20">
+                        <p className="text-sm font-medium text-purple-400 mb-1">Production GPU Serving (A100/H100)</p>
+                        <p className="text-xs text-muted-foreground">Use AWQ with vLLM. Best quality-speed trade-off. Pre-quantized models available.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
+                        <p className="text-sm font-medium text-green-400 mb-1">Consumer GPU (RTX 3090/4090)</p>
+                        <p className="text-xs text-muted-foreground">Use EXL2 with ExLlamaV2, or AWQ/GPTQ with vLLM. 70B fits in 24GB at 4-bit.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
+                        <p className="text-sm font-medium text-orange-400 mb-1">Apple Silicon (M1/M2/M3)</p>
+                        <p className="text-xs text-muted-foreground">Use GGUF with llama.cpp or MLX. Q4_K_M for balance, Q5_K_M for quality.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
+                        <p className="text-sm font-medium text-blue-400 mb-1">CPU-Only / Edge Devices</p>
+                        <p className="text-xs text-muted-foreground">Use GGUF with llama.cpp. Consider smaller models (7-13B) for reasonable speed.</p>
+                      </div>
+                      <div className="p-3 rounded-md bg-cyan-500/10 border border-cyan-500/20">
+                        <p className="text-sm font-medium text-cyan-400 mb-1">Fine-Tuning (QLoRA)</p>
+                        <p className="text-xs text-muted-foreground">Use bitsandbytes 4-bit with HuggingFace. Dynamic quantization, no pre-processing.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="p-4 rounded-md bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20">
+                  <p className="text-sm font-medium mb-2">GPTQ vs AWQ vs GGUF: Quick Summary</p>
+                  <div className="grid gap-2 md:grid-cols-3 text-sm text-muted-foreground">
+                    <div><span className="text-purple-400 font-medium">GPTQ:</span> GPU inference, wide support, good quality. Use with vLLM/TGI.</div>
+                    <div><span className="text-green-400 font-medium">AWQ:</span> Better than GPTQ, production recommended. Use with vLLM.</div>
+                    <div><span className="text-orange-400 font-medium">GGUF:</span> CPU/Mac/edge, easiest setup. Use with llama.cpp/Ollama.</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-attention-stack">
               <CardHeader>
