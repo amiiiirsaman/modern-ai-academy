@@ -3,7 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Settings, Wand2, CheckCircle2, Lightbulb, AlertTriangle, Zap } from "lucide-react";
+import { Settings, Wand2, CheckCircle2, Lightbulb, AlertTriangle, Zap, Code, FileJson } from "lucide-react";
 
 const temperatureComparison = [
   { range: "0.0 - 0.3", label: "Low", bestFor: "Factual tasks, code, data extraction", characteristics: "Deterministic, reproducible, consistent" },
@@ -22,6 +22,14 @@ const promptTechniques = [
   { technique: "Few-Shot Learning", description: "Provide 2-5 examples demonstrating desired format", improvement: "Varies by task complexity", example: "Example 1: Input → Output" },
   { technique: "Role Prompting", description: "Define persona and expertise in system message", improvement: "More focused responses", example: "You are an expert Python developer" },
   { technique: "Structured Outputs", description: "Request specific format (JSON, XML, Markdown)", improvement: "Reliable parsing", example: "Respond with valid JSON matching schema" },
+];
+
+const functionVsJsonMode = [
+  { feature: "Purpose", functionCalling: "Trigger actions, use tools", jsonMode: "Return structured data" },
+  { feature: "Best For", functionCalling: "Agentic workflows, tool use", jsonMode: "Data extraction, parsing" },
+  { feature: "Complexity", functionCalling: "Higher (requires function definitions)", jsonMode: "Lower (just specify format)" },
+  { feature: "Flexibility", functionCalling: "Can call multiple functions", jsonMode: "Single JSON object" },
+  { feature: "When to Use", functionCalling: "Agent needs to take action", jsonMode: "You just need structured output" },
 ];
 
 const parameterTips = [
@@ -103,11 +111,34 @@ const chapters = [
         ]
       },
       {
-        name: "Role Prompting & Structured Outputs",
+        name: "Structured Output & JSON Mode",
+        items: [
+          { title: "Why Structured Outputs Matter", desc: "Production applications need machine-readable outputs (JSON, XML, YAML) rather than unstructured text. LLMs naturally produce prose, but enterprise systems need structured data for integration. Example: An invoice extraction agent must return consistent JSON, not paragraphs." },
+          { title: "JSON Mode Definition", desc: "JSON Mode forces the model to generate only valid JSON. Key benefit: Eliminates complex string parsing and reduces errors. Use when you need guaranteed parseable output for downstream systems." },
+          { title: "OpenAI Implementation", desc: "Use response_format={'type': 'json_object'} in the API call. Model guarantees valid JSON output. Must mention 'JSON' in the prompt for best results. Works with GPT-4, GPT-4o, and GPT-3.5-turbo." },
+          { title: "Anthropic Claude Approach", desc: "Claude doesn't have dedicated JSON mode. Use explicit instructions: 'Return your response as valid JSON with the following structure...' Provide a JSON schema example in the prompt. Claude follows instructions well but may occasionally include text outside the JSON." },
+          { title: "Google Gemini Implementation", desc: "Use generation_config={'response_mime_type': 'application/json'} in generate_content(). Gemini will produce valid JSON. Also supports function calling for structured outputs." },
+          { title: "Schema-Driven Generation", desc: "Provide a JSON schema to guarantee output structure. Pydantic models define expected types and validation. The 'instructor' library wraps OpenAI to enforce Pydantic models: response_model=Contact ensures output matches your Contact class." },
+          { title: "Instructor Library Example", desc: "from instructor import from_openai; from pydantic import BaseModel; class Contact(BaseModel): name: str; email: str; phone: str. Then: client.chat.completions.create(model='gpt-4', response_model=Contact, messages=[...]). Automatic validation and retry on errors." },
+          { title: "Output Validation", desc: "Always validate JSON output even with JSON mode enabled. Use Pydantic for automatic type checking. Implement retry logic: if JSON parsing fails, retry with clearer instructions. Log validation failures for prompt improvement." }
+        ]
+      },
+      {
+        name: "Function Calling vs JSON Mode",
+        items: [
+          { title: "Function Calling Purpose", desc: "Designed to trigger actions and use tools. Model generates structured arguments for predefined functions. Best for agentic workflows where the model needs to take action (search, API calls, database queries)." },
+          { title: "JSON Mode Purpose", desc: "Designed purely for returning structured data. Model outputs a single JSON object. Best for data extraction, parsing, and transformation tasks where you just need structured output, not actions." },
+          { title: "Complexity Comparison", desc: "Function Calling: Higher complexity—requires function definitions, parameter schemas, and handling function calls. JSON Mode: Lower complexity—just specify the format you want and parse the response." },
+          { title: "When to Use Which", desc: "Use Function Calling when: agent needs to take actions, multiple tools available, workflow involves tool orchestration. Use JSON Mode when: you just need structured output, extracting data from text, transforming unstructured to structured data." },
+          { title: "Flexibility Trade-offs", desc: "Function Calling: Can call multiple functions, supports parallel tool use, more control over behavior. JSON Mode: Single JSON object output, simpler to implement, faster to integrate. Choose based on your use case complexity." }
+        ]
+      },
+      {
+        name: "Role Prompting & System Messages",
         items: [
           { title: "System Prompts", desc: "Use the system message to define persona, expertise, and constraints. 'You are an expert Python developer with 20 years of experience.'" },
-          { title: "JSON Mode", desc: "Request JSON output explicitly: 'Respond only with valid JSON matching this schema: {...}'. Many APIs have JSON mode that guarantees valid JSON." },
-          { title: "Function Calling", desc: "Modern APIs support function calling where the model generates structured arguments. More reliable than text-based JSON extraction." }
+          { title: "Persona Engineering", desc: "Define the role explicitly: expertise level, communication style, constraints. More specific personas produce more consistent outputs. Example: 'You are a senior data scientist specializing in NLP, writing for a technical blog.'" },
+          { title: "Constraint Setting", desc: "Set boundaries in the system prompt: what the model should and shouldn't do. Include output format requirements, length limits, and content restrictions. Constraints reduce hallucinations and off-topic responses." }
         ]
       },
       {
@@ -226,6 +257,59 @@ export default function GenAIWorkingWithLLMs() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+
+          {/* Function Calling vs JSON Mode Comparison */}
+          <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-function-vs-json">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                  <FileJson className="w-5 h-5 text-white" />
+                </div>
+                <CardTitle className="text-xl">Function Calling vs JSON Mode</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-4">
+                Understanding when to use function calling vs JSON mode is critical for production AI applications.
+              </p>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Feature</TableHead>
+                    <TableHead>Function Calling</TableHead>
+                    <TableHead>JSON Mode</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {functionVsJsonMode.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-fn-json-${idx}`}>
+                      <TableCell className="font-medium">{row.feature}</TableCell>
+                      <TableCell>{row.functionCalling}</TableCell>
+                      <TableCell>{row.jsonMode}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+              <div className="mt-4 grid gap-3 md:grid-cols-2">
+                <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                  <h4 className="font-semibold text-blue-400 mb-2 flex items-center gap-2">
+                    <Code className="w-4 h-4" /> OpenAI JSON Mode
+                  </h4>
+                  <code className="text-xs text-muted-foreground block">
+                    response_format={`{"type": "json_object"}`}
+                  </code>
+                </div>
+                <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20">
+                  <h4 className="font-semibold text-green-400 mb-2 flex items-center gap-2">
+                    <Code className="w-4 h-4" /> Google Gemini
+                  </h4>
+                  <code className="text-xs text-muted-foreground block">
+                    response_mime_type: "application/json"
+                  </code>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
