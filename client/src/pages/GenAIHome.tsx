@@ -271,7 +271,7 @@ export default function GenAIHome() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold mb-4">Ready to Dive Deeper?</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Explore the complete GenAI curriculum with detailed content from all 35 chapters.
+            Explore the complete GenAI curriculum with detailed content from all 36 chapters.
           </p>
           <Link href="/genai/content">
             <Button size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500" data-testid="button-view-all-content">

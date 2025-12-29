@@ -56,8 +56,8 @@ const executiveBooks = [
     href: "/executive/book2",
     parts: [
       {
-        part: "II",
-        title: "AI Governance & Ethics (Continued)",
+        part: "III",
+        title: "AI Governance & Ethics",
         chapters: [
           { num: 16, title: "Sustainable AI & Environmental Impact" },
           { num: 17, title: "AI Risk Management & Enterprise Risk Integration" },
@@ -67,7 +67,7 @@ const executiveBooks = [
         ]
       },
       {
-        part: "III",
+        part: "IV",
         title: "Strategic AI Implementation",
         chapters: [
           { num: 21, title: "Strategic AI Implementation & Roadmap Development" },
@@ -93,7 +93,7 @@ const executiveBooks = [
     href: "/executive/book3",
     parts: [
       {
-        part: "IV",
+        part: "V",
         title: "Enterprise Architecture & Consulting Excellence",
         chapters: [
           { num: 31, title: "Advanced Enterprise AI Architecture & Global Systems" },
@@ -124,7 +124,7 @@ const executiveBooks = [
     href: "/executive/book4",
     parts: [
       {
-        part: "V",
+        part: "VI",
         title: "Advanced Executive Competencies",
         chapters: [
           { num: 46, title: "Advanced Crisis Management & AI Incident Leadership" },
@@ -137,7 +137,7 @@ const executiveBooks = [
         ]
       },
       {
-        part: "VI",
+        part: "VII",
         title: "Financial Acumen & Business Operations",
         chapters: [
           { num: 53, title: "Financial Statements & Business Metrics for AI Leaders" },
@@ -161,7 +161,7 @@ const executiveBooks = [
     href: "/executive/book5",
     parts: [
       {
-        part: "VII",
+        part: "VIII",
         title: "Global Leadership & Organizational Excellence",
         chapters: [
           { num: 61, title: "Global Talent Strategy & Acquisition" },
@@ -175,7 +175,7 @@ const executiveBooks = [
         ]
       },
       {
-        part: "VIII",
+        part: "IX",
         title: "Future of AI Leadership",
         chapters: [
           { num: 69, title: "Future of Work & AI-Human Collaboration" },

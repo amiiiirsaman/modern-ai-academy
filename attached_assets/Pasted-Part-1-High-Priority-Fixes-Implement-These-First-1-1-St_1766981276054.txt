@@ -1,0 +1,145 @@
+Part 1: High-Priority Fixes (Implement These First)
+
+1.1. Standardize Top-Level Navigation Naming
+
+•
+Goal: Create a consistent and professional top navigation bar.
+
+•
+File to Edit: The main navigation component for the entire site.
+
+•
+Instructions:
+
+1.
+Change the navigation link text from GenAI to GenAI (no change, this is the standard).
+
+2.
+Change the navigation link text from Agentic to Agentic AI.
+
+3.
+Change the navigation link text from Executive to Executive Leadership.
+
+•
+Result: The top navigation will be GenAI | Agentic AI | Executive Leadership.
+
+
+
+1.2. Fix Logical Numbering in Curricula
+
+•
+Goal: Ensure all curricula have a continuous, logical flow.
+
+•
+Section to Edit: GenAI Curriculum (/genai page)
+
+•
+Instructions:
+
+1.
+Find the section for Part XVII: Domain-Specific Applications.
+
+2.
+Change the chapter number from Ch44 to Ch36.
+
+3.
+Update any text that references "35 chapters" to "36 chapters".
+
+
+
+•
+Section to Edit: Executive Leadership Curriculum (/executive page)
+
+•
+Instructions:
+
+1.
+Go through all 5 books and re-number the "Parts" to be sequential from I to IX.
+
+2.
+Book 1:
+
+•
+Part I: Executive Foundation & Leadership Presence (Ch 1-12)
+
+•
+Part II: AI Governance Foundations (Ch 13-15)
+
+
+
+3.
+Book 2:
+
+•
+Change "Part II (Continued)" to Part III: AI Governance & Ethics (Ch 16-20)
+
+•
+Change "Part III" to Part IV: Strategic AI Implementation (Ch 21-30)
+
+
+
+4.
+Book 3:
+
+•
+Change "Part IV" to Part V: Enterprise Architecture & Consulting Excellence (Ch 31-45)
+
+
+
+5.
+Book 4:
+
+•
+Change "Part V" to Part VI: Advanced Executive Competencies (Ch 46-52)
+
+•
+Change "Part VI" to Part VII: Financial Acumen & Business Operations (Ch 53-60)
+
+
+
+6.
+Book 5:
+
+•
+Change "Part VII" to Part VIII: Global Leadership & Organizational Excellence (Ch 61-68)
+
+•
+Change "Part VIII" to Part IX: Future of AI Leadership (Ch 69-75)
+
+
+
+
+
+1.3. Clarify Overlapping "Production" Sections
+
+•
+Goal: Help users understand the difference between production content in GenAI vs. Agentic AI.
+
+•
+Section to Edit: Agentic AI Sidebar (/platform/vision)
+
+•
+Instructions:
+
+1.
+Find the category PRODUCTION & OPS.
+
+2.
+Rename it to AGENTIC PRODUCTION & OPS.
+
+
+
+•
+Section to Edit: GenAI Sidebar (/genai)
+
+•
+Instructions:
+
+1.
+Find the category ENTERPRISE.
+
+2.
+Rename it to GENAI PRODUCTION & ENTERPRISE.
+
+
+

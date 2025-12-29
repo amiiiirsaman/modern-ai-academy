@@ -74,7 +74,7 @@ const agenticNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "PRODUCTION & OPS",
+    title: "AGENTIC PRODUCTION & OPS",
     items: [
       { href: "/implementation/getting-started", label: "Getting Started" },
       { href: "/implementation/use-cases", label: "Industry Use Cases" },
@@ -130,7 +130,7 @@ const genaiNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "ENTERPRISE",
+    title: "GENAI PRODUCTION & ENTERPRISE",
     items: [
       { href: "/genai/production", label: "Production Deployment" },
       { href: "/genai/implementation", label: "Implementation" },
@@ -354,7 +354,7 @@ export default function Navigation() {
                   className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "agentic" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
                   data-testid="button-nav-agentic"
                 >
-                  Agentic
+                  Agentic AI
                 </Button>
               </Link>
               <Link href="/executive">
@@ -363,7 +363,7 @@ export default function Navigation() {
                   className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "executive" ? "bg-amber-600/80 text-white" : "bg-amber-600/20 text-amber-300 border border-amber-500/30"}`}
                   data-testid="button-nav-executive"
                 >
-                  Executive
+                  Executive Leadership
                 </Button>
               </Link>
               <Button
