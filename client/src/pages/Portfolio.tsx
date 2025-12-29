@@ -10,24 +10,21 @@ import { Cpu, Layers, Bot, AppWindow, Shield, Database, Sparkles, Code2, Server,
 
 const vendorColumns: TableColumn[] = [
   { key: "capability", label: "Capability", sortable: true },
-  { key: "aws", label: "AWS", type: "badge", sortable: true },
-  { key: "azure", label: "Azure", type: "badge", sortable: true },
-  { key: "gcp", label: "GCP", type: "badge", sortable: true },
+  { key: "aws", label: "AWS", sortable: false },
+  { key: "azure", label: "Azure", sortable: false },
+  { key: "gcp", label: "Google Cloud", sortable: false },
 ];
 
 const vendorData: TableRow[] = [
-  { capability: "Foundation Model Choice", aws: "Best", azure: "Good", gcp: "Good" },
-  { capability: "Custom Chip Offerings", aws: "Best", azure: "Low", gcp: "Good" },
-  { capability: "Agent Runtime", aws: "Best", azure: "Medium", gcp: "Medium" },
-  { capability: "Agent Memory", aws: "Best", azure: "Medium", gcp: "Low" },
-  { capability: "Multi-Agent Orchestration", aws: "Best", azure: "Good", gcp: "Medium" },
-  { capability: "RAG/Knowledge Base", aws: "Best", azure: "Good", gcp: "Good" },
-  { capability: "Guardrails & Safety", aws: "Best", azure: "Good", gcp: "Good" },
-  { capability: "Enterprise Security", aws: "Best", azure: "Best", gcp: "Good" },
-  { capability: "Model Customization", aws: "Best", azure: "Medium", gcp: "Good" },
-  { capability: "Cost Optimization", aws: "Best", azure: "Medium", gcp: "Good" },
-  { capability: "Developer Experience", aws: "Good", azure: "Good", gcp: "Good" },
-  { capability: "Open Source Integration", aws: "Best", azure: "Medium", gcp: "Good" },
+  { capability: "Main Platform", aws: "Amazon Bedrock", azure: "Azure AI Studio", gcp: "Vertex AI" },
+  { capability: "Agent Runtime", aws: "AgentCore", azure: "AI Studio Prompt Flow", gcp: "Vertex AI Agents" },
+  { capability: "Model Access", aws: "Bedrock (30+ models)", azure: "Azure OpenAI Service", gcp: "Model Garden (100+ models)" },
+  { capability: "Proprietary Models", aws: "Nova 2 Family", azure: "(Relies on OpenAI)", gcp: "Gemini Family" },
+  { capability: "Open Source SDK", aws: "Strands Agents", azure: "Semantic Kernel", gcp: "(Less emphasized)" },
+  { capability: "Managed RAG", aws: "Knowledge Bases", azure: "Azure AI Search", gcp: "Vertex AI Search" },
+  { capability: "Safety & Guardrails", aws: "Bedrock Guardrails", azure: "Azure AI Content Safety", gcp: "Vertex AI Safety Filters" },
+  { capability: "Custom Silicon", aws: "Trainium / Inferentia", azure: "Maia / Cobalt", gcp: "TPUs" },
+  { capability: "Key Differentiator", aws: "Managed Agent Runtime", azure: "Deep OpenAI Integration", gcp: "Data & Analytics Ecosystem" },
 ];
 
 const pricingColumns: TableColumn[] = [
