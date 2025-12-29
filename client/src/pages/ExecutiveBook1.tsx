@@ -17,7 +17,7 @@ import {
   Bot, BarChart3, AlertTriangle, Globe, Handshake, 
   MessageSquare, Shield, Scale, Lightbulb, CheckCircle2, 
   Sparkles, BookOpen, Quote, ListOrdered, ArrowRight,
-  ChevronRight, ArrowDown, DollarSign, FileText
+  ChevronRight, ArrowDown, DollarSign, FileText, Cpu
 } from "lucide-react";
 import { Link } from "wouter";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
@@ -305,6 +305,58 @@ const chapters = [
           { title: "Communication Strategy", desc: "Transparent communication about AI's role, impact, and organizational commitment." },
           { title: "Fear and Resistance", desc: "Addressing concerns about job displacement, skill obsolescence, and loss of control." },
           { title: "Quick Wins", desc: "Demonstrating early value to build momentum and reduce resistance." }
+        ]
+      }
+    ]
+  },
+  {
+    num: 7.5,
+    title: "Technical Literacy for AI Executives",
+    icon: Cpu,
+    description: "You don't need to code, but you do need to speak the language. This chapter gives you the technical fluency to have credible conversations with engineers, evaluate vendor claims, and make informed technology decisions.",
+    sections: [
+      {
+        id: "7.5.1",
+        title: "The AI Stack Demystified",
+        content: "Understanding the technology layers that power modern AI systems—from hardware to applications.",
+        points: [
+          { title: "Hardware Layer", desc: "GPUs (NVIDIA H100, A100) provide parallel processing for AI. TPUs (Google's custom chips) optimize for TensorFlow. Cost: $10K-$40K per GPU, or $2-4/hour cloud rental. Data centers consume 1-2MW of power for large AI clusters." },
+          { title: "Cloud Platforms", desc: "AWS (SageMaker, Bedrock), Azure (OpenAI Service, ML Studio), GCP (Vertex AI, TPU pods). Each offers managed AI services. Typical enterprise spend: $500K-$5M/year. Lock-in risk is real—plan for multi-cloud from day one." },
+          { title: "Frameworks & Libraries", desc: "PyTorch (Meta, preferred by researchers, 70% of new papers) vs. TensorFlow (Google, production-focused). Hugging Face provides 500K+ pre-trained models. LangChain orchestrates LLM applications. Choose based on team skills, not hype." },
+          { title: "Model Types", desc: "LLMs (GPT-4, Claude, Llama) for text. Diffusion models (DALL-E, Midjourney, Stable Diffusion) for images. Whisper for speech. Each has different cost/quality/speed tradeoffs. GPT-4: $0.03/1K tokens. Llama: free but requires infrastructure." }
+        ]
+      },
+      {
+        id: "7.5.2",
+        title: "How LLMs Actually Work: The 5-Minute MBA",
+        content: "A non-technical explanation of the core concepts powering modern AI language models.",
+        points: [
+          { title: "Tokens: The Words", desc: "LLMs don't read words—they read 'tokens' (word pieces). 'Understanding' = 'Under' + 'stand' + 'ing' = 3 tokens. GPT-4 handles 128K tokens (~100 pages). You pay per token: 1M tokens ≈ $30 input, $60 output. Average email = 200 tokens." },
+          { title: "Embeddings: The Meanings", desc: "Each token becomes a list of 1,536+ numbers representing its meaning. Similar concepts have similar numbers. 'King' - 'Man' + 'Woman' ≈ 'Queen' mathematically. This is how AI understands relationships without being explicitly taught." },
+          { title: "Attention: The Focus", desc: "The 'Transformer' architecture uses 'attention' to determine which words relate to which. When processing 'The bank by the river,' attention helps distinguish financial bank from riverbank. More attention heads = better understanding = more compute cost." },
+          { title: "Training: The Learning", desc: "Models learn by predicting the next word in billions of sentences. GPT-4 trained on ~13 trillion tokens. Training cost: $50M-$100M. Fine-tuning your data: $10K-$100K. Inference (running): $0.001-$0.10 per query." }
+        ]
+      },
+      {
+        id: "7.5.3",
+        title: "Key Terminology & Buzzword Buster",
+        content: "A practical glossary of AI terms every executive needs to know—and the hype to ignore.",
+        points: [
+          { title: "Fine-Tuning vs. RAG", desc: "Fine-tuning: Retrain the model on your data ($10K-$100K, takes weeks, bakes knowledge in). RAG (Retrieval-Augmented Generation): Keep model as-is, search your documents at query time ($1K-$10K, deploys in days, always current). Start with RAG; fine-tune only if RAG fails." },
+          { title: "Hallucination", desc: "When AI generates plausible-sounding but false information. Happens 3-15% of the time depending on task. Not a bug—it's how generative models work. Mitigation: RAG, fact-checking layers, human review for high-stakes. Never deploy unvalidated AI for medical, legal, or financial advice." },
+          { title: "Emergent Properties & Scaling Laws", desc: "Larger models develop unexpected capabilities (emergence). GPT-4 can pass the bar exam; GPT-3 couldn't. Scaling laws predict: 10x more compute = predictable improvement. But diminishing returns are real—GPT-5 won't be 10x better than GPT-4." },
+          { title: "Prompt Engineering vs. Agents", desc: "Prompt engineering: Crafting inputs to get better outputs (free, immediate, 50% of value). Agents: AI that takes actions, uses tools, and chains reasoning (complex, expensive, 2024+ trend). Start with prompting; graduate to agents for automation." }
+        ]
+      },
+      {
+        id: "7.5.4",
+        title: "Reading a Technical Paper (for Non-Techies)",
+        content: "How to extract value from AI research without getting lost in the mathematics.",
+        points: [
+          { title: "The Abstract & Introduction", desc: "Read the first 2 paragraphs: What problem do they solve? What's the claimed improvement? Look for specific numbers: '23% better than GPT-4' means something. 'State-of-the-art performance' without numbers means nothing." },
+          { title: "The Diagrams & Tables", desc: "Skip to figures. The architecture diagram shows how it works. The benchmark tables show if it works. Find your use case in the benchmarks. If they only test on academic datasets, real-world performance is unknown." },
+          { title: "Limitations Section", desc: "Always read this. Honest researchers disclose: What doesn't work? What wasn't tested? What resources are required? If there's no limitations section, be skeptical. Every system has limitations." },
+          { title: "The Business Translation", desc: "For each paper, answer: (1) Does this solve a problem we have? (2) Is it ready for production or just research? (3) What would it cost to implement? (4) Who else is using it? If answers are unclear, the paper isn't relevant yet." }
         ]
       }
     ]
