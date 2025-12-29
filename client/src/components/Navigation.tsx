@@ -280,10 +280,10 @@ export default function Navigation() {
               <div key={group.title} className="mb-2">
                 <button
                   onClick={() => toggleGroup(group.title)}
-                  className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-cyan-400 tracking-wider"
+                  className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-cyan-400 tracking-wider text-left"
                   data-testid={`sidebar-group-${group.title.toLowerCase().replace(/\s+/g, '-')}`}
                 >
-                  {group.title}
+                  <span className="text-left">{group.title}</span>
                   {expandedGroups.includes(group.title) ? (
                     <ChevronDown className="w-3 h-3" />
                   ) : (
@@ -406,7 +406,7 @@ export default function Navigation() {
               </Link>
               {navGroups.map((group) => (
                 <div key={group.title} className="mb-4">
-                  <div className="text-xs font-semibold text-cyan-400 tracking-wider px-3 py-2">
+                  <div className="text-xs font-semibold text-cyan-400 tracking-wider px-3 py-2 text-left">
                     {group.title}
                   </div>
                   <div className="space-y-1">
