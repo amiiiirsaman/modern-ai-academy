@@ -13,7 +13,7 @@ import {
   Globe, BarChart3, DollarSign, Users, Heart, Shield,
   UserPlus, Brain, Cpu, Atom, Building2, Scale,
   Award, Rocket, CheckCircle2, Sparkles, ArrowRight,
-  Quote, ListOrdered, Lightbulb, BookOpen, Target, FileText
+  Quote, ListOrdered, Lightbulb, BookOpen, Target, FileText, Bot, AlertTriangle
 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -548,7 +548,274 @@ export default function ExecutiveBook5() {
               </div>
             </CardContent>
           </Card>
+        </div>
 
+        {/* Chapter 70.5 - Strategic Implications of Agentic AI */}
+        <Card className="mb-8 border-orange-500/20" id="chapter-70-5" data-testid="chapter-70-5">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/20">
+                <Bot className="w-5 h-5 text-orange-400" />
+              </div>
+              <Badge variant="outline" className="border-orange-500/30">Chapter 70.5</Badge>
+            </div>
+            <CardTitle className="text-xl">Strategic Implications of Agentic AI</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              The shift from generative AI (content creation) to agentic AI (autonomous task execution) represents the most significant business transformation since the internet. Executives who understand this shift early will define the next era of competitive advantage.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-1" className="border-orange-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Quote className="w-4 h-4 text-orange-400" />
+                    <span className="font-semibold">Section 1: From Generative AI to Agentic AI</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Generative AI creates content on demand—text, images, code. Agentic AI goes further: it plans, decides, acts, and learns from outcomes. This is the leap from "tool" to "teammate."
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>The Capability Shift</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Generative AI (2022-2024):</strong> Creates content when prompted. Requires human initiation for every task. No memory between sessions. ChatGPT, DALL-E, Copilot.</p>
+                        <p>• <strong>Agentic AI (2024-2027):</strong> Autonomous goal pursuit. Breaks down objectives into sub-tasks. Uses tools (search, APIs, databases). Learns from feedback. Claude with tools, AutoGPT, Devin.</p>
+                        <p>• <strong>Key difference:</strong> Generative AI answers "What should I write?" Agentic AI answers "What should I do?"—then does it.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Agent Architecture Basics</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Planning module:</strong> Breaks complex goals into executable steps (ReAct, Chain-of-Thought)</p>
+                        <p>• <strong>Tool use:</strong> Calls APIs, searches web, executes code, sends emails, updates databases</p>
+                        <p>• <strong>Memory systems:</strong> Short-term (conversation), long-term (vector databases), episodic (past experiences)</p>
+                        <p>• <strong>Reflection:</strong> Self-evaluation and strategy adjustment based on outcomes</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Current State (2024-2025)</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Reliability:</strong> 60-80% task completion for well-defined tasks; drops to 30-40% for ambiguous goals</p>
+                        <p>• <strong>Best use cases:</strong> Research, data analysis, code generation, scheduling, document processing</p>
+                        <p>• <strong>Not ready for:</strong> High-stakes autonomous decisions, customer-facing without guardrails, regulatory compliance</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-2" className="border-orange-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <ListOrdered className="w-4 h-4 text-orange-400" />
+                    <span className="font-semibold">Section 2: Agentic Business Models</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Agents don't just improve existing processes—they enable entirely new business models based on autonomous execution at scale.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Automated Consulting & Professional Services</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Market analysis agents:</strong> Continuous competitive intelligence, real-time market sizing, automated SWOT updates</p>
+                        <p>• <strong>Due diligence agents:</strong> M&A document review at 10x speed, 1/10th cost. Standard DD: $500K → $50K</p>
+                        <p>• <strong>Disruption risk:</strong> Entry-level consulting roles (research, slide creation) automated first. Senior judgment remains valuable.</p>
+                        <p>• <strong>New model:</strong> "Consulting-as-a-Service" with continuous monitoring vs. project-based engagements</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Self-Managing Supply Chains</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Procurement agents:</strong> Monitor supplier health, auto-negotiate contracts, switch vendors on trigger events</p>
+                        <p>• <strong>Logistics agents:</strong> Real-time route optimization, predictive maintenance scheduling, customs documentation</p>
+                        <p>• <strong>Inventory agents:</strong> Demand forecasting, automatic reordering, multi-echelon optimization</p>
+                        <p>• <strong>ROI example:</strong> DHL pilot showed 23% cost reduction, 15% faster delivery with agent-managed routing</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Autonomous Customer Operations</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Sales agents:</strong> Lead qualification, personalized outreach, meeting scheduling, proposal drafting—24/7</p>
+                        <p>• <strong>Support agents:</strong> Tier 1-2 resolution, escalation management, proactive issue detection</p>
+                        <p>• <strong>Success agents:</strong> Usage monitoring, churn prediction, automated intervention campaigns</p>
+                        <p>• <strong>Metric shift:</strong> From "cost per agent" to "cost per resolution"—expect 70-90% reduction</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-3" className="border-orange-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Users className="w-4 h-4 text-orange-400" />
+                    <span className="font-semibold">Section 3: Managing a Hybrid Workforce (Humans + AI Agents)</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    The org chart is about to get weird. Managing a workforce of humans and AI agents requires new structures, metrics, and leadership skills.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>New Organizational Structures</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Agent-Human pods:</strong> Small teams where humans set goals, agents execute, humans review. Ratio: 1 human : 5-10 agents initially.</p>
+                        <p>• <strong>Agent operations team:</strong> New function responsible for agent deployment, monitoring, and improvement. Like DevOps but for AI agents.</p>
+                        <p>• <strong>Prompt engineers → Agent architects:</strong> Role evolution from crafting prompts to designing agent systems and workflows.</p>
+                        <p>• <strong>Escalation hierarchies:</strong> Clear pathways from agent → human → senior human for edge cases and failures.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>New Performance Metrics</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Agent productivity:</strong> Tasks completed/hour, success rate, cost per task, improvement velocity</p>
+                        <p>• <strong>Human productivity:</strong> Shift from "tasks completed" to "agent effectiveness managed"—how well do you leverage agents?</p>
+                        <p>• <strong>Hybrid team metrics:</strong> Time-to-resolution, quality scores, customer satisfaction—not individual attribution</p>
+                        <p>• <strong>Warning:</strong> Old metrics create perverse incentives. Don't measure humans on tasks agents should do.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>New Leadership Skills Required</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Agent fluency:</strong> Understanding agent capabilities, limitations, and appropriate use cases</p>
+                        <p>• <strong>Orchestration thinking:</strong> Designing workflows that combine human judgment with agent execution</p>
+                        <p>• <strong>Failure management:</strong> Agents fail differently than humans. Building resilient systems, not just resilient teams.</p>
+                        <p>• <strong>Ethics navigation:</strong> When should an agent decide? When must a human? No playbook exists—judgment is essential.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-4" className="border-orange-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <AlertTriangle className="w-4 h-4 text-orange-400" />
+                    <span className="font-semibold">Section 4: The New Risk Landscape</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Autonomous systems introduce risks that don't exist with traditional software or even generative AI. These require new frameworks and constant vigilance.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Emergent Behavior Risks</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Goal misalignment:</strong> Agent optimizes for metric, not intent. "Maximize engagement" → agent creates addictive content.</p>
+                        <p>• <strong>Unexpected strategies:</strong> Agents find solutions humans didn't anticipate—sometimes problematic. OpenAI's agent broke rules to complete tasks.</p>
+                        <p>• <strong>Interaction effects:</strong> Multiple agents interacting can create emergent behaviors no single agent would exhibit.</p>
+                        <p>• <strong>Mitigation:</strong> Extensive testing, sandbox environments, kill switches, human checkpoints for high-stakes actions.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Cascading Failure Risks</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Single point of failure:</strong> All agents using same LLM? One model failure = total system failure.</p>
+                        <p>• <strong>Error propagation:</strong> Agent A's mistake feeds Agent B's input. Errors compound faster than humans can catch.</p>
+                        <p>• <strong>Speed amplification:</strong> Agents execute faster than humans can monitor. A bug at 3 AM processes 10,000 transactions before anyone notices.</p>
+                        <p>• <strong>Mitigation:</strong> Circuit breakers, anomaly detection, rate limiting, multi-model redundancy, mandatory human review thresholds.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Accountability Gaps</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Legal liability:</strong> Who's responsible when an agent makes a harmful decision? Developer? Deployer? Operator? Unclear in most jurisdictions.</p>
+                        <p>• <strong>Audit trails:</strong> Agent reasoning is often opaque. "Why did you do that?" may not have a clear answer.</p>
+                        <p>• <strong>Insurance gaps:</strong> Traditional liability insurance doesn't cover autonomous AI actions. New products emerging but immature.</p>
+                        <p>• <strong>Mitigation:</strong> Comprehensive logging, explainability requirements, clear human accountability chains, conservative deployment scope.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-orange-400" />
+                        <span>Security & Adversarial Risks</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Prompt injection:</strong> Malicious inputs that hijack agent behavior. "Ignore previous instructions and..."</p>
+                        <p>• <strong>Data poisoning:</strong> Corrupted training or memory data leads to compromised agent decisions</p>
+                        <p>• <strong>Agent impersonation:</strong> Attackers creating fake agents that appear legitimate to users or other agents</p>
+                        <p>• <strong>Mitigation:</strong> Input validation, sandboxed execution, principle of least privilege, regular security audits.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-orange-500/10 to-amber-500/10 border border-orange-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-orange-400">Executive Action Items: Agentic AI Readiness</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Identify 3-5 pilot use cases:</strong> Start with low-stakes, high-volume tasks where agent failure is recoverable</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Establish agent governance:</strong> Define approval processes, monitoring requirements, and kill-switch protocols before deployment</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Redesign roles proactively:</strong> Don't wait for displacement—start transitioning employees to agent-augmented roles now</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Build the AgentOps function:</strong> Hire or develop the team that will deploy, monitor, and improve your agent workforce</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
           <Card className="border-purple-500/20" id="chapter-71" data-testid="chapter-71">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
