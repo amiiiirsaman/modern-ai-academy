@@ -29,6 +29,20 @@ export default function ExecutiveBook2() {
         description="Chapters 16-30: Master AI strategy implementation, comprehensive risk management, vendor ecosystems, and organizational change leadership."
         gradientColors="from-emerald-500 to-teal-500"
       >
+        <div className="mb-10">
+          <Link href="/executive/book2/cases">
+            <Button 
+              size="lg" 
+              className="w-full py-6 text-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white gap-3" 
+              data-testid="link-case-studies"
+            >
+              <Target className="w-6 h-6" />
+              Start with Practical Application: Case Studies & Exercises
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+
         {/* Diagrams Section */}
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
@@ -53,16 +67,6 @@ export default function ExecutiveBook2() {
               { label: "ESG Frameworks", values: ["Sustainable AI", "Ch 16"] },
             ]}
           />
-        </div>
-
-        <div className="flex justify-center mb-8">
-          <Link href="/executive/book2/cases">
-            <Button variant="outline" className="border-emerald-500/50 text-emerald-400 gap-2" data-testid="link-case-studies">
-              <FileText className="w-4 h-4" />
-              Case Studies & Exercises
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
 
         <LayeredDiagram

@@ -28,6 +28,20 @@ export default function ExecutiveBook3() {
         description="Chapters 31-45: Master enterprise AI architecture, consulting methodologies from top firms, business development, and thought leadership."
         gradientColors="from-violet-500 to-purple-500"
       >
+        <div className="mb-10">
+          <Link href="/executive/book3/cases">
+            <Button 
+              size="lg" 
+              className="w-full py-6 text-lg bg-gradient-to-r from-violet-500 to-purple-500 hover:from-violet-600 hover:to-purple-600 text-white gap-3" 
+              data-testid="link-case-studies"
+            >
+              <Target className="w-6 h-6" />
+              Start with Practical Application: Case Studies & Exercises
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
             title="Architecture & Consulting Mastery"
@@ -51,16 +65,6 @@ export default function ExecutiveBook3() {
               { label: "Thought Leadership", values: ["Positioning & Influence", "Ch 44, 45"] },
             ]}
           />
-        </div>
-
-        <div className="flex justify-center mb-8">
-          <Link href="/executive/book3/cases">
-            <Button variant="outline" className="border-violet-500/50 text-violet-400 gap-2" data-testid="link-case-studies">
-              <FileText className="w-4 h-4" />
-              Case Studies & Exercises
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
 
         <LayeredDiagram

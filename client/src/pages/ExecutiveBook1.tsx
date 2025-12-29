@@ -631,6 +631,20 @@ export default function ExecutiveBook1() {
         description="Chapters 1-15: Building your leadership foundation for AI executive roles. Master executive presence, develop strategic business acumen, and lead with ethical AI principles."
         gradientColors="from-amber-500 to-orange-500"
       >
+        <div className="mb-10">
+          <Link href="/executive/book1/cases">
+            <Button 
+              size="lg" 
+              className="w-full py-6 text-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white gap-3" 
+              data-testid="link-case-studies"
+            >
+              <Target className="w-6 h-6" />
+              Start with Practical Application: Case Studies & Exercises
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
             title="Executive AI Leadership Journey"
@@ -654,16 +668,6 @@ export default function ExecutiveBook1() {
               { label: "BCG Deploy-Reshape", values: ["Industry Applications", "Ch 4, 5, 6"] },
             ]}
           />
-        </div>
-
-        <div className="flex justify-center mb-8">
-          <Link href="/executive/book1/cases">
-            <Button variant="outline" className="border-amber-500/50 text-amber-400 gap-2" data-testid="link-case-studies">
-              <FileText className="w-4 h-4" />
-              Case Studies & Exercises
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
 
         <div className="flex gap-6 mt-8">

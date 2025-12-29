@@ -28,6 +28,20 @@ export default function ExecutiveBook5() {
         description="Chapters 61-75: Master the future of AI leadership, emerging technologies, societal impact, and executive integration across all competencies."
         gradientColors="from-cyan-500 to-blue-500"
       >
+        <div className="mb-10">
+          <Link href="/executive/book5/cases">
+            <Button 
+              size="lg" 
+              className="w-full py-6 text-lg bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white gap-3" 
+              data-testid="link-case-studies"
+            >
+              <Target className="w-6 h-6" />
+              Start with Practical Application: Case Studies & Exercises
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
           <TimelineDiagram
             title="Future Leadership Mastery"
@@ -51,16 +65,6 @@ export default function ExecutiveBook5() {
               { label: "Executive Development", values: ["Legacy & Growth", "Ch 74, 75"] },
             ]}
           />
-        </div>
-
-        <div className="flex justify-center mb-8">
-          <Link href="/executive/book5/cases">
-            <Button variant="outline" className="border-cyan-500/50 text-cyan-400 gap-2" data-testid="link-case-studies">
-              <FileText className="w-4 h-4" />
-              Case Studies & Exercises
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
 
         <LayeredDiagram
