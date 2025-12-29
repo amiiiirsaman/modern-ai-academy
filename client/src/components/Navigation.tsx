@@ -11,9 +11,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+interface NavItem {
+  href: string;
+  label: string;
+  subtitle?: string;
+}
+
 interface NavGroup {
   title: string;
-  items: { href: string; label: string }[];
+  items: NavItem[];
 }
 
 const agenticNavGroups: NavGroup[] = [
@@ -79,7 +85,7 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/implementation/getting-started", label: "Getting Started" },
       { href: "/implementation/use-cases", label: "Industry Use Cases" },
       { href: "/implementation/evaluation", label: "Testing & Evaluation" },
-      { href: "/implementation/security", label: "Security & Guardrails" },
+      { href: "/implementation/security", label: "Security & Guardrails", subtitle: "Operational Security & Agent Safety" },
       { href: "/implementation/platforms", label: "Enterprise Deployment" },
       { href: "/implementation/best-practices", label: "Best Practices" },
       { href: "/advanced/trends", label: "Future Trends" },
@@ -106,7 +112,7 @@ const genaiNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "MODEL TRAINING",
+    title: "MODEL TRAINING TECHNIQUES",
     items: [
       { href: "/genai/fine-tuning", label: "Fine-Tuning" },
       { href: "/genai/rft", label: "Reinforcement Fine-tuning" },
@@ -114,7 +120,7 @@ const genaiNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "RAG & RETRIEVAL",
+    title: "RAG & RETRIEVAL SYSTEMS",
     items: [
       { href: "/genai/rag", label: "RAG Fundamentals" },
       { href: "/genai/chatbots", label: "Chatbots & Assistants" },
@@ -125,7 +131,7 @@ const genaiNavGroups: NavGroup[] = [
     title: "ADVANCED TOPICS",
     items: [
       { href: "/genai/advanced", label: "Advanced GenAI" },
-      { href: "/genai/safety", label: "Safety & Ethics" },
+      { href: "/genai/safety", label: "Safety & Ethics", subtitle: "Technical Guardrails & Content Filtering" },
       { href: "/genai/nextgen", label: "Next-Gen AI" },
     ],
   },
@@ -291,13 +297,18 @@ export default function Navigation() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className={`w-full justify-start text-sm font-normal pl-4 ${
+                          className={`w-full justify-start text-sm font-normal pl-4 h-auto py-1.5 ${
                             location === item.href 
                               ? "bg-sidebar-accent text-sidebar-accent-foreground border-l-2 border-cyan-400" 
                               : "text-muted-foreground"
                           }`}
                         >
-                          {item.label}
+                          <div className="flex flex-col items-start">
+                            <span>{item.label}</span>
+                            {item.subtitle && (
+                              <span className="text-[10px] text-muted-foreground/60 font-normal">({item.subtitle})</span>
+                            )}
+                          </div>
                         </Button>
                       </Link>
                     ))}
@@ -404,12 +415,17 @@ export default function Navigation() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className={`w-full justify-start pl-4 ${
+                          className={`w-full justify-start pl-4 h-auto py-1.5 ${
                             location === item.href ? "bg-sidebar-accent" : ""
                           }`}
                           data-testid={`mobile-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         >
-                          {item.label}
+                          <div className="flex flex-col items-start">
+                            <span>{item.label}</span>
+                            {item.subtitle && (
+                              <span className="text-[10px] text-muted-foreground/60 font-normal">({item.subtitle})</span>
+                            )}
+                          </div>
                         </Button>
                       </Link>
                     ))}

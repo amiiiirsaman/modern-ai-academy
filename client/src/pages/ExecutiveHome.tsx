@@ -39,6 +39,7 @@ const executiveBooks = [
       {
         part: "II",
         title: "AI Governance Foundations",
+        description: "Strategic policy, compliance frameworks, and responsible innovation at the organizational level.",
         chapters: [
           { num: 13, title: "Advanced AI Governance Frameworks" },
           { num: 14, title: "Regulatory Mastery & Compliance" },
@@ -58,6 +59,7 @@ const executiveBooks = [
       {
         part: "III",
         title: "AI Governance & Ethics",
+        description: "Strategic policy, compliance frameworks, and responsible innovation at the organizational level.",
         chapters: [
           { num: 16, title: "Sustainable AI & Environmental Impact" },
           { num: 17, title: "AI Risk Management & Enterprise Risk Integration" },
@@ -295,10 +297,13 @@ export default function ExecutiveHome() {
                     <div className="grid md:grid-cols-2 gap-4">
                       {book.parts.map((part) => (
                         <div key={part.part} className="bg-background/50 rounded-lg p-4">
-                          <h4 className="font-medium text-sm mb-2 flex items-center gap-2">
+                          <h4 className="font-medium text-sm mb-1 flex items-center gap-2">
                             <Badge variant="outline" className="text-xs">Part {part.part}</Badge>
                             {part.title}
                           </h4>
+                          {(part as any).description && (
+                            <p className="text-xs text-muted-foreground/70 mb-2 italic">{(part as any).description}</p>
+                          )}
                           <ul className="space-y-1">
                             {part.chapters.slice(0, 4).map((ch) => (
                               <li key={ch.num} className="text-sm text-muted-foreground flex items-start gap-2">
