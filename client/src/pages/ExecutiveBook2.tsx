@@ -19,6 +19,7 @@ import {
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
+import RelatedContent from "@/components/RelatedContent";
 
 export default function ExecutiveBook2() {
   return (
@@ -1438,6 +1439,15 @@ export default function ExecutiveBook2() {
             </div>
           </CardContent>
         </Card>
+
+        <RelatedContent 
+          links={[
+            { 
+              text: "Explore real-world examples in the Agentic AI Industry Use Cases", 
+              href: "/implementation/use-cases" 
+            }
+          ]} 
+        />
 
         <div className="mb-8 p-4 rounded-lg bg-gradient-to-r from-green-500/10 to-purple-500/10 border border-green-500/20">
           <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">

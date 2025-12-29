@@ -3,6 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Bot, CheckCircle2, Sparkles } from "lucide-react";
+import RelatedContent from "@/components/RelatedContent";
 
 const chapters = [
   {
@@ -111,6 +112,15 @@ export default function GenAIApplications() {
               </section>
             );
           })}
+
+          <RelatedContent 
+            links={[
+              { 
+                text: "See how this applies in the Agentic AI section on Multi-Agent Systems", 
+                href: "/architecture/multi-agent" 
+              }
+            ]} 
+          />
         </div>
       </ContentPage>
     </PageLayout>

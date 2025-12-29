@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import FeatureList from "@/components/FeatureList";
 import { Bot, Brain, Wrench, Database, FileText, Users, ArrowRight, Network, Code, Zap, MessageSquare, Info, Target } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
+import RelatedContent from "@/components/RelatedContent";
 
 export default function MultiAgent() {
   return (
@@ -645,6 +646,15 @@ if __name__ == "__main__":
               </CardContent>
             </Card>
           </div>
+
+          <RelatedContent 
+            links={[
+              { 
+                text: "Learn the fundamentals in the GenAI section on Robotics", 
+                href: "/genai/applications" 
+              }
+            ]} 
+          />
         </section>
       </ContentPage>
     </PageLayout>
