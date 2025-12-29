@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import PageLayout from "@/components/PageLayout";
+import JumpToChapter from "@/components/JumpToChapter";
 import { 
   Crown, Users, Target, Shield, Building2, Globe,
   TrendingUp, Brain, Briefcase, Award, BookOpen, ArrowRight,
@@ -201,6 +202,16 @@ const colorClasses: Record<string, { border: string; bg: string; gradient: strin
   amber: { border: "border-amber-500/30", bg: "bg-amber-500/10", gradient: "from-amber-500 to-amber-600" }
 };
 
+const executiveChapterMap = executiveBooks.flatMap(book => 
+  book.parts.flatMap(part => 
+    part.chapters.map(ch => ({
+      num: ch.num,
+      title: ch.title,
+      href: `${book.href}#chapter-${ch.num}`
+    }))
+  )
+);
+
 export default function ExecutiveHome() {
   const totalChapters = 75;
 
@@ -256,9 +267,13 @@ export default function ExecutiveHome() {
           <h2 className="text-3xl font-bold text-center mb-4" data-testid="heading-curriculum">
             Complete Executive Curriculum
           </h2>
-          <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
             5 comprehensive books covering every aspect of AI executive leadership - from foundational presence to future strategy.
           </p>
+          
+          <div className="flex justify-center mb-8">
+            <JumpToChapter chapters={executiveChapterMap} label="Jump to Chapter..." />
+          </div>
           
           <div className="space-y-8 max-w-5xl mx-auto">
             {executiveBooks.map((book) => {

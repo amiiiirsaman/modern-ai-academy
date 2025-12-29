@@ -4,11 +4,51 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import JumpToChapter from "@/components/JumpToChapter";
 import { 
   Brain, Cpu, Wand2, Database, MessageSquare, Shield, 
   TrendingUp, Zap, Code, BookOpen, ArrowRight, Sparkles,
   Layers, Settings, BarChart3, Building2, Heart
 } from "lucide-react";
+
+const genaiChapterMap = [
+  { num: 1, title: "Understanding Generative AI Fundamentals", href: "/genai/fundamentals" },
+  { num: 2, title: "Transformer Architecture Deep Dive", href: "/genai/fundamentals" },
+  { num: 3, title: "Large Language Models (LLMs)", href: "/genai/fundamentals" },
+  { num: 4, title: "Foundation Models Landscape", href: "/genai/models" },
+  { num: 5, title: "Cloud Providers and AI Services", href: "/genai/models" },
+  { num: 6, title: "LLM Parameters and Configuration", href: "/genai/working-with-llms" },
+  { num: 7, title: "Advanced Prompt Engineering", href: "/genai/working-with-llms" },
+  { num: 8, title: "Extended Thinking and Reasoning Models", href: "/genai/fine-tuning" },
+  { num: 9, title: "Fine-Tuning Large Language Models", href: "/genai/fine-tuning" },
+  { num: 10, title: "Post-Training and Alignment", href: "/genai/fine-tuning" },
+  { num: 11, title: "RAG Fundamentals", href: "/genai/rag" },
+  { num: 12, title: "Advanced RAG Techniques", href: "/genai/rag" },
+  { num: 13, title: "Knowledge Bases and Document Management", href: "/genai/rag" },
+  { num: 14, title: "Building Chatbot Assistants", href: "/genai/chatbots" },
+  { num: 15, title: "Voice Assistants and Multi-Modal Interfaces", href: "/genai/chatbots" },
+  { num: 16, title: "LLM Evaluation Metrics", href: "/genai/evaluation" },
+  { num: 17, title: "LLM Benchmarks and Leaderboards", href: "/genai/evaluation" },
+  { num: 18, title: "Mixture of Experts (MoE)", href: "/genai/advanced" },
+  { num: 19, title: "Hallucination Detection and Mitigation", href: "/genai/advanced" },
+  { num: 20, title: "Diffusion Models for Image Generation", href: "/genai/advanced" },
+  { num: 21, title: "Prompt Guardrails and Content Filtering", href: "/genai/safety" },
+  { num: 22, title: "Ethical Concerns in Generative AI", href: "/genai/safety" },
+  { num: 23, title: "Data Bias and Environmental Impact", href: "/genai/safety" },
+  { num: 24, title: "LLMOps - Operations for LLMs", href: "/genai/production" },
+  { num: 25, title: "Scaling and Performance Optimization", href: "/genai/production" },
+  { num: 26, title: "Building GenAI Applications", href: "/genai/implementation" },
+  { num: 27, title: "Integration Patterns and Best Practices", href: "/genai/implementation" },
+  { num: 28, title: "Enterprise AI Strategy", href: "/genai/enterprise" },
+  { num: 29, title: "AI Governance and Compliance", href: "/genai/enterprise" },
+  { num: 30, title: "Next-Gen Models and Architectures", href: "/genai/nextgen" },
+  { num: 31, title: "Synthetic Data Generation", href: "/genai/emerging" },
+  { num: 32, title: "Self-Adapting and Continual Learning", href: "/genai/emerging" },
+  { num: 33, title: "Model Optimization, Efficiency, and Green AI", href: "/genai/emerging" },
+  { num: 34, title: "Beyond Tokenizers", href: "/genai/emerging" },
+  { num: 35, title: "Generative AI in Robotics", href: "/genai/applications" },
+  { num: 36, title: "GenAI in Healthcare", href: "/genai/healthcare" },
+];
 
 const genaiParts = [
   {
@@ -222,9 +262,13 @@ export default function GenAIHome() {
 
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12" data-testid="heading-curriculum">
+          <h2 className="text-3xl font-bold text-center mb-8" data-testid="heading-curriculum">
             Complete GenAI Curriculum
           </h2>
+          
+          <div className="flex justify-center mb-8">
+            <JumpToChapter chapters={genaiChapterMap} label="Jump to Chapter..." />
+          </div>
           
           <div className="flex justify-center">
             <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr max-w-4xl">
