@@ -14,7 +14,7 @@ import {
   Lightbulb, Zap, Handshake, FileText, TrendingUp,
   RefreshCw, BarChart3, CheckCircle2, Globe, Sparkles,
   Quote, ListOrdered, ArrowRight, Building2, DollarSign,
-  Layers, GitBranch, Scale, PieChart
+  Layers, GitBranch, Scale, PieChart, Database, RefreshCcw
 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -706,6 +706,285 @@ export default function ExecutiveBook2() {
             </div>
           </div>
         </div>
+
+        {/* Chapter 20.5 - Data Strategy & Governance as a Strategic Asset */}
+        <Card className="mb-8 border-teal-500/20" id="chapter-20-5" data-testid="chapter-20-5">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-teal-500/20 to-emerald-500/20">
+                <Database className="w-5 h-5 text-teal-400" />
+              </div>
+              <Badge variant="outline" className="border-teal-500/30">Chapter 20.5</Badge>
+            </div>
+            <CardTitle className="text-xl">Data Strategy & Governance as a Strategic Asset</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              In the AI era, data is not just an operational byproduct—it's the source of sustainable competitive advantage. Companies with superior data strategies don't just build better AI; they build moats that competitors cannot cross.
+            </p>
+
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="section-1" className="border-teal-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Shield className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 1: Data as a Defensible Moat</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Proprietary data is the new intellectual property. While models commoditize, unique datasets create lasting differentiation.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Why Data Moats Matter</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Model commoditization:</strong> GPT-4, Claude, Gemini all approach similar capabilities. The differentiator is what you train/fine-tune on.</p>
+                        <p>• <strong>Data network effects:</strong> More users → more data → better model → more users. Winner-take-most dynamics.</p>
+                        <p>• <strong>Replication difficulty:</strong> Competitors can copy your model architecture but cannot replicate 10 years of customer interactions.</p>
+                        <p>• <strong>Valuation impact:</strong> Companies with proprietary data assets valued 2-5x higher than those dependent on public data.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Types of Defensible Data</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Behavioral data:</strong> User clicks, purchases, navigation patterns—reveals preferences models can't infer from text alone.</p>
+                        <p>• <strong>Transactional data:</strong> Pricing, supply chain, inventory—enables real-time optimization competitors can't match.</p>
+                        <p>• <strong>Domain expertise data:</strong> Expert annotations, proprietary taxonomies, institutional knowledge codified into structured data.</p>
+                        <p>• <strong>Sensor/IoT data:</strong> Physical world data from devices, manufacturing, logistics—impossible to recreate historically.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Building Your Moat</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Audit data assets:</strong> Catalog all data sources. Rate each on uniqueness (1-5), volume (1-5), refresh rate (1-5). Focus on high scorers.</p>
+                        <p>• <strong>Instrument everything:</strong> Every user interaction, every process step, every decision point. Data you don't capture is advantage you don't have.</p>
+                        <p>• <strong>Legal protection:</strong> Terms of service, data licensing, trade secret protections. Don't let partners walk away with your data.</p>
+                        <p>• <strong>Time advantage:</strong> Start collecting now. The company with 5 years of data beats the one starting today.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-2" className="border-teal-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <RefreshCcw className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 2: The Data Flywheel</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    The most powerful business model in AI: product usage generates data that improves the product, which drives more usage. Compounding advantage.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>How Flywheels Work</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Step 1 - Usage:</strong> Users interact with your product (searches, clicks, purchases, corrections)</p>
+                        <p>• <strong>Step 2 - Data capture:</strong> Every interaction becomes training signal (implicit or explicit feedback)</p>
+                        <p>• <strong>Step 3 - Model improvement:</strong> Retrain/fine-tune models on new data (weekly, daily, or real-time)</p>
+                        <p>• <strong>Step 4 - Better product:</strong> Improved model → better recommendations, predictions, automations</p>
+                        <p>• <strong>Step 5 - More usage:</strong> Better product attracts more users, generates more data. Repeat.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Case Studies: Flywheel Masters</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Tesla:</strong> 5B+ miles of driving data. Every Tesla improves Autopilot for every other Tesla. Competitors would need years to match.</p>
+                        <p>• <strong>Waze:</strong> User reports → traffic accuracy → more users → more reports. Acquired by Google for $1.1B largely for data moat.</p>
+                        <p>• <strong>Spotify:</strong> 500M users generate 100B+ plays/year. Recommendation engine improves with every listen. Churn drops 15% with personalization.</p>
+                        <p>• <strong>Netflix:</strong> Every pause, rewind, rating feeds algorithm. $1B/year on AI that's trained on data competitors can't access.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Designing Your Flywheel</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Identify the loop:</strong> What user action generates valuable signal? What model improves from that signal? How does improvement drive usage?</p>
+                        <p>• <strong>Minimize latency:</strong> Tesla updates weekly, Waze updates in minutes. Faster loop = faster compounding.</p>
+                        <p>• <strong>Maximize signal density:</strong> Not all data is equal. Explicit feedback (thumbs up) beats implicit (dwell time) beats passive (page views).</p>
+                        <p>• <strong>Close the loop visibly:</strong> Show users how their input improves the product. Increases engagement and data quality.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-3" className="border-teal-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 3: Strategic Data Acquisition</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Build vs. Buy vs. Partner. The right data acquisition strategy depends on urgency, budget, and strategic importance.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Build: Generate Data Organically</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Pros:</strong> Highest quality, exclusive ownership, aligned with use case, no licensing restrictions.</p>
+                        <p>• <strong>Cons:</strong> Slow (months to years), requires user base, cold start problem for new products.</p>
+                        <p>• <strong>Best for:</strong> Core differentiators, long-term moats, behavioral data specific to your product.</p>
+                        <p>• <strong>Tactics:</strong> Freemium models, gamification for labeling, user-generated content platforms.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Buy: Acquire or License Data</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Data brokers:</strong> Acxiom, Oracle Data Cloud, Nielsen—consumer/business data at scale. $0.01-$0.50 per record.</p>
+                        <p>• <strong>Acquisition for data:</strong> Acquiring companies primarily for their data assets (e.g., Microsoft/LinkedIn, Salesforce/Tableau).</p>
+                        <p>• <strong>Pros:</strong> Immediate availability, scale, historical depth.</p>
+                        <p>• <strong>Cons:</strong> Non-exclusive, compliance risks, quality varies, ongoing licensing costs.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Partner: Data Exchanges and Collaborations</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Data consortiums:</strong> Industry groups pooling anonymized data (e.g., healthcare, financial services).</p>
+                        <p>• <strong>Clean rooms:</strong> Snowflake, AWS Clean Rooms—analyze combined data without sharing raw records. Privacy-preserving collaboration.</p>
+                        <p>• <strong>Strategic partnerships:</strong> Exclusive data sharing with complementary businesses. Lower cost than acquisition, but requires ongoing relationship management.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Synthetic Data: The New Option</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>What it is:</strong> AI-generated data that mimics real data patterns without containing actual records.</p>
+                        <p>• <strong>Use cases:</strong> Privacy compliance, rare event simulation, data augmentation, testing/development.</p>
+                        <p>• <strong>Economics:</strong> Synthetic data generation costs $0.10-$1.00 per 1K records vs. $10-$100 for real data collection.</p>
+                        <p>• <strong>Limitations:</strong> Can't capture unknown patterns, quality depends on source data, validation critical.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="section-4" className="border-teal-500/20">
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <Scale className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 4: Modern Data Governance for AI</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="space-y-4 pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    Data governance is no longer just about compliance. For AI, it's about ensuring data is high-quality, traceable, and accessible to the right models at the right time.
+                  </p>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Beyond Compliance: The AI Governance Stack</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Data quality:</strong> Accuracy, completeness, consistency, timeliness. Bad data in = bad AI out. 80% of ML time is data cleaning.</p>
+                        <p>• <strong>Data lineage:</strong> Where did this data come from? How was it transformed? Can we reproduce this training set? Essential for audit and debugging.</p>
+                        <p>• <strong>Data accessibility:</strong> Can teams find and access the data they need? Data catalogs, self-service access, democratization without chaos.</p>
+                        <p>• <strong>Data security:</strong> Role-based access, encryption, anonymization. Balance accessibility with protection.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Key Governance Capabilities for AI</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Data catalogs:</strong> Alation, Collibra, Atlan—searchable inventory of all data assets with metadata, quality scores, ownership.</p>
+                        <p>• <strong>Feature stores:</strong> Feast, Tecton, Databricks—reusable ML features with versioning, serving, and monitoring.</p>
+                        <p>• <strong>Data observability:</strong> Monte Carlo, Bigeye—automated quality monitoring, anomaly detection, impact analysis.</p>
+                        <p>• <strong>MLOps integration:</strong> Connect governance to model training pipelines. Know which data trained which model version.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>CDO vs. CAIO: Roles and Responsibilities</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Chief Data Officer (CDO):</strong> Data strategy, governance, quality, compliance. Owns the data infrastructure and policies. Reports to CEO or COO.</p>
+                        <p>• <strong>Chief AI Officer (CAIO):</strong> AI strategy, model development, AI ethics, use case prioritization. Owns AI applications and outcomes. Reports to CEO or CTO.</p>
+                        <p>• <strong>Collaboration:</strong> CDO provides the data foundation; CAIO builds the AI capabilities on top. Misalignment here = AI failure.</p>
+                        <p>• <strong>Emerging pattern:</strong> Some companies combining into Chief Data & AI Officer (CDAIO). Reduces coordination overhead but requires rare skillset.</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <Sparkles className="w-4 h-4 text-teal-400" />
+                        <span>Governance Maturity Levels</span>
+                      </div>
+                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
+                        <p>• <strong>Level 1 (Ad hoc):</strong> No formal governance. Data silos, inconsistent quality, tribal knowledge. 60% of companies.</p>
+                        <p>• <strong>Level 2 (Reactive):</strong> Basic policies exist but enforced inconsistently. Compliance-driven. 25% of companies.</p>
+                        <p>• <strong>Level 3 (Managed):</strong> Centralized governance, data catalog, quality monitoring, clear ownership. 12% of companies.</p>
+                        <p>• <strong>Level 4 (Optimized):</strong> Self-service access, automated quality, AI-ready data pipelines, continuous improvement. 3% of companies.</p>
+                      </div>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+
+            <div className="p-4 rounded-lg bg-gradient-to-r from-teal-500/10 to-emerald-500/10 border border-teal-500/20">
+              <div className="flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-teal-400 mt-0.5 flex-shrink-0" />
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-teal-400">Executive Action Items: Data Strategy</h4>
+                  <div className="space-y-1">
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Data asset audit:</strong> Inventory all data sources in 30 days. Score each on uniqueness, volume, and strategic value.</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Identify your flywheel:</strong> Map how user interactions can improve your AI, which improves the product, which drives usage.</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Appoint a CDO:</strong> If you don't have one, hire or promote. Data governance without ownership fails 90% of the time.</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-sm">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
+                      <span><strong>Implement a data catalog:</strong> Start with top 50 data sources. Self-service discovery reduces time-to-insight by 40%.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Part III Header */}
         <div className="mt-12 mb-8">
