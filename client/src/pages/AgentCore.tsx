@@ -366,6 +366,355 @@ quality_score = judge.evaluate(
           </div>
         </section>
 
+        {/* Establishing the Foundation - AI Layered Stack */}
+        <section className="mb-12" data-testid="section-establishing-foundation">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Establishing the Foundation</h2>
+          <p className="text-muted-foreground mb-6">
+            A complete AI agent platform requires multiple interconnected layers. This reference architecture shows the key components spanning from client interfaces down to operational infrastructure, with Security and Observability as cross-cutting concerns.
+          </p>
+          
+          <div className="relative mb-8">
+            {/* Side Pillars - Security (Left) */}
+            <div className="hidden lg:flex absolute left-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
+              <div className="bg-gradient-to-b from-green-600 to-green-800 text-white text-xs font-bold py-4 px-1 rounded-l-lg h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', transform: 'rotate(180deg)' }}>
+                SECURITY
+              </div>
+            </div>
+            
+            {/* Side Pillars - Observability (Right) */}
+            <div className="hidden lg:flex absolute right-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
+              <div className="bg-gradient-to-b from-blue-600 to-blue-800 text-white text-xs font-bold py-4 px-1 rounded-r-lg h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                OBSERVABILITY
+              </div>
+            </div>
+            
+            {/* Main Stack Container */}
+            <div className="lg:mx-10 space-y-2">
+              
+              {/* Layer 1: Clients */}
+              <div className="rounded-lg border-2 border-slate-400/50 bg-gradient-to-r from-slate-500/10 to-slate-600/10 p-4">
+                <div className="text-center mb-3">
+                  <Badge className="bg-slate-600 text-white font-bold">CLIENTS</Badge>
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["Enterprise Apps", "Playground", "IDEs", "Local Apps"].map((item) => (
+                    <Badge key={item} variant="outline" className="bg-white/10 text-slate-200 border-slate-400/50 px-3 py-1">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Layer 2: Orchestration/Gateway */}
+              <div className="rounded-lg border-2 border-purple-500/50 bg-gradient-to-r from-purple-500/10 to-purple-600/10 p-4">
+                <div className="text-center mb-3">
+                  <Badge className="bg-purple-600 text-white font-bold">ORCHESTRATION</Badge>
+                </div>
+                
+                {/* Gateway Section */}
+                <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-400/30 mb-3">
+                  <p className="text-xs text-purple-300 font-semibold text-center mb-3">GATEWAY</p>
+                  <div className="grid md:grid-cols-2 gap-3">
+                    <div className="p-2 rounded bg-purple-500/20 border border-purple-400/40">
+                      <p className="text-xs text-purple-300 font-medium mb-2">Model Registry</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Embedding</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Text Gen</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Others</Badge>
+                      </div>
+                    </div>
+                    <div className="p-2 rounded bg-purple-500/20 border border-purple-400/40">
+                      <p className="text-xs text-purple-300 font-medium mb-2">Agent/Tool Registry</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">A2A</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">MCP</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">3rd Party</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Layer 3: Runtime */}
+              <div className="rounded-lg border-2 border-orange-500/50 bg-gradient-to-r from-orange-500/10 to-orange-600/10 p-4">
+                <div className="text-center mb-3">
+                  <Badge className="bg-orange-600 text-white font-bold">RUNTIME - MODELS, AGENTS, TOOLS</Badge>
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["Fully Managed", "Serverless", "Containers"].map((item) => (
+                    <Badge key={item} variant="outline" className="bg-white/10 text-orange-200 border-orange-400/50 px-3 py-1">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Layer 4: Data */}
+              <div className="rounded-lg border-2 border-cyan-500/50 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4">
+                <div className="text-center mb-3">
+                  <Badge className="bg-cyan-600 text-white font-bold">DATA</Badge>
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["Training Data Store", "Vector Stores", "Graph Stores", "Ingestion Pipelines", "Agent Memory"].map((item) => (
+                    <Badge key={item} variant="outline" className="bg-white/10 text-cyan-200 border-cyan-400/50 px-3 py-1">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+              
+              {/* Layer 5: Operations */}
+              <div className="rounded-lg border-2 border-blue-500/50 bg-gradient-to-r from-blue-500/10 to-blue-600/10 p-4">
+                <div className="text-center mb-3">
+                  <Badge className="bg-blue-600 text-white font-bold">OPERATIONS</Badge>
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["Automation", "Version Control", "Config Management", "Prompt Management"].map((item) => (
+                    <Badge key={item} variant="outline" className="bg-white/10 text-blue-200 border-blue-400/50 px-3 py-1">
+                      {item}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Mobile-friendly side pillars */}
+          <div className="lg:hidden mb-6 grid grid-cols-2 gap-4">
+            <div className="p-3 rounded-lg bg-green-500/10 border border-green-400/30 text-center">
+              <p className="text-xs text-green-300 font-semibold">SECURITY</p>
+              <p className="text-xs text-muted-foreground mt-1">Identity, Access Control, Guardrails, Risk, Governance</p>
+            </div>
+            <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-400/30 text-center">
+              <p className="text-xs text-blue-300 font-semibold">OBSERVABILITY</p>
+              <p className="text-xs text-muted-foreground mt-1">Monitoring, Tracing, Feedback, Evaluation, Costs</p>
+            </div>
+          </div>
+          
+          {/* Layer Details */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-green-400" />
+                  Security Pillar
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Identity & Auth: SSO, OAuth, API keys, service accounts",
+                  "Access Control: RBAC, ABAC, resource policies",
+                  "Guardrails: Content filtering, PII protection, safety rules",
+                  "Risk Management: Threat detection, anomaly monitoring",
+                  "Governance: Audit logs, compliance reporting, policies"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-blue-400" />
+                  Observability Pillar
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Monitoring: Real-time dashboards, health checks, SLOs",
+                  "Tracing: Distributed traces, latency analysis, spans",
+                  "User Feedback: Thumbs up/down, ratings, corrections",
+                  "Evaluation: LLM-as-judge, accuracy metrics, quality scores",
+                  "Cost Tracking: Token usage, API costs, budget alerts"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Foundational Services to Run Agents at Scale */}
+        <section className="mb-12" data-testid="section-foundational-services">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Foundational Services to Run Agents at Scale</h2>
+          <p className="text-muted-foreground mb-6">
+            AWS provides purpose-built services for running production AI agents. Amazon Bedrock provides model access and customization, while AgentCore handles the operational infrastructure for secure, scalable deployment.
+          </p>
+          
+          {/* AWS Services Stack Diagram */}
+          <div className="relative mb-8">
+            {/* Colorful border frame */}
+            <div className="rounded-lg p-1 bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500">
+              <div className="rounded-lg bg-background p-6">
+                
+                {/* Top Row: Bedrock + Customization + Knowledge Bases */}
+                <div className="grid md:grid-cols-3 gap-4 mb-6">
+                  {/* Amazon Bedrock */}
+                  <div className="rounded-lg border-2 border-purple-500/50 bg-gradient-to-b from-purple-500/10 to-purple-600/10 p-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Brain className="w-5 h-5 text-purple-400" />
+                      <span className="font-semibold text-purple-300">Amazon Bedrock</span>
+                    </div>
+                    <div className="space-y-2">
+                      <Badge variant="outline" className="w-full justify-start bg-white/5 text-purple-200 border-purple-400/30 py-1">
+                        <Cpu className="w-3 h-3 mr-2" />
+                        Model Access
+                      </Badge>
+                      <Badge variant="outline" className="w-full justify-start bg-white/5 text-purple-200 border-purple-400/30 py-1">
+                        <Activity className="w-3 h-3 mr-2" />
+                        Cost & Performance Optimization
+                      </Badge>
+                    </div>
+                  </div>
+                  
+                  {/* Customization & Guardrails */}
+                  <div className="rounded-lg border-2 border-fuchsia-500/50 bg-gradient-to-b from-fuchsia-500/10 to-fuchsia-600/10 p-4">
+                    <div className="space-y-2">
+                      <Badge variant="outline" className="w-full justify-start bg-white/5 text-fuchsia-200 border-fuchsia-400/30 py-1">
+                        <Wrench className="w-3 h-3 mr-2" />
+                        Customization
+                      </Badge>
+                      <Badge variant="outline" className="w-full justify-start bg-white/5 text-fuchsia-200 border-fuchsia-400/30 py-1">
+                        <Shield className="w-3 h-3 mr-2" />
+                        Guardrails
+                      </Badge>
+                    </div>
+                  </div>
+                  
+                  {/* Knowledge Bases */}
+                  <div className="rounded-lg border-2 border-cyan-500/50 bg-gradient-to-b from-cyan-500/10 to-cyan-600/10 p-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Database className="w-4 h-4 text-cyan-400" />
+                      <span className="font-semibold text-cyan-300">Knowledge Bases</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">Managed RAG with automatic chunking, embeddings, and vector search</p>
+                  </div>
+                </div>
+                
+                {/* Middle Row: AgentCore Details */}
+                <div className="rounded-lg border-2 border-yellow-500/50 bg-gradient-to-r from-yellow-500/5 to-orange-500/5 p-4 mb-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Server className="w-5 h-5 text-yellow-400" />
+                    <span className="font-bold text-yellow-300">Amazon Bedrock AgentCore</span>
+                  </div>
+                  
+                  <div className="grid md:grid-cols-3 gap-4">
+                    {/* Enhance with Tools & Memory */}
+                    <div className="rounded-lg border border-yellow-400/30 bg-yellow-500/10 p-3">
+                      <p className="text-xs text-yellow-300 font-semibold mb-2">Enhance with Tools & Memory</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline" className="text-xs bg-white/5 text-yellow-200 border-yellow-400/30">Memory</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-yellow-200 border-yellow-400/30">Browser Tool</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-yellow-200 border-yellow-400/30">Gateway</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-yellow-200 border-yellow-400/30">Code Interpreter</Badge>
+                      </div>
+                    </div>
+                    
+                    {/* Deploy Securely at Scale */}
+                    <div className="rounded-lg border border-green-400/30 bg-green-500/10 p-3">
+                      <p className="text-xs text-green-300 font-semibold mb-2">Deploy Securely at Scale</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline" className="text-xs bg-white/5 text-green-200 border-green-400/30">Runtime</Badge>
+                        <Badge variant="outline" className="text-xs bg-white/5 text-green-200 border-green-400/30">Identity</Badge>
+                      </div>
+                    </div>
+                    
+                    {/* Gain Operational Insights */}
+                    <div className="rounded-lg border border-blue-400/30 bg-blue-500/10 p-3">
+                      <p className="text-xs text-blue-300 font-semibold mb-2">Gain Operational Insights</p>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Observability</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Bottom Row: Open Source & Frameworks */}
+                <div className="grid md:grid-cols-2 gap-4">
+                  {/* Open Source Protocols */}
+                  <div className="rounded-lg border border-orange-400/30 bg-orange-500/10 p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Code className="w-4 h-4 text-orange-400" />
+                      <span className="text-sm font-semibold text-orange-300">Open Source</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mb-2">Protocols:</p>
+                    <div className="flex flex-wrap gap-1">
+                      <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">MCP</Badge>
+                      <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">A2A</Badge>
+                    </div>
+                  </div>
+                  
+                  {/* Frameworks */}
+                  <div className="rounded-lg border border-purple-400/30 bg-purple-500/10 p-3">
+                    <p className="text-xs text-purple-300 font-semibold mb-2">Frameworks:</p>
+                    <div className="flex flex-wrap gap-1">
+                      <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Google ADK</Badge>
+                      <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">LangGraph</Badge>
+                      <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">LlamaIndex</Badge>
+                      <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">OpenAI Agents SDK</Badge>
+                      <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Strands Agents</Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Detailed Service Breakdown */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-purple-400" />
+                  Amazon Bedrock
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">Foundation model access and customization platform.</p>
+                <FeatureList features={[
+                  "30+ foundation models (Claude, Llama, Nova)",
+                  "Fine-tuning and continued pre-training",
+                  "Automatic cost optimization with caching",
+                  "Content safety with Guardrails"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-yellow-500/30 bg-yellow-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Server className="w-5 h-5 text-yellow-400" />
+                  AgentCore
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">Serverless runtime for production agents.</p>
+                <FeatureList features={[
+                  "Memory: Semantic + procedural storage",
+                  "Gateway: Unified model routing + fallback",
+                  "Tools: Browser, code interpreter, MCP",
+                  "Identity: Enterprise SSO integration"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Database className="w-5 h-5 text-cyan-400" />
+                  Knowledge Bases
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">Managed RAG infrastructure.</p>
+                <FeatureList features={[
+                  "Automatic document chunking",
+                  "Built-in embedding models",
+                  "Vector search with OpenSearch",
+                  "Multi-source data connectors"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Three Core Pillars</h2>
           
