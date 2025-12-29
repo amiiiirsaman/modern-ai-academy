@@ -1,11 +1,13 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { BookOpen, Target, Users, FileText, Download, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, Briefcase } from "lucide-react";
+import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, Briefcase, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
@@ -58,10 +60,66 @@ const simulations = [
 ];
 
 const templates = [
-  { name: "MECE AI Opportunity Framework", description: "Mutually exclusive, collectively exhaustive framework for categorizing and prioritizing AI opportunities across the enterprise.", format: "PDF/Excel", pages: 10 },
-  { name: "AI Engagement Scoping Template", description: "Template for scoping AI consulting engagements including objectives, deliverables, timeline, team structure, and pricing.", format: "Word/PPT", pages: 15 },
-  { name: "Stakeholder Mapping Canvas", description: "Visual tool for mapping stakeholder influence, interest, and concerns to develop tailored engagement strategies.", format: "PDF/Miro", pages: 4 },
-  { name: "AI Strategy Presentation Template", description: "Executive-ready presentation template for AI strategy recommendations with Pyramid Principle structure.", format: "PPT", pages: 40 }
+  { 
+    name: "MECE AI Opportunity Framework", 
+    description: "Mutually exclusive, collectively exhaustive framework for categorizing and prioritizing AI opportunities across the enterprise.",
+    items: [
+      "List all business functions and processes across the organization",
+      "Categorize AI opportunities: automation vs. augmentation vs. innovation",
+      "Ensure categories are mutually exclusive (no overlapping use cases)",
+      "Verify collectively exhaustive (no gaps in coverage)",
+      "Score each opportunity on business impact (1-5 scale)",
+      "Score each opportunity on technical feasibility (1-5 scale)",
+      "Score each opportunity on data readiness (1-5 scale)",
+      "Create 2x2 prioritization matrix (impact vs. feasibility)",
+      "Identify quick wins, strategic bets, and long-term investments"
+    ]
+  },
+  { 
+    name: "AI Engagement Scoping Template", 
+    description: "Template for scoping AI consulting engagements including objectives, deliverables, timeline, team structure, and pricing.",
+    items: [
+      "Document client's current AI maturity and capabilities",
+      "Define 3-5 specific engagement objectives with success metrics",
+      "List all deliverables with clear acceptance criteria",
+      "Create detailed timeline with milestones and dependencies",
+      "Define team structure: roles, seniority mix, hours allocation",
+      "Identify client resources and access requirements",
+      "Document assumptions and constraints",
+      "Define change request process and pricing adjustments",
+      "Establish governance: steering committee, status cadence"
+    ]
+  },
+  { 
+    name: "Stakeholder Mapping Canvas", 
+    description: "Visual tool for mapping stakeholder influence, interest, and concerns to develop tailored engagement strategies.",
+    items: [
+      "List all stakeholders affected by the AI initiative",
+      "Rate each stakeholder's influence level (High/Medium/Low)",
+      "Rate each stakeholder's interest level (High/Medium/Low)",
+      "Identify each stakeholder's primary concerns or objections",
+      "Document each stakeholder's potential benefits from AI",
+      "Categorize: Champions, Supporters, Neutrals, Skeptics, Blockers",
+      "Develop tailored engagement strategy for each category",
+      "Assign relationship owners for key stakeholders",
+      "Schedule touchpoints based on influence and interest"
+    ]
+  },
+  { 
+    name: "AI Strategy Presentation Template", 
+    description: "Executive-ready presentation template for AI strategy recommendations with Pyramid Principle structure.",
+    items: [
+      "Draft executive summary slide with key recommendation",
+      "Structure using Pyramid Principle: conclusion first, then support",
+      "Create situation-complication-resolution storyline",
+      "Develop 3-5 supporting arguments for main recommendation",
+      "Include quantified business case with ROI projections",
+      "Add risk section with mitigation strategies",
+      "Create implementation roadmap with clear phases",
+      "Prepare appendix with detailed analysis backup",
+      "Design visuals: one message per slide, minimal text"
+    ]
+  }
 ];
 
 const rubric = [
@@ -73,6 +131,24 @@ const rubric = [
 ];
 
 export default function ExecutiveBook3CaseStudies() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [expandedTemplates, setExpandedTemplates] = useState<Record<number, boolean>>({});
+
+  const toggleCheck = (templateIdx: number, itemIdx: number) => {
+    const key = `${templateIdx}-${itemIdx}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleExpanded = (idx: number) => {
+    setExpandedTemplates(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const getCompletedCount = (templateIdx: number) => {
+    return templates[templateIdx].items.filter((_, itemIdx) => 
+      checkedItems[`${templateIdx}-${itemIdx}`]
+    ).length;
+  };
+
   return (
     <PageLayout>
       <ContentPage
@@ -186,23 +262,63 @@ export default function ExecutiveBook3CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Downloadable Templates & Frameworks
+                Interactive Checklists & Frameworks
               </CardTitle>
-              <CardDescription>Consulting-grade documents for AI strategy engagements</CardDescription>
+              <CardDescription>Track your progress with consulting-grade AI strategy checklists</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 {templates.map((template, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-medium text-foreground">{template.name}</h4>
-                      <Badge variant="outline">{template.format}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download Template
-                    </Button>
+                  <div key={idx} className="rounded-lg border border-border overflow-hidden" data-testid={`checklist-${idx}`}>
+                    <button
+                      onClick={() => toggleExpanded(idx)}
+                      className="w-full p-4 flex items-center justify-between gap-4 bg-background/50 hover-elevate text-left"
+                      data-testid={`button-expand-checklist-${idx}`}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h4 className="font-medium text-foreground">{template.name}</h4>
+                          <Badge variant="outline" className="text-xs">
+                            {getCompletedCount(idx)}/{template.items.length} complete
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{template.description}</p>
+                      </div>
+                      {expandedTemplates[idx] ? (
+                        <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                      )}
+                    </button>
+                    {expandedTemplates[idx] && (
+                      <div className="p-4 border-t border-border space-y-3 bg-muted/20">
+                        {template.items.map((item, itemIdx) => (
+                          <div 
+                            key={itemIdx} 
+                            className="flex items-start gap-3 p-2 rounded hover-elevate"
+                            data-testid={`checklist-item-${idx}-${itemIdx}`}
+                          >
+                            <Checkbox
+                              id={`check-${idx}-${itemIdx}`}
+                              checked={checkedItems[`${idx}-${itemIdx}`] || false}
+                              onCheckedChange={() => toggleCheck(idx, itemIdx)}
+                              className="mt-0.5"
+                              data-testid={`checkbox-${idx}-${itemIdx}`}
+                            />
+                            <label 
+                              htmlFor={`check-${idx}-${itemIdx}`}
+                              className={`text-sm cursor-pointer flex-1 ${
+                                checkedItems[`${idx}-${itemIdx}`] 
+                                  ? 'text-muted-foreground line-through' 
+                                  : 'text-foreground'
+                              }`}
+                            >
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

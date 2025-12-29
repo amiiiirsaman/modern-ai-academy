@@ -1,11 +1,13 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { BookOpen, Target, Users, FileText, Download, CheckCircle2, ArrowLeft, Lightbulb, Star, Award } from "lucide-react";
+import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
@@ -58,10 +60,65 @@ const simulations = [
 ];
 
 const templates = [
-  { name: "AI Governance Charter Template", description: "Comprehensive framework for establishing AI governance including roles, responsibilities, policies, and oversight mechanisms.", format: "PDF/Word", pages: 12 },
-  { name: "Executive AI Literacy Assessment", description: "Self-assessment tool for executives to evaluate their AI knowledge across technical, strategic, and ethical dimensions.", format: "PDF", pages: 4 },
-  { name: "AI Strategy Communication Toolkit", description: "Templates for communicating AI strategy to different stakeholders: board, employees, customers, and regulators.", format: "PDF/PPT", pages: 25 },
-  { name: "AI Risk Register Template", description: "Structured format for identifying, assessing, and mitigating AI-related risks across the organization.", format: "Excel", pages: 1 }
+  { 
+    name: "AI Governance Charter Checklist", 
+    description: "Comprehensive framework for establishing AI governance including roles, responsibilities, policies, and oversight mechanisms.",
+    items: [
+      "Define AI governance scope and objectives",
+      "Identify and document AI governance roles (Executive Sponsor, AI Ethics Lead, Data Steward)",
+      "Establish AI Ethics Board with at least 2 external members",
+      "Create AI project approval workflow with 3 stages: proposal, review, approval",
+      "Document AI risk assessment criteria and thresholds",
+      "Define model monitoring and audit frequency (recommend: quarterly)",
+      "Create incident response and escalation procedures",
+      "Establish stakeholder communication protocols",
+      "Define success metrics and KPIs for AI governance",
+      "Schedule annual governance charter review and update"
+    ]
+  },
+  { 
+    name: "Executive AI Literacy Assessment", 
+    description: "Self-assessment tool for executives to evaluate their AI knowledge across technical, strategic, and ethical dimensions.",
+    items: [
+      "Rate understanding of ML vs. deep learning vs. generative AI (1-5 scale)",
+      "Assess ability to evaluate AI vendor claims and capabilities",
+      "Review knowledge of AI regulatory landscape (EU AI Act, state laws)",
+      "Evaluate comfort level presenting AI strategy to board",
+      "Assess understanding of AI bias types and mitigation strategies",
+      "Rate ability to translate business problems into AI opportunities",
+      "Review knowledge of AI implementation best practices",
+      "Evaluate understanding of responsible AI principles"
+    ]
+  },
+  { 
+    name: "AI Strategy Communication Toolkit", 
+    description: "Templates for communicating AI strategy to different stakeholders: board, employees, customers, and regulators.",
+    items: [
+      "Prepare board-level AI strategy summary (2-page executive brief)",
+      "Create employee FAQ addressing job security and upskilling",
+      "Draft customer-facing AI transparency statement",
+      "Develop regulator-ready AI documentation package",
+      "Create AI benefits messaging for each stakeholder group",
+      "Prepare risk acknowledgment and mitigation talking points",
+      "Design visual AI roadmap for presentations",
+      "Create AI success stories and case study templates"
+    ]
+  },
+  { 
+    name: "AI Risk Register Checklist", 
+    description: "Structured format for identifying, assessing, and mitigating AI-related risks across the organization.",
+    items: [
+      "Identify all AI systems in production and development",
+      "Categorize risks: operational, reputational, regulatory, strategic",
+      "Assign risk severity (1-5) and likelihood (1-5) for each system",
+      "Document existing controls and their effectiveness",
+      "Identify risk owners and accountability",
+      "Define risk mitigation actions with deadlines",
+      "Establish risk monitoring frequency and triggers",
+      "Create risk escalation thresholds and procedures",
+      "Schedule quarterly risk register review meetings"
+    ]
+  }
 ];
 
 const rubric = [
@@ -73,6 +130,24 @@ const rubric = [
 ];
 
 export default function ExecutiveBook1CaseStudies() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [expandedTemplates, setExpandedTemplates] = useState<Record<number, boolean>>({});
+
+  const toggleCheck = (templateIdx: number, itemIdx: number) => {
+    const key = `${templateIdx}-${itemIdx}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleExpanded = (idx: number) => {
+    setExpandedTemplates(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const getCompletedCount = (templateIdx: number) => {
+    return templates[templateIdx].items.filter((_, itemIdx) => 
+      checkedItems[`${templateIdx}-${itemIdx}`]
+    ).length;
+  };
+
   return (
     <PageLayout>
       <ContentPage
@@ -186,23 +261,63 @@ export default function ExecutiveBook1CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Downloadable Templates & Frameworks
+                Interactive Checklists & Frameworks
               </CardTitle>
-              <CardDescription>Ready-to-use documents for implementing AI governance</CardDescription>
+              <CardDescription>Track your progress implementing AI governance with these actionable checklists</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 {templates.map((template, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-medium text-foreground">{template.name}</h4>
-                      <Badge variant="outline">{template.format}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download Template
-                    </Button>
+                  <div key={idx} className="rounded-lg border border-border overflow-hidden" data-testid={`checklist-${idx}`}>
+                    <button
+                      onClick={() => toggleExpanded(idx)}
+                      className="w-full p-4 flex items-center justify-between gap-4 bg-background/50 hover-elevate text-left"
+                      data-testid={`button-expand-checklist-${idx}`}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h4 className="font-medium text-foreground">{template.name}</h4>
+                          <Badge variant="outline" className="text-xs">
+                            {getCompletedCount(idx)}/{template.items.length} complete
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{template.description}</p>
+                      </div>
+                      {expandedTemplates[idx] ? (
+                        <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                      )}
+                    </button>
+                    {expandedTemplates[idx] && (
+                      <div className="p-4 border-t border-border space-y-3 bg-muted/20">
+                        {template.items.map((item, itemIdx) => (
+                          <div 
+                            key={itemIdx} 
+                            className="flex items-start gap-3 p-2 rounded hover-elevate"
+                            data-testid={`checklist-item-${idx}-${itemIdx}`}
+                          >
+                            <Checkbox
+                              id={`check-${idx}-${itemIdx}`}
+                              checked={checkedItems[`${idx}-${itemIdx}`] || false}
+                              onCheckedChange={() => toggleCheck(idx, itemIdx)}
+                              className="mt-0.5"
+                              data-testid={`checkbox-${idx}-${itemIdx}`}
+                            />
+                            <label 
+                              htmlFor={`check-${idx}-${itemIdx}`}
+                              className={`text-sm cursor-pointer flex-1 ${
+                                checkedItems[`${idx}-${itemIdx}`] 
+                                  ? 'text-muted-foreground line-through' 
+                                  : 'text-foreground'
+                              }`}
+                            >
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

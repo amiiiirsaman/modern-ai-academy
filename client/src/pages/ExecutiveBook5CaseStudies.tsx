@@ -1,11 +1,13 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { BookOpen, Target, Users, FileText, Download, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, Rocket, Globe } from "lucide-react";
+import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, Rocket, Globe, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
@@ -58,10 +60,66 @@ const simulations = [
 ];
 
 const templates = [
-  { name: "AI Futures Scenario Planning Framework", description: "Template for developing and analyzing multiple AI future scenarios including AGI, quantum-AI, and regulatory futures.", format: "PDF/PPT", pages: 20 },
-  { name: "Emerging Technology Investment Framework", description: "Real options-based framework for making measured investments in emerging AI technologies with clear scaling triggers.", format: "Excel/PDF", pages: 10 },
-  { name: "Competitive Disruption Response Playbook", description: "Step-by-step playbook for responding to AI-native competitor disruption including assessment, strategy, and communication.", format: "Word", pages: 25 },
-  { name: "Executive Thought Leadership Toolkit", description: "Templates and guides for developing AI thought leadership including speaking, writing, and media engagement.", format: "PDF/Word", pages: 15 }
+  { 
+    name: "AI Futures Scenario Planning Framework", 
+    description: "Template for developing and analyzing multiple AI future scenarios including AGI, quantum-AI, and regulatory futures.",
+    items: [
+      "Identify 3-4 key uncertainties that will shape AI future (e.g., AGI timeline, regulation)",
+      "Develop 4 distinct scenarios using 2x2 matrix of uncertainties",
+      "Name each scenario with memorable, descriptive title",
+      "Write detailed narrative for each scenario (2-3 pages)",
+      "Identify early warning indicators for each scenario",
+      "Assess impact on your organization under each scenario",
+      "Identify 'no-regret' moves that pay off across all scenarios",
+      "Develop contingent strategies for scenario-specific responses",
+      "Schedule semi-annual scenario review and refresh"
+    ]
+  },
+  { 
+    name: "Emerging Technology Investment Framework", 
+    description: "Real options-based framework for making measured investments in emerging AI technologies with clear scaling triggers.",
+    items: [
+      "Create emerging technology radar with maturity assessment",
+      "Categorize technologies: Watch, Explore, Pilot, Scale",
+      "Define investment levels for each category (e.g., Watch = $0, Explore = $500K)",
+      "Establish clear criteria for moving between categories",
+      "Identify trigger events that would accelerate investment",
+      "Calculate option value of early investment",
+      "Create research partnership strategy for 'Explore' technologies",
+      "Establish quarterly emerging technology review cadence",
+      "Document lessons learned from previous technology bets"
+    ]
+  },
+  { 
+    name: "Competitive Disruption Response Playbook", 
+    description: "Step-by-step playbook for responding to AI-native competitor disruption including assessment, strategy, and communication.",
+    items: [
+      "Establish competitive intelligence monitoring for AI-native entrants",
+      "Create competitor assessment template (capabilities, funding, growth)",
+      "Identify your sustainable competitive advantages vs. AI-native players",
+      "Develop response options: compete, partner, acquire, pivot",
+      "Create communication plan for employees, customers, investors",
+      "Identify talent at risk of being recruited by disruptors",
+      "Establish war room process for rapid response coordination",
+      "Define success metrics for competitive response",
+      "Schedule quarterly competitive landscape reviews"
+    ]
+  },
+  { 
+    name: "Executive Thought Leadership Toolkit", 
+    description: "Templates and guides for developing AI thought leadership including speaking, writing, and media engagement.",
+    items: [
+      "Define your unique thought leadership position and expertise",
+      "Identify 3-5 core themes for your AI thought leadership",
+      "Create content calendar: speaking, writing, social media",
+      "Develop speaker bio and headshot for conference submissions",
+      "Prepare 3 'signature' presentations on your core themes",
+      "Write 2-3 bylined articles for industry publications",
+      "Build media relationship list for your industry",
+      "Create social media content strategy (LinkedIn, Twitter)",
+      "Track thought leadership metrics: speaking invites, media mentions"
+    ]
+  }
 ];
 
 const rubric = [
@@ -73,6 +131,24 @@ const rubric = [
 ];
 
 export default function ExecutiveBook5CaseStudies() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [expandedTemplates, setExpandedTemplates] = useState<Record<number, boolean>>({});
+
+  const toggleCheck = (templateIdx: number, itemIdx: number) => {
+    const key = `${templateIdx}-${itemIdx}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleExpanded = (idx: number) => {
+    setExpandedTemplates(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const getCompletedCount = (templateIdx: number) => {
+    return templates[templateIdx].items.filter((_, itemIdx) => 
+      checkedItems[`${templateIdx}-${itemIdx}`]
+    ).length;
+  };
+
   return (
     <PageLayout>
       <ContentPage
@@ -186,23 +262,63 @@ export default function ExecutiveBook5CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Downloadable Templates & Frameworks
+                Interactive Checklists & Frameworks
               </CardTitle>
-              <CardDescription>Future-ready documents for strategic planning and thought leadership</CardDescription>
+              <CardDescription>Track your progress with future-ready strategic planning checklists</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 {templates.map((template, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-medium text-foreground">{template.name}</h4>
-                      <Badge variant="outline">{template.format}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download Template
-                    </Button>
+                  <div key={idx} className="rounded-lg border border-border overflow-hidden" data-testid={`checklist-${idx}`}>
+                    <button
+                      onClick={() => toggleExpanded(idx)}
+                      className="w-full p-4 flex items-center justify-between gap-4 bg-background/50 hover-elevate text-left"
+                      data-testid={`button-expand-checklist-${idx}`}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h4 className="font-medium text-foreground">{template.name}</h4>
+                          <Badge variant="outline" className="text-xs">
+                            {getCompletedCount(idx)}/{template.items.length} complete
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{template.description}</p>
+                      </div>
+                      {expandedTemplates[idx] ? (
+                        <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                      )}
+                    </button>
+                    {expandedTemplates[idx] && (
+                      <div className="p-4 border-t border-border space-y-3 bg-muted/20">
+                        {template.items.map((item, itemIdx) => (
+                          <div 
+                            key={itemIdx} 
+                            className="flex items-start gap-3 p-2 rounded hover-elevate"
+                            data-testid={`checklist-item-${idx}-${itemIdx}`}
+                          >
+                            <Checkbox
+                              id={`check-${idx}-${itemIdx}`}
+                              checked={checkedItems[`${idx}-${itemIdx}`] || false}
+                              onCheckedChange={() => toggleCheck(idx, itemIdx)}
+                              className="mt-0.5"
+                              data-testid={`checkbox-${idx}-${itemIdx}`}
+                            />
+                            <label 
+                              htmlFor={`check-${idx}-${itemIdx}`}
+                              className={`text-sm cursor-pointer flex-1 ${
+                                checkedItems[`${idx}-${itemIdx}`] 
+                                  ? 'text-muted-foreground line-through' 
+                                  : 'text-foreground'
+                              }`}
+                            >
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

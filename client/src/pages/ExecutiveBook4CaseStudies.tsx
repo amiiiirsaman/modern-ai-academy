@@ -1,11 +1,13 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { BookOpen, Target, Users, FileText, Download, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, TrendingUp, DollarSign } from "lucide-react";
+import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, TrendingUp, DollarSign, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
@@ -58,10 +60,66 @@ const simulations = [
 ];
 
 const templates = [
-  { name: "AI Business Case ROI Calculator", description: "Comprehensive Excel model for calculating AI project ROI including NPV, IRR, payback period, and sensitivity analysis.", format: "Excel", pages: 1 },
-  { name: "Board AI Presentation Template", description: "Executive-ready presentation template for AI updates including strategy, progress, risks, and investment requests.", format: "PPT", pages: 25 },
-  { name: "AI Risk Appetite Statement", description: "Template for defining organizational AI risk appetite across operational, reputational, regulatory, and strategic dimensions.", format: "Word", pages: 8 },
-  { name: "AI Investment Stage-Gate Framework", description: "Framework for phased AI investment with milestone-based funding release and governance checkpoints.", format: "PDF/Excel", pages: 12 }
+  { 
+    name: "AI Business Case ROI Calculator", 
+    description: "Comprehensive model for calculating AI project ROI including NPV, IRR, payback period, and sensitivity analysis.",
+    items: [
+      "Document all cost categories: infrastructure, talent, licensing, training",
+      "Quantify benefits: cost savings, revenue increase, productivity gains",
+      "Establish realistic timeline for benefit realization (typically 12-24 months)",
+      "Calculate Net Present Value (NPV) using company's discount rate",
+      "Compute Internal Rate of Return (IRR) for comparison",
+      "Determine payback period in months",
+      "Run sensitivity analysis: +/-20% on key assumptions",
+      "Document all assumptions with supporting evidence",
+      "Create executive summary with go/no-go recommendation"
+    ]
+  },
+  { 
+    name: "Board AI Presentation Template", 
+    description: "Executive-ready presentation template for AI updates including strategy, progress, risks, and investment requests.",
+    items: [
+      "Create 1-page executive summary with traffic light status",
+      "Present strategic context: why AI matters for the business",
+      "Show progress against milestones with metrics",
+      "Highlight 2-3 success stories with quantified impact",
+      "Address top risks with mitigation status",
+      "Present investment request with business case summary",
+      "Include competitive benchmarking data",
+      "Prepare 3 backup slides for anticipated questions",
+      "Limit presentation to 10 slides maximum"
+    ]
+  },
+  { 
+    name: "AI Risk Appetite Statement", 
+    description: "Template for defining organizational AI risk appetite across operational, reputational, regulatory, and strategic dimensions.",
+    items: [
+      "Define risk appetite framework: Conservative, Moderate, Aggressive",
+      "Document operational risk tolerance (system failures, data errors)",
+      "Establish reputational risk boundaries (bias, privacy)",
+      "Clarify regulatory risk position (compliance first vs. innovation)",
+      "Define strategic risk appetite (market disruption, competitive response)",
+      "Create risk appetite matrix by AI use case type",
+      "Identify absolute risk limits (never acceptable)",
+      "Establish escalation triggers and approval authorities",
+      "Schedule annual risk appetite review with board"
+    ]
+  },
+  { 
+    name: "AI Investment Stage-Gate Framework", 
+    description: "Framework for phased AI investment with milestone-based funding release and governance checkpoints.",
+    items: [
+      "Define 4-5 investment stages: Discovery, POC, Pilot, Scale, Optimize",
+      "Establish clear entry criteria for each stage",
+      "Define deliverables required to pass each gate",
+      "Set funding allocation by stage (typically 10-20-30-40 split)",
+      "Identify gate reviewers and approval authority",
+      "Create standard gate review presentation template",
+      "Establish kill criteria: when to stop investment",
+      "Document lessons learned capture process",
+      "Schedule quarterly portfolio review across all AI investments"
+    ]
+  }
 ];
 
 const rubric = [
@@ -73,6 +131,24 @@ const rubric = [
 ];
 
 export default function ExecutiveBook4CaseStudies() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [expandedTemplates, setExpandedTemplates] = useState<Record<number, boolean>>({});
+
+  const toggleCheck = (templateIdx: number, itemIdx: number) => {
+    const key = `${templateIdx}-${itemIdx}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleExpanded = (idx: number) => {
+    setExpandedTemplates(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const getCompletedCount = (templateIdx: number) => {
+    return templates[templateIdx].items.filter((_, itemIdx) => 
+      checkedItems[`${templateIdx}-${itemIdx}`]
+    ).length;
+  };
+
   return (
     <PageLayout>
       <ContentPage
@@ -186,23 +262,63 @@ export default function ExecutiveBook4CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Downloadable Templates & Frameworks
+                Interactive Checklists & Frameworks
               </CardTitle>
-              <CardDescription>Board-ready documents for AI investment and governance</CardDescription>
+              <CardDescription>Track your progress with board-ready AI investment checklists</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 {templates.map((template, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-medium text-foreground">{template.name}</h4>
-                      <Badge variant="outline">{template.format}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download Template
-                    </Button>
+                  <div key={idx} className="rounded-lg border border-border overflow-hidden" data-testid={`checklist-${idx}`}>
+                    <button
+                      onClick={() => toggleExpanded(idx)}
+                      className="w-full p-4 flex items-center justify-between gap-4 bg-background/50 hover-elevate text-left"
+                      data-testid={`button-expand-checklist-${idx}`}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h4 className="font-medium text-foreground">{template.name}</h4>
+                          <Badge variant="outline" className="text-xs">
+                            {getCompletedCount(idx)}/{template.items.length} complete
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{template.description}</p>
+                      </div>
+                      {expandedTemplates[idx] ? (
+                        <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                      )}
+                    </button>
+                    {expandedTemplates[idx] && (
+                      <div className="p-4 border-t border-border space-y-3 bg-muted/20">
+                        {template.items.map((item, itemIdx) => (
+                          <div 
+                            key={itemIdx} 
+                            className="flex items-start gap-3 p-2 rounded hover-elevate"
+                            data-testid={`checklist-item-${idx}-${itemIdx}`}
+                          >
+                            <Checkbox
+                              id={`check-${idx}-${itemIdx}`}
+                              checked={checkedItems[`${idx}-${itemIdx}`] || false}
+                              onCheckedChange={() => toggleCheck(idx, itemIdx)}
+                              className="mt-0.5"
+                              data-testid={`checkbox-${idx}-${itemIdx}`}
+                            />
+                            <label 
+                              htmlFor={`check-${idx}-${itemIdx}`}
+                              className={`text-sm cursor-pointer flex-1 ${
+                                checkedItems[`${idx}-${itemIdx}`] 
+                                  ? 'text-muted-foreground line-through' 
+                                  : 'text-foreground'
+                              }`}
+                            >
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -1,11 +1,13 @@
+import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
-import { BookOpen, Target, Users, FileText, Download, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, AlertTriangle } from "lucide-react";
+import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, AlertTriangle, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
@@ -58,10 +60,64 @@ const simulations = [
 ];
 
 const templates = [
-  { name: "AI Bias Audit Checklist", description: "Comprehensive checklist for auditing AI systems for demographic bias, including data, model, and outcome fairness metrics.", format: "PDF/Excel", pages: 8 },
-  { name: "AI Incident Response Playbook", description: "Step-by-step playbook for responding to AI incidents including communication templates, escalation paths, and remediation procedures.", format: "PDF", pages: 15 },
-  { name: "Stakeholder Communication Templates", description: "Ready-to-use templates for communicating AI incidents and initiatives to employees, customers, regulators, and media.", format: "Word", pages: 12 },
-  { name: "Responsible AI Metrics Dashboard", description: "Framework for measuring and reporting on responsible AI KPIs including fairness, transparency, and accountability metrics.", format: "Excel/PPT", pages: 6 }
+  { 
+    name: "AI Bias Audit Checklist", 
+    description: "Comprehensive checklist for auditing AI systems for demographic bias, including data, model, and outcome fairness metrics.",
+    items: [
+      "Inventory all AI systems making decisions affecting individuals",
+      "Document protected characteristics relevant to each system",
+      "Calculate demographic parity metrics across all protected groups",
+      "Test for disparate impact using 80% rule threshold",
+      "Audit training data for historical bias patterns",
+      "Review feature engineering for proxy discrimination",
+      "Implement ongoing monitoring for model drift",
+      "Document bias testing results and remediation actions",
+      "Schedule quarterly bias audits with independent reviewers"
+    ]
+  },
+  { 
+    name: "AI Incident Response Playbook", 
+    description: "Step-by-step playbook for responding to AI incidents including communication templates, escalation paths, and remediation procedures.",
+    items: [
+      "Define AI incident severity levels (P1-P4) with response SLAs",
+      "Establish 24/7 on-call rotation for AI system monitoring",
+      "Create escalation matrix: who to call at each severity level",
+      "Draft holding statement templates for media inquiries",
+      "Document model rollback procedures (target: <15 min)",
+      "Create affected customer identification queries",
+      "Establish regulatory notification triggers and timelines",
+      "Plan post-incident review process with root cause template",
+      "Schedule quarterly incident response drills"
+    ]
+  },
+  { 
+    name: "Stakeholder Communication Templates", 
+    description: "Ready-to-use templates for communicating AI incidents and initiatives to employees, customers, regulators, and media.",
+    items: [
+      "Create employee notification template (internal first policy)",
+      "Draft customer apology letter with remediation offer",
+      "Prepare regulatory disclosure document with timeline",
+      "Develop media statement with key talking points",
+      "Create FAQ document for customer service team",
+      "Prepare board briefing template with impact assessment",
+      "Draft social media response guidelines",
+      "Develop ongoing communication cadence plan"
+    ]
+  },
+  { 
+    name: "Responsible AI Metrics Dashboard", 
+    description: "Framework for measuring and reporting on responsible AI KPIs including fairness, transparency, and accountability metrics.",
+    items: [
+      "Define 5-7 core responsible AI KPIs for your organization",
+      "Establish baseline measurements for each KPI",
+      "Set target thresholds and alert triggers",
+      "Create automated data collection pipelines",
+      "Design executive summary view for leadership",
+      "Implement drill-down capability for analysts",
+      "Schedule monthly dashboard review meetings",
+      "Document KPI definitions and calculation methods"
+    ]
+  }
 ];
 
 const rubric = [
@@ -73,6 +129,24 @@ const rubric = [
 ];
 
 export default function ExecutiveBook2CaseStudies() {
+  const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [expandedTemplates, setExpandedTemplates] = useState<Record<number, boolean>>({});
+
+  const toggleCheck = (templateIdx: number, itemIdx: number) => {
+    const key = `${templateIdx}-${itemIdx}`;
+    setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleExpanded = (idx: number) => {
+    setExpandedTemplates(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
+  const getCompletedCount = (templateIdx: number) => {
+    return templates[templateIdx].items.filter((_, itemIdx) => 
+      checkedItems[`${templateIdx}-${itemIdx}`]
+    ).length;
+  };
+
   return (
     <PageLayout>
       <ContentPage
@@ -186,23 +260,63 @@ export default function ExecutiveBook2CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Downloadable Templates & Frameworks
+                Interactive Checklists & Frameworks
               </CardTitle>
-              <CardDescription>Ready-to-use documents for AI governance and ethics</CardDescription>
+              <CardDescription>Track your progress implementing AI governance and ethics with these actionable checklists</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 {templates.map((template, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-medium text-foreground">{template.name}</h4>
-                      <Badge variant="outline">{template.format}</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground flex-1">{template.description}</p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download Template
-                    </Button>
+                  <div key={idx} className="rounded-lg border border-border overflow-hidden" data-testid={`checklist-${idx}`}>
+                    <button
+                      onClick={() => toggleExpanded(idx)}
+                      className="w-full p-4 flex items-center justify-between gap-4 bg-background/50 hover-elevate text-left"
+                      data-testid={`button-expand-checklist-${idx}`}
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h4 className="font-medium text-foreground">{template.name}</h4>
+                          <Badge variant="outline" className="text-xs">
+                            {getCompletedCount(idx)}/{template.items.length} complete
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{template.description}</p>
+                      </div>
+                      {expandedTemplates[idx] ? (
+                        <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                      )}
+                    </button>
+                    {expandedTemplates[idx] && (
+                      <div className="p-4 border-t border-border space-y-3 bg-muted/20">
+                        {template.items.map((item, itemIdx) => (
+                          <div 
+                            key={itemIdx} 
+                            className="flex items-start gap-3 p-2 rounded hover-elevate"
+                            data-testid={`checklist-item-${idx}-${itemIdx}`}
+                          >
+                            <Checkbox
+                              id={`check-${idx}-${itemIdx}`}
+                              checked={checkedItems[`${idx}-${itemIdx}`] || false}
+                              onCheckedChange={() => toggleCheck(idx, itemIdx)}
+                              className="mt-0.5"
+                              data-testid={`checkbox-${idx}-${itemIdx}`}
+                            />
+                            <label 
+                              htmlFor={`check-${idx}-${itemIdx}`}
+                              className={`text-sm cursor-pointer flex-1 ${
+                                checkedItems[`${idx}-${itemIdx}`] 
+                                  ? 'text-muted-foreground line-through' 
+                                  : 'text-foreground'
+                              }`}
+                            >
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
