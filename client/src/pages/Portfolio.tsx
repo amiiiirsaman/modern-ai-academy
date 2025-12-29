@@ -89,205 +89,332 @@ export default function Portfolio() {
               {/* AWS Stack */}
               <TabsContent value="aws" className="mt-6">
                 <section className="mb-8">
-                  <h2 className="text-2xl font-bold mb-4 text-foreground">AWS Three-Layer Stack</h2>
+                  <h2 className="text-2xl font-bold mb-4 text-foreground">AWS Agentic AI Portfolio</h2>
                   <p className="text-muted-foreground mb-6">
-                    AWS's Agentic AI Portfolio spans from foundational Infrastructure and the core Amazon Bedrock platform, through AI & Agent Development Software, to end-user Applications.
+                    AWS's complete three-layer stack spans from foundational Infrastructure through AI & Agent Development Software to end-user Applications. The entire portfolio is wrapped by Interfaces & Protocols (MCP/A2A) on one side and Security & Policies on the other.
                   </p>
                 </section>
 
-                <section className="mb-8">
-                  <h3 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
-                    <Cpu className="w-5 h-5 text-orange-400" />
-                    Layer 1: Infrastructure (The Foundation)
-                  </h3>
-                  
-                  <div className="grid gap-4 md:grid-cols-2 mb-6">
-                    <Card className="border-orange-500/20 bg-orange-500/5">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Database className="w-5 h-5 text-orange-400" />
-                          Amazon SageMaker
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">The Custom AI Factory for building proprietary models from scratch.</p>
-                        <FeatureList features={[
-                          "Custom Model Building: Tools for creating custom models",
-                          "Model Training: Distributed training at scale",
-                          "MLOps: Automated pipelines for model lifecycle",
-                          "SageMaker Hyperpod: Resilient distributed training clusters"
-                        ]} />
-                      </CardContent>
-                    </Card>
-                    
-                    <Card className="border-orange-500/20 bg-orange-500/5">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Server className="w-5 h-5 text-orange-400" />
-                          AI Compute (Custom Silicon)
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">AWS's custom chips optimized for AI workloads.</p>
-                        <FeatureList features={[
-                          "Trainium: Up to 50% cost savings vs GPU-based training",
-                          "Trainium 3: 4.4x more compute than Trainium 2",
-                          "Inferentia: Up to 70% lower cost per inference",
-                          "GPUs: NVIDIA partnerships (P5, P6e instances)"
-                        ]} />
-                      </CardContent>
-                    </Card>
+                {/* Visual Stack Diagram */}
+                <div className="relative mb-12">
+                  {/* Side Pillars */}
+                  <div className="hidden lg:flex absolute left-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
+                    <div className="bg-gradient-to-b from-purple-600 to-purple-800 text-white text-xs font-bold py-4 px-1 rounded-l-lg writing-mode-vertical h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', transform: 'rotate(180deg)' }}>
+                      INTERFACES & PROTOCOLS (MCP/A2A)
+                    </div>
                   </div>
-                </section>
+                  <div className="hidden lg:flex absolute right-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
+                    <div className="bg-gradient-to-b from-purple-600 to-purple-800 text-white text-xs font-bold py-4 px-1 rounded-r-lg writing-mode-vertical h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                      SECURITY & POLICIES
+                    </div>
+                  </div>
 
-                <section className="mb-8">
-                  <h3 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-orange-400" />
-                    Layer 2: AI & Agent Development Software
-                  </h3>
-                  
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">SDKs for Agents</h4>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <Card className="border-purple-500/30 bg-purple-500/5">
-                          <CardHeader className="pb-2">
-                            <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">Nova Act</CardTitle>
-                              <Badge className="bg-purple-500/20 text-purple-300">Vertically Integrated</Badge>
-                            </div>
-                          </CardHeader>
-                          <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">AWS's opinionated, tightly integrated approach using Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication.</p>
-                            <FeatureList features={[
-                              "The 'golden path' with AWS",
-                              "Tight integration across AWS services",
-                              "Best practices baked in"
-                            ]} />
-                          </CardContent>
-                        </Card>
-                        
-                        <Card className="border-blue-500/30 bg-blue-500/5">
-                          <CardHeader className="pb-2">
-                            <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">Strands Agents</CardTitle>
-                              <Badge className="bg-blue-500/20 text-blue-300">Open Source</Badge>
-                            </div>
-                          </CardHeader>
-                          <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">Open-source, code-first framework that's model-agnostic and works with any cloud or on-premises.</p>
-                            <FeatureList features={[
-                              "Install with: pip install strands-agents",
-                              "Multi-agent orchestration out of the box",
-                              "Production-ready with built-in observability"
-                            ]} />
-                          </CardContent>
-                        </Card>
+                  {/* Main Stack Container */}
+                  <div className="lg:mx-10 space-y-2">
+                    
+                    {/* Layer 3: Applications (Top - Cyan) */}
+                    <div className="rounded-lg border-2 border-cyan-500/50 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4">
+                      <div className="text-center mb-3">
+                        <Badge className="bg-cyan-500 text-white font-bold">APPLICATIONS</Badge>
                       </div>
-                    </div>
-                    
-                    <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">Amazon Bedrock</h4>
-                      <Card className="border-orange-500/20 bg-orange-500/5">
-                        <CardContent className="pt-6">
-                          <div className="grid gap-6 md:grid-cols-2">
-                            <div>
-                              <h5 className="font-medium mb-3 flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-orange-400" />
-                                Models (30+)
-                              </h5>
-                              <FeatureList features={[
-                                "Amazon Nova (Lite, Pro, Sonic, Omni)",
-                                "Anthropic Claude 3.5 / Claude 4",
-                                "Meta Llama 3.1 / 3.2",
-                                "Cohere Command R+",
-                                "Mistral Large"
-                              ]} />
-                            </div>
-                            <div>
-                              <h5 className="font-medium mb-3 flex items-center gap-2">
-                                <Shield className="w-4 h-4 text-orange-400" />
-                                Capabilities
-                              </h5>
-                              <FeatureList features={[
-                                "Optimization: Model distillation, quantization, caching",
-                                "Guardrails: Content filtering, PII detection",
-                                "Customization: Supervised and Reinforcement fine-tuning",
-                                "Knowledge Bases: Managed RAG service"
-                              ]} />
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                    
-                    <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">AgentCore (The Star)</h4>
-                      <div className="grid gap-4 md:grid-cols-3">
-                        {[
-                          { title: "Runtime", desc: "Serverless agent execution with auto-scaling" },
-                          { title: "Gateway", desc: "API integration with policy controls" },
-                          { title: "Memory", desc: "Persistent agent memory across sessions" },
-                          { title: "IP Tools", desc: "Code Interpreter and Managed Browser" },
-                          { title: "Identity", desc: "OAuth 2.0 with Okta, Entra, Cognito" },
-                          { title: "Observability", desc: "Dashboards, tracing, and metrics" },
-                        ].map((item) => (
-                          <Card key={item.title} className="border-orange-500/20 bg-orange-500/5">
-                            <CardContent className="pt-4 pb-4">
-                              <h5 className="font-medium mb-1">{item.title}</h5>
-                              <p className="text-sm text-muted-foreground">{item.desc}</p>
-                            </CardContent>
-                          </Card>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        {["Kiro", "Amazon Quick Suite", "AWS Transform", "Amazon Connect", "AWS Marketplace"].map((app) => (
+                          <Badge key={app} variant="outline" className="bg-white/10 text-cyan-200 border-cyan-400/50 px-3 py-1">
+                            {app}
+                          </Badge>
                         ))}
                       </div>
                     </div>
-                  </div>
-                </section>
 
-                <section className="mb-8">
-                  <h3 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
-                    <AppWindow className="w-5 h-5 text-orange-400" />
-                    Layer 3: Applications (End-User Experience)
-                  </h3>
-                  
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <Card className="border-orange-500/20 bg-orange-500/5">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Code2 className="w-5 h-5 text-orange-400" />
-                          Kiro
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">The AI-Powered IDE and Autonomous Developer.</p>
-                        <FeatureList features={[
-                          "Interactive IDE mode for pair programming",
-                          "Autonomous agent mode for independent development",
-                          "Handles up to 10 concurrent tasks",
-                          "Learns from team patterns and codebase",
-                          "Available at kiro.dev"
-                        ]} />
-                      </CardContent>
-                    </Card>
-                    
-                    <Card className="border-orange-500/20 bg-orange-500/5">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Bot className="w-5 h-5 text-orange-400" />
-                          Amazon Quick Suite
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">The All-in-One Agentic Workspace.</p>
-                        <FeatureList features={[
-                          "Amazon Q Business for enterprise chat",
-                          "Amazon Q Developer for code assistance",
-                          "Integration with existing workflows",
-                          "Enterprise security and compliance"
-                        ]} />
-                      </CardContent>
-                    </Card>
+                    {/* Layer 2: AI & Agent Development Software (Middle - Purple/Magenta) */}
+                    <div className="rounded-lg border-2 border-purple-500/50 bg-gradient-to-r from-purple-500/10 to-fuchsia-500/10 p-4">
+                      <div className="text-center mb-4">
+                        <Badge className="bg-purple-500 text-white font-bold">AI & AGENT DEVELOPMENT SOFTWARE & SERVICES</Badge>
+                      </div>
+                      
+                      {/* SDKs for Agents */}
+                      <div className="mb-4 p-3 rounded-lg bg-purple-500/10 border border-purple-400/30">
+                        <p className="text-xs text-purple-300 font-semibold text-center mb-2">SDKS FOR AGENTS</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="text-center p-2 rounded bg-purple-500/20 border border-purple-400/40">
+                            <p className="text-xs text-purple-300 mb-1">Vertically Integrated</p>
+                            <Badge variant="outline" className="bg-white/10 text-purple-200 border-purple-400/50">Nova Act</Badge>
+                          </div>
+                          <div className="text-center p-2 rounded bg-blue-500/20 border border-blue-400/40">
+                            <p className="text-xs text-blue-300 mb-1">Flexible/OSS</p>
+                            <Badge variant="outline" className="bg-white/10 text-blue-200 border-blue-400/50">Strands Agents</Badge>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Amazon Bedrock */}
+                      <div className="p-3 rounded-lg bg-fuchsia-500/10 border border-fuchsia-400/30">
+                        <p className="text-xs text-fuchsia-300 font-semibold text-center mb-3">AMAZON BEDROCK</p>
+                        <div className="grid md:grid-cols-3 gap-3">
+                          {/* Models */}
+                          <div className="p-2 rounded bg-fuchsia-500/20 border border-fuchsia-400/40">
+                            <p className="text-xs text-fuchsia-300 font-medium mb-2">Models</p>
+                            <div className="flex flex-wrap gap-1">
+                              <Badge variant="outline" className="text-xs bg-white/5 text-fuchsia-200 border-fuchsia-400/30">Amazon Nova</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-fuchsia-200 border-fuchsia-400/30">3P Models</Badge>
+                            </div>
+                          </div>
+                          {/* Capabilities */}
+                          <div className="p-2 rounded bg-fuchsia-500/20 border border-fuchsia-400/40">
+                            <p className="text-xs text-fuchsia-300 font-medium mb-2">Capabilities</p>
+                            <div className="flex flex-wrap gap-1">
+                              <Badge variant="outline" className="text-xs bg-white/5 text-fuchsia-200 border-fuchsia-400/30">Optimization</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-fuchsia-200 border-fuchsia-400/30">Guardrails</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-fuchsia-200 border-fuchsia-400/30">Customization</Badge>
+                            </div>
+                          </div>
+                          {/* AgentCore */}
+                          <div className="p-2 rounded bg-orange-500/20 border border-orange-400/40">
+                            <p className="text-xs text-orange-300 font-medium mb-2">AgentCore</p>
+                            <div className="flex flex-wrap gap-1">
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">Runtime</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">Gateway</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">Memory</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">1P Tools</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">Identity</Badge>
+                              <Badge variant="outline" className="text-xs bg-white/5 text-orange-200 border-orange-400/30">Observability</Badge>
+                            </div>
+                          </div>
+                        </div>
+                        {/* Knowledge Bases */}
+                        <div className="mt-3 text-center">
+                          <Badge variant="outline" className="bg-white/10 text-fuchsia-200 border-fuchsia-400/50 px-4">Knowledge Bases</Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Layer 1: Infrastructure (Bottom - Blue) */}
+                    <div className="rounded-lg border-2 border-blue-500/50 bg-gradient-to-r from-blue-500/10 to-blue-600/10 p-4">
+                      <div className="text-center mb-4">
+                        <Badge className="bg-blue-500 text-white font-bold">INFRASTRUCTURE</Badge>
+                      </div>
+                      
+                      <div className="grid md:grid-cols-3 gap-3">
+                        {/* Amazon SageMaker */}
+                        <div className="md:col-span-2 p-3 rounded-lg bg-blue-500/10 border border-blue-400/30">
+                          <p className="text-xs text-blue-300 font-semibold text-center mb-3">AMAZON SAGEMAKER</p>
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="p-2 rounded bg-blue-500/20 border border-blue-400/40">
+                              <p className="text-xs text-blue-300 font-medium mb-2">Custom Model Building</p>
+                              <div className="flex flex-wrap gap-1">
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Model building</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Model training</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">MLOps</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Deployment</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Hyperpod</Badge>
+                              </div>
+                            </div>
+                            <div className="p-2 rounded bg-blue-500/20 border border-blue-400/40">
+                              <p className="text-xs text-blue-300 font-medium mb-2">Data Foundation for AI</p>
+                              <div className="flex flex-wrap gap-1">
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Data Processing</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Governance</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Storage and Databases</Badge>
+                                <Badge variant="outline" className="text-xs bg-white/5 text-blue-200 border-blue-400/30">Vector Search</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {/* AI Compute */}
+                        <div className="p-3 rounded-lg bg-indigo-500/10 border border-indigo-400/30">
+                          <p className="text-xs text-indigo-300 font-semibold text-center mb-3">AI COMPUTE</p>
+                          <div className="flex flex-wrap justify-center gap-1">
+                            <Badge variant="outline" className="bg-white/10 text-indigo-200 border-indigo-400/50">Trainium</Badge>
+                            <Badge variant="outline" className="bg-white/10 text-indigo-200 border-indigo-400/50">Inferentia</Badge>
+                            <Badge variant="outline" className="bg-white/10 text-indigo-200 border-indigo-400/50">GPUs</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
+                </div>
+
+                {/* Mobile-friendly side pillars note */}
+                <div className="lg:hidden mb-8 grid grid-cols-2 gap-4">
+                  <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-400/30 text-center">
+                    <p className="text-xs text-purple-300 font-semibold">INTERFACES & PROTOCOLS</p>
+                    <p className="text-xs text-muted-foreground">MCP / A2A</p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-400/30 text-center">
+                    <p className="text-xs text-purple-300 font-semibold">SECURITY & POLICIES</p>
+                    <p className="text-xs text-muted-foreground">IAM, Guardrails</p>
+                  </div>
+                </div>
+
+                {/* Detailed Explanations */}
+                <section className="mb-8">
+                  <h3 className="text-xl font-semibold mb-4 text-foreground">Layer Details & Explanations</h3>
+                  
+                  {/* Layer 3 Explanation */}
+                  <Card className="border-cyan-500/30 bg-cyan-500/5 mb-4">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <AppWindow className="w-5 h-5 text-cyan-400" />
+                        Layer 3: Applications
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">End-user facing applications that leverage the underlying AI infrastructure.</p>
+                      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        <div>
+                          <h5 className="font-medium text-cyan-300 mb-2">Kiro</h5>
+                          <p className="text-xs text-muted-foreground">AI-powered IDE for pair programming and autonomous development. Handles up to 10 concurrent tasks.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-cyan-300 mb-2">Amazon Quick Suite</h5>
+                          <p className="text-xs text-muted-foreground">Q Business for enterprise chat, Q Developer for code assistance. All-in-one agentic workspace.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-cyan-300 mb-2">AWS Transform</h5>
+                          <p className="text-xs text-muted-foreground">Business transformation tools powered by AI for modernization and optimization.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-cyan-300 mb-2">Amazon Connect</h5>
+                          <p className="text-xs text-muted-foreground">AI-powered contact center with intelligent routing, transcription, and agent assist.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-cyan-300 mb-2">AWS Marketplace</h5>
+                          <p className="text-xs text-muted-foreground">Third-party AI/ML solutions, pre-trained models, and SaaS applications.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Layer 2 Explanation */}
+                  <Card className="border-purple-500/30 bg-purple-500/5 mb-4">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Layers className="w-5 h-5 text-purple-400" />
+                        Layer 2: AI & Agent Development Software
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">The core platform for building, deploying, and managing AI agents.</p>
+                      
+                      <div className="space-y-4">
+                        <div>
+                          <h5 className="font-medium text-purple-300 mb-2">SDKs for Agents</h5>
+                          <div className="grid gap-3 md:grid-cols-2">
+                            <div className="p-3 rounded bg-purple-500/10 border border-purple-400/20">
+                              <p className="font-medium text-sm">Nova Act (Vertically Integrated)</p>
+                              <p className="text-xs text-muted-foreground">AWS's opinionated approach using MCP and A2A protocols. The "golden path" with tight AWS integration.</p>
+                            </div>
+                            <div className="p-3 rounded bg-blue-500/10 border border-blue-400/20">
+                              <p className="font-medium text-sm">Strands Agents (Flexible/OSS)</p>
+                              <p className="text-xs text-muted-foreground">Open-source, model-agnostic framework. Install with pip install strands-agents. Works anywhere.</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-fuchsia-300 mb-2">Amazon Bedrock</h5>
+                          <div className="grid gap-3 md:grid-cols-3">
+                            <div className="p-3 rounded bg-fuchsia-500/10 border border-fuchsia-400/20">
+                              <p className="font-medium text-sm">Models</p>
+                              <p className="text-xs text-muted-foreground">Amazon Nova family + 30+ third-party models (Claude, Llama, Mistral, Cohere).</p>
+                            </div>
+                            <div className="p-3 rounded bg-fuchsia-500/10 border border-fuchsia-400/20">
+                              <p className="font-medium text-sm">Capabilities</p>
+                              <p className="text-xs text-muted-foreground">Optimization (distillation, caching), Guardrails (content safety, PII), Customization (fine-tuning).</p>
+                            </div>
+                            <div className="p-3 rounded bg-orange-500/10 border border-orange-400/20">
+                              <p className="font-medium text-sm">AgentCore (The Star)</p>
+                              <p className="text-xs text-muted-foreground">Serverless runtime with Gateway, Memory, 1P Tools, Identity (OAuth 2.0), and Observability.</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-fuchsia-300 mb-2">Knowledge Bases</h5>
+                          <p className="text-xs text-muted-foreground">Managed RAG service connecting agents to enterprise data. Supports S3, web crawlers, and databases.</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Layer 1 Explanation */}
+                  <Card className="border-blue-500/30 bg-blue-500/5 mb-4">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Cpu className="w-5 h-5 text-blue-400" />
+                        Layer 1: Infrastructure
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground mb-4">The foundational compute and data infrastructure for AI workloads.</p>
+                      
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <div>
+                          <h5 className="font-medium text-blue-300 mb-2">Amazon SageMaker</h5>
+                          <div className="space-y-2">
+                            <div className="p-2 rounded bg-blue-500/10 border border-blue-400/20">
+                              <p className="font-medium text-xs">Custom Model Building</p>
+                              <p className="text-xs text-muted-foreground">Model building, training at scale, MLOps pipelines, Deployment automation, Hyperpod clusters.</p>
+                            </div>
+                            <div className="p-2 rounded bg-blue-500/10 border border-blue-400/20">
+                              <p className="font-medium text-xs">Data Foundation for AI</p>
+                              <p className="text-xs text-muted-foreground">Data Processing, Governance controls, Storage and Databases, Vector Search for embeddings.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-indigo-300 mb-2">AI Compute (Custom Silicon)</h5>
+                          <div className="space-y-2">
+                            <div className="p-2 rounded bg-indigo-500/10 border border-indigo-400/20">
+                              <p className="font-medium text-xs">Trainium</p>
+                              <p className="text-xs text-muted-foreground">Up to 50% cost savings vs GPU training. Trainium 3 offers 4.4x more compute than v2.</p>
+                            </div>
+                            <div className="p-2 rounded bg-indigo-500/10 border border-indigo-400/20">
+                              <p className="font-medium text-xs">Inferentia</p>
+                              <p className="text-xs text-muted-foreground">Up to 70% lower cost per inference. Optimized for high-throughput, low-latency inference.</p>
+                            </div>
+                            <div className="p-2 rounded bg-indigo-500/10 border border-indigo-400/20">
+                              <p className="font-medium text-xs">GPUs</p>
+                              <p className="text-xs text-muted-foreground">NVIDIA partnerships with P5, P6e instances for workloads requiring GPU flexibility.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Cross-cutting Concerns */}
+                  <Card className="border-purple-500/30 bg-purple-500/5">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-lg flex items-center gap-2">
+                        <Shield className="w-5 h-5 text-purple-400" />
+                        Cross-Cutting Concerns
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <div>
+                          <h5 className="font-medium text-purple-300 mb-2">Interfaces & Protocols (MCP/A2A)</h5>
+                          <p className="text-xs text-muted-foreground mb-2">Standardized communication between agents and systems:</p>
+                          <FeatureList features={[
+                            "Model Context Protocol (MCP): Tool and context sharing",
+                            "Agent-to-Agent (A2A): Multi-agent coordination",
+                            "Unified API patterns across services"
+                          ]} />
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-purple-300 mb-2">Security & Policies</h5>
+                          <p className="text-xs text-muted-foreground mb-2">Enterprise-grade security across all layers:</p>
+                          <FeatureList features={[
+                            "IAM: Fine-grained access control",
+                            "Guardrails: Content filtering and safety",
+                            "Data encryption at rest and in transit",
+                            "Audit logging and compliance"
+                          ]} />
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </section>
               </TabsContent>
 
