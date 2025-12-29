@@ -17,28 +17,28 @@ interface PathStep {
 const businessLeaderPath: PathStep[] = [
   { number: 1, title: "Vision & Roadmap", description: "Understand Amazon's agentic AI vision and strategic direction", href: "/platform/vision", duration: "15 min" },
   { number: 2, title: "Capability Overview", description: "Explore the complete AWS agentic AI portfolio", href: "/platform/portfolio", duration: "20 min" },
-  { number: 3, title: "Industry Use Cases", description: "See real-world applications across industries", href: "/use-cases", duration: "25 min" },
-  { number: 4, title: "Enterprise Deployment", description: "Learn deployment patterns for enterprise scale", href: "/architecture/enterprise", duration: "20 min" },
-  { number: 5, title: "Future Trends", description: "Discover emerging trends and what's next", href: "/trends", duration: "15 min" },
+  { number: 3, title: "Industry Use Cases", description: "See real-world applications across industries", href: "/implementation/use-cases", duration: "25 min" },
+  { number: 4, title: "Enterprise Deployment", description: "Learn deployment patterns for enterprise scale", href: "/implementation/platforms", duration: "20 min" },
+  { number: 5, title: "Future Trends", description: "Discover emerging trends and what's next", href: "/advanced/trends", duration: "15 min" },
 ];
 
 const developerPath: PathStep[] = [
-  { number: 1, title: "Getting Started", description: "Set up your development environment and first agent", href: "/getting-started", duration: "30 min" },
+  { number: 1, title: "Getting Started", description: "Set up your development environment and first agent", href: "/implementation/getting-started", duration: "30 min" },
   { number: 2, title: "Agent Playground", description: "Experiment with agents in an interactive environment", href: "/development/playground", duration: "45 min" },
-  { number: 3, title: "Agent SDK (Strands)", description: "Master the Strands Agents SDK for production code", href: "/development/strands", duration: "60 min" },
-  { number: 4, title: "Agent Runtime (AgentCore)", description: "Deploy agents with serverless infrastructure", href: "/development/agentcore", duration: "45 min" },
-  { number: 5, title: "Single-Agent Design", description: "Design patterns for effective single agents", href: "/patterns/single-agent", duration: "40 min" },
-  { number: 6, title: "Testing & Evaluation", description: "Test, evaluate, and benchmark your agents", href: "/development/testing", duration: "35 min" },
-  { number: 7, title: "Security & Guardrails", description: "Implement safety controls and security best practices", href: "/security/guardrails", duration: "30 min" },
+  { number: 3, title: "Agent SDK (Strands)", description: "Master the Strands Agents SDK for production code", href: "/services/strands", duration: "60 min" },
+  { number: 4, title: "Agent Runtime (AgentCore)", description: "Deploy agents with serverless infrastructure", href: "/services/agentcore", duration: "45 min" },
+  { number: 5, title: "Single-Agent Design", description: "Design patterns for effective single agents", href: "/architecture/single-agent", duration: "40 min" },
+  { number: 6, title: "Testing & Evaluation", description: "Test, evaluate, and benchmark your agents", href: "/implementation/evaluation", duration: "35 min" },
+  { number: 7, title: "Security & Guardrails", description: "Implement safety controls and security best practices", href: "/implementation/security", duration: "30 min" },
 ];
 
 const architectPath: PathStep[] = [
-  { number: 1, title: "Framework Comparison", description: "Compare agent frameworks and choose the right one", href: "/development/frameworks", duration: "30 min" },
-  { number: 2, title: "Reference Architecture", description: "Study production-ready architecture patterns", href: "/architecture/reference", duration: "45 min" },
-  { number: 3, title: "Gateway Patterns", description: "Design API gateways and integration patterns", href: "/architecture/gateway", duration: "35 min" },
-  { number: 4, title: "Multi-Agent Systems", description: "Orchestrate multiple agents working together", href: "/patterns/multi-agent", duration: "50 min" },
-  { number: 5, title: "Memory Systems", description: "Implement persistent memory and knowledge management", href: "/patterns/memory", duration: "40 min" },
-  { number: 6, title: "Enterprise Deployment", description: "Scale agents across the enterprise with governance", href: "/architecture/enterprise", duration: "45 min" },
+  { number: 1, title: "Framework Comparison", description: "Compare agent frameworks and choose the right one", href: "/services/frameworks", duration: "30 min" },
+  { number: 2, title: "Reference Architecture", description: "Study production-ready architecture patterns", href: "/architecture/foundation", duration: "45 min" },
+  { number: 3, title: "Gateway Patterns", description: "Design API gateways and integration patterns", href: "/architecture/gateways", duration: "35 min" },
+  { number: 4, title: "Multi-Agent Systems", description: "Orchestrate multiple agents working together", href: "/architecture/multi-agent", duration: "50 min" },
+  { number: 5, title: "Memory Systems", description: "Implement persistent memory and knowledge management", href: "/advanced/memory", duration: "40 min" },
+  { number: 6, title: "Enterprise Deployment", description: "Scale agents across the enterprise with governance", href: "/implementation/platforms", duration: "45 min" },
 ];
 
 function PathStepCard({ step, accentColor }: { step: PathStep; accentColor: string }) {
