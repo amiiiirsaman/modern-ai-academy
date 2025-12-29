@@ -297,16 +297,16 @@ export default function Navigation() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className={`w-full justify-start text-sm font-normal pl-4 h-auto py-1.5 ${
+                          className={`w-full justify-start text-sm font-normal pl-4 h-auto py-1.5 text-left ${
                             location === item.href 
                               ? "bg-sidebar-accent text-sidebar-accent-foreground border-l-2 border-cyan-400" 
                               : "text-muted-foreground"
                           }`}
                         >
-                          <div className="flex flex-col items-start">
-                            <span>{item.label}</span>
+                          <div className="flex flex-col items-start text-left">
+                            <span className="text-left">{item.label}</span>
                             {item.subtitle && (
-                              <span className="text-[10px] text-muted-foreground/60 font-normal">({item.subtitle})</span>
+                              <span className="text-[10px] text-muted-foreground/60 font-normal text-left">({item.subtitle})</span>
                             )}
                           </div>
                         </Button>
@@ -415,15 +415,15 @@ export default function Navigation() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className={`w-full justify-start pl-4 h-auto py-1.5 ${
+                          className={`w-full justify-start pl-4 h-auto py-1.5 text-left ${
                             location === item.href ? "bg-sidebar-accent" : ""
                           }`}
                           data-testid={`mobile-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         >
-                          <div className="flex flex-col items-start">
-                            <span>{item.label}</span>
+                          <div className="flex flex-col items-start text-left">
+                            <span className="text-left">{item.label}</span>
                             {item.subtitle && (
-                              <span className="text-[10px] text-muted-foreground/60 font-normal">({item.subtitle})</span>
+                              <span className="text-[10px] text-muted-foreground/60 font-normal text-left">({item.subtitle})</span>
                             )}
                           </div>
                         </Button>
