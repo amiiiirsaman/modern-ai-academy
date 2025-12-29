@@ -28,20 +28,25 @@ const vendorData: TableRow[] = [
 ];
 
 const pricingColumns: TableColumn[] = [
-  { key: "model", label: "Model", sortable: true },
+  { key: "service", label: "Service", sortable: true },
   { key: "provider", label: "Provider" },
-  { key: "inputPrice", label: "Input $/1M tokens", sortable: true },
-  { key: "outputPrice", label: "Output $/1M tokens", sortable: true },
-  { key: "contextWindow", label: "Context Window", sortable: true },
+  { key: "unit", label: "Unit" },
+  { key: "price", label: "Example Price", sortable: true },
 ];
 
 const pricingData: TableRow[] = [
-  { model: "Claude 3.5 Sonnet", provider: "AWS Bedrock", inputPrice: "$3.00", outputPrice: "$15.00", contextWindow: "200K" },
-  { model: "GPT-4 Turbo", provider: "Azure OpenAI", inputPrice: "$10.00", outputPrice: "$30.00", contextWindow: "128K" },
-  { model: "Gemini 1.5 Pro", provider: "GCP Vertex AI", inputPrice: "$3.50", outputPrice: "$10.50", contextWindow: "1M" },
-  { model: "Amazon Nova Pro", provider: "AWS Bedrock", inputPrice: "$0.80", outputPrice: "$3.20", contextWindow: "300K" },
-  { model: "Claude 3 Haiku", provider: "AWS Bedrock", inputPrice: "$0.25", outputPrice: "$1.25", contextWindow: "200K" },
-  { model: "Llama 3.1 70B", provider: "AWS Bedrock", inputPrice: "$0.65", outputPrice: "$0.65", contextWindow: "128K" },
+  { service: "Model Inference", provider: "Amazon Bedrock (Claude 3 Sonnet)", unit: "Per 1k input tokens", price: "$0.003" },
+  { service: "Model Inference", provider: "Amazon Bedrock (Claude 3.5 Sonnet)", unit: "Per 1k input tokens", price: "$0.003" },
+  { service: "Model Inference", provider: "Azure OpenAI (GPT-4 Turbo)", unit: "Per 1k input tokens", price: "$0.01" },
+  { service: "Model Inference", provider: "Google Vertex AI (Gemini 1.5 Pro)", unit: "Per 1k input tokens", price: "$0.00125" },
+  { service: "Model Inference", provider: "Amazon Bedrock (Nova Pro)", unit: "Per 1k input tokens", price: "$0.0008" },
+  { service: "Vector Database", provider: "Amazon OpenSearch Serverless", unit: "Per OCU-hour", price: "$0.24" },
+  { service: "Vector Database", provider: "Azure AI Search (Basic)", unit: "Per hour", price: "$0.10" },
+  { service: "Vector Database", provider: "Google Vertex AI Vector Search", unit: "Per node-hour", price: "$0.15" },
+  { service: "Agent Runtime", provider: "AWS Lambda", unit: "Per 1M requests", price: "$0.20" },
+  { service: "Agent Runtime", provider: "Azure Functions", unit: "Per 1M executions", price: "$0.20" },
+  { service: "Agent Runtime", provider: "Google Cloud Functions", unit: "Per 1M invocations", price: "$0.40" },
+  { service: "Knowledge Base", provider: "Amazon Bedrock Knowledge Bases", unit: "Per 1k queries", price: "$0.035" },
 ];
 
 export default function Portfolio() {
@@ -447,12 +452,19 @@ export default function Portfolio() {
           <TabsContent value="pricing" className="mt-6">
             <section className="mb-8">
               <ComparisonTable
-                title="Foundation Model Pricing Comparison"
-                description="Approximate pricing across major cloud providers (as of late 2024)"
+                title="Agentic AI Services Pricing Reference"
+                description="Example pricing for key agentic AI services across cloud providers"
                 columns={pricingColumns}
                 data={pricingData}
-                highlightColumn="model"
+                highlightColumn="service"
               />
+              <div className="mt-4 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+                <p className="text-xs text-yellow-300/80">
+                  <strong>Disclaimer:</strong> Pricing shown is for illustrative purposes only and subject to change. 
+                  Always verify current pricing on the respective cloud provider's official pricing pages. 
+                  Actual costs may vary based on region, volume discounts, and specific configuration.
+                </p>
+              </div>
             </section>
 
             <section className="mb-8">
