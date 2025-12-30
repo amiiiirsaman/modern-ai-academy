@@ -1,6 +1,7 @@
+import PageLayout from "@/components/PageLayout";
+import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Database, 
   Code, 
@@ -375,45 +376,31 @@ function ComparisonSummary() {
 
 export default function AgentTools() {
   return (
-    <div className="min-h-screen bg-background" data-testid="page-agent-tools">
-      {/* Hero Section */}
-      <section className="relative py-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-background to-blue-900/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-transparent to-transparent" />
-        
-        <div className="container mx-auto px-6 relative">
-          <div className="max-w-4xl">
-            <Badge variant="outline" className="mb-4 border-cyan-500/50 text-cyan-400">
-              <Bot className="w-3 h-3 mr-1" />
-              Agent Tools
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-              Agent Tool Categories
-            </h1>
-            <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
-              A comprehensive mapping of tool categories to cloud services for designing agents and agentic systems on AWS, Azure, and GCP.
-            </p>
-            
-            <div className="flex flex-wrap gap-3">
-              <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">
-                <SiAmazon className="w-3 h-3 mr-1" />
-                AWS
-              </Badge>
-              <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
-                <Cloud className="w-3 h-3 mr-1" />
-                Azure
-              </Badge>
-              <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
-                <SiGooglecloud className="w-3 h-3 mr-1" />
-                GCP
-              </Badge>
-            </div>
-          </div>
+    <PageLayout>
+      <ContentPage
+        title="Agent Tool Categories"
+        subtitle="A comprehensive mapping of tool categories to cloud services for designing agents and agentic systems on AWS, Azure, and GCP."
+        badge="Multi-Cloud"
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Agent Frameworks", href: "/services/strands" },
+          { label: "Tools", href: "/services/tools" },
+        ]}
+      >
+        <div className="flex flex-wrap gap-3 mb-8" data-testid="page-agent-tools">
+          <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">
+            <SiAmazon className="w-3 h-3 mr-1" />
+            AWS
+          </Badge>
+          <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
+            <Cloud className="w-3 h-3 mr-1" />
+            Azure
+          </Badge>
+          <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
+            <SiGooglecloud className="w-3 h-3 mr-1" />
+            GCP
+          </Badge>
         </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="container mx-auto px-6 pb-16">
         {/* Quick Summary */}
         <ComparisonSummary />
 
@@ -497,7 +484,7 @@ export default function AgentTools() {
             </div>
           </CardContent>
         </Card>
-      </section>
-    </div>
+      </ContentPage>
+    </PageLayout>
   );
 }
