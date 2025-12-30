@@ -85,6 +85,7 @@ import ExecutiveBook4 from "@/pages/ExecutiveBook4";
 import ExecutiveBook5 from "@/pages/ExecutiveBook5";
 import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
 import AgentTools from "@/pages/AgentTools";
+import BuyVsMake from "@/pages/BuyVsMake";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -101,6 +102,7 @@ function Router() {
       <Route path="/services/nova" component={Nova} />
       <Route path="/services/strands" component={StrandsAgents} />
       <Route path="/services/tools" component={AgentTools} />
+      <Route path="/services/buy-vs-make" component={BuyVsMake} />
       <Route path="/architecture/gateways" component={Gateways} />
       <Route path="/architecture/multi-agent" component={MultiAgent} />
       <Route path="/architecture/foundation" component={FoundationArchitecture} />
