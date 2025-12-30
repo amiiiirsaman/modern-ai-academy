@@ -279,31 +279,6 @@ result = asyncio.run(autonomous_development())`;
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <TrendingUp className="w-6 h-6 text-green-400" />
-            Reinforcement Fine-tuning (RFT)
-          </h2>
-          
-          <Card className="border-green-500/30 bg-green-500/5">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="text-4xl font-bold text-green-400" data-testid="stat-rft">66%</div>
-                <p className="text-muted-foreground">average accuracy gains over base models</p>
-              </div>
-              <p className="text-muted-foreground mb-4">
-                Reinforcement Fine-tuning uses RLHF/RLAIF to improve model accuracy and behavior. It's ideal for teaching models complex behaviors and decision-making processes.
-              </p>
-              <FeatureList features={[
-                "Automated and accessible - no deep ML expertise required",
-                "Improves decision-making and reasoning capabilities",
-                "Requires interaction data, not just labeled examples",
-                "Can tune smaller models to perform like larger ones"
-              ]} />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Comparison with Competitors</h2>
           
           <div className="space-y-4">
