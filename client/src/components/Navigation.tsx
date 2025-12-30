@@ -57,6 +57,7 @@ const agenticNavGroups: NavGroup[] = [
     items: [
       { href: "/services/agentcore", label: "Agent Runtime" },
       { href: "/services/strands", label: "Agent SDK" },
+      { href: "/services/tools", label: "Tools" },
       { href: "/advanced/specialized-agents", label: "Specialized Agents" },
       { href: "/advanced/protocols", label: "Agent Protocols" },
     ],

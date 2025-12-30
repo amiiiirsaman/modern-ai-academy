@@ -1,0 +1,123 @@
+Below is a concise “tool category → concrete cloud services” map for AWS, Azure, and GCP. Focus is on most relevant services; not every variant is listed.
+
+1) Data access & retrieval
+Knowledge bases / RAG
+
+AWS: Amazon Bedrock Knowledge Bases, OpenSearch Serverless, Aurora PG + pgvector.
+
+Azure: Azure AI Search (formerly Cognitive Search), Cosmos DB + vector search, Fabric OneLake.
+
+GCP: Vertex AI Search & Conversation, AlloyDB / Cloud SQL + pgvector, BigQuery vector search.
+
+Datastores / queries
+
+AWS: RDS, Aurora, DynamoDB, Redshift, Athena, OpenSearch, Timestream.
+
+Azure: Azure SQL Database, Cosmos DB, Synapse Analytics, Azure Data Explorer.
+
+GCP: Cloud SQL, AlloyDB, BigQuery, Spanner, Bigtable.
+
+File I/O / documents
+
+AWS: S3, EFS, FSx; Textract/Rekognition/Comprehend for parsing docs.
+
+Azure: Blob Storage, Data Lake Storage Gen2; Form Recognizer/Document Intelligence.
+
+GCP: Cloud Storage; Document AI, Vision API.
+
+2) Computation & transformation
+Math / calculator (serverless compute for light logic)
+
+AWS: Lambda, Step Functions (for simple compute steps).
+
+Azure: Azure Functions, Logic Apps.
+
+GCP: Cloud Functions, Cloud Run jobs.
+
+Code execution / interpreters, data processing
+
+AWS: SageMaker Notebooks/Processing, EMR, Glue, Lambda, ECS/EKS.
+
+Azure: Azure Machine Learning, Synapse Spark, Databricks (on Azure), Functions, Container Apps.
+
+GCP: Vertex AI Workbench / Pipelines, Dataproc, Dataflow, Cloud Run.
+
+Parsing & formatting (JSON, dates, CSV)
+
+Typically implemented in your compute layer:
+
+AWS: Lambda/SageMaker code; Glue for ETL.
+
+Azure: Functions/Synapse/AML code; Data Factory for ETL.
+
+GCP: Cloud Functions/Run, Dataflow for ETL.
+
+3) External systems & APIs
+HTTP / API caller
+
+AWS: Via Lambda, API Gateway (as front door), or Bedrock Agents tool calling Lambda/HTTPS.
+
+Azure: Logic Apps, Functions, API Management, Azure OpenAI “on your data” + Functions.
+
+GCP: Cloud Functions, Cloud Run, API Gateway, Vertex AI Extensions.
+
+Business apps (connectors)
+
+AWS: AppFlow (Salesforce, Slack, etc.), Step Functions + Lambda integrations; Bedrock Agent tools via Lambda.
+
+Azure: Logic Apps + 100s of connectors (Office 365, Dynamics, ServiceNow, etc.).
+
+GCP: Workflows + connectors, AppSheet/Apps Script; Vertex AI Extensions (e.g., Google Workspace, BigQuery).
+
+Automation / RPA / browser control
+
+AWS: Custom Lambda/ECS/EKS with Playwright/Puppeteer; Systems Manager for some automation.
+
+Azure: Power Automate Desktop / Cloud Flows, Functions with Playwright.
+
+GCP: Cloud Run/Functions with Playwright, Workflows to orchestrate.
+
+4) Model & ML tools
+Model invocation (LLMs, vision, speech)
+
+AWS: Amazon Bedrock (Claude, Llama, Nova, etc.), Amazon Comprehend, Transcribe, Translate, Rekognition; SageMaker endpoints.
+
+Azure: Azure OpenAI Service (GPT‑4.x, Phi, etc.), Azure AI Vision, Speech, Language, ML endpoints.
+
+GCP: Vertex AI Gen AI (Gemini, Codey, etc.), Vision, Speech‑to‑Text, Natural Language, custom endpoints.
+
+Training / fine-tuning / batch inference
+
+AWS: SageMaker Training & Batch Transform, SageMaker Pipelines, Trainium/Inferentia instances; Bedrock model customization where available.
+
+Azure: Azure Machine Learning pipelines, fine‑tuning via Azure OpenAI (where supported), Azure Databricks ML.
+
+GCP: Vertex AI Training, custom jobs, AutoML, Vertex AI Pipelines, fine‑tuning Gemini/open models.
+
+5) Utility & orchestration
+Memory / state (session & long‑term)
+
+AWS: DynamoDB, ElastiCache (Redis), RDS/Aurora; Bedrock Agents Memory configurations (when provided).
+
+Azure: Cosmos DB, Azure Cache for Redis, Azure SQL.
+
+GCP: Firestore, Memorystore (Redis), Cloud SQL.
+
+Scheduling & workflow
+
+AWS: Step Functions, EventBridge Scheduler, Batch, MWAA (Airflow).
+
+Azure: Logic Apps, Data Factory triggers, Functions timers, Azure Batch.
+
+GCP: Cloud Workflows, Cloud Scheduler, Composer (Airflow), Batch.
+
+Security & identity
+
+AWS: IAM, Cognito, STS, Secrets Manager, KMS; Bedrock Guardrails.
+
+Azure: Entra ID (Azure AD), Managed Identities, Key Vault, RBAC, Azure AI Content Safety.
+
+GCP: Cloud IAM, Workload Identity, Secret Manager, KMS, Vertex AI Safety filters.
+
+These give you a cloud‑specific mental map for each tool category when designing agents or agentic systems on any of the three major clouds.
+

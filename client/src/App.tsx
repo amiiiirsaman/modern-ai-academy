@@ -84,6 +84,7 @@ import ExecutiveBook3 from "@/pages/ExecutiveBook3";
 import ExecutiveBook4 from "@/pages/ExecutiveBook4";
 import ExecutiveBook5 from "@/pages/ExecutiveBook5";
 import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
+import AgentTools from "@/pages/AgentTools";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -99,6 +100,7 @@ function Router() {
       <Route path="/services/agentcore" component={AgentCore} />
       <Route path="/services/nova" component={Nova} />
       <Route path="/services/strands" component={StrandsAgents} />
+      <Route path="/services/tools" component={AgentTools} />
       <Route path="/architecture/gateways" component={Gateways} />
       <Route path="/architecture/multi-agent" component={MultiAgent} />
       <Route path="/architecture/foundation" component={FoundationArchitecture} />
