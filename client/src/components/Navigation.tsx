@@ -27,7 +27,7 @@ const agenticNavGroups: NavGroup[] = [
     title: "STRATEGY & LEARNING",
     items: [
       { href: "/platform/vision", label: "Vision & Roadmap" },
-      { href: "/platform/portfolio", label: "Capability Overview" },
+      { href: "/platform/portfolio", label: "Technology Stacks by Cloud & Vendor" },
       { href: "/platform/paths", label: "Learning Paths" },
       { href: "/platform/learning-tracks", label: "Skill Tracks" },
     ],
