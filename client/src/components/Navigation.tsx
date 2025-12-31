@@ -33,18 +33,30 @@ const agenticNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "HANDS-ON TOOLS",
+    title: "CORE AGENT CONCEPTS",
     items: [
-      { href: "/development/playground", label: "Agent Playground" },
-      { href: "/development/builder", label: "Agent Builder" },
-      { href: "/development/kiro", label: "Kiro IDE" },
-      { href: "/services/catalog", label: "Services Catalog" },
-      { href: "/services/bi-tools", label: "BI & Analytics" },
-      { href: "/tools-comparison", label: "Framework Comparison" },
+      { href: "/architecture/single-agent", label: "Single-Agent Design" },
+      { href: "/architecture/multi-agent", label: "Multi-Agent Systems" },
+      { href: "/services/agentcore", label: "Agent Runtime" },
+      { href: "/services/strands", label: "Agent SDK" },
+      { href: "/services/tools", label: "Tools" },
+      { href: "/advanced/planning", label: "Planning & Reasoning" },
+      { href: "/advanced/memory", label: "Memory Systems" },
+      { href: "/advanced/rag", label: "RAG" },
+      { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs & KBs" },
+      { href: "/architecture/foundation", label: "Reference Architecture" },
+      { href: "/architecture/gateways", label: "Gateway Patterns" },
     ],
   },
   {
-    title: "FOUNDATION MODELS",
+    title: "ADVANCED (OPTIONAL)",
+    items: [
+      { href: "/advanced/specialized-agents", label: "Specialized Agents" },
+      { href: "/advanced/protocols", label: "Agent Protocols" },
+    ],
+  },
+  {
+    title: "FOUNDATION MODELS & ORCHESTRATION",
     items: [
       { href: "/services/bedrock", label: "Model Platforms" },
       { href: "/services/nova", label: "Multimodal Models" },
@@ -53,32 +65,12 @@ const agenticNavGroups: NavGroup[] = [
     ],
   },
   {
-    title: "AGENT FRAMEWORKS",
+    title: "HANDS-ON TOOLS",
     items: [
-      { href: "/services/agentcore", label: "Agent Runtime" },
-      { href: "/services/strands", label: "Agent SDK" },
-      { href: "/services/tools", label: "Tools" },
-      { href: "/services/buy-vs-make", label: "Buy vs Make" },
-      { href: "/advanced/specialized-agents", label: "Specialized Agents" },
-      { href: "/advanced/protocols", label: "Agent Protocols" },
-    ],
-  },
-  {
-    title: "ARCHITECTURE PATTERNS",
-    items: [
-      { href: "/architecture/foundation", label: "Reference Architecture" },
-      { href: "/architecture/gateways", label: "Gateway Patterns" },
-      { href: "/architecture/single-agent", label: "Single-Agent Design" },
-      { href: "/architecture/multi-agent", label: "Multi-Agent Systems" },
-    ],
-  },
-  {
-    title: "KNOWLEDGE & MEMORY",
-    items: [
-      { href: "/advanced/memory", label: "Memory Systems" },
-      { href: "/advanced/knowledge-graphs", label: "Knowledge Base" },
-      { href: "/advanced/rag", label: "RAG" },
-      { href: "/advanced/planning", label: "Planning & Reasoning" },
+      { href: "/development/playground", label: "Agent Playground" },
+      { href: "/development/builder", label: "Agent Builder" },
+      { href: "/development/kiro", label: "Kiro IDE" },
+      { href: "/services/catalog", label: "Services Catalog" },
     ],
   },
   {
@@ -86,10 +78,10 @@ const agenticNavGroups: NavGroup[] = [
     items: [
       { href: "/implementation/getting-started", label: "Getting Started" },
       { href: "/implementation/use-cases", label: "Industry Use Cases" },
+      { href: "/implementation/best-practices", label: "Best Practices" },
       { href: "/implementation/evaluation", label: "Testing & Evaluation" },
       { href: "/implementation/security", label: "Security & Guardrails", subtitle: "Operational Security & Agent Safety" },
       { href: "/implementation/platforms", label: "Enterprise Deployment" },
-      { href: "/implementation/best-practices", label: "Best Practices" },
       { href: "/advanced/trends", label: "Future Trends" },
     ],
   },
