@@ -36,13 +36,13 @@ export default function RAGTextToSQL() {
   return (
     <PageLayout>
       <ContentPage
-        title="RAG & Retrieval"
+        title="RAG"
         subtitle="How Retrieval-Augmented Generation works in agentic AI systems - from basic patterns to production architectures."
         badge="Agentic Data Access"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Advanced", href: "/advanced/rag" },
-          { label: "RAG & Retrieval", href: "/advanced/rag" },
+          { label: "RAG", href: "/advanced/rag" },
         ]}
       >
         <section className="mb-12">

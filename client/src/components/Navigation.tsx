@@ -77,7 +77,7 @@ const agenticNavGroups: NavGroup[] = [
     items: [
       { href: "/advanced/memory", label: "Memory Systems" },
       { href: "/advanced/knowledge-graphs", label: "Knowledge Base" },
-      { href: "/advanced/rag", label: "RAG & Retrieval" },
+      { href: "/advanced/rag", label: "RAG" },
       { href: "/advanced/planning", label: "Planning & Reasoning" },
     ],
   },
