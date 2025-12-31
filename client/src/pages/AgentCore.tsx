@@ -1115,20 +1115,144 @@ quality_score = judge.evaluate(
             <TabsContent value="evaluation">
               <Card className="border-green-500/30 bg-green-500/5 mb-4">
                 <CardContent className="pt-6">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="text-4xl font-bold text-green-400" data-testid="stat-evaluators">13</div>
+                    <p className="text-muted-foreground">pre-built evaluators for agent quality</p>
+                  </div>
                   <p className="text-muted-foreground mb-4">
-                    13 pre-built evaluators automatically check agent responses for factual accuracy, 
-                    hallucinations, toxicity, PII exposure, and more. Use LLM-as-a-judge for nuanced 
-                    quality assessments.
+                    AgentCore's built-in evaluators are model-based checks that score agent quality along common 
+                    dimensions like correctness, safety, and tool use. AWS organizes them across trace and session 
+                    levels so you can evaluate individual turns or whole conversations.
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* 4 Quality Dimensions */}
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Quality Dimensions Covered</h3>
+              <div className="grid gap-4 md:grid-cols-2 mb-6">
+                <Card className="border-blue-500/30 bg-blue-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Brain className="w-4 h-4 text-blue-400" />
+                      Response Quality & Task Success
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Correctness / accuracy of answers",
+                      "Helpfulness / usefulness of responses",
+                      "Goal or task success rate at session level",
+                      "Did the agent actually solve the user's request?"
+                    ]} />
+                  </CardContent>
+                </Card>
+
+                <Card className="border-purple-500/30 bg-purple-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Wrench className="w-4 h-4 text-purple-400" />
+                      Tool Usage & Reasoning
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Tool selection accuracy (right tool for the job?)",
+                      "Quality of tool execution",
+                      "Error handling for traces",
+                      "Reasoning chain validation"
+                    ]} />
+                  </CardContent>
+                </Card>
+
+                <Card className="border-cyan-500/30 bg-cyan-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Eye className="w-4 h-4 text-cyan-400" />
+                      Context & Relevance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Whether agent uses context appropriately",
+                      "Relevance to user query",
+                      "Relevance to retrieved knowledge",
+                      "Conversation coherence"
+                    ]} />
+                  </CardContent>
+                </Card>
+
+                <Card className="border-rose-500/30 bg-rose-500/5">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-rose-400" />
+                      Safety & Bias
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <FeatureList features={[
+                      "Safety / harmful content checks",
+                      "Stereotyping / bias detection",
+                      "Policy adherence signals",
+                      "Plus: politeness, satisfaction-style metrics"
+                    ]} />
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* How They're Used */}
+              <h3 className="text-xl font-semibold mb-4 text-foreground">How Evaluators Work in Production</h3>
+              <Card className="border-amber-500/30 bg-amber-500/5 mb-4">
+                <CardContent className="pt-6">
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <div>
+                      <h4 className="font-semibold mb-3 text-foreground flex items-center gap-2">
+                        <Activity className="w-4 h-4 text-amber-400" />
+                        Automatic Sampling
+                      </h4>
+                      <FeatureList features={[
+                        "Samples live traffic (1-2% of sessions)",
+                        "Runs evaluators in the background",
+                        "Pushes metrics to CloudWatch GenAI dashboards",
+                        "Minimal performance overhead"
+                      ]} />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-3 text-foreground flex items-center gap-2">
+                        <Activity className="w-4 h-4 text-amber-400" />
+                        Alerting & Regression Detection
+                      </h4>
+                      <FeatureList features={[
+                        "Set alerts when scores drop below thresholds",
+                        "Monitor correctness, helpfulness, safety scores",
+                        "Catch regressions after prompt/model changes",
+                        "Track tool-selection accuracy over time"
+                      ]} />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Custom Evaluators */}
+              <Card className="border-purple-500/30 bg-purple-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Code className="w-5 h-5 text-purple-400" />
+                    Custom Evaluators
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    Beyond the 13 defaults, define custom evaluators for domain-specific checks:
                   </p>
                   <FeatureList features={[
-                    "Factual accuracy checking",
-                    "Hallucination detection",
-                    "Toxicity and safety filtering",
-                    "PII detection and masking",
-                    "LLM-as-a-judge for complex evaluation"
+                    "Choose an LLM to run evaluations",
+                    "Define custom prompts for scoring",
+                    "Set evaluation level (trace vs session)",
+                    "Add domain-specific quality criteria"
                   ]} />
                 </CardContent>
               </Card>
+
               <CodeBlock code={evaluatorCode} language="python" title="Agent Evaluation & Quality Monitoring" />
             </TabsContent>
           </Tabs>
