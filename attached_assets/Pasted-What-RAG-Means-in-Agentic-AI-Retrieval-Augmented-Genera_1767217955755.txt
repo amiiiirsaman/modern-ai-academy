@@ -1,0 +1,295 @@
+What RAG Means in Agentic AI
+Retrieval-Augmented Generation (RAG) enriches model prompts with up‑to‑date, external knowledge from your own data sources instead of relying only on model pretraining. In an agentic system, RAG is not just “LLM + vector DB,” but a tool agents call at the right time as part of a larger plan (retrieve → reason → act). Agents decide when to search, which knowledge base or database to hit, and how many retrieval loops are needed before taking action.
+​
+
+Traditional vs Agentic RAG
+Traditional RAG uses a static, single-pass pipeline: embed the query, retrieve top‑k chunks, then generate an answer. Agentic RAG introduces one or more agents that dynamically plan queries, refine retrieval strategies, and coordinate multiple tools (RAG, SQL, APIs) to solve more complex problems.
+​
+
+Aspect	Traditional RAG	Agentic RAG
+Workflow	Fixed: query → retrieve → generate	Dynamic: plan → retrieve → reason → evaluate → act
+Control	Static prompts and retriever configs	Agents adapt prompts, tools, and retrieval depth in real time
+Data sources	Typically one KB/vector store	Multiple KBs, SQL, web/APIs, logs, graph stores
+Use cases	Simple Q&A, search, summarization	Multi-hop reasoning, workflows, research, complex decisions
+Multi-agent and Role-based Patterns
+Agentic RAG often benefits from specialized roles rather than one monolithic agent.
+​
+
+Planner agent
+
+Interprets the user goal, decomposes it into sub‑tasks, and chooses which tools (RAG, SQL, APIs) to call in what order.
+​
+
+Retriever agents
+
+Specialized per source: one for internal documents, one for SQL/analytics, one for web or third‑party APIs.
+​
+
+Synthesizer agent
+
+Reads all retrieved evidence and produces final answers, decisions, or actions, often with source citations.
+​
+
+Evaluator/critic agent
+
+Scores faithfulness and relevance, flags low‑confidence answers, and can trigger re‑retrieval or a different tool choice.
+​
+
+This creates a loop of Plan → Retrieve → Reason → Evaluate → Act that is far more robust than single‑step RAG for enterprise workflows.
+​
+
+Hybrid Data Access Pattern
+Enterprise agents almost always need both unstructured knowledge (documents) and structured data (tables), which leads naturally to a hybrid RAG + Text‑to‑SQL pattern.
+​
+
+Unstructured (RAG): policies, contracts, manuals, emails, tickets, PDFs.
+
+Structured (SQL/analytics): users, transactions, claims, KPIs, logs.
+
+The planner chooses whether to call:
+
+search_kb (RAG over documents),
+
+query_database (Text‑to‑SQL or parameterized SQL),
+
+or external tools/APIs, and then the synthesizer combines the results.
+​
+
+TL;DR quantitative takeaways
+
+Grounded RAG can improve answer accuracy by roughly 30–50% and reduce hallucinations by about 40–60% compared to LLM‑only responses in practical deployments.
+​
+
+Hybrid search (vector + keyword) often yields 15–25% better retrieval quality than either vector or BM25 alone on long, noisy enterprise text.
+​
+
+Typical vector DB latencies for ~1M vectors:
+
+FAISS (in‑process): often <10 ms,
+
+Pinecone: ~20–50 ms,
+
+Weaviate: ~30–80 ms,
+
+Chroma: ~50–150 ms, depending on hardware and configuration.
+​
+
+Never run arbitrary LLM‑generated SQL with write access; enforce read‑only credentials, strict schema whitelisting, and query validation/templating to prevent injection and data corruption.
+​
+
+You can visualize this as:
+User → Planner agent → {RAG tool, SQL tool, API tool} → Synthesizer agent → Answer / Action.
+​
+
+RAG Architecture Patterns
+Different RAG architectures suit different accuracy, latency, and complexity requirements.
+​
+
+Architecture comparison
+Architecture	Complexity	Accuracy	Latency (typical)	Best for	Cost
+Naive RAG	Low	Medium	100–300 ms	Simple Q&A, demos, prototypes	Low
+Advanced	Medium	High	200–500 ms	Production apps, enterprise search	Medium
+Agentic	High	Best	500 ms–2 s	Complex reasoning, multi‑step queries	High
+Graph	High	Best	300–800 ms	Entity relationships, knowledge graphs	High
+Corrective	Medium	High	400 ms–1 s	High‑stakes, legal/medical, compliance	Medium
+Modular	Medium	High	Varies	Custom pipelines, A/B testing, experimentation	Medium
+Naive RAG
+How it works: Single retrieve‑then‑generate pipeline: embed query → retrieve top‑k chunks → stuff into prompt → generate, with no query rewriting or post‑processing.
+​
+
+When to use:
+
+Quick prototypes and demos.
+
+Simple factual Q&A over small corpora (<1K docs).
+
+Internal tools where latency <300 ms matters more than perfect accuracy.
+
+Advanced RAG
+How it works: Adds pre‑retrieval (query expansion, HyDE) and post‑retrieval (reranking, compression, deduplication) plus hybrid vector + BM25 search.
+​
+
+Key techniques:
+
+Query expansion and rewriting.
+
+Hypothetical Document Embeddings (HyDE).
+
+Cross‑encoder or LLM‑based rerankers.
+
+Chunk compression and filtering.
+
+When to use:
+
+Enterprise production search/chat.
+
+Customer‑facing applications where accuracy matters.
+
+Large or noisy document collections (10K+ docs).
+
+Agentic RAG
+How it works: An agent decides when, what, and how to retrieve, can iterate multiple times, and can combine multiple sources (KBs, SQL, APIs) before answering.
+​
+
+Agent capabilities:
+
+Dynamic query planning and multi‑step retrieval strategies.
+
+Tool selection across RAG, Text‑to‑SQL, web search, and APIs.
+
+Self‑reflection over retrieved content and intermediate reasoning.
+
+When to use:
+
+Complex multi‑hop reasoning and analysis.
+
+Questions requiring multiple sources and systems.
+
+Research assistants, analysts, and workflow agents.
+
+Graph RAG
+How it works: Combines semantic retrieval with a knowledge graph of entities and relationships for structured reasoning over connections.
+​
+
+Key components:
+
+Entity and relationship extraction from text.
+
+Graph storage and traversal alongside vector search.
+
+When to use:
+
+“How is X connected to Y?” questions.
+
+Legal, medical, and compliance domains with rich entity networks.
+
+Root‑cause and impact analyses.
+
+Corrective RAG (CRAG)
+How it works: Adds a self‑correction loop where an evaluator model scores retrieved documents; irrelevant ones are discarded, and the system may fall back to alternate sources (e.g., web search) if nothing is good enough.
+​
+
+When to use:
+
+High‑stakes decisions (legal, medical, financial, safety).
+
+When hallucinations must be minimized and caught.
+
+Mixed‑quality or partially outdated content.
+
+Modular RAG
+How it works: Decomposes RAG into pluggable modules (retriever, reranker, reader, generator) so each can be independently tuned, swapped, and A/B tested.
+​
+
+When to use:
+
+Platform teams building reusable RAG infrastructure.
+
+Domain‑specific fine‑tuning and evaluation.
+
+Research and experimentation-heavy environments.
+
+Quick decision guide
+Start with Naive RAG if:
+
+You are building a prototype.
+
+Document set is small and clean.
+
+Questions are simple and factual.
+
+Upgrade to Advanced RAG if:
+
+You are moving to production.
+
+Accuracy or relevance complaints appear.
+
+Data is large, noisy, or multi‑source.
+
+Use Agentic or Graph RAG if:
+
+Multi‑hop reasoning is required.
+
+You need to traverse complex entity relationships.
+
+You are supporting research, analytics, or complex workflows.
+​
+
+RAG Stack and AWS Building Blocks
+The RAG “stack” for agents spans ingestion, retrieval, and generation plus orchestration and evaluation.
+​
+
+Ingestion & indexing
+
+Chunking by sections/headings instead of fixed sizes, plus domain‑rich metadata (product, region, customer, date) to enable filters.
+​
+
+Vectorization into a vector store (Qdrant, OpenSearch, pgvector, Pinecone, Weaviate, etc.).
+​
+
+Retrieval
+
+Hybrid dense + sparse retrieval and rerankers for higher precision on legal/technical content.
+​
+
+Generation
+
+LLM prompts that instruct models to answer only from retrieved context and say “I don’t know” otherwise.
+​
+
+On AWS
+
+Amazon Bedrock Knowledge Bases
+
+Fully managed ingestion, embeddings, vector storage, metadata filters, and source attribution for RAG, with integrations into Bedrock Agents.
+​
+
+Bedrock Agents
+
+Orchestrate tools including Knowledge Bases, Amazon OpenSearch Serverless, Lambda, and external APIs for agentic RAG workflows.
+​
+
+Multi-tenancy and isolation
+
+Patterns using separate S3 prefixes, OpenSearch collections, and per‑tenant Knowledge Bases (silo/pool/bridge) help manage security and latency trade‑offs.
+​
+
+Best-practice Checklist and Failure Modes
+A short checklist turns this into a practical “how‑to” for learners.
+
+Data & chunking
+
+Use domain‑aware chunking and consistent writing style; ensure clean headings, tables, and lists to help retrievers.
+​
+
+Retrieval
+
+Start with k‑NN + keyword hybrid and add rerankers once you understand failure cases; avoid over‑retrieving huge contexts.
+​
+
+Agent behavior
+
+Make “when to retrieve” explicit in prompts or policies; allow multiple retrieval rounds for ambiguous or multi‑part queries.
+​
+
+Quality & evaluation
+
+Track faithfulness, relevance, and answer usefulness; log retrieved chunks with responses for debugging and audits; add evaluator agents where stakes are high.
+​
+
+Cost & performance
+
+Use semantic caching, smaller models for retrieval/reranking, and strict token budgets for each step; tune vector index and hardware to hit latency SLOs.
+​
+
+Common failure modes
+
+Missing relevant docs (bad chunking/filters), model ignoring context (prompting issue), and over‑retrieval increasing cost while diluting signal.
+​
+
+Agentic mitigations
+
+Query rewriting, follow‑up questions, evaluator‑driven re‑retrieval, and tool switching (e.g., from KB to SQL) when confidence is low.
+​
+
+This single page now reads as a compact “RAG in Agentic AI” module: definitions, architectures, hybrid data access, AWS building blocks, and practical design trade‑offs for enterprise agents.

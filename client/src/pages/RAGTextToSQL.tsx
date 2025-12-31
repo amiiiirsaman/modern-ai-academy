@@ -3,15 +3,16 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
-import CodeBlock from "@/components/CodeBlock";
 import { 
-  Database, FileText, Search, Code, Zap, Shield, 
-  Brain, Server, ArrowRight, CheckCircle, Layers, 
-  GitBranch, RefreshCw, Network, Target, Puzzle
+  Database, FileText, Search, Zap, Shield, 
+  Brain, ArrowRight, CheckCircle, Layers, 
+  GitBranch, RefreshCw, Network, Target, Puzzle,
+  Users, Bot, MessageSquare, AlertTriangle, Server
 } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
 import ComparisonTable, { TableColumn, TableRow } from "@/components/ComparisonTable";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow as TRow } from "@/components/ui/table";
 
 const ragArchitectureColumns: TableColumn[] = [
   { key: "architecture", label: "Architecture", sortable: true },
@@ -27,203 +28,45 @@ const ragArchitectureData: TableRow[] = [
   { architecture: "Advanced RAG", complexity: "Medium", accuracy: "High", latency: "200-500ms", bestFor: "Production apps, enterprise search", cost: "Medium" },
   { architecture: "Agentic RAG", complexity: "High", accuracy: "Best", latency: "500ms-2s", bestFor: "Complex reasoning, multi-step queries", cost: "High" },
   { architecture: "Graph RAG", complexity: "High", accuracy: "Best", latency: "300-800ms", bestFor: "Entity relationships, knowledge graphs", cost: "High" },
-  { architecture: "Corrective RAG", complexity: "Medium", accuracy: "High", latency: "400-1s", bestFor: "High-stakes, legal/medical use cases", cost: "Medium" },
-  { architecture: "Modular RAG", complexity: "Medium", accuracy: "High", latency: "Varies", bestFor: "Custom pipelines, A/B testing", cost: "Medium" },
+  { architecture: "Corrective RAG", complexity: "Medium", accuracy: "High", latency: "400ms-1s", bestFor: "High-stakes, legal/medical, compliance", cost: "Medium" },
+  { architecture: "Modular RAG", complexity: "Medium", accuracy: "High", latency: "Varies", bestFor: "Custom pipelines, A/B testing, experimentation", cost: "Medium" },
 ];
-
-const ragToolCode = `from strands import Agent, tool
-from strands.models import BedrockModel
-from strands.tools.aws import KnowledgeBaseTool
-
-# Create a RAG tool connected to Bedrock Knowledge Base
-@tool
-def retrieve(query: str) -> str:
-    """
-    Search the company knowledge base for relevant information.
-    Use this tool when asked about policies, procedures, or company information.
-    
-    Args:
-        query: The search query to find relevant documents
-        
-    Returns:
-        Retrieved text with citations from source documents
-    """
-    import boto3
-    
-    client = boto3.client('bedrock-agent-runtime')
-    
-    response = client.retrieve(
-        knowledgeBaseId='YOUR_KB_ID',
-        retrievalQuery={'text': query},
-        retrievalConfiguration={
-            'vectorSearchConfiguration': {
-                'numberOfResults': 5
-            }
-        }
-    )
-    
-    # Format results with citations
-    results = []
-    for item in response['retrievalResults']:
-        text = item['content']['text']
-        source = item['location']['s3Location']['uri']
-        score = item['score']
-        results.append(f"[Source: {source}] (Score: {score:.2f})\\n{text}")
-    
-    return "\\n\\n---\\n\\n".join(results)
-
-model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
-
-agent = Agent(
-    model=model,
-    tools=[retrieve],
-    system_prompt="""You are a company policy expert.
-    Always use the retrieve tool to search for information before answering.
-    Include citations to the source documents in your responses.
-    If the information is not in the knowledge base, say so clearly."""
-)
-
-response = agent("What is our vacation policy for employees with 5+ years?")
-print(response.message['content'][0]['text'])`;
-
-const textToSQLCode = `from strands import Agent, tool
-from strands.models import BedrockModel
-import boto3
-import json
-
-@tool
-def query_sql_db(question: str) -> str:
-    """
-    Query the database to answer questions about membership data.
-    Use this for questions about users, counts, statistics, or trends.
-    
-    Args:
-        question: Natural language question about the data
-        
-    Returns:
-        Query results formatted as text
-    """
-    rds_client = boto3.client('rds-data')
-    bedrock = boto3.client('bedrock-runtime')
-    
-    # Step 1: Get database schema
-    schema_query = """
-    SELECT table_name, column_name, data_type 
-    FROM information_schema.columns 
-    WHERE table_schema = 'public'
-    ORDER BY table_name, ordinal_position;
-    """
-    
-    schema_response = rds_client.execute_statement(
-        resourceArn='YOUR_CLUSTER_ARN',
-        secretArn='YOUR_SECRET_ARN',
-        database='mydb',
-        sql=schema_query
-    )
-    
-    # Format schema for the LLM
-    schema_text = format_schema(schema_response['records'])
-    
-    # Step 2: Generate SQL using the LLM
-    sql_prompt = f"""Given this database schema:
-{schema_text}
-
-Generate a SQL query to answer: {question}
-
-Return ONLY the SQL query, no explanation. Use PostgreSQL syntax."""
-    
-    sql_response = bedrock.invoke_model(
-        modelId='anthropic.claude-3-sonnet-20240229-v1:0',
-        body=json.dumps({
-            'anthropic_version': 'bedrock-2023-05-31',
-            'messages': [{'role': 'user', 'content': sql_prompt}],
-            'max_tokens': 500
-        })
-    )
-    
-    generated_sql = json.loads(sql_response['body'].read())['content'][0]['text']
-    
-    # Step 3: Execute the query
-    result = rds_client.execute_statement(
-        resourceArn='YOUR_CLUSTER_ARN',
-        secretArn='YOUR_SECRET_ARN',
-        database='mydb',
-        sql=generated_sql
-    )
-    
-    return format_results(result['records'], generated_sql)
-
-model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
-
-agent = Agent(
-    model=model,
-    tools=[query_sql_db],
-    system_prompt="""You are a data analyst assistant.
-    Use the query_sql_db tool to answer questions about membership data.
-    Explain the results in plain language."""
-)
-
-response = agent("How many premium members signed up last month?")`;
-
-const hybridAgentCode = `from strands import Agent, tool
-from strands.models import BedrockModel
-
-# Import both tools
-from rag_tool import retrieve
-from sql_tool import query_sql_db
-
-model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
-
-# Create a hybrid agent with access to both data sources
-hybrid_agent = Agent(
-    model=model,
-    tools=[retrieve, query_sql_db],
-    system_prompt="""You are an intelligent assistant with access to two data sources:
-
-1. retrieve: Use for questions about policies, procedures, and documentation.
-2. query_sql_db: Use for questions about membership data, statistics, and trends.
-
-For complex questions, you may need to use both tools:
-- First retrieve relevant policies
-- Then query the database for specific numbers
-
-Always explain your reasoning and cite your sources."""
-)
-
-# The agent automatically selects the right tool(s)
-response = hybrid_agent("""
-What is our premium membership pricing policy, 
-and how many premium members do we currently have?
-""")
-print(response.message['content'][0]['text'])`;
 
 export default function RAGTextToSQL() {
   return (
     <PageLayout>
       <ContentPage
-        title="RAG & Text-to-SQL"
-        subtitle="Build agents that query both unstructured documents and structured databases for comprehensive data access."
-        badge="Hybrid Data Access"
+        title="RAG & Retrieval"
+        subtitle="How Retrieval-Augmented Generation works in agentic AI systems - from basic patterns to production architectures."
+        badge="Agentic Data Access"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Advanced", href: "/advanced/rag" },
-          { label: "RAG & Text-to-SQL", href: "/advanced/rag" },
+          { label: "RAG & Retrieval", href: "/advanced/rag" },
         ]}
       >
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Database className="w-6 h-6 text-purple-400" />
-            The Hybrid Data Access Pattern
+            <Brain className="w-6 h-6 text-purple-400" />
+            What RAG Means in Agentic AI
           </h2>
           <p className="text-muted-foreground mb-6">
-            Enterprise AI agents need access to two types of data: unstructured documents (policies, manuals, reports) and structured databases (user data, transactions, metrics). The hybrid pattern combines RAG and Text-to-SQL to give agents comprehensive data access.
+            Retrieval-Augmented Generation (RAG) enriches model prompts with up-to-date, external knowledge from your own data sources instead of relying only on model pretraining. In an agentic system, RAG is not just "LLM + vector DB" - it's a <strong>tool agents call at the right time</strong> as part of a larger plan: <span className="text-purple-400">retrieve → reason → act</span>.
           </p>
           
+          <Card className="border-purple-500/30 bg-purple-500/5 mb-6">
+            <CardContent className="pt-6">
+              <p className="text-sm text-muted-foreground">
+                Agents decide <strong>when</strong> to search, <strong>which</strong> knowledge base or database to hit, and <strong>how many</strong> retrieval loops are needed before taking action. This dynamic decision-making is what distinguishes agentic RAG from traditional fixed pipelines.
+              </p>
+            </CardContent>
+          </Card>
+
           <div className="grid gap-4 md:grid-cols-3 mb-8">
             {[
-              { icon: FileText, label: "Unstructured Data", desc: "PDFs, docs, manuals via RAG" },
-              { icon: Database, label: "Structured Data", desc: "SQL databases via Text-to-SQL" },
-              { icon: Brain, label: "Unified Access", desc: "Single agent, both sources" }
+              { icon: FileText, label: "Unstructured (RAG)", desc: "Policies, contracts, manuals, emails, tickets, PDFs" },
+              { icon: Database, label: "Structured (SQL)", desc: "Users, transactions, claims, KPIs, logs" },
+              { icon: Brain, label: "Agent Decides", desc: "Planner chooses: search_kb, query_database, or APIs" }
             ].map((item) => (
               <Card key={item.label} className="border-border/50 text-center">
                 <CardContent className="pt-6">
@@ -237,12 +80,217 @@ export default function RAGTextToSQL() {
         </section>
 
         <TLDRBox points={[
-          "RAG improves accuracy 30-50% and reduces hallucinations 40-60% by grounding in retrieved facts",
-          "Six RAG architectures: Naive (simple), Advanced (production), Agentic (complex), Graph (relationships), Corrective (high-accuracy), Modular (custom)",
-          "Vector DBs: FAISS (<10ms), Pinecone (20-50ms), Weaviate (30-80ms), Chroma (50-150ms) for 1M vectors",
-          "Never execute arbitrary LLM-generated SQL - use read-only credentials and validate queries",
-          "Hybrid search (vector + keyword) improves results by 15-25% over either alone"
+          "Grounded RAG improves accuracy 30-50% and reduces hallucinations 40-60% vs LLM-only responses",
+          "Hybrid search (vector + keyword) yields 15-25% better retrieval quality than either alone",
+          "Vector DB latencies for ~1M vectors: FAISS (<10ms), Pinecone (20-50ms), Weaviate (30-80ms), Chroma (50-150ms)",
+          "Never run arbitrary LLM-generated SQL with write access - use read-only credentials and validate queries",
+          "Agentic RAG uses Plan → Retrieve → Reason → Evaluate → Act loop for complex workflows"
         ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Layers className="w-6 h-6 text-blue-400" />
+            Traditional vs Agentic RAG
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Traditional RAG uses a static, single-pass pipeline. Agentic RAG introduces one or more agents that dynamically plan queries, refine retrieval strategies, and coordinate multiple tools.
+          </p>
+          
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TRow>
+                  <TableHead>Aspect</TableHead>
+                  <TableHead>Traditional RAG</TableHead>
+                  <TableHead>Agentic RAG</TableHead>
+                </TRow>
+              </TableHeader>
+              <TableBody>
+                <TRow>
+                  <TableCell className="font-medium">Workflow</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Fixed: query → retrieve → generate</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Dynamic: plan → retrieve → reason → evaluate → act</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Control</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Static prompts and retriever configs</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Agents adapt prompts, tools, and retrieval depth in real time</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Data Sources</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Typically one KB/vector store</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Multiple KBs, SQL, web/APIs, logs, graph stores</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Use Cases</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Simple Q&A, search, summarization</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Multi-hop reasoning, workflows, research, complex decisions</TableCell>
+                </TRow>
+              </TableBody>
+            </Table>
+          </div>
+
+          {/* Visual Flow Diagram */}
+          <Card className="mt-6 border-purple-500/30 bg-gradient-to-br from-purple-500/5 to-blue-500/5">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold mb-4 text-foreground">Agentic RAG Flow</h4>
+              <div className="flex items-center justify-center gap-2 flex-wrap text-sm">
+                <Badge className="bg-purple-500/20 text-purple-300">User</Badge>
+                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <Badge className="bg-blue-500/20 text-blue-300">Planner Agent</Badge>
+                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <div className="flex gap-1">
+                  <Badge variant="outline">RAG Tool</Badge>
+                  <Badge variant="outline">SQL Tool</Badge>
+                  <Badge variant="outline">API Tool</Badge>
+                </div>
+                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <Badge className="bg-green-500/20 text-green-300">Synthesizer Agent</Badge>
+                <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                <Badge className="bg-cyan-500/20 text-cyan-300">Answer / Action</Badge>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Users className="w-6 h-6 text-cyan-400" />
+            Multi-Agent and Role-Based Patterns
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Agentic RAG often benefits from specialized roles rather than one monolithic agent. This creates a loop of <span className="text-purple-400">Plan → Retrieve → Reason → Evaluate → Act</span> that is far more robust than single-step RAG.
+          </p>
+          
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-purple-400" />
+                  Planner Agent
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Interprets the user goal, decomposes it into sub-tasks, and chooses which tools (RAG, SQL, APIs) to call in what order.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Search className="w-5 h-5 text-blue-400" />
+                  Retriever Agents
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Specialized per source: one for internal documents, one for SQL/analytics, one for web or third-party APIs.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-green-400" />
+                  Synthesizer Agent
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Reads all retrieved evidence and produces final answers, decisions, or actions, often with source citations.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-orange-400" />
+                  Evaluator/Critic Agent
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Scores faithfulness and relevance, flags low-confidence answers, and can trigger re-retrieval or a different tool choice.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Database className="w-6 h-6 text-green-400" />
+            Hybrid Data Access Pattern
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Enterprise agents almost always need both unstructured knowledge (documents) and structured data (tables), which leads naturally to a hybrid RAG + Text-to-SQL pattern.
+          </p>
+          
+          <div className="grid gap-4 md:grid-cols-2 mb-6">
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-blue-400" />
+                  Unstructured (RAG)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Policies and procedures",
+                  "Contracts and legal documents",
+                  "Manuals and documentation",
+                  "Emails and support tickets",
+                  "PDFs and reports"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Database className="w-5 h-5 text-green-400" />
+                  Structured (SQL/Analytics)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Users and customer data",
+                  "Transactions and orders",
+                  "Claims and cases",
+                  "KPIs and metrics",
+                  "System logs and events"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+          
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold mb-3 text-foreground">The Planner Chooses:</h4>
+              <div className="grid gap-4 md:grid-cols-3 text-sm">
+                <div className="p-3 bg-background/50 rounded-md">
+                  <Badge className="mb-2 bg-blue-500/20 text-blue-300">search_kb</Badge>
+                  <p className="text-muted-foreground">RAG over documents for policy questions, procedures, and knowledge lookup</p>
+                </div>
+                <div className="p-3 bg-background/50 rounded-md">
+                  <Badge className="mb-2 bg-green-500/20 text-green-300">query_database</Badge>
+                  <p className="text-muted-foreground">Text-to-SQL or parameterized SQL for metrics, counts, and analytics</p>
+                </div>
+                <div className="p-3 bg-background/50 rounded-md">
+                  <Badge className="mb-2 bg-orange-500/20 text-orange-300">external_api</Badge>
+                  <p className="text-muted-foreground">Third-party APIs for real-time data, integrations, and actions</p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground mt-4">
+                The synthesizer then combines results from multiple sources into a coherent response with proper citations.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
@@ -250,7 +298,7 @@ export default function RAGTextToSQL() {
             RAG Architecture Patterns
           </h2>
           <p className="text-muted-foreground mb-6">
-            Different RAG architectures suit different use cases. Understanding when to use each pattern is critical for balancing accuracy, latency, and cost.
+            Different RAG architectures suit different accuracy, latency, and complexity requirements. Understanding when to use each pattern is critical for balancing accuracy, latency, and cost.
           </p>
           
           <ComparisonTable
@@ -285,10 +333,10 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Simple retrieve-then-generate: embed the query, find similar chunks, concatenate into prompt, generate response. No pre/post processing.
+                          Single retrieve-then-generate pipeline: embed query → retrieve top-k chunks → stuff into prompt → generate. No query rewriting or post-processing.
                         </p>
                         <h5 className="font-medium mb-2">Pipeline</h5>
-                        <div className="flex items-center gap-2 text-sm">
+                        <div className="flex items-center gap-2 text-sm flex-wrap">
                           <Badge variant="outline">Query</Badge>
                           <ArrowRight className="w-3 h-3" />
                           <Badge variant="outline">Embed</Badge>
@@ -302,9 +350,8 @@ export default function RAGTextToSQL() {
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
                           "Quick prototypes and demos",
-                          "Simple Q&A over small document sets",
-                          "Internal tools with low stakes",
-                          "When latency is critical (<300ms)"
+                          "Simple factual Q&A over small corpora (<1K docs)",
+                          "Internal tools where latency <300ms matters more than perfect accuracy"
                         ]} />
                       </div>
                     </div>
@@ -325,23 +372,22 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Pre-retrieval: query expansion, HyDE. Post-retrieval: reranking, compression, filtering. Uses hybrid search (vector + BM25).
+                          Adds pre-retrieval (query expansion, HyDE) and post-retrieval (reranking, compression, deduplication) plus hybrid vector + BM25 search.
                         </p>
                         <h5 className="font-medium mb-2">Key Techniques</h5>
                         <FeatureList features={[
                           "Query expansion and rewriting",
-                          "Hypothetical Document Embedding (HyDE)",
-                          "Cross-encoder reranking",
-                          "Chunk deduplication and filtering"
+                          "Hypothetical Document Embeddings (HyDE)",
+                          "Cross-encoder or LLM-based rerankers",
+                          "Chunk compression and filtering"
                         ]} />
                       </div>
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
-                          "Production enterprise applications",
-                          "Customer-facing search/chat",
-                          "When accuracy matters but latency budget is 500ms",
-                          "Large document collections (10K+ docs)"
+                          "Enterprise production search/chat",
+                          "Customer-facing applications where accuracy matters",
+                          "Large or noisy document collections (10K+ docs)"
                         ]} />
                       </div>
                     </div>
@@ -362,23 +408,21 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          An AI agent decides when, what, and how to retrieve. Can iteratively refine queries, combine multiple sources, and reason over results before answering.
+                          An agent decides when, what, and how to retrieve, can iterate multiple times, and can combine multiple sources (KBs, SQL, APIs) before answering.
                         </p>
                         <h5 className="font-medium mb-2">Agent Capabilities</h5>
                         <FeatureList features={[
-                          "Dynamic query planning",
-                          "Multi-step retrieval strategies",
-                          "Tool selection (RAG, SQL, APIs)",
-                          "Self-reflection on retrieved content"
+                          "Dynamic query planning and multi-step retrieval",
+                          "Tool selection across RAG, Text-to-SQL, web, APIs",
+                          "Self-reflection over retrieved content and reasoning"
                         ]} />
                       </div>
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
-                          "Complex multi-hop reasoning",
-                          "Questions requiring multiple sources",
-                          "When query intent is ambiguous",
-                          "Research assistants and analysts"
+                          "Complex multi-hop reasoning and analysis",
+                          "Questions requiring multiple sources and systems",
+                          "Research assistants, analysts, workflow agents"
                         ]} />
                       </div>
                     </div>
@@ -399,23 +443,20 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Combines vector retrieval with knowledge graphs. Entities and relationships are extracted and stored as graphs, enabling structured reasoning over connections.
+                          Combines semantic retrieval with a knowledge graph of entities and relationships for structured reasoning over connections.
                         </p>
                         <h5 className="font-medium mb-2">Key Components</h5>
                         <FeatureList features={[
-                          "Entity extraction from documents",
-                          "Relationship mapping and storage",
-                          "Graph traversal for context",
-                          "Hybrid vector + graph retrieval"
+                          "Entity and relationship extraction from text",
+                          "Graph storage and traversal alongside vector search"
                         ]} />
                       </div>
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
-                          "Questions about entity relationships",
-                          "\"How is X connected to Y?\" queries",
-                          "Legal, medical, or compliance domains",
-                          "Datasets with rich entity networks"
+                          "\"How is X connected to Y?\" questions",
+                          "Legal, medical, compliance domains with rich entity networks",
+                          "Root-cause and impact analyses"
                         ]} />
                       </div>
                     </div>
@@ -436,23 +477,20 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          After retrieval, an evaluator LLM grades each document for relevance. Irrelevant docs are discarded; if none are relevant, the system triggers web search fallback.
+                          Adds a self-correction loop where an evaluator model scores retrieved documents; irrelevant ones are discarded, and the system may fall back to alternate sources.
                         </p>
                         <h5 className="font-medium mb-2">Self-Correction Loop</h5>
                         <FeatureList features={[
                           "Retrieval relevance evaluation",
-                          "Confidence scoring per document",
-                          "Fallback to web search if needed",
-                          "Knowledge refinement before generation"
+                          "Fallback to web search if nothing is good enough"
                         ]} />
                       </div>
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
-                          "High-stakes decisions (legal, medical)",
-                          "When hallucinations are unacceptable",
-                          "Compliance and audit scenarios",
-                          "When source quality varies"
+                          "High-stakes decisions (legal, medical, financial, safety)",
+                          "When hallucinations must be minimized and caught",
+                          "Mixed-quality or partially outdated content"
                         ]} />
                       </div>
                     </div>
@@ -473,7 +511,7 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2">How It Works</h5>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Decomposes RAG into interchangeable modules: retriever, reranker, reader, generator. Each can be swapped, A/B tested, or fine-tuned independently.
+                          Decomposes RAG into pluggable modules (retriever, reranker, reader, generator) so each can be independently tuned, swapped, and A/B tested.
                         </p>
                         <h5 className="font-medium mb-2">Module Types</h5>
                         <FeatureList features={[
@@ -486,10 +524,9 @@ export default function RAGTextToSQL() {
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">When to Use</h5>
                         <FeatureList features={[
-                          "Teams building custom RAG pipelines",
-                          "A/B testing retrieval strategies",
-                          "Domain-specific fine-tuning",
-                          "Research and experimentation"
+                          "Platform teams building reusable RAG infrastructure",
+                          "Domain-specific fine-tuning and evaluation",
+                          "Research and experimentation-heavy environments"
                         ]} />
                       </div>
                     </div>
@@ -509,25 +546,25 @@ export default function RAGTextToSQL() {
                 <div>
                   <p className="font-medium text-foreground mb-1">Start with Naive RAG if:</p>
                   <ul className="text-muted-foreground space-y-1">
-                    <li>Building a prototype</li>
-                    <li>Small document set (&lt;1000 docs)</li>
-                    <li>Simple factual questions</li>
+                    <li>You are building a prototype</li>
+                    <li>Document set is small and clean</li>
+                    <li>Questions are simple and factual</li>
                   </ul>
                 </div>
                 <div>
                   <p className="font-medium text-foreground mb-1">Upgrade to Advanced RAG if:</p>
                   <ul className="text-muted-foreground space-y-1">
-                    <li>Going to production</li>
-                    <li>Need better accuracy</li>
-                    <li>Have noisy or large datasets</li>
+                    <li>You are moving to production</li>
+                    <li>Accuracy or relevance complaints appear</li>
+                    <li>Data is large, noisy, or multi-source</li>
                   </ul>
                 </div>
                 <div>
                   <p className="font-medium text-foreground mb-1">Use Agentic/Graph RAG if:</p>
                   <ul className="text-muted-foreground space-y-1">
-                    <li>Multi-hop reasoning required</li>
-                    <li>Complex entity relationships</li>
-                    <li>Research or analysis use cases</li>
+                    <li>Multi-hop reasoning is required</li>
+                    <li>Need to traverse entity relationships</li>
+                    <li>Supporting research, analytics, or complex workflows</li>
                   </ul>
                 </div>
               </div>
@@ -537,45 +574,215 @@ export default function RAGTextToSQL() {
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <FileText className="w-6 h-6 text-blue-400" />
-            RAG with Knowledge Bases
+            <Server className="w-6 h-6 text-orange-400" />
+            RAG Stack & AWS Building Blocks
           </h2>
           <p className="text-muted-foreground mb-6">
-            Retrieval-Augmented Generation (RAG) grounds agent responses in your enterprise documents. Using Amazon Bedrock Knowledge Bases, this is fully managed.
+            The RAG "stack" for agents spans ingestion, retrieval, and generation plus orchestration and evaluation.
           </p>
           
-          <CodeBlock code={ragToolCode} language="python" title="RAG Tool Implementation" />
-          
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <Card className="border-green-500/30 bg-green-500/5">
+          <div className="grid gap-4 md:grid-cols-3 mb-6">
+            <Card className="border-blue-500/30 bg-blue-500/5">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  Knowledge Bases Benefits
-                </CardTitle>
+                <CardTitle className="text-lg">Ingestion & Indexing</CardTitle>
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Managed RAG workflow: ingest, embed, retrieve",
-                  "Automatic chunking and vectorization",
-                  "Secure S3 connectivity",
-                  "Automatic citations in responses",
-                  "Multiple embedding model options"
+                  "Chunk by sections/headings (not fixed sizes)",
+                  "Add domain-rich metadata (product, region, date)",
+                  "Vectorize into vector store",
+                  "Enable filters for precise retrieval"
                 ]} />
               </CardContent>
             </Card>
             
-            <Card className="border-border/50">
+            <Card className="border-green-500/30 bg-green-500/5">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">When to Use RAG</CardTitle>
+                <CardTitle className="text-lg">Retrieval</CardTitle>
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Policy and procedure questions",
-                  "Documentation search",
-                  "Knowledge base Q&A",
-                  "Grounded, factual responses",
-                  "When citations are required"
+                  "Hybrid dense + sparse retrieval",
+                  "Rerankers for legal/technical content",
+                  "Metadata filtering for precision",
+                  "Result deduplication"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Generation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Prompts that ground in retrieved context",
+                  "Instruction to say \"I don't know\"",
+                  "Citation generation",
+                  "Answer quality evaluation"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+          
+          <Card className="border-orange-500/30 bg-orange-500/5">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Zap className="w-5 h-5 text-orange-400" />
+                AWS Services for RAG
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <h5 className="font-medium mb-2">Amazon Bedrock Knowledge Bases</h5>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Fully managed ingestion, embeddings, vector storage, metadata filters, and source attribution for RAG.
+                  </p>
+                  <FeatureList features={[
+                    "Automatic chunking and vectorization",
+                    "Multiple embedding model options",
+                    "S3 integration for document sources",
+                    "Built-in citation generation"
+                  ]} />
+                </div>
+                <div>
+                  <h5 className="font-medium mb-2">Bedrock Agents</h5>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Orchestrate tools including Knowledge Bases, OpenSearch Serverless, Lambda, and external APIs.
+                  </p>
+                  <FeatureList features={[
+                    "Multi-tool agent orchestration",
+                    "Action groups for custom logic",
+                    "Session memory management",
+                    "Guardrails integration"
+                  ]} />
+                </div>
+              </div>
+              <div className="mt-4 p-3 bg-background/50 rounded-md">
+                <h5 className="font-medium mb-2 text-sm">Multi-tenancy Patterns</h5>
+                <p className="text-xs text-muted-foreground">
+                  Use separate S3 prefixes, OpenSearch collections, and per-tenant Knowledge Bases (silo/pool/bridge) to manage security and latency trade-offs.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="mt-6 border-cyan-500/30 bg-cyan-500/5">
+            <CardContent className="pt-6">
+              <h4 className="font-semibold text-cyan-300 mb-3">Vector Database Latencies (1M vectors)</h4>
+              <div className="grid gap-4 md:grid-cols-4 text-center">
+                <div>
+                  <p className="text-2xl font-bold text-green-400">&lt;10ms</p>
+                  <p className="text-sm text-muted-foreground">FAISS (in-process)</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-blue-400">20-50ms</p>
+                  <p className="text-sm text-muted-foreground">Pinecone</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-purple-400">30-80ms</p>
+                  <p className="text-sm text-muted-foreground">Weaviate</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-orange-400">50-150ms</p>
+                  <p className="text-sm text-muted-foreground">Chroma</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <CheckCircle className="w-6 h-6 text-green-400" />
+            Best-Practice Checklist
+          </h2>
+          
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Data & Chunking</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Use domain-aware chunking",
+                  "Consistent writing style in sources",
+                  "Clean headings, tables, and lists",
+                  "Rich metadata for filtering"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Retrieval</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Start with k-NN + keyword hybrid",
+                  "Add rerankers once you understand failures",
+                  "Avoid over-retrieving huge contexts",
+                  "Tune k based on your use case"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Agent Behavior</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Make \"when to retrieve\" explicit in prompts",
+                  "Allow multiple retrieval rounds for ambiguity",
+                  "Use evaluator agents for high stakes",
+                  "Log tool calls for debugging"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Quality & Evaluation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Track faithfulness, relevance, usefulness",
+                  "Log retrieved chunks with responses",
+                  "Add evaluator agents where stakes are high",
+                  "Build regression test sets"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Cost & Performance</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Use semantic caching",
+                  "Smaller models for retrieval/reranking",
+                  "Strict token budgets per step",
+                  "Tune vector index for latency SLOs"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-red-500/30 bg-red-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-red-400" />
+                  SQL Security
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Read-only database credentials only",
+                  "Strict schema whitelisting",
+                  "Query validation and templating",
+                  "Never run arbitrary LLM-generated SQL with write access"
                 ]} />
               </CardContent>
             </Card>
@@ -584,253 +791,65 @@ export default function RAGTextToSQL() {
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Database className="w-6 h-6 text-cyan-400" />
-            Vector Database Comparison
+            <AlertTriangle className="w-6 h-6 text-yellow-400" />
+            Common Failure Modes & Mitigations
           </h2>
-          <p className="text-muted-foreground mb-6">
-            Choosing the right vector database impacts retrieval latency, scalability, and cost. Here's a comparison for 1 million vector scale:
-          </p>
           
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              { name: "FAISS", latency: "<10ms", cost: "Free (self-hosted)", scale: "Millions", notes: "In-memory, no persistence, best local dev" },
-              { name: "Pinecone", latency: "20-50ms", cost: "$0.025/hr", scale: "Billions", notes: "Managed, serverless, production-ready" },
-              { name: "Weaviate", latency: "30-80ms", cost: "Open source + managed", scale: "Billions", notes: "GraphQL API, multi-modal support" },
-              { name: "Chroma", latency: "50-150ms", cost: "Free (self-hosted)", scale: "Millions", notes: "Simple API, great for prototyping" }
-            ].map((db) => (
-              <Card key={db.name} className="border-border/50" data-testid={`card-vectordb-${db.name.toLowerCase()}`}>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg">{db.name}</CardTitle>
-                  <Badge variant="outline" className="w-fit">{db.latency}</Badge>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Scale:</span>
-                      <span>{db.scale}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Cost:</span>
-                      <span className="text-right text-xs">{db.cost}</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-2">{db.notes}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TRow>
+                  <TableHead>Failure Mode</TableHead>
+                  <TableHead>Cause</TableHead>
+                  <TableHead>Agentic Mitigation</TableHead>
+                </TRow>
+              </TableHeader>
+              <TableBody>
+                <TRow>
+                  <TableCell className="font-medium">Missing relevant docs</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Bad chunking, incorrect filters, or missing metadata</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Query rewriting, follow-up questions, broader search scope</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Model ignoring context</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Prompting issue, context too long, or irrelevant chunks</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Reranking, context compression, explicit grounding instructions</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Over-retrieval</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Too many chunks dilute signal and increase cost</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Stricter relevance thresholds, evaluator-driven filtering</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Low confidence answers</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Weak evidence or ambiguous queries</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Tool switching (KB → SQL → web), re-retrieval loops</TableCell>
+                </TRow>
+                <TRow>
+                  <TableCell className="font-medium">Stale information</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Documents not refreshed, outdated embeddings</TableCell>
+                  <TableCell className="text-sm text-muted-foreground">Timestamp metadata, recency ranking, scheduled reingestion</TableCell>
+                </TRow>
+              </TableBody>
+            </Table>
           </div>
           
           <Card className="mt-6 border-purple-500/30 bg-purple-500/5">
             <CardContent className="pt-6">
-              <h4 className="font-semibold text-purple-300 mb-3">RAG Performance Metrics</h4>
-              <div className="grid gap-4 md:grid-cols-3">
+              <h4 className="font-semibold text-purple-300 mb-3">RAG Performance Impact</h4>
+              <div className="grid gap-4 md:grid-cols-3 text-center">
                 <div>
                   <p className="text-2xl font-bold text-purple-400">30-50%</p>
-                  <p className="text-sm text-muted-foreground">Accuracy improvement with RAG vs. pure LLM</p>
+                  <p className="text-sm text-muted-foreground">Accuracy improvement vs pure LLM</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-green-400">40-60%</p>
-                  <p className="text-sm text-muted-foreground">Reduction in hallucinations through grounding</p>
+                  <p className="text-sm text-muted-foreground">Reduction in hallucinations</p>
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-cyan-400">15-25%</p>
-                  <p className="text-sm text-muted-foreground">Improvement with hybrid search (vector + keyword)</p>
+                  <p className="text-sm text-muted-foreground">Improvement with hybrid search</p>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Code className="w-6 h-6 text-green-400" />
-            Text-to-SQL for Database Queries
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            Text-to-SQL enables agents to query relational databases using natural language. The LLM generates SQL based on the schema and user question.
-          </p>
-          
-          <CodeBlock code={textToSQLCode} language="python" title="Text-to-SQL Tool Implementation" />
-          
-          <Card className="border-red-500/30 bg-red-500/5 mt-6">
-            <CardContent className="pt-6">
-              <div className="flex gap-3">
-                <Shield className="w-6 h-6 text-red-400 shrink-0 mt-1" />
-                <div>
-                  <h4 className="font-semibold text-red-300 mb-2">SQL Security Best Practices</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>Use read-only database credentials</li>
-                    <li>Whitelist allowed tables and columns</li>
-                    <li>Limit result set sizes</li>
-                    <li>Log all generated queries for audit</li>
-                    <li>Consider using RDS Data API for additional security controls</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <Card className="border-border/50">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Database className="w-5 h-5 text-orange-400" />
-                  Schema Discovery
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Query information_schema to discover tables and columns. Cache the schema to avoid repeated lookups.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-border/50">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Brain className="w-5 h-5 text-purple-400" />
-                  SQL Generation
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Use the LLM to convert natural language to SQL. Provide schema context and examples for better accuracy.
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="border-border/50">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Server className="w-5 h-5 text-blue-400" />
-                  Safe Execution
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Execute via RDS Data API with Aurora Serverless. Built-in connection pooling and security.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Zap className="w-6 h-6 text-orange-400" />
-            Hybrid Agent: Combining Both
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            The real power comes from combining both patterns. A hybrid agent can seamlessly query documents and databases to answer complex questions.
-          </p>
-          
-          <CodeBlock code={hybridAgentCode} language="python" title="Hybrid Agent with RAG + Text-to-SQL" />
-          
-          <div className="mt-6">
-            <h3 className="text-lg font-semibold mb-4">The Agentic Loop</h3>
-            <div className="grid gap-4 md:grid-cols-5">
-              {[
-                { step: "1", label: "User Prompt", desc: "Natural language question" },
-                { step: "2", label: "Reasoning", desc: "LLM determines intent" },
-                { step: "3", label: "Tool Selection", desc: "Choose retrieve or query_sql" },
-                { step: "4", label: "Execution", desc: "Run the selected tool" },
-                { step: "5", label: "Synthesis", desc: "Generate final response" }
-              ].map((item) => (
-                <Card key={item.step} className="border-border/50">
-                  <CardContent className="pt-6 text-center">
-                    <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
-                      <span className="text-lg font-bold text-purple-400">{item.step}</span>
-                    </div>
-                    <h4 className="font-semibold text-sm mb-1">{item.label}</h4>
-                    <p className="text-xs text-muted-foreground">{item.desc}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Shield className="w-6 h-6 text-red-400" />
-            Production Best Practices
-          </h2>
-          
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card className="border-red-500/30 bg-red-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Security</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <FeatureList features={[
-                  "IAM least privilege for all services",
-                  "VPC endpoints to keep traffic private",
-                  "Secrets Manager for credentials with rotation",
-                  "Query sanitization before execution",
-                  "Audit logging for all LLM invocations"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-blue-500/30 bg-blue-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Performance</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <FeatureList features={[
-                  "Cache database schema (invalidate on changes)",
-                  "Implement query result caching",
-                  "Robust error handling with retry logic",
-                  "CloudWatch monitoring for latency/errors",
-                  "Set token limits to control costs"
-                ]} />
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Use Case: Investment Research</h2>
-          <p className="text-muted-foreground mb-6">
-            A practical example combining RAG and Text-to-SQL for financial research.
-          </p>
-          
-          <Card className="border-purple-500/30 bg-purple-500/5">
-            <CardContent className="pt-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                <div>
-                  <h4 className="font-semibold mb-3 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-blue-400" />
-                    RAG for Research
-                  </h4>
-                  <FeatureList features={[
-                    "SEC filings and annual reports",
-                    "Analyst research notes",
-                    "Company press releases",
-                    "Industry whitepapers"
-                  ]} />
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-3 flex items-center gap-2">
-                    <Database className="w-5 h-5 text-green-400" />
-                    SQL for Metrics
-                  </h4>
-                  <FeatureList features={[
-                    "Historical stock prices",
-                    "Financial ratios and metrics",
-                    "Portfolio holdings data",
-                    "Transaction history"
-                  ]} />
-                </div>
-              </div>
-              <div className="mt-6 p-4 bg-background/50 rounded-lg">
-                <p className="text-sm text-muted-foreground italic">
-                  "Generate a report on Apple's Q4 2024 performance, including key financial metrics from our database and insights from recent analyst reports."
-                </p>
-                <p className="text-sm text-purple-400 mt-2">
-                  <ArrowRight className="w-4 h-4 inline mr-1" />
-                  Agent uses both tools to retrieve analyst reports AND query financial data, synthesizing a comprehensive report.
-                </p>
               </div>
             </CardContent>
           </Card>
