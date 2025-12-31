@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import OpenAI from "openai";
+import { searchKnowledge, getPages, type KnowledgeChunk } from "./knowledgeBase";
 
 // This is using Replit's AI Integrations service, which provides OpenAI-compatible API access without requiring your own OpenAI API key.
 const openai = new OpenAI({
@@ -161,6 +162,118 @@ export async function registerRoutes(
       console.error("Full error:", JSON.stringify(error, null, 2));
       res.status(500).json({ error: error.message || "Failed to generate response" });
     }
+  });
+
+  // AI Academy Chatbot with RAG
+  app.post("/api/academy-chat", async (req, res) => {
+    try {
+      const { question, pageUrl, mode, depth, history, chipMode } = req.body as {
+        question: string;
+        pageUrl?: string;
+        mode?: "helper" | "expert";
+        depth?: "quick" | "standard" | "deep";
+        history?: Array<{ role: "user" | "assistant"; content: string }>;
+        chipMode?: "explain" | "design-pattern" | "code-example" | "best-practices";
+      };
+
+      if (!question || typeof question !== 'string' || question.trim().length === 0) {
+        return res.status(400).json({ error: "Question is required" });
+      }
+
+      // Search knowledge base with page context bias
+      const pageContext = pageUrl ? pageUrl.split('/').filter(Boolean).pop() : undefined;
+      const topK = depth === "deep" ? 8 : depth === "quick" ? 3 : 5;
+      const relevantChunks = searchKnowledge(question, topK, pageContext);
+
+      // Build context from retrieved chunks
+      const context = relevantChunks.length > 0
+        ? relevantChunks.map(chunk => 
+            `[Source: ${chunk.pageTitle} - ${chunk.heading}]\n${chunk.content}`
+          ).join("\n\n")
+        : "";
+
+      // Build citations
+      const citations = relevantChunks.map(chunk => ({
+        title: chunk.pageTitle,
+        url: chunk.pageUrl,
+        section: chunk.heading
+      }));
+
+      // Build system prompt based on mode
+      const modePrompt = mode === "expert"
+        ? "Provide detailed, technical explanations with trade-offs, architecture considerations, and implementation details."
+        : "Answer briefly and focus on clarity. Use simple language accessible to beginners.";
+
+      const depthPrompt = depth === "deep"
+        ? "Provide comprehensive answers with examples, code snippets where relevant, and detailed explanations."
+        : depth === "quick"
+        ? "Be very concise - provide the key point in 1-3 sentences."
+        : "Provide a balanced answer with key details but stay focused.";
+
+      const chipPrompt = chipMode
+        ? {
+            "explain": "Explain this concept clearly with analogies if helpful.",
+            "design-pattern": "Focus on relevant design patterns, architecture, and when to use them.",
+            "code-example": "Include practical code examples to illustrate the concept.",
+            "best-practices": "Focus on best practices, common pitfalls, and recommendations."
+          }[chipMode]
+        : "";
+
+      const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You help users learn about AI concepts covered in the AI Academy platform.
+
+${modePrompt}
+
+${depthPrompt}
+
+${chipPrompt}
+
+IMPORTANT RULES:
+1. ONLY answer based on the provided context from the AI Academy knowledge base.
+2. If the context doesn't contain relevant information, say "This topic is not covered in the Academy yet" and suggest exploring related pages.
+3. Always cite your sources using [Source: Page Title] format.
+4. Be helpful, accurate, and educational.
+5. Keep answers focused on AI/ML topics covered in the Academy.
+
+CONTEXT FROM AI ACADEMY:
+${context || "No relevant content found for this query."}`;
+
+      // Build messages including history
+      const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
+        { role: "system", content: systemPrompt }
+      ];
+
+      if (history && Array.isArray(history)) {
+        messages.push(...history.slice(-6)); // Keep last 6 messages for context
+      }
+
+      messages.push({ role: "user", content: question });
+
+      const maxTokens = depth === "deep" ? 1500 : depth === "quick" ? 300 : 800;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages,
+        max_completion_tokens: maxTokens,
+        temperature: 0.7
+      });
+
+      const answer = response.choices[0]?.message?.content || "I couldn't generate a response. Please try again.";
+
+      res.json({
+        answer,
+        citations: relevantChunks.length > 0 ? citations : [],
+        hasContent: relevantChunks.length > 0
+      });
+    } catch (error: any) {
+      console.error("Academy chat error:", error.message);
+      res.status(500).json({ error: error.message || "Failed to generate response" });
+    }
+  });
+
+  // Get all Academy pages for reference
+  app.get("/api/academy-pages", (_req, res) => {
+    const pages = getPages();
+    res.json(pages);
   });
 
   app.post("/api/agent/create", async (req, res) => {

@@ -88,6 +88,7 @@ import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
 import AgentTools from "@/pages/AgentTools";
 import BuyVsMake from "@/pages/BuyVsMake";
 import NotFound from "@/pages/not-found";
+import ChatSidebar from "@/components/ChatSidebar";
 
 function Router() {
   return (
@@ -187,6 +188,7 @@ function App() {
         <SidebarProvider>
           <Toaster />
           <Router />
+          <ChatSidebar />
         </SidebarProvider>
       </TooltipProvider>
     </QueryClientProvider>

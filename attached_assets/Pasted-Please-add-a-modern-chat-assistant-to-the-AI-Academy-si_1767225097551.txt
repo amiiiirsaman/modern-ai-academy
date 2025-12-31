@@ -1,0 +1,115 @@
+Please add a modern chat assistant to the AI Academy site with the following behavior and UI:
+1. UI & Placement
+•	Add a chatbot sidebar docked on the right side of every AI Academy page.
+•	The sidebar should:
+•	Be collapsible with a clear button or icon to hide/unhide.
+•	Default to a compact state on small screens (mobile/tablet) and an open or medium state on desktop.
+•	Use a clean, modern UI (rounded corners, subtle shadow, light/dark mode aware).
+2. Functionality
+•	The chatbot should:
+•	Allow users to ask any question about the AI Academy content.
+•	Use RAG (Retrieval-Augmented Generation) over the site’s knowledge so answers are grounded in existing pages.
+•	Pull from all relevant sections and subsections (e.g., Vision & Roadmap, Capability Overview, Single-Agent, Multi-Agent, RAG, Learning Paths, etc.).
+•	Show citations or links back to the underlying pages it used for the answer (e.g., “Source: Vision & Roadmap”, “Source: RAG”).
+3. RAG & Data Scope
+•	Index the full AI Academy site content, including:
+•	Strategy & Learning (Vision & Roadmap, Capability Overview, Learning Paths, Skill Tracks).
+•	Core Agent Concepts (Single-Agent, Multi-Agent, Agent Runtime, Agent SDK, Tools, Planning & Reasoning).
+•	Knowledge & Memory (RAG, Memory Systems, Knowledge Graphs).
+•	Architecture, Production, and Ops sections (as needed).
+•	RAG behavior:
+•	Use semantic search over this content (vector index) with metadata (page, section, heading).
+•	Retrieve the top-k relevant chunks per query, then generate an answer only from retrieved context.
+•	If confidence is low or content is missing, respond with a graceful “I don’t know / not covered yet” and suggest relevant pages.
+4. Interaction & UX Details
+•	Show:
+•	Typing indicator,
+•	Scrollable chat history per page/session,
+•	Clear “New conversation” button to reset context.
+•	The chatbot should:
+•	Prefer short, focused answers with links to “read more” in the underlying page(s).
+•	Respect page context when possible (e.g., if user is on Multi-Agent page, bias retrieval slightly toward related content).
+5. Technical Notes (if helpful)
+•	Front-end:
+•	Sidebar component mounted in the site layout.
+•	Toggle state persisted per session (e.g., localStorage).
+•	Back-end:
+•	API endpoint accepting: { question, pageContext }.
+•	RAG pipeline: embed query → retrieve chunks from site index → generate answer with citations.
+•	Use your existing LLM provider and vector store (e.g., Bedrock + Knowledge Base, or custom vector DB).
+________________________________________
+You can adjust implementation details (framework, model, vector DB) as needed, but please keep the behavior and UX as described.
+I have my OpenAI API Key I can include in instruction if you want to update
+1 step completed
+You can keep it simple and explicit. Here’s an updated instruction that mentions OpenAI cleanly:
+________________________________________
+Please add a modern chat assistant to the AI Academy site with the following behavior and implementation details.
+1. UI & Placement
+•	Add a chatbot sidebar docked on the right side of every AI Academy page.
+•	Requirements:
+•	Collapsible, with a visible button/icon to hide/unhide.
+•	On desktop: default to open or medium width; on mobile: default to collapsed.
+•	Modern UI (rounded corners, subtle shadow, light/dark aware).
+2. Core Behavior
+•	Users can ask any question about the AI Academy.
+•	The chatbot should:
+•	Use RAG (Retrieval-Augmented Generation) over the site’s content.
+•	Retrieve from all Academy pages and sections (Vision & Roadmap, Capability Overview, Learning Paths, Single-/Multi-Agent, RAG, Memory, Architecture, Production & Ops, etc.).
+•	Generate answers grounded in retrieved content, with:
+•	Short, focused answers.
+•	Inline links or citations to the specific pages/sections used.
+3. RAG & Data Scope
+•	Crawl or index the full AI Academy content into a vector store:
+•	Store: page URL, section/heading, and text content as chunks.
+•	Use semantic embeddings for retrieval.
+•	RAG pipeline:
+1.	Embed the user’s question.
+2.	Retrieve top k relevant chunks from the index (with some bias toward the current page).
+3.	Call the LLM with the question + retrieved context.
+4.	Force the LLM to answer only from provided context and say if information is not available.
+4. OpenAI Integration
+•	Use OpenAI as the LLM provider for the chatbot.
+•	Configuration:
+•	Model: use a GPT 4.x or GPT 4o class model suitable for chat + RAG.
+•	I will provide an environment variable: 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
+•	Do not hardcode the key; read it from environment config.
+•	Embeddings:
+•	Use an OpenAI embedding model (e.g., text-embedding-3-large or equivalent) for building the vector index.
+5. Front-End Interaction
+•	The sidebar should include:
+•	Chat history for the current session.
+•	“New conversation” button to reset context.
+•	Typing indicator when the model is responding.
+•	API contract (example):
+•	Front-end sends: { question: string, pageUrl: string }.
+•	Back-end returns: { answer: string, citations: [{ title, url, section }] }.
+6. Safety & Fallbacks
+•	If retrieved context is weak/empty:
+•	Return a response like: “This topic is not covered in the Academy yet. Try: [link to relevant high-level page].”
+•	Log questions (without sensitive data) to help improve content over time.
+A few simple, high leverage UI touches will make the chatbot feel “powerful” without being gimmicky:
+1) Power toggle + persona slider
+•	On/off “Power” switch
+•	A compact toggle at the top of the sidebar labeled Agent Mode with two states:
+•	“Helper” (default – safe, concise)
+•	“Expert” (more detailed, technical)
+•	You can implement as:
+•	Pill toggle with two labels, or
+•	Two radio buttons styled as a segmented control.
+•	Effect:
+•	Pass the selection into the system prompt:
+•	Helper → “Answer briefly, focus on clarity.”
+•	Expert → “Provide detailed, technical explanations with trade-offs.”
+2) Depth slider
+•	“Answer depth” slider (3 steps):
+•	Labels: Quick, Standard, Deep dive.
+•	Default at “Standard”.
+•	Visually: a simple horizontal slider with 3 discrete ticks and labels.
+•	Effect:
+•	Map to allowed token budget or reasoning style (e.g., enable more reasoning and examples on “Deep dive”).
+3) Mode chips
+•	Add small pill chips above the input like:
+•	“Explain”, “Design pattern”, “Code example”, “Best practices”.
+•	Clicking a chip pre pends a short instruction to the prompt (“Explain: …”, “Give a code example for …”).
+This feels interactive and “pro” while staying easy to implement and directly useful.
+Test It
