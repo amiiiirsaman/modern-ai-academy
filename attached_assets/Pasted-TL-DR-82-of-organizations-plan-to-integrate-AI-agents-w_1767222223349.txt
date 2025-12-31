@@ -1,0 +1,279 @@
+TL;DR
+82% of organizations plan to integrate AI agents within the next 1–3 years, making agentic AI a near-term competitive imperative, not a distant bet.
+​
+
+AWS offers an end-to-end ecosystem to move from prototype to production with managed models, agent runtimes, and governance capabilities.
+​
+
+Effective agent platforms rest on three core pillars: Security, Operations, and Observability, ensuring safety, reliability, and control at scale.
+​
+
+Most teams stall at POC; this platform is designed to help you cross the last mile into production with real business impact.
+​
+
+The Agentic AI Revolution
+Agentic AI is shifting AI from passive assistants to goal-driven systems that can reason, plan, and act across tools and data. Surveys and analyst forecasts show that around 82% of organizations intend to integrate AI agents within 1–3 years, and by 2028, roughly 15% of day‑to‑day work decisions are expected to be made autonomously by agentic AI.
+​
+
+For enterprises, this means moving beyond chatbots toward decision-making, workflows, and autonomous agents that can own meaningful slices of operations under clear guardrails.
+​
+
+What Are AI Agents?
+AI agents are autonomous software systems that use AI to understand goals, reason about options, and complete tasks on behalf of humans or other systems. They combine a reasoning core, an orchestrator, tools, and memory so they can operate over multiple steps and adapt to new information.
+​
+
+Core components
+Agent “Brain” (LLM)
+
+The primary reasoning engine that interprets requests, decomposes goals, and chooses actions.
+​
+
+Often a foundation model with strong planning and tool-use abilities.
+
+Agent Orchestrator
+
+The control layer that receives goals, manages state, sequences tool calls, and oversees the agent lifecycle.
+​
+
+Handles retries, error recovery, guardrails, and multi-step workflows.
+
+Three fundamental capabilities
+Plan & reason
+
+Break complex goals into steps, handle dependencies, and adjust plans as new data arrives.
+​
+
+Interact with tools
+
+Call external systems, APIs, databases, and knowledge bases to go beyond static model knowledge and affect real-world processes.
+​
+
+Store memory
+
+Maintain short-term and long-term memory so interactions become more contextual, personalized, and efficient over time.
+​
+
+You can express the vision simply as: Brain (LLM) + Tools + Memory + Orchestrator = Production-grade Agent.
+​
+
+1–3 Year Agentic AI Roadmap
+The roadmap is about capabilities, not just technology. A simple three-horizon view:
+
+Year 0–1: Intelligent Assistants
+Focus: augment people with task-level and question-level support.
+​
+
+Capabilities:
+
+RAG-based knowledge assistants for internal documents and policies.
+
+Embedded copilots in existing tools (CRM, ITSM, analytics, IDEs).
+
+Light automation: drafting emails, summaries, and reports.
+​
+
+Platform work:
+
+Build initial knowledge bases, secure data access, and basic evaluation.
+​
+
+Goal: higher productivity and better answers, with humans still making final decisions.
+
+Year 1–2: Workflow-Orchestrating Agents
+Focus: multi-step workflows and cross-system processes.
+​
+
+Capabilities:
+
+Agents that own flows like case resolution, onboarding, triage, and analytics tasks.
+
+Hybrid data access across documents (RAG), SQL/analytics, and APIs.
+
+Early multi-agent patterns (planner, specialist executors, evaluators).
+​
+
+Platform work:
+
+Standardized tool interfaces and schemas.
+
+Central logging, evaluation, and shared policies for tools and data access.
+​
+
+Goal: measurable reduction in cycle time and manual handoffs on key workflows.
+
+Year 2–3: Autonomous Agents With Governance
+Focus: semi-autonomous agents operating under strong governance.
+​
+
+Capabilities:
+
+Proactive agents that monitor KPIs, trigger workflows, and propose actions.
+
+Closed-loop learning from historical episodes and outcomes.
+
+Domain-specific ensembles (finance, operations, security) with shared memory and policies.
+​
+
+Governance:
+
+Robust access control, approvals, and auditability for all agent actions.
+
+Formal human-in-the-loop decision gates for high-stakes steps.
+​
+
+Goal: agents owning end-to-end slices of operations with clear safety, compliance, and accountability.
+
+AWS Ecosystem and Three Pillars
+AWS provides an end-to-end ecosystem—from foundation models to managed agents and observability—to support this roadmap.
+​
+
+Security
+
+Fine-grained IAM, private network paths, encryption, and policy controls for data and tools.
+​
+
+Operations
+
+Managed runtimes, autoscaling, CI/CD integration, and lifecycle tools for deploying and updating agents.
+​
+
+Observability
+
+Logging, tracing, metrics, and evaluation frameworks to understand and improve agent behavior over time.
+​
+
+AWS partner ecosystem
+Pre-built agents – ready-to-deploy agents for specific functions (e.g., customer service, automation) that run on AWS infrastructure.
+​
+
+Examples: Anthropic-powered copilots, Automation Anywhere flows, vertical solutions like Karini.
+
+Agent tools – specialized services that extend agent capabilities (search, streaming, identity, security).
+​
+
+Examples: search and browsing (e.g., Brave), data streaming (Confluent), identity/security tools (Saviynt).
+
+Agent dev solutions – platforms that simplify building and orchestrating agents on AWS.
+​
+
+Examples: agent frameworks like Agentforce or Lyzr, plus system integrator blueprints (Accenture).
+
+Professional services – consulting partners that design, govern, and implement complex agent programs.
+​
+
+Examples: Deloitte, Genpact, IBM for strategy, governance, and operating models.
+
+Software solutions – enterprise platforms embedding agentic capabilities, deployed on AWS.
+​
+
+Examples: ServiceNow for workflow automation, Snowflake for data + AI applications.
+
+The Challenge: POC to Production
+Most organizations can build an impressive POC but struggle to turn it into a reliable, governed, and scalable production system. The gap is rarely just about the model; it is about performance, scale, security, context, governance, and operations working together.
+​
+
+Performance
+Latency targets for interactive agents: typically <2 seconds end-to-end for a good user experience.
+​
+​
+
+Throughput and concurrency: ability to handle spikes in simultaneous requests without degrading quality.
+
+Token and cost optimization: controlling context length, caching, and model selection to balance quality and spend.
+​
+
+Scalability
+User growth: support more users and channels without rewriting the architecture.
+
+Agent proliferation: manage dozens of specialized agents across domains.
+
+Tool integration: safely connect to an expanding set of APIs and internal systems.
+​
+
+Security
+Data protection: prevent leaks of sensitive or regulated data in prompts, outputs, and logs.
+
+Access control: define who can build, deploy, and modify agents and tools.
+
+Prompt-injection and abuse prevention: defend agents from adversarial inputs and tool misuse.
+​
+
+Context management
+Memory systems: maintain relevant history without overloading context windows.
+
+Knowledge base integration: connect agents to curated, authoritative internal sources.
+
+Multi-agent coordination: share relevant context and state safely between agents.
+​
+
+Governance
+Policy enforcement: embed regulatory, legal, and internal policies into agent behavior.
+
+Audit trails: keep comprehensive logs of prompts, tools used, and decisions made.
+
+Cost management: track spend by agent, use case, and model to avoid surprises.
+​
+
+Operations
+DevOps integration: CI/CD for agents, prompts, tools, and configuration.
+
+Lifecycle management: versioning, rollback, staging vs production environments.
+
+Continuous improvement: evaluation suites, A/B testing, and feedback loops for agents.
+​
+
+This platform’s vision is explicitly to solve the POC-to-production gap by giving you opinionated patterns, tools, and learning resources along each of these dimensions.
+​
+
+Three Paths to Victory (on AWS)
+Different organizations will take different routes depending on their skills and ambitions, but they converge on the same destination: production-grade agents with impact.
+​
+
+Path 1: The Rapid Path (Days to Weeks)
+For business-led teams seeking quick wins and immediate ROI without deep engineering.
+
+Use managed agentic capabilities in:
+
+Amazon Quick Suite and Amazon Connect for customer and employee experiences.
+
+Third-party solutions from AWS Marketplace with pre-built agents.
+​
+
+Ideal for: pilots, narrow use cases, and organizations testing value quickly.
+
+Path 2: The Developer Path (Weeks to Months)
+For teams with developers who want custom agents and integration flexibility with production readiness.
+
+Build on:
+
+An agent framework (e.g., your Strands Agents framework).
+
+A serverless agent runtime (e.g., AgentCore).
+
+Bedrock models, Knowledge Bases, and related services for RAG and tool orchestration.
+​
+
+Ideal for: product teams and platform teams building differentiated experiences on AWS.
+
+Path 3: The Strategic Path (Months to Years)
+For organizations making strategic AI investments and seeking competitive advantage via bespoke models and infrastructure.
+
+Invest in:
+
+Custom or frontier models (e.g., Nova Forge-style or bespoke foundation models).
+
+Full lifecycle control with services like SageMaker.
+
+Custom infrastructure including Trainium and Inferentia for training and inference at scale.
+​
+
+Ideal for: enterprises and providers building AI as a core product or platform capability.
+
+What to Learn Next
+End the page by sending learners straight into the rest of the Academy:
+
+Go to Capability Overview to see concrete agent use cases and where they map on the 1–3 year roadmap.
+
+Go to Learning Paths to choose the path (Architect, Engineer, Product/Business) that fits your role and stage, and follow it step-by-step.
+
+This connects the vision (why and where) to a practical learning journey (what to learn now to reach assistants → workflows → autonomous agents).
