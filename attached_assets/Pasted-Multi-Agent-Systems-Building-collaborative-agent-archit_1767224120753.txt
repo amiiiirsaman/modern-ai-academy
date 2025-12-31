@@ -1,0 +1,331 @@
+Multi-Agent Systems
+Building collaborative agent architectures where specialized agents work together to solve complex problems.
+
+Multi-agent systems are architectures where multiple specialized agents collaborate under coordination to solve problems that are too complex, risky, or cross-domain for a single agent.
+​
+
+TL;DR
+Multi-agent systems use specialized agents that collaborate on complex problems.
+
+Start with 2–3 agents with clear, single responsibilities before adding complexity.
+
+The orchestrator’s system prompt is critical; invest time crafting coordination instructions.
+
+Use parallel workflows for independent tasks, sequential for dependent tasks or approvals.
+​
+
+When to Choose Multi-Agent vs Single-Agent
+Use this table to decide whether to stay with a single agent or move to a multi-agent design.
+
+Situation / requirement	Recommended pattern
+Single domain, few tools, simple flows	Single agent (tool-using, maybe reflection)
+One domain but complex reasoning	Single agent with ReAct / planning
+Multiple distinct domains (e.g., news, quant, legal)	Multi-agent with coordinator + specialists
+Need clear separation of duties (maker/checker, risk)	Multi-agent with evaluator / overseer
+Many tools, different owners, complex workflows	Multi-agent with orchestrator and router
+Need per-role governance and independent releases	Multi-agent with separately deployed agents
+Principle: start with a single agent; move to multi-agent when complexity, specialization, or governance requirements justify the additional overhead.
+​
+
+Core Multi-Agent Patterns
+These patterns reflect how real-world multi-agent systems are commonly structured.
+​
+
+Pattern Gallery
+Orchestrator / Supervisor – one agent plans and delegates to specialists (your primary pattern here).
+
+Router – an agent routes each request to the best specialist.
+
+Maker–Checker / Evaluator – one agent produces, another validates.
+
+Message Bus – agents communicate via structured messages on a central bus.
+
+The rest of this page shows how these patterns look in practice.
+
+Orchestrator / Supervisor Pattern
+A central orchestrator agent understands the user request, creates a plan, delegates work to specialists, and aggregates their results.
+​
+
+Best for
+
+Complex workflows decomposable into steps.
+
+Problems that require distinct domain experts (e.g., news, quant, reporting).
+
+Anti-pattern
+
+Very simple flows that could be solved by a single tool-using agent.
+
+Use Case: Investment Research Agent (ABC Bank)
+A multi-agent system for investment research at a fictional “ABC Bank.”
+
+Architecture Components
+
+Front-End Application – user interface for analyst queries.
+
+Gateway – authenticates and routes requests.
+
+Orchestrator Agent – coordinates specialized agents and overall workflow.
+
+News Agent – gathers real-time news and sentiment.
+
+Financial KB / RAG – retrieves SEC filings and financial reports.
+
+Quant Analysis Agent – performs financial calculations and modeling.
+
+Report Writer Agent – generates the final research report.
+​
+
+Workflow: Collaborative Process
+
+Query
+Analyst asks: “Generate a report on the financial health and market outlook for Company X.”
+
+Orchestration
+Orchestrator creates a plan:
+
+Get news (News Agent).
+
+Analyze earnings and metrics (Quant Agent).
+
+Synthesize report (Report Writer).
+
+Parallel Execution
+
+News Agent searches for recent articles, computes sentiment, highlights key events.
+
+Quant Agent retrieves financials and calculates P/E, debt-to-equity, revenue growth, EPS, etc.
+
+Synthesis
+Orchestrator collects structured outputs from both agents.
+
+Generation
+Report Writer Agent generates a coherent, human-readable research report for portfolio managers.
+
+Delivery
+Final report is delivered to the analyst through the front-end application.
+
+Specialist Agents (Implementation)
+Define specialized agents with focused capabilities and custom tools.
+
+python
+from strands import Agent, tool
+from strands.models import BedrockModel
+
+# News Agent - Gathers market news and sentiment
+@tool
+def search_news(company: str, days: int = 7) -> dict:
+    """Search recent news articles for a company."""
+    # Integration with news API
+    return {
+        "articles": [...],
+        "sentiment_score": 0.72,
+        "key_events": ["earnings_beat", "new_product_launch"]
+    }
+
+news_agent = Agent(
+    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
+    system_prompt="""You are a financial news analyst.
+    Gather and summarize relevant news for investment research.
+    Focus on market-moving events and sentiment analysis.""",
+    tools=[search_news]
+)
+
+# Quant Analysis Agent - Financial calculations
+@tool
+def get_financials(ticker: str) -> dict:
+    """Retrieve financial data from SEC filings."""
+    return {
+        "pe_ratio": 25.4,
+        "debt_to_equity": 0.45,
+        "revenue_growth": 0.18,
+        "eps": 4.52
+    }
+
+@tool
+def calculate_valuation(financials: dict) -> dict:
+    """Calculate valuation metrics."""
+    return {
+        "fair_value": 185.00,
+        "margin_of_safety": 0.15,
+        "recommendation": "BUY"
+    }
+
+quant_agent = Agent(
+    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
+    system_prompt="""You are a quantitative financial analyst.
+    Analyze financial data and calculate valuation metrics.
+    Provide data-driven investment recommendations.""",
+    tools=[get_financials, calculate_valuation]
+)
+
+# Report Writer Agent - Synthesizes final report
+report_agent = Agent(
+    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
+    system_prompt="""You are a senior investment analyst.
+    Synthesize research data into professional reports.
+    Use clear language suitable for portfolio managers."""
+)
+Implementation tip
+
+Start with 2–3 specialized agents before adding more; each should have a clear, single responsibility.
+​
+
+Orchestrator Agent as Coordinator
+Wrap specialist agents as tools that the orchestrator can call.
+
+python
+from strands import Agent, tool
+from strands.models import BedrockModel
+
+@tool
+def delegate_to_news_agent(company: str, query: str) -> str:
+    """Delegate news gathering to the News Agent."""
+    result = news_agent(f"Research news for {company}: {query}")
+    return result.message
+
+@tool
+def delegate_to_quant_agent(ticker: str, analysis_type: str) -> str:
+    """Delegate financial analysis to the Quant Agent."""
+    result = quant_agent(f"Analyze {ticker}: {analysis_type}")
+    return result.message
+
+@tool
+def delegate_to_report_agent(
+    news_summary: str,
+    quant_analysis: str,
+    company: str
+) -> str:
+    """Delegate report writing to the Report Agent."""
+    prompt = f"""
+    Create an investment research report for {company}.
+    
+    News Summary:
+    {news_summary}
+    
+    Quantitative Analysis:
+    {quant_analysis}
+    """
+    result = report_agent(prompt)
+    return result.message
+
+# Orchestrator Agent
+orchestrator = Agent(
+    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
+    system_prompt="""You are an investment research orchestrator.
+    
+    When asked to research a company:
+    1. First delegate to the news agent for market sentiment.
+    2. Then delegate to the quant agent for financial analysis.
+    3. Finally delegate to the report agent to synthesize findings.
+    
+    Coordinate the workflow efficiently and ensure quality output.""",
+    tools=[
+        delegate_to_news_agent,
+        delegate_to_quant_agent,
+        delegate_to_report_agent
+    ]
+)
+Implementation tip
+
+Treat specialists as tools from the orchestrator’s perspective.
+
+Invest heavily in the orchestrator system prompt; this is where complex reasoning and coordination instructions live.
+​
+
+Message Bus & Agent Messaging Pattern
+For larger systems, agents often communicate via a message bus using structured messages.
+​
+
+Best for
+
+Decoupled agents running in different services or clouds.
+
+Strong observability and replay needs (compliance, debugging).
+
+Key concepts
+
+AgentMessage – structured requests between agents.
+
+AgentResponse – standardized responses.
+
+AgentMessageBus – central coordinator for messages and responses.
+
+Your existing AgentMessageBus example fits here and illustrates:
+
+Registration of agent handlers.
+
+Sending messages with correlation_id.
+
+Retrieving the full conversation (messages + responses) for a given correlation_id.
+
+This can later be backed by Kafka, EventBridge, or other event systems for production.
+​
+
+Other Multi-Agent Patterns (Conceptual)
+Short conceptual patterns, no extra code required:
+
+Router Pattern
+A router agent chooses which specialist to call based on intent/domain (e.g., billing vs tech support).
+​
+
+Useful when many independent specialists exist and you want a single entry point.
+
+Maker–Checker / Evaluator Pattern
+Maker agent produces output; checker agent validates against policy or quality criteria before finalization.
+​
+
+Common in legal, compliance, finance, and safety-critical domains.
+
+Debate / Swarm Pattern
+Multiple agents propose answers or plans; a judge agent selects or synthesizes the final result.
+​
+
+Suitable for complex, ambiguous reasoning tasks where diverse perspectives are helpful.
+
+Common Failure Modes & Mitigations
+Multi-agent systems introduce new ways to fail; call them out explicitly.
+
+Ping-pong loops between agents
+
+Mitigation: max hop counts, explicit termination rules, correlation checks.
+​
+
+Conflicting outputs from agents
+
+Mitigation: evaluator/judge agent with tie-breaking rules; clear source precedence.
+
+Orchestrator becomes a new “god agent”
+
+Mitigation: keep orchestrator focused on coordination, push domain logic into specialists.
+
+Unbounded fan-out / cost explosions
+
+Mitigation: limits on parallel calls per request, cost budgets per task, caching.
+​
+
+Best Practices Checklist
+Use this as a design checklist when building multi-agent systems.
+
+2–3 specialized agents, each with one responsibility.
+
+One orchestrator with a well-specified system prompt for planning and delegation.
+
+Clear, structured message formats (including correlation IDs).
+
+Parallel execution for independent tasks; sequential for dependent ones.
+
+Per-agent and per-conversation logging, tracing, and metrics.
+
+Role-based access to tools (who can read vs write; who can approve).
+
+Explicit criteria for when to fall back (e.g., escalate to human, retry, or change strategy).
+​
+
+Where to Go Next
+If your use case is simpler or early-stage, review Single-Agent Design and start there.
+
+For integration and front-door concerns, explore Gateway Patterns.
+
+For safety and reliability, move into Security & Guardrails and Testing & Evaluation.
+
