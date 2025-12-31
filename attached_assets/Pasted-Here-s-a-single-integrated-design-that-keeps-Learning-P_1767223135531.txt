@@ -1,0 +1,340 @@
+Here’s a single, integrated design that keeps Learning Paths and Skill Tracks conceptually distinct but presented together on one comprehensive page for someone who wants to learn.
+
+How to Use This Page
+This page answers two questions:
+
+“Which path should I follow?” → Learning Paths (role-based journeys).
+
+“What skills will I build?” → Skill Tracks (capability buckets).
+​
+
+Pick a Learning Path first, then use the Skill Tracks to go deeper or customize your journey.
+
+Learning Paths (Role-Based Journeys)
+Each path is a curated sequence of Academy sections and labs designed around a specific role, similar to emerging agentic AI certifications and career roadmaps.
+​
+
+1. Architect & Tech Lead Path
+For: solution architects, principal engineers, and platform leads designing end-to-end agentic systems.
+
+You will learn to:
+
+Define an agentic AI roadmap and choose high-impact use cases.
+
+Design multi-agent architectures, RAG and memory systems, and integration patterns.
+
+Govern security, compliance, and cost across fleets of agents.
+​
+
+Suggested sequence:
+
+Strategy & Vision
+
+Vision & Roadmap
+
+Capability Overview
+
+Core Architectures
+
+Single-Agent Design
+
+Multi-Agent Systems
+
+Reference Architecture
+
+Gateway Patterns
+​
+
+Knowledge & Data
+
+Memory Systems
+
+RAG
+
+Knowledge Graphs & KBs
+
+Hybrid Data Access (RAG + SQL)
+
+Production & Governance
+
+Security & Guardrails
+
+Testing & Evaluation
+
+Enterprise Deployment
+
+Best Practices & Future Trends
+​
+
+2. Agentic AI Engineer Path
+For: software engineers, ML engineers, and “agent developers” who build and ship agents.
+
+You will learn to:
+
+Build agents using runtimes, SDKs, and orchestration frameworks.
+
+Integrate tools and APIs, design prompts, and implement RAG pipelines.
+
+Monitor, debug, and iterate on agents in staging and production.
+​
+
+Suggested sequence:
+
+Foundations
+
+Core Agent Concepts (Agent Runtime, Agent SDK, Tools)
+
+Planning & Reasoning
+
+Knowledge & Retrieval
+
+RAG
+
+Knowledge & Memory
+
+Hybrid Data Access and BI & Analytics (optional)
+
+Hands-on Development
+
+Agent Playground (experimentation)
+
+Agent Builder (guided builds)
+
+Kiro IDE (full-code builds)
+
+Ops & Reliability
+
+Testing & Evaluation
+
+Security & Guardrails
+
+Observability & Logging patterns
+​
+
+3. Product & Business Leader Path
+For: product managers, business leaders, and domain experts shaping where and how agents are used.
+
+You will learn to:
+
+Identify high-ROI agentic use cases and prioritize pilots.
+
+Understand trade-offs between assistants, workflows, and autonomous agents.
+
+Collaborate effectively with architects and engineers on requirements and guardrails.
+​
+
+Suggested sequence:
+
+Strategy & Outcomes
+
+Vision & Roadmap
+
+Capability Overview
+
+Industry Use Cases
+
+Agent Concepts (No-Code View)
+
+Single-/Multi-Agent Design (conceptual sections)
+
+Planning & Reasoning (at a high level)
+
+Delivery & Governance
+
+Getting Started (implementation models)
+
+Best Practices
+
+Security & Guardrails (risk and policy view)
+
+Measurement & Scaling
+
+Testing & Evaluation (business KPIs + quality)
+
+Enterprise Deployment (operating model)
+​
+
+4. Operations, Risk & Compliance Path
+For: SREs, platform ops, security, and risk/compliance teams.
+
+You will learn to:
+
+Operate agents safely at scale with strong observability and guardrails.
+
+Evaluate and harden agents against failures, abuse, and drift.
+
+Embed policies, audit, and compliance into agent behavior.
+​
+
+Suggested sequence:
+
+Agent Foundations for Ops
+
+Core Agent Concepts (runtime, tools, memory)
+
+Multi-Agent Systems (supervisors, evaluators)
+
+Risk & Guardrails
+
+Security & Guardrails
+
+Policy & Governance patterns
+
+Testing & Evaluation (stress, red-teaming)
+​
+
+Operations & Observability
+
+Enterprise Deployment
+
+Logging, tracing, and evaluation suites
+
+Cost management and SLOs
+
+Skill Tracks (What You Become Good At)
+Skill Tracks are capability clusters you can use to deepen or broaden skills, similar to how external programs describe agentic AI competencies.
+​
+
+Track A: Agent Design & Reasoning
+Focus: designing how agents think, plan, and cooperate.
+
+Key skills:
+
+Agent mental models (goals, policies, roles).
+​
+
+Single- vs multi-agent patterns (planner, worker, evaluator).
+
+Task decomposition, tool selection, and self-reflection loops.
+
+Core resources:
+
+Single-Agent Design
+
+Multi-Agent Systems
+
+Planning & Reasoning
+
+Specialized Agents
+
+Track B: Knowledge, RAG & Memory
+Focus: grounding agents in your data and context.
+
+Key skills:
+
+Document and knowledge modeling, chunking, and indexing.
+
+RAG architectures (naive, advanced, agentic, graph, corrective, modular).
+
+Short- and long-term memory patterns for agents.
+​
+
+Core resources:
+
+RAG
+
+Memory Systems
+
+Knowledge Graphs & KBs
+
+Hybrid Data Access (RAG + SQL)
+
+Track C: Tools, Integration & Orchestration
+Focus: connecting agents to real systems and orchestrating workflows.
+
+Key skills:
+
+Designing and implementing tools/APIs for agents.
+
+Orchestration frameworks and meta-orchestration (multiple agents/tools).
+​
+
+Error handling, retries, and idempotent workflows.
+
+Core resources:
+
+Agent Runtime
+
+Agent SDK
+
+Tools
+
+Orchestration Frameworks
+
+Gateway Patterns
+
+Track D: Models, Prompts & Customization
+Focus: getting the most from foundation models in an agentic context.
+
+Key skills:
+
+Prompt design for planning, tool use, RAG, and safety.
+
+Model selection (text vs multimodal, small vs large).
+
+Fine-tuning, adapters, and domain adaptation.
+​
+
+Core resources:
+
+Model Platforms
+
+Multimodal Models
+
+Model Customization
+
+Prompting guidelines embedded across Academy content
+
+Track E: Production, Security & Governance
+Focus: turning prototypes into safe, governed, and observable systems.
+
+Key skills:
+
+Threat modeling, prompt-injection defenses, and data protection.
+​
+
+Policy enforcement, audit trails, and approvals.
+
+Evaluation, monitoring, and incident response for agents.
+
+Core resources:
+
+Security & Guardrails
+
+Testing & Evaluation
+
+Enterprise Deployment
+
+Best Practices & Future Trends
+
+Track F: Platform & Multi-Cloud Engineering
+Focus: building reusable, cloud-agnostic agent platforms.
+
+Key skills:
+
+Designing shared agent runtimes, patterns, and services.
+
+Multi-cloud abstractions and portability across AWS, Azure, GCP.
+​
+
+Cost, performance, and reliability engineering for fleets of agents.
+
+Core resources:
+
+Reference Architecture
+
+Gateway Patterns
+
+Platform & Reuse Capabilities content
+
+Technology Stacks (AWS / Azure / GCP / ISVs)
+
+How to Combine Paths and Tracks
+Pick one Learning Path based on your role (Architect, Engineer, Product, Ops).
+
+For each major step in that path, identify 1–2 Skill Tracks you want to deepen.
+
+Revisit the page as your role evolves; many professionals eventually span two paths (e.g., Architect + Ops) as agentic AI matures.
+​
+
+This integrated view keeps Learning Paths as the navigation and Skill Tracks as the competency model, giving learners clarity on both where to go and what they will become good at.
