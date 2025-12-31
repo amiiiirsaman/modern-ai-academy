@@ -4,170 +4,262 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { Bot, Brain, Wrench, Code, RefreshCw, Lightbulb, Target, Zap, Shield, GitBranch, MessageSquare, CheckCircle, ArrowRight } from "lucide-react";
+import FeatureList from "@/components/FeatureList";
+import { Link } from "wouter";
+import { 
+  Bot, Brain, Wrench, Code, RefreshCw, Lightbulb, Target, Zap, Shield, 
+  GitBranch, MessageSquare, CheckCircle, ArrowRight, Users, AlertTriangle
+} from "lucide-react";
 
-const corePatterns = [
-  {
-    name: "ReAct Pattern",
-    icon: Brain,
-    description: "Reason and Act - verbalizes reasoning before actions for transparency and reliability",
-    benefits: ["Transparent decision-making", "Easier debugging", "Builds trust", "Visible error logic"],
-    implementation: "Structure prompts to require explicit thought output before action generation",
-    useCase: "Complex tasks requiring auditable reasoning chains"
-  },
-  {
-    name: "Reflection Pattern",
-    icon: RefreshCw,
-    description: "Agent reviews and critiques its own outputs to improve quality iteratively",
-    benefits: ["Self-improvement", "Higher quality outputs", "Error detection", "Reduced hallucinations"],
-    implementation: "Add reflection step where agent evaluates its response against criteria",
-    useCase: "Content generation, code review, quality-critical applications"
-  },
-  {
-    name: "Tool Use Pattern",
-    icon: Wrench,
-    description: "Agent leverages external tools to extend capabilities beyond text generation",
-    benefits: ["Real-world actions", "API integration", "Data access", "Extended capabilities"],
-    implementation: "Define clear tool interfaces with structured input/output schemas",
-    useCase: "Tasks requiring external data, calculations, or system interactions"
-  },
-  {
-    name: "Code Execution Pattern",
-    icon: Code,
-    description: "Agent writes and executes code to perform computations or automate tasks",
-    benefits: ["Precise calculations", "Data manipulation", "Automation", "Reproducible results"],
-    implementation: "Execute code in sandboxed environments with security controls",
-    useCase: "Data analysis, mathematical computations, script automation"
-  }
-];
-
-const agenticLoopPhases = [
-  { phase: "Observe", description: "Receive user requests or observe environmental changes", icon: Target },
-  { phase: "Think", description: "LLM reasons about observations, breaks down goals, decides actions", icon: Brain },
-  { phase: "Act", description: "Execute chosen actions through tool use or response generation", icon: Zap },
-  { phase: "Repeat", description: "Loop continues, building on previous observations and actions", icon: RefreshCw }
+const routingGuide = [
+  { useCase: "Simple, linear task or MVP", recommended: "Single-agent (basic or tool-using)" },
+  { useCase: "Needs short-term context or conversation history", recommended: "Single-agent with memory" },
+  { useCase: "Needs planning/sequencing, still one domain", recommended: "Single-agent with ReAct / planning pattern" },
+  { useCase: "Needs self-correction or review", recommended: "Single-agent with reflection pattern" },
+  { useCase: "Multiple domains, many tools, complex workflows", recommended: "Consider multi-agent (coordinator / workers)" }
 ];
 
 const architectureComponents = [
   {
     name: "LLM (Reasoning Engine)",
-    description: "The Large Language Model serves as the reasoning engine driving all agent decision-making and planning",
+    description: "The Large Language Model serves as the reasoning engine driving all agent decision-making and planning.",
     details: ["Processes natural language", "Makes decisions", "Plans actions", "Generates responses"]
   },
   {
     name: "Tools (Environment Interaction)",
-    description: "Tools enable the agent to interact with the environment and take concrete actions beyond text generation",
-    details: ["API connections", "Database access", "File operations", "External services"]
+    description: "Tools enable the agent to interact with the environment and take concrete actions beyond text generation.",
+    details: ["API connections", "Database and analytics access", "File and document operations", "External services and SaaS APIs"]
   },
   {
     name: "System Prompt (Behavior Guidance)",
-    description: "The system prompt guides agent behavior by defining its role, capabilities, and constraints",
-    details: ["Role definition", "Capability boundaries", "Output format", "Behavioral constraints"]
+    description: "The system prompt guides agent behavior by defining its role, capabilities, and constraints.",
+    details: ["Role definition", "Capability boundaries", "Output format", "Behavioral and safety constraints"]
+  }
+];
+
+const corePatterns = [
+  {
+    name: "ReAct Pattern",
+    subtitle: "Reason + Act",
+    icon: Brain,
+    description: "The agent verbalizes its reasoning before actions for transparency and reliability.",
+    benefits: ["Transparent decision-making", "Easier debugging and incident review", "Builds trust through visible reasoning", "Makes error logic visible for ops teams"],
+    implementation: [
+      "Structure prompts to require explicit thought output before action generation (e.g., \"Thought: ..., Action: ...\")",
+      "Log reasoning steps as part of observability and audits"
+    ],
+    bestFor: "Complex tasks requiring auditable reasoning chains. Workflows where regulators or stakeholders want to see why an action was taken."
+  },
+  {
+    name: "Reflection Pattern",
+    subtitle: "Self-Critique",
+    icon: RefreshCw,
+    description: "The agent reviews and critiques its own outputs to iteratively improve quality.",
+    benefits: ["Self-improvement loops", "Higher quality outputs over naive one-pass responses", "Error and hallucination detection", "More consistent style and format"],
+    implementation: [
+      "Add a reflection step where the agent evaluates its own response against explicit criteria (accuracy, tone, completeness)",
+      "Optionally run a second \"checker\" pass using the same or a smaller model"
+    ],
+    bestFor: "Content generation, code review, and quality-critical applications. Legal/medical drafts (still requiring human review) where extra caution is valuable."
+  },
+  {
+    name: "Tool Use Pattern",
+    subtitle: "Environment-Aware Agent",
+    icon: Wrench,
+    description: "The agent leverages external tools to extend capabilities beyond text generation.",
+    benefits: ["Real-world actions (tickets, emails, updates)", "API and system integration", "Access to live and historical data", "Extended capabilities beyond the model's training corpus"],
+    implementation: [
+      "Define clear tool interfaces with structured input/output schemas",
+      "Use explicit tool-calling protocols (function calling, MCP, or framework-specific tools)",
+      "Enforce validation and safety checks before calling side-effecting tools"
+    ],
+    bestFor: "Tasks requiring external data, calculations, or system interactions. Enterprise workflows where agents must read and write to core systems."
+  },
+  {
+    name: "Code Execution Pattern",
+    subtitle: "Coding Agent",
+    icon: Code,
+    description: "The agent writes and executes code to perform computations or automate tasks.",
+    benefits: ["Precise calculations and simulations", "Data manipulation and analysis", "Script automation and batch operations", "Reproducible results via logged code snippets"],
+    implementation: [
+      "Execute code in sandboxed environments with strict resource and security controls",
+      "Log all code and outputs for debugging and audit",
+      "Enforce language and library constraints"
+    ],
+    bestFor: "Data analysis and mathematical computations. ETL-style workflows, scripting, and automations. Technical users comfortable with code review."
   }
 ];
 
 const mcpDetails = {
-  title: "Model Context Protocol (MCP)",
-  description: "An emerging standard for structured and scalable tool use, ideal for flexible, context-aware applications",
+  title: "Model Context Protocol (MCP) for Tool Use",
+  description: "MCP is an emerging standard for structured and scalable tool use, ideal for flexible, context-aware applications.",
   benefits: [
     "Single protocol for multiple tools and services",
-    "Dynamic tool discovery without hard-coded knowledge",
-    "Two-way real-time communication (like WebSockets)",
-    "Standardized interfaces for easier integration"
+    "Dynamic tool discovery without hard-coded tool knowledge",
+    "Two-way real-time communication (e.g., WebSocket-like flows)",
+    "Standardized interfaces for easier integration and reuse"
   ],
   components: [
-    { name: "MCP Hosts", desc: "Applications needing access to external data or tools (e.g., Claude Desktop, AI-driven IDEs)" },
-    { name: "MCP Clients", desc: "Maintain dedicated, one-to-one connections with MCP servers" },
-    { name: "MCP Servers", desc: "Lightweight servers exposing specific functionalities via MCP" }
-  ]
+    { name: "MCP Hosts", desc: "Applications needing access to external data or tools (e.g., AI desktops, IDEs, custom UIs)" },
+    { name: "MCP Clients", desc: "Components maintaining dedicated, one-to-one connections with MCP servers" },
+    { name: "MCP Servers", desc: "Lightweight servers exposing specific functionalities (tools, data sources) via MCP" }
+  ],
+  comparison: {
+    traditional: [
+      "One integration per tool",
+      "Hard-coded tool knowledge in the agent or app",
+      "Simple request-response pattern"
+    ],
+    mcp: [
+      "Single protocol, many tools behind it",
+      "Dynamic tool discovery and registration",
+      "Persistent, two-way communication channels for richer interactions"
+    ]
+  }
 };
 
 const useCases = [
   {
     name: "Code Generation",
     pattern: "ReAct + Code Execution",
-    description: "Agent reasons about requirements, writes code, executes tests, and iterates",
-    metrics: "70-90% accuracy on first attempt with self-correction"
+    description: "Agent reasons about requirements, writes code, executes tests, and iterates.",
+    metrics: "Often reaches 70-90% accuracy on first attempt when combined with self-correction, depending on domain and evaluation method."
   },
   {
     name: "Data Analysis",
     pattern: "Tool Use + Reflection",
-    description: "Agent accesses data sources, performs analysis, reflects on findings",
-    metrics: "Reduces analysis time by 60-80%"
+    description: "Agent accesses data sources, performs analysis, and reflects on findings.",
+    metrics: "Can reduce manual analysis time significantly (e.g., 60-80%) in structured reporting scenarios."
   },
   {
     name: "Document Writing",
     pattern: "Reflection + Tool Use",
-    description: "Agent drafts content, critiques it, retrieves references, improves iteratively",
-    metrics: "Quality scores improve 30-50% with reflection loops"
+    description: "Agent drafts content, critiques it, retrieves references, and improves iteratively.",
+    metrics: "Quality scores (fluency, structure, factual alignment) typically improve when reflection loops are added."
   },
   {
     name: "Task Automation",
     pattern: "Tool Use + Code Execution",
-    description: "Agent orchestrates tools and scripts to automate complex workflows",
-    metrics: "Handles 80-90% of routine tasks without intervention"
+    description: "Agent orchestrates tools and scripts to automate complex workflows.",
+    metrics: "Can handle a large share of routine tasks, with humans focusing on exceptions and approvals."
   }
 ];
 
 const bestPractices = [
   {
     category: "System Prompt Design",
+    icon: MessageSquare,
     practices: [
-      "Define clear role and personality for the agent",
-      "Specify explicit constraints and boundaries",
-      "Include examples of expected behavior",
-      "Structure output format requirements"
+      "Define a clear role and personality for the agent",
+      "Specify explicit constraints and boundaries (what it must not do)",
+      "Include examples of expected behavior and edge cases",
+      "Structure output format requirements (JSON, markdown, schemas)"
     ]
   },
   {
     category: "Loop Management",
+    icon: RefreshCw,
     practices: [
-      "Implement clear termination conditions",
-      "Set maximum iteration limits",
-      "Monitor for stuck states and infinite loops",
-      "Add timeout mechanisms for safety"
+      "Implement clear termination conditions (goal reached, max steps, confidence threshold)",
+      "Set maximum iteration limits to prevent infinite loops",
+      "Monitor for stuck states and repetitive behavior",
+      "Add timeouts and fallbacks for safety"
     ]
   },
   {
     category: "Tool Integration",
+    icon: Wrench,
     practices: [
-      "Design clear tool interfaces with schemas",
-      "Validate inputs before tool execution",
-      "Handle tool failures gracefully",
-      "Implement retry logic with backoff"
+      "Design clear tool interfaces with input/output schemas",
+      "Validate inputs before tool execution and sanitize responses",
+      "Handle tool failures gracefully with retries and backoff",
+      "Differentiate read-only vs write-capable tools for safety"
     ]
   },
   {
     category: "Security",
+    icon: Shield,
     practices: [
-      "Execute code in sandboxed environments",
-      "Set resource limits on execution",
-      "Validate and sanitize all inputs",
-      "Implement proper error handling"
+      "Execute code in sandboxed environments with strict resource limits",
+      "Validate and sanitize all user and tool inputs",
+      "Apply least-privilege access to all connected systems",
+      "Implement proper error handling and observability for security incidents"
     ]
   }
+];
+
+const whenToEvolve = [
+  "You need multiple domain-specialist agents (e.g., finance, legal, ops)",
+  "You want clearer separation of duties (maker vs checker, executor vs governor)",
+  "You have many tools and systems with different ownership and governance",
+  "Latency, cost, or complexity of a \"do-everything\" agent become bottlenecks"
 ];
 
 export default function SingleAgentPatterns() {
   return (
     <PageLayout>
       <ContentPage
-        title="Single-Agent Patterns"
-        subtitle="Master the foundational building blocks of agentic AI systems - powerful patterns for autonomous task completion."
-        badge="Chapter 2: Single-Agent Design Patterns"
+        title="Single-Agent Design"
+        subtitle="Master single-agent architecture - the best starting point for most agentic AI use cases before adding multi-agent complexity."
+        badge="Core Agent Concepts"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Architecture", href: "/architecture/single-agent" },
-          { label: "Single-Agent Patterns", href: "/architecture/single-agent" },
+          { label: "Single-Agent Design", href: "/architecture/single-agent" },
         ]}
       >
         <TLDRBox points={[
-          "Single-agent patterns are foundational building blocks - master these before multi-agent systems",
-          "Three core components: LLM (reasoning), Tools (actions), System Prompt (guidance)",
-          "The Agentic Loop: Observe → Think → Act → Repeat until goal achieved",
+          "A single agent is usually the best starting point: one LLM-driven reasoning engine + system prompt + tools",
+          "Single-agent is ideal when one agent can handle understanding, planning, acting, and reflecting without overwhelming complexity",
           "Key patterns: ReAct (transparent reasoning), Reflection (self-improvement), Tool Use, Code Execution",
-          "Model Context Protocol (MCP) is the emerging standard for scalable tool integration"
+          "Model Context Protocol (MCP) is the emerging standard for scalable tool integration",
+          "Switch to multi-agent only when you need specialized roles, strict separation of duties, or large-scale orchestration"
         ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Target className="w-6 h-6 text-purple-400" />
+            When Single-Agent Is Ideal (vs Multi-Agent)
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Use this as a quick routing guide before going deep into the architecture.
+          </p>
+
+          <Card className="border-border/50 mb-6">
+            <CardContent className="pt-6">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm" data-testid="table-routing-guide">
+                  <thead>
+                    <tr className="border-b border-border/50">
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Use Case Characteristic</th>
+                      <th className="text-left py-3 px-4 font-medium text-foreground">Recommended Pattern</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {routingGuide.map((row, idx) => (
+                      <tr key={idx} className="border-b border-border/30 last:border-0">
+                        <td className="py-3 px-4 text-muted-foreground">{row.useCase}</td>
+                        <td className="py-3 px-4">
+                          <Badge variant={row.recommended.includes("multi-agent") ? "outline" : "secondary"} className="text-xs">
+                            {row.recommended}
+                          </Badge>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground">
+                <strong className="text-foreground">Single-agent is ideal</strong> when one agent can realistically handle understanding, planning, acting, and reflecting without overwhelming complexity or governance requirements. Switch to multi-agent when you need specialized roles, strict separation of duties, or large-scale orchestration.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
 
         <Tabs defaultValue="architecture" className="mb-12">
           <TabsList className="grid w-full grid-cols-5 mb-6" data-testid="single-agent-tabs">
@@ -206,40 +298,14 @@ export default function SingleAgentPatterns() {
                 ))}
               </div>
 
-              <h3 className="text-xl font-semibold mb-4 text-foreground">The Agentic Loop</h3>
-              <p className="text-muted-foreground mb-6">
-                The agentic loop is a continuous cycle that drives agent behavior, iterating until the goal is achieved or termination conditions are met.
-              </p>
-
-              <div className="grid gap-4 md:grid-cols-4 mb-8">
-                {agenticLoopPhases.map((phase, index) => (
-                  <Card key={phase.phase} className="border-purple-500/30 bg-purple-500/5" data-testid={`card-phase-${phase.phase.toLowerCase()}`}>
-                    <CardContent className="pt-6">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                          <phase.icon className="w-4 h-4 text-purple-400" />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="text-xs">{index + 1}</Badge>
-                          <h4 className="font-semibold">{phase.phase}</h4>
-                        </div>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{phase.description}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-
               <Card className="border-yellow-500/30 bg-yellow-500/5">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
                     <Lightbulb className="w-5 h-5 text-yellow-400 mt-1" />
                     <div>
-                      <h4 className="font-semibold mb-2">Loop Termination Best Practices</h4>
+                      <h4 className="font-semibold mb-2">A Robust Single-Agent Design</h4>
                       <p className="text-sm text-muted-foreground">
-                        Always implement clear termination conditions to prevent infinite loops. Set maximum iterations, 
-                        monitor for stuck states, and add timeout mechanisms. The loop should exit when the goal is 
-                        achieved, an error occurs, or safety limits are reached.
+                        A robust single-agent design simply combines: <strong className="text-foreground">LLM + system prompt + tools (+ optional memory)</strong> in a tight loop. This combination handles the vast majority of production use cases before you need multi-agent complexity.
                       </p>
                     </div>
                   </div>
@@ -255,7 +321,7 @@ export default function SingleAgentPatterns() {
                 These foundational patterns can be combined to create sophisticated agent behaviors. Each pattern addresses specific challenges in autonomous task completion.
               </p>
 
-              <div className="grid gap-6 md:grid-cols-2 mb-8">
+              <div className="space-y-6 mb-8">
                 {corePatterns.map((pattern) => (
                   <Card key={pattern.name} className="border-border/50" data-testid={`card-pattern-${pattern.name.toLowerCase().replace(/\s+/g, '')}`}>
                     <CardHeader className="pb-2">
@@ -263,32 +329,43 @@ export default function SingleAgentPatterns() {
                         <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center">
                           <pattern.icon className="w-5 h-5 text-purple-400" />
                         </div>
-                        {pattern.name}
+                        <div>
+                          <div>{pattern.name}</div>
+                          <div className="text-sm font-normal text-muted-foreground">{pattern.subtitle}</div>
+                        </div>
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground mb-4">{pattern.description}</p>
                       
-                      <div className="space-y-3">
+                      <div className="grid gap-4 md:grid-cols-3">
                         <div>
                           <h5 className="text-xs font-semibold text-muted-foreground uppercase mb-2">Benefits</h5>
-                          <div className="flex flex-wrap gap-1">
+                          <ul className="space-y-1">
                             {pattern.benefits.map((benefit, idx) => (
-                              <Badge key={idx} variant="secondary" className="text-xs">{benefit}</Badge>
+                              <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                                <span>{benefit}</span>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         </div>
                         
                         <div>
                           <h5 className="text-xs font-semibold text-muted-foreground uppercase mb-2">Implementation</h5>
-                          <p className="text-sm text-muted-foreground">{pattern.implementation}</p>
+                          <ul className="space-y-1">
+                            {pattern.implementation.map((step, idx) => (
+                              <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <ArrowRight className="w-3 h-3 text-blue-400 mt-1 flex-shrink-0" />
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                         
-                        <div className="pt-2 border-t border-border/50">
-                          <div className="flex items-center gap-2">
-                            <Target className="w-4 h-4 text-blue-400" />
-                            <span className="text-xs text-muted-foreground">{pattern.useCase}</span>
-                          </div>
+                        <div>
+                          <h5 className="text-xs font-semibold text-muted-foreground uppercase mb-2">Best For</h5>
+                          <p className="text-sm text-muted-foreground">{pattern.bestFor}</p>
                         </div>
                       </div>
                     </CardContent>
@@ -345,25 +422,34 @@ export default function SingleAgentPatterns() {
 
               <Card className="border-blue-500/30 bg-blue-500/5">
                 <CardContent className="pt-6">
-                  <h4 className="font-semibold mb-3">MCP vs Traditional Tool Integration</h4>
+                  <h4 className="font-semibold mb-4">MCP vs Traditional Tool Integration</h4>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <h5 className="text-sm font-medium mb-2 text-muted-foreground">Traditional (Function Calling)</h5>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        <li className="flex items-center gap-2"><ArrowRight className="w-3 h-3" /> One integration per tool</li>
-                        <li className="flex items-center gap-2"><ArrowRight className="w-3 h-3" /> Hard-coded tool knowledge</li>
-                        <li className="flex items-center gap-2"><ArrowRight className="w-3 h-3" /> Request-response pattern</li>
+                      <ul className="space-y-1">
+                        {mcpDetails.comparison.traditional.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <span className="text-orange-400">-</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                     <div>
                       <h5 className="text-sm font-medium mb-2 text-cyan-400">MCP Protocol</h5>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        <li className="flex items-center gap-2"><CheckCircle className="w-3 h-3 text-cyan-400" /> Single protocol, multiple tools</li>
-                        <li className="flex items-center gap-2"><CheckCircle className="w-3 h-3 text-cyan-400" /> Dynamic tool discovery</li>
-                        <li className="flex items-center gap-2"><CheckCircle className="w-3 h-3 text-cyan-400" /> Persistent two-way communication</li>
+                      <ul className="space-y-1">
+                        {mcpDetails.comparison.mcp.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>
+                  <p className="text-sm text-muted-foreground mt-4 pt-4 border-t border-border/50">
+                    For single-agent systems expected to scale to many tools and data sources, MCP-style integration simplifies operations and evolution.
+                  </p>
                 </CardContent>
               </Card>
             </section>
@@ -371,30 +457,40 @@ export default function SingleAgentPatterns() {
 
           <TabsContent value="usecases">
             <section className="mb-12">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Single-Agent Use Cases</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground">Single-Agent Use Cases (Pattern Combinations)</h2>
               <p className="text-muted-foreground mb-6">
                 See how different patterns combine to solve real-world problems with single-agent architectures.
               </p>
 
               <div className="grid gap-4 md:grid-cols-2 mb-8">
-                {useCases.map((useCase) => (
-                  <Card key={useCase.name} className="border-border/50" data-testid={`card-usecase-${useCase.name.toLowerCase().replace(/\s+/g, '')}`}>
+                {useCases.map((useCase, idx) => (
+                  <Card key={idx} className="border-border/50" data-testid={`card-usecase-${useCase.name.toLowerCase().replace(/\s+/g, '')}`}>
                     <CardHeader className="pb-2">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
                         <CardTitle className="text-lg">{useCase.name}</CardTitle>
-                        <Badge variant="outline" className="text-xs">{useCase.pattern}</Badge>
+                        <Badge className="bg-purple-500/20 text-purple-300 text-xs">{useCase.pattern}</Badge>
                       </div>
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground mb-3">{useCase.description}</p>
-                      <div className="flex items-center gap-2 text-sm">
-                        <Zap className="w-4 h-4 text-green-400" />
-                        <span className="text-green-400">{useCase.metrics}</span>
+                      <div className="text-xs text-muted-foreground bg-muted/30 rounded p-2">
+                        {useCase.metrics}
                       </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
+
+              <Card className="border-yellow-500/30 bg-yellow-500/5">
+                <CardContent className="pt-6">
+                  <div className="flex items-start gap-3">
+                    <Lightbulb className="w-5 h-5 text-yellow-400 mt-1" />
+                    <p className="text-sm text-muted-foreground">
+                      Each of these can start as a single agent and later be split into multiple agents (e.g., writer + reviewer) once complexity grows.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
             </section>
           </TabsContent>
 
@@ -405,24 +501,24 @@ export default function SingleAgentPatterns() {
                 Follow these guidelines to build reliable, efficient, and secure single-agent systems.
               </p>
 
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid gap-6 md:grid-cols-2 mb-8">
                 {bestPractices.map((category) => (
                   <Card key={category.category} className="border-border/50" data-testid={`card-practice-${category.category.toLowerCase().replace(/\s+/g, '')}`}>
                     <CardHeader className="pb-2">
                       <CardTitle className="text-lg flex items-center gap-2">
-                        <Shield className="w-5 h-5 text-purple-400" />
+                        <category.icon className="w-5 h-5 text-purple-400" />
                         {category.category}
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-2">
+                      <ul className="space-y-2">
                         {category.practices.map((practice, idx) => (
-                          <div key={idx} className="flex items-start gap-2">
-                            <CheckCircle className="w-4 h-4 text-green-400 mt-0.5" />
-                            <span className="text-sm text-muted-foreground">{practice}</span>
-                          </div>
+                          <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                            <span>{practice}</span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </CardContent>
                   </Card>
                 ))}
@@ -430,6 +526,40 @@ export default function SingleAgentPatterns() {
             </section>
           </TabsContent>
         </Tabs>
+
+        <section className="mb-8">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Users className="w-6 h-6 text-orange-400" />
+            When to Move Beyond Single-Agent
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Despite its power, single-agent architecture is not always enough. Consider evolving to multi-agent systems when:
+          </p>
+
+          <div className="grid gap-3 mb-6">
+            {whenToEvolve.map((reason, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-3 rounded-lg border border-orange-500/20 bg-orange-500/5">
+                <AlertTriangle className="w-4 h-4 text-orange-400 mt-1 flex-shrink-0" />
+                <span className="text-sm text-muted-foreground">{reason}</span>
+              </div>
+            ))}
+          </div>
+
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6">
+              <div className="flex items-center justify-between gap-4 flex-wrap">
+                <p className="text-muted-foreground">
+                  At that point, move to the <strong className="text-foreground">Multi-Agent Systems</strong> page for coordinator, supervisor, and evaluator patterns that extend these single-agent foundations.
+                </p>
+                <Link href="/architecture/multi-agent">
+                  <Badge className="cursor-pointer hover:bg-purple-500/30 flex items-center gap-1 bg-purple-500/20 text-purple-300" data-testid="link-multi-agent">
+                    Multi-Agent Systems <ArrowRight className="w-3 h-3" />
+                  </Badge>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
       </ContentPage>
     </PageLayout>
   );

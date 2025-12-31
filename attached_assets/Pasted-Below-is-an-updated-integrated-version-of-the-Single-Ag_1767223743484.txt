@@ -1,0 +1,322 @@
+Below is an updated, integrated version of the Single‑Agent Design page that weaves your existing content with the “when to use single‑agent vs multi‑agent” guidance and makes the patterns feel cohesive.
+​
+
+TL;DR
+A single agent is usually the best starting point: one LLM‑driven reasoning engine, guided by a system prompt, calling tools and (optionally) code to complete tasks end‑to‑end. It works extremely well for many production use cases before you need the extra complexity of multi‑agent systems.
+​
+
+When Single-Agent Is Ideal (vs Multi-Agent)
+Use this as a quick routing guide before going deep into the architecture.
+
+Use case characteristic	Recommended pattern
+Simple, linear task or MVP	Single-agent (basic or tool-using)
+Needs short-term context or conversation history	Single-agent with memory
+Needs planning/sequencing, still one domain	Single-agent with ReAct / planning pattern
+Needs self-correction or review	Single-agent with reflection pattern
+Multiple domains, many tools, complex workflows	Consider multi-agent (coordinator / workers)
+Single-agent is ideal when one agent can realistically handle understanding, planning, acting, and reflecting without overwhelming complexity or governance requirements. Switch to multi-agent when you need specialized roles, strict separation of duties, or large-scale orchestration.
+​
+
+Basic Single-Agent Architecture
+The fundamental single-agent architecture consists of three core components working together to enable autonomous task completion.
+​
+
+LLM (Reasoning Engine)
+The Large Language Model serves as the reasoning engine driving all agent decision-making and planning.
+
+Processes natural language.
+
+Makes decisions.
+
+Plans actions.
+
+Generates responses.
+​
+
+Tools (Environment Interaction)
+Tools enable the agent to interact with the environment and take concrete actions beyond text generation.
+
+API connections.
+
+Database and analytics access.
+
+File and document operations.
+
+External services and SaaS APIs.
+​
+
+System Prompt (Behavior Guidance)
+The system prompt guides agent behavior by defining its role, capabilities, and constraints.
+
+Role definition.
+
+Capability boundaries.
+
+Output format.
+
+Behavioral and safety constraints.
+​
+
+A robust single-agent design simply combines: LLM + system prompt + tools (+ optional memory) in a tight loop.
+​
+
+Core Single-Agent Patterns
+These foundational patterns can be combined to create sophisticated agent behaviors. Each pattern addresses specific challenges in autonomous task completion.
+​
+
+ReAct Pattern (Reason + Act)
+The agent verbalizes its reasoning before actions for transparency and reliability.
+
+Benefits
+
+Transparent decision-making.
+
+Easier debugging and incident review.
+
+Builds trust through visible reasoning.
+
+Makes error logic visible for ops teams.
+​
+
+Implementation
+
+Structure prompts to require explicit thought output before action generation (e.g., “Thought: …, Action: …”).
+
+Log reasoning steps as part of observability and audits.
+
+Best for
+
+Complex tasks requiring auditable reasoning chains.
+
+Workflows where regulators or stakeholders want to see why an action was taken.
+​
+
+Reflection Pattern (Self-Critique)
+The agent reviews and critiques its own outputs to iteratively improve quality.
+
+Benefits
+
+Self-improvement loops.
+
+Higher quality outputs over naive one-pass responses.
+
+Error and hallucination detection.
+
+More consistent style and format.
+​
+
+Implementation
+
+Add a reflection step where the agent evaluates its own response against explicit criteria (accuracy, tone, completeness).
+
+Optionally run a second “checker” pass using the same or a smaller model.
+
+Best for
+
+Content generation, code review, and quality-critical applications.
+
+Legal/medical drafts (still requiring human review) where extra caution is valuable.
+​
+
+Tool Use Pattern (Environment-Aware Agent)
+The agent leverages external tools to extend capabilities beyond text generation.
+
+Benefits
+
+Real-world actions (tickets, emails, updates).
+
+API and system integration.
+
+Access to live and historical data.
+
+Extended capabilities beyond the model’s training corpus.
+​
+
+Implementation
+
+Define clear tool interfaces with structured input/output schemas.
+
+Use explicit tool-calling protocols (function calling, MCP, or framework-specific tools).
+
+Enforce validation and safety checks before calling side-effecting tools.
+
+Best for
+
+Tasks requiring external data, calculations, or system interactions.
+
+Enterprise workflows where agents must read and write to core systems.
+​
+
+Code Execution Pattern (Coding Agent)
+The agent writes and executes code to perform computations or automate tasks.
+
+Benefits
+
+Precise calculations and simulations.
+
+Data manipulation and analysis.
+
+Script automation and batch operations.
+
+Reproducible results via logged code snippets.
+​
+
+Implementation
+
+Execute code in sandboxed environments with strict resource and security controls.
+
+Log all code and outputs for debugging and audit.
+
+Enforce language and library constraints.
+
+Best for
+
+Data analysis and mathematical computations.
+
+ETL-style workflows, scripting, and automations.
+
+Technical users comfortable with code review.
+​
+
+Model Context Protocol (MCP) for Tool Use
+MCP is an emerging standard for structured and scalable tool use, ideal for flexible, context-aware applications.
+​
+
+Key Benefits
+Single protocol for multiple tools and services.
+
+Dynamic tool discovery without hard-coded tool knowledge.
+
+Two-way real-time communication (e.g., WebSocket-like flows).
+
+Standardized interfaces for easier integration and reuse.
+​
+
+MCP Components
+MCP Hosts
+
+Applications needing access to external data or tools (e.g., AI desktops, IDEs, custom UIs).
+​
+
+MCP Clients
+
+Components maintaining dedicated, one-to-one connections with MCP servers.
+
+MCP Servers
+
+Lightweight servers exposing specific functionalities (tools, data sources) via MCP.
+
+MCP vs Traditional Tool Integration
+Traditional (Function Calling)
+
+One integration per tool.
+
+Hard-coded tool knowledge in the agent or app.
+
+Simple request–response pattern.
+​
+
+MCP Protocol
+
+Single protocol, many tools behind it.
+
+Dynamic tool discovery and registration.
+
+Persistent, two-way communication channels for richer interactions.
+​
+
+For single-agent systems expected to scale to many tools and data sources, MCP-style integration simplifies operations and evolution.
+​
+
+Single-Agent Use Cases (Pattern Combinations)
+See how different patterns combine to solve real-world problems with single-agent architectures.
+
+Code Generation – ReAct + Code Execution
+
+Agent reasons about requirements, writes code, executes tests, and iterates.
+
+Often reaches 70–90% accuracy on first attempt when combined with self-correction, depending on domain and evaluation method.
+​
+
+Data Analysis – Tool Use + Reflection
+
+Agent accesses data sources, performs analysis, and reflects on findings.
+
+Can reduce manual analysis time significantly (e.g., 60–80%) in structured reporting scenarios.
+​
+
+Document Writing – Reflection + Tool Use
+
+Agent drafts content, critiques it, retrieves references, and improves iteratively.
+
+Quality scores (fluency, structure, factual alignment) typically improve when reflection loops are added.
+​
+
+Task Automation – Tool Use + Code Execution
+
+Agent orchestrates tools and scripts to automate complex workflows.
+
+Can handle a large share of routine tasks, with humans focusing on exceptions and approvals.
+​
+
+Each of these can start as a single agent and later be split into multiple agents (e.g., writer + reviewer) once complexity grows.
+​
+
+Single-Agent Best Practices
+Follow these guidelines to build reliable, efficient, and secure single-agent systems.
+​
+
+System Prompt Design
+Define a clear role and personality for the agent.
+
+Specify explicit constraints and boundaries (what it must not do).
+
+Include examples of expected behavior and edge cases.
+
+Structure output format requirements (JSON, markdown, schemas).
+
+Loop Management
+Implement clear termination conditions (goal reached, max steps, confidence threshold).
+
+Set maximum iteration limits to prevent infinite loops.
+
+Monitor for stuck states and repetitive behavior.
+
+Add timeouts and fallbacks for safety.
+​
+
+Tool Integration
+Design clear tool interfaces with input/output schemas.
+
+Validate inputs before tool execution and sanitize responses.
+
+Handle tool failures gracefully with retries and backoff.
+
+Differentiate read-only vs write-capable tools for safety.
+​
+
+Security
+Execute code in sandboxed environments with strict resource limits.
+
+Validate and sanitize all user and tool inputs.
+
+Apply least-privilege access to all connected systems.
+
+Implement proper error handling and observability for security incidents.
+​
+
+When to Move Beyond Single-Agent
+Despite its power, single-agent architecture is not always enough.
+
+Consider evolving to multi-agent systems when:
+
+You need multiple domain-specialist agents (e.g., finance, legal, ops).
+
+You want clearer separation of duties (maker vs checker, executor vs governor).
+
+You have many tools and systems with different ownership and governance.
+
+Latency, cost, or complexity of a “do-everything” agent become bottlenecks.
+​
+
+At that point, move to the Multi-Agent Systems page for coordinator, supervisor, and evaluator patterns that extend these single-agent foundations.
