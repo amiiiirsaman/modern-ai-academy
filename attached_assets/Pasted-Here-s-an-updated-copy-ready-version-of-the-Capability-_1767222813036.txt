@@ -1,0 +1,171 @@
+Here’s an updated, copy-ready version of the Capability Overview page that reflects the new separation between “capabilities” and the new technology stack page.
+​
+
+Agentic AI Capability Portfolio
+End-to-end capabilities for designing, building, and running production‑grade AI agents across major cloud providers.
+​
+
+This page focuses on what your agents can do for the business. A separate Technology Stacks page now shows how to implement these capabilities on AWS, Azure, GCP, and other vendors.
+​
+
+1. Knowledge & Decision Agents
+Agents that understand context, retrieve knowledge, and support or make decisions.
+​
+
+Knowledge Assistants (RAG-based)
+
+Natural language Q&A over policies, contracts, runbooks, and internal documentation.
+
+Use retrieval‑augmented generation to ground answers in your own data.
+​
+
+Decision Support Agents
+
+Analyze metrics, logs, and documents to recommend actions (approve/deny, escalate, prioritize).
+
+Explain reasoning and cite sources for human review.
+​
+
+Research & Insight Agents
+
+Multi‑hop research across internal and external sources, summarizing findings and risks for analysts.
+​
+
+Learner path:
+Start with RAG and Knowledge & Memory, then move into Planning & Reasoning and Single‑/Multi‑Agent Design.
+​
+
+2. Workflow & Operations Agents
+Agents that run multi‑step workflows across systems and teams.
+​
+
+Workflow Orchestrators
+
+Own end‑to‑end flows like onboarding, case resolution, or incident management.
+
+Plan tasks, call APIs/tools, and update systems (CRM, ITSM, ERP).
+​
+
+Operations & Reliability Agents
+
+Monitor systems, logs, and alerts; triage incidents, open tickets, and propose remediations.
+​
+
+Back‑office Automation Agents
+
+Handle repetitive tasks in finance, HR, and supply chain, such as reconciliations, updates, and status checks.
+​
+
+Learner path:
+Focus on Multi‑Agent Systems, Gateway Patterns, and Agent Frameworks, plus Testing & Evaluation.
+​
+
+3. Customer & Employee Experience Agents
+Agents that interact directly with customers and employees across channels.
+​
+
+Customer Service Agents
+
+Manage tickets from intake to resolution, coordinating knowledge, policies, and backend systems.
+
+Escalate intelligently with full context handoff.
+​
+
+Sales & Marketing Agents
+
+Qualify leads, personalize outreach, and coordinate campaigns using CRM and marketing tools.
+​
+
+Employee Copilots
+
+Embedded assistants in internal tools that answer questions, draft content, and trigger workflows.
+​
+
+Learner path:
+Combine Knowledge & Memory, Agent Tools, and Security & Guardrails to safely serve end users.
+​
+
+4. Data, Analytics & Simulation Agents
+Agents that explore data, run analyses, and simulate scenarios.
+​
+
+Analytics & BI Agents
+
+Natural language access to dashboards and metrics via Text‑to‑SQL and analytics APIs.
+
+Generate narratives, insights, and follow‑up questions on top of BI tools.
+​
+
+Simulation & “What‑if” Agents
+
+Run scenario simulations (finance, capacity, risk) across compute and data services, then summarize results.
+​
+
+Data Stewardship Agents
+
+Help catalog, document, and validate data assets; surface quality issues and lineage questions.
+​
+
+Learner path:
+Blend Hybrid Data Access (RAG + SQL), BI & Analytics (optional), and Architecture Patterns.
+​
+
+5. Security, Governance & Compliance Agents
+Agents that protect systems, enforce policies, and support compliance.
+​
+
+Security Operations Agents
+
+Ingest logs and alerts, correlate events, and propose or trigger responses.
+​
+
+Policy & Compliance Agents
+
+Check actions, content, and workflows against regulatory and internal policies.
+
+Generate evidence and reports for auditors.
+​
+
+Guardrail & Governance Agents
+
+Act as overseers for other agents, enforcing safety, access control, and escalation rules.
+​
+
+Learner path:
+Use Security & Guardrails, Enterprise Deployment, and Agent Protocols for cross‑agent governance.
+​
+
+6. Platform & Reuse Capabilities
+Horizontal capabilities that make the portfolio scalable and repeatable.
+​
+
+Reusable Agent Patterns
+
+Routing, research, workflow, and evaluator patterns that can be cloned across domains.
+​
+
+Multi‑Cloud & Multi‑Framework Support
+
+Run agents on AWS first, with patterns that can extend to other major clouds and orchestration frameworks.
+​
+
+Observability & Evaluation
+
+Shared logging, tracing, metrics, and evaluation suites reused across all agent types.
+​
+
+Learner path:
+Explore Reference Architecture, Gateway Patterns, Best Practices, and Testing & Evaluation.
+​
+
+How This Portfolio Connects to the Academy
+Use this page as your map of real agent capabilities; the Technology Stacks page shows how to implement them on each cloud.
+​
+
+To design these capabilities, start with Vision & Roadmap and Learning Paths.
+
+To build them, follow Core Agent Concepts and Knowledge & Memory.
+
+To run them in production, use Agentic Production & Ops (Testing, Security, Deployment).
+
+This structure keeps capabilities front and center, while your new technology stack page handles the detailed layers for AWS, Azure, GCP, and other vendors.

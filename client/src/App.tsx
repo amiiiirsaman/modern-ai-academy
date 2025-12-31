@@ -7,6 +7,7 @@ import { SidebarProvider } from "@/contexts/SidebarContext";
 
 import Home from "@/pages/Home";
 import Vision from "@/pages/Vision";
+import CapabilityOverview from "@/pages/CapabilityOverview";
 import Portfolio from "@/pages/Portfolio";
 import LearningPaths from "@/pages/LearningPaths";
 import LearningTracks from "@/pages/LearningTracks";
@@ -94,6 +95,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/platform/vision" component={Vision} />
+      <Route path="/platform/capabilities" component={CapabilityOverview} />
       <Route path="/platform/portfolio" component={Portfolio} />
       <Route path="/platform/paths" component={LearningPaths} />
       <Route path="/platform/learning-tracks" component={LearningTracks} />
