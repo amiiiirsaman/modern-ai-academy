@@ -168,6 +168,377 @@ response = bedrock.create_model_customization_job(
           "Reserve fine-tuning for complex, proprietary workflows where base models fall short"
         ]} />
 
+        {/* Pre-training vs Post-training */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-pretraining">
+            <Brain className="w-6 h-6 text-purple-400" />
+            Pre-training vs Post-training
+          </h2>
+          
+          <div className="grid gap-6 md:grid-cols-2 mb-6">
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Database className="w-5 h-5 text-purple-400" />
+                  Pre-training (Base Model)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  Massive self-supervised training on web, books, code, etc. Governs knowledge and raw capabilities.
+                </p>
+                <FeatureList features={[
+                  "Only model vendors run this phase",
+                  "Determines language fluency & broad reasoning",
+                  "Special programs like 'Nova Forge' allow custom pre-training",
+                  "Product teams typically do not run pre-training"
+                ]} />
+              </CardContent>
+            </Card>
+
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Settings className="w-5 h-5 text-blue-400" />
+                  Post-training (Customization)
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground mb-4">
+                  Everything done after pre-training. This is where most product-side customization happens.
+                </p>
+                <FeatureList features={[
+                  "SFT: Learn from labeled input → output pairs",
+                  "Reward methods: RLHF/RFT/DPO/RLAIF",
+                  "Preference data shapes model behavior",
+                  "Most providers expose post-training options"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* SFT vs RFT Comparison */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-sft-rft">
+            <Target className="w-6 h-6 text-green-400" />
+            SFT vs RFT: When to Use Each
+          </h2>
+          
+          <Card className="border-border/50 mb-6 overflow-hidden">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[140px]">Aspect</TableHead>
+                    <TableHead>SFT (Supervised Fine-tuning)</TableHead>
+                    <TableHead>RFT / RLHF-style Methods</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-medium">Objective</TableCell>
+                    <TableCell>Match target outputs for given inputs</TableCell>
+                    <TableCell>Maximize reward over outputs or trajectories</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Best For</TableCell>
+                    <TableCell>Format, style, domain patterns, extraction</TableCell>
+                    <TableCell>Multi-step reasoning, tool sequencing, preference alignment</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Strengths</TableCell>
+                    <TableCell>
+                      <FeatureList features={[
+                        "Enforces format and style (JSON, schemas)",
+                        "Teaches domain patterns (legal, medical)",
+                        "Relatively straightforward to implement"
+                      ]} />
+                    </TableCell>
+                    <TableCell>
+                      <FeatureList features={[
+                        "Better leverage for behavior & reasoning",
+                        "Optimizes multi-step thinking",
+                        "Improves constraint following"
+                      ]} />
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Limitations</TableCell>
+                    <TableCell>Only indirectly affects reasoning; doesn't optimize multi-step decision-making</TableCell>
+                    <TableCell>Operationally heavy; needs reward models, rollouts, careful engineering</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Who Runs It</TableCell>
+                    <TableCell>
+                      <Badge className="bg-green-500/20 text-green-300">You (API user)</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-yellow-500/20 text-yellow-300">Typically provider-side</Badge>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+          </Card>
+
+          {/* Parameter-efficient SFT variants */}
+          <h3 className="text-xl font-semibold mb-4 text-foreground">Parameter-efficient SFT Variants</h3>
+          <p className="text-muted-foreground mb-4">
+            All of these are still "SFT" in behavior - they differ in efficiency, not capability:
+          </p>
+          <div className="grid gap-4 md:grid-cols-3 mb-6">
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Full-parameter SFT</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-2">Update all weights</p>
+                <div className="flex gap-2 flex-wrap">
+                  <Badge className="bg-green-500/20 text-green-300 text-xs">Highest capacity</Badge>
+                  <Badge className="bg-red-500/20 text-red-300 text-xs">Highest cost</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">LoRA</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-2">Frozen base + low-rank adapters</p>
+                <div className="flex gap-2 flex-wrap">
+                  <Badge className="bg-blue-500/20 text-blue-300 text-xs">Much cheaper</Badge>
+                  <Badge className="bg-blue-500/20 text-blue-300 text-xs">Modular deltas</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">QLoRA</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-2">Quantized base + LoRA adapters</p>
+                <div className="flex gap-2 flex-wrap">
+                  <Badge className="bg-green-500/20 text-green-300 text-xs">Most memory-efficient</Badge>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          <Card className="border-yellow-500/30 bg-yellow-500/5 mb-6">
+            <CardContent className="pt-4 pb-4">
+              <p className="text-sm text-muted-foreground flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-yellow-400 mt-0.5 shrink-0" />
+                <span>Parameter-efficient methods make SFT affordable but do <strong>not</strong> turn SFT into RL-style reasoning optimization.</span>
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* SFT Options by Model Family */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-model-options">
+            <Code className="w-6 h-6 text-cyan-400" />
+            SFT Options by Model Family (Late 2025)
+          </h2>
+          
+          <Card className="border-border/50 overflow-hidden">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[160px]">Model Family</TableHead>
+                    <TableHead>Fine-tuning Availability</TableHead>
+                    <TableHead>Control Level</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow>
+                    <TableCell className="font-medium">Anthropic Claude</TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        <strong>Haiku:</strong> Fine-tuning on major clouds<br/>
+                        <strong>Sonnet/Opus:</strong> Limited or private programs only
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-yellow-500/20 text-yellow-300">Managed</Badge>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">OpenAI GPT</TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        GA for GPT-4-class and smaller models (varies by tier)
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-yellow-500/20 text-yellow-300">Managed SFT</Badge>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Meta Llama / Mistral</TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        Full landscape: run Full-SFT, LoRA, QLoRA yourself via HuggingFace, Axolotl, etc.<br/>
+                        Managed options on Databricks, Together, etc.
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-green-500/20 text-green-300">Full Control</Badge>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Google Gemini</TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        Fine-tuning or adapters on GCP for select variants
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-yellow-500/20 text-yellow-300">Managed</Badge>
+                    </TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">AWS Nova</TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        Standard customization + <strong>Nova Forge</strong>: hook into earlier checkpoints, multi-phase post-training (continued pre-training + SFT + RL)
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-purple-500/20 text-purple-300">Advanced</Badge>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+          </Card>
+        </section>
+
+        {/* Managed Fine-tuning Pricing */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-pricing">
+            <DollarSign className="w-6 h-6 text-green-400" />
+            Managed Fine-tuning Pricing Model
+          </h2>
+          
+          <div className="grid gap-6 md:grid-cols-2 mb-6">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-green-400" />
+                  One-time Training Cost
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Metered in 'custom model units' or GPU hours",
+                  "Small ongoing storage/hosting charge",
+                  "Checkpoint preserved for inference"
+                ]} />
+              </CardContent>
+            </Card>
+
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-blue-400" />
+                  Ongoing Inference Cost
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Custom endpoint for your tuned model",
+                  "Per-token pricing (similar to base model)",
+                  "Sometimes distinct 'custom model' rate"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-4 pb-4">
+              <p className="text-muted-foreground">
+                <strong>Economics Formula:</strong> Total Cost = Base model price ± small uplift for custom tier + upfront fine-tuning bill
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Practical Implications */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-practical">
+            <Zap className="w-6 h-6 text-amber-400" />
+            Practical Implications for Complex LLM Products
+          </h2>
+          
+          <div className="grid gap-6 md:grid-cols-2 mb-6">
+            <Card className="border-green-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-green-400" />
+                  Use SFT When You Have...
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "High-quality labeled data (100s-1000s of examples)",
+                  "Need for better consistency than prompting alone",
+                  "Domain adaptation requirements",
+                  "Provider that exposes fine-tuning for your model"
+                ]} />
+              </CardContent>
+            </Card>
+
+            <Card className="border-amber-500/30">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-amber-400" />
+                  SFT Will Improve...
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Extraction accuracy and stability",
+                  "Adherence to formats and schemas",
+                  "Domain fluency and terminology",
+                  "Edge-case handling"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="border-red-500/30 bg-red-500/5">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+                SFT Will NOT Fix...
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground mb-4">
+                Deep reasoning gaps, multi-tool planning, or long-horizon decision-making. These come from:
+              </p>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">Provider-side Solutions:</p>
+                  <FeatureList features={[
+                    "Better base models",
+                    "Provider RL-style post-training"
+                  ]} />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-foreground mb-2">Your-side Solutions:</p>
+                  <FeatureList features={[
+                    "Your own orchestration & tools",
+                    "Validation and cross-checks"
+                  ]} />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         {/* Customization Decision Framework */}
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6" data-testid="heading-decision">Customization Decision Framework</h2>

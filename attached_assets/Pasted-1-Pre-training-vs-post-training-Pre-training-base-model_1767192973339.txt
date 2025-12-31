@@ -1,0 +1,147 @@
+1) Pre‑training vs post‑training
+Pre‑training (base model training)
+
+Massive self‑supervised training on web, books, code, etc.
+
+Governs knowledge and raw capabilities (language fluency, broad reasoning).
+
+Only model vendors or special programs (e.g., “build your own frontier models”) run this; typical product teams do not.
+
+Post‑training (on top of the base model)
+
+Everything done after pre‑training:
+
+Supervised Fine‑Tuning (SFT) – learn from labeled input → output pairs.
+
+Reward‑based methods – RLHF/RFT/DPO/RLAIF, where a reward model or preference data shapes behavior.
+
+This is where most product‑side customization happens when the provider exposes it.
+
+2) SFT vs RFT conceptually
+SFT (standard, LoRA, QLoRA)
+
+Objective: match target outputs for given inputs.
+
+Strengths:
+
+Enforces format and style (e.g., JSON schemas, extraction layouts, tone).
+
+Teaches domain patterns (legal clauses, medical codes, internal jargon).
+
+Limitations:
+
+Only indirectly affects reasoning; it doesn’t truly optimize multi‑step decision-making unless examples are carefully curated to encode that reasoning.
+
+RFT / RLHF‑style methods
+
+Objective: maximize a reward over outputs or trajectories (including chain‑of‑thought, tool calls).
+
+Strengths:
+
+Much better leverage for behavior and reasoning: multi‑step thinking, tool sequencing, constraint following, preference alignment.
+
+Limitations:
+
+Operationally heavy: needs reward models, rollouts, careful engineering.
+
+Typically run by the model provider, not individual users of an API.
+
+Parameter‑efficient SFT variants
+All of these are still “SFT” in behavior; they differ in efficiency:
+
+Full‑parameter SFT – update all weights; highest capacity, highest cost.
+
+LoRA – keep base frozen, train small low‑rank adapters; much cheaper, modular deltas.
+
+QLoRA – quantized base + LoRA adapters; even more memory‑efficient.
+
+They make SFT affordable but do not turn SFT into RL‑style reasoning optimization.
+
+3) Typical SFT options by model family (as of late 2025)
+Availability changes fast, but broadly:
+
+Anthropic Claude (via clouds/partners)
+
+Claude 3 Haiku: fine‑tuning exposed on at least one major cloud (custom Haiku endpoints).
+
+Claude Sonnet / Opus / 3.5+: limited or no GA fine‑tuning; may exist in private programs or specific partner platforms.
+
+Mechanism is managed; you don’t choose full vs LoRA vs QLoRA directly.
+
+OpenAI (GPT series)
+
+Fine‑tuning generally available for some GPT‑4‑class and smaller models (details vary by tier).
+
+Provider hides the underlying technique; from your perspective it’s managed SFT on your data.
+
+Meta Llama / Mistral / other OSS LLMs
+
+Full landscape of options:
+
+Run full‑SFT, LoRA, QLoRA yourself via frameworks (Hugging Face, Axolotl, Lightning, etc.).
+
+Many hosted platforms (Databricks, Together, etc.) offer managed fine‑tuning for Llama/Mistral derivatives.
+
+Google Gemini / AWS Nova
+
+Gemini: fine‑tuning or adapters available on GCP for select variants.
+
+Nova: standard customization flows plus more advanced Nova‑Forge‑style programs where you can hook into earlier checkpoints and run multi‑phase post‑training (continued pre‑training + SFT + RL) on Nova models only.
+
+In all of these, you’re still working in the post‑training regime.
+
+4) How managed fine‑tuning is usually priced
+Most major providers follow a similar pattern:
+
+One‑time / episodic fine‑tuning cost
+
+You pay for the training run (often metered in “custom model units,” GPU hours, or similar) plus a small ongoing storage/hosting charge for the custom checkpoint.
+
+Ongoing inference cost
+
+You get a custom endpoint for your tuned model.
+
+You pay per‑token (or per‑call) at a rate that is:
+
+Often similar to the base model’s price.
+
+Sometimes a distinct “custom model” rate, but still token‑based.
+
+So in practice, for any complex LLM‑heavy product:
+
+Economics = base model price ± small uplift for a custom tier, plus the up‑front fine‑tuning bill.
+
+5) Practical implications for complex LLM products
+For any product doing dense extraction, complex orchestration, or agentic workflows:
+
+Treat pre‑training and RFT/RLHF as provider‑side
+
+You benefit from them, but you rarely run them.
+
+You choose vendors/model families partly based on how good their base + post‑training stack already is.
+
+Use SFT when:
+
+You have high‑quality labeled data (hundreds to thousands of examples per target behavior).
+
+You need better consistency, domain adaptation, and edge‑case handling than prompting alone can provide.
+
+Your provider or infra stack actually exposes fine‑tuning for the model you care about.
+
+Expect SFT (incl. LoRA/QLoRA) to primarily improve:
+
+Extraction accuracy and stability.
+
+Adherence to formats and contracts/schemas.
+
+Domain fluency and terminology.
+
+Don’t expect SFT alone to fix:
+
+Deep reasoning gaps, multi‑tool planning, or long‑horizon decision-making; those come more from:
+
+Better base models.
+
+Provider‑side RL‑style post‑training.
+
+Your own orchestration, tools, validation, and cross‑checks.
