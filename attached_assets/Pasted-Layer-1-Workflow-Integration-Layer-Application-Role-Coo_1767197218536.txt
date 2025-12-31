@@ -1,0 +1,167 @@
+Layer 1 – Workflow & Integration Layer (Application)
+Role: Coordinates end‑to‑end workflows and external integrations.
+
+Connects down to Layer 2 & 5–4
+
+Calls Agent & Domain Services (L2) as “steps” in flows.
+
+Invokes AI Gateway (L5) directly for lightweight LLM calls.
+
+Reads/writes via Data & Persistence (L4) for workflow state and audit logs.
+
+Connects up to clients
+
+Exposed to UIs and external systems via REST/GraphQL, webhooks, events, and file/SFTP channels.
+
+Extra detail to add:
+
+Idempotency + retry strategy per step.
+
+Versioned workflows and blue/green rollout of new flow versions.
+
+Central error‑handling and compensation logic (sagas).
+
+Layer 2 – Agent & Domain Services Layer (Service / Domain)
+Role: Encapsulates agent behaviors and domain rules behind APIs.
+
+Connects up to Layer 1
+
+Invoked as services from Workflow Layer with clear request/response contracts.
+
+Connects down to Layer 5–4–6
+
+Uses AI Gateway (L5) for all model calls.
+
+Uses Data & Persistence (L4) for domain state, documents, and RAG indices.
+
+May call specialized Model & Inference (L6) endpoints directly for e.g. embeddings or classic ML.
+
+Extra detail to add:
+
+Explicit service boundaries per agent type (Voice, UI, Doc/RAG, Web, Rules).
+
+Domain model definitions (entities, value objects) that are UI‑agnostic.
+
+Contract tests between L1 ↔ L2 and L2 ↔ L5/L4.
+
+Layer 3 – Observability & Quality Layer (Governance)
+Role: Cross‑cuts the stack to measure, evaluate, and alert.
+
+Connects to all other layers via instrumentation
+
+L1: workflow metrics, throughput, failure modes.
+
+L2: per‑agent success rate, reasoning traces.
+
+L4: slow queries, DB errors.
+
+L5–L6: model latencies, cache hit‑rates, error/fallback rates.
+
+L7: infra health, autoscaling behavior.
+
+Extra detail to add:
+
+Standard telemetry schema (trace IDs, correlation IDs propagated across layers).
+
+Dedicated eval pipelines (batch + streaming) for LLM outputs.
+
+SLOs/SLIs per product surface (e.g., p95 latency, accuracy, incident budgets).
+
+Layer 4 – Data & Persistence Layer
+Role: Provides consistent data access and storage patterns.
+
+Connects up to Layers 1–2
+
+Exposes repositories/DB APIs (or data services) for workflows and agents.
+
+Serves as canonical store for RAG corpora, logs, configuration, and domain entities.
+
+Connects down to Layer 7
+
+Implemented on top of managed databases, data lakes, vector stores, and storage.
+
+Extra detail to add:
+
+Data contracts and versioning (schema registry or equivalent).
+
+Data quality checks and constraints (e.g., Great Expectations-style validations).
+
+Clear separation between OLTP stores, analytics stores, and vector / search stores.
+
+Layer 5 – AI Gateway / Policy Layer
+Role: Mediates all LLM/AI calls with traffic controls, caching, and policy.
+
+Connects up to Layers 1–2
+
+Provides a unified “/llm” or “/inference” interface for agents and workflows.
+
+Enforces per‑tenant limits and routing policies.
+
+Connects down to Layer 6 & 7
+
+Routes to multiple model providers (L6) and tracks their health.
+
+Runs on infra from Layer 7 (e.g., hosted gateway, serverless functions, service mesh).
+
+Extra detail to add:
+
+Central prompt templates / prompt library housed here or adjacent.
+
+Per‑provider adapters (OpenAI, Anthropic, Gemini, Nova, OSS) normalized into a common schema.
+
+Audit log pipeline feeding L3 observability and L4 long‑term storage.
+
+Layer 6 – Model & Inference Layer
+Role: Hosts or brokers foundation models and ML services.
+
+Connects up to Layer 5
+
+Receives normalized requests from the AI Gateway, not directly from random services.
+
+Connects down to Layer 7
+
+Runs on GPUs/TPUs/Trainium/Inferentia or CPU clusters, plus storage for model artifacts.
+
+Extra detail to add:
+
+Separation between online inference endpoints vs offline/batch jobs.
+
+Model registry (versions, metadata, evaluation scores).
+
+Controlled rollout (shadow testing, canary, A/B across model variants).
+
+Layer 7 – Platform & Infrastructure Layer
+Role: Provides compute, storage, networking, identity, and CI/CD.
+
+Connects up to all other layers
+
+Hosts microservices, gateways, DBs, vector stores, and UIs.
+
+Supplies IAM, secrets, networks, autoscaling, and deployment pipelines.
+
+Extra detail to add:
+
+Environment strategy (dev/test/stage/prod, multi‑region).
+
+Infra as Code (Terraform/CDK/Bicep) and standardized deployment patterns.
+
+Global traffic management (DNS, CDNs, API gateways) for latency and resilience.
+
+A few final enhancements
+To make this architecture feel “complete” on your site:
+
+Add a single diagram showing:
+
+Vertical layers with arrows: Users → L1 → L2 → (L4/L5) → L6, all sitting on L7, with L3 as a side bar touching everything.
+
+Define cross‑cutting concerns explicitly:
+
+Security (authn/authz, data access) and Compliance (PII, audit) as part of L3 + L5.
+
+Call out dependency direction:
+
+Upper layers can depend on lower layers; lower layers never depend on higher ones (e.g., L4 should not import L1/L2).
+
+Mention extensibility points:
+
+Where to plug in a new agent type (L2), new model provider (L6 via L5), or new data source (L4) without changing the rest of the system.

@@ -3,7 +3,7 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
-import { Shield, Eye, Lock, Key, UserCheck, AlertTriangle, Activity, BarChart3, MessageSquare, DollarSign, Layers, Server, Laptop, Building2, Workflow, Mic, Monitor, FileText, Globe, Cog, Database, Router, Bot, Cloud } from "lucide-react";
+import { Shield, Eye, Lock, Key, UserCheck, AlertTriangle, Activity, BarChart3, MessageSquare, DollarSign, Layers, Server, Laptop, Building2, Workflow, Mic, Monitor, FileText, Globe, Cog, Database, Router, Bot, Cloud, ArrowDown } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function FoundationArchitecture() {
@@ -69,8 +69,47 @@ export default function FoundationArchitecture() {
         <section className="mb-12" data-testid="section-logical-architecture">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Logical Architecture Layers</h2>
           <p className="text-muted-foreground mb-6">
-            Enterprise agentic AI systems are built as a layered architecture, with each layer providing specific capabilities. From workflow orchestration at the top to infrastructure at the bottom, understanding these layers helps you design, build, and operate production-ready AI agents.
+            Enterprise agentic AI systems are built as a layered architecture, with each layer providing specific capabilities. Upper layers depend on lower layers; lower layers never depend on higher ones. Security and Observability are cross-cutting concerns that touch all layers.
           </p>
+          
+          {/* Architecture Overview Diagram */}
+          <Card className="border-purple-500/30 bg-gradient-to-br from-purple-500/5 to-blue-500/5 mb-6">
+            <CardContent className="pt-6">
+              <h3 className="text-lg font-semibold mb-4 text-foreground">Architecture Overview</h3>
+              <div className="flex flex-col lg:flex-row gap-4 items-stretch">
+                {/* Main Layer Stack */}
+                <div className="flex-1 space-y-2">
+                  <div className="p-3 bg-purple-500/20 rounded-md text-center border border-purple-500/30">
+                    <span className="font-medium text-purple-300">L1: Workflow & Integration</span>
+                  </div>
+                  <div className="p-3 bg-blue-500/20 rounded-md text-center border border-blue-500/30">
+                    <span className="font-medium text-blue-300">L2: Agent & Domain Services</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <div className="flex-1 p-3 bg-green-500/20 rounded-md text-center border border-green-500/30">
+                      <span className="font-medium text-green-300 text-sm">L4: Data & Persistence</span>
+                    </div>
+                    <div className="flex-1 p-3 bg-orange-500/20 rounded-md text-center border border-orange-500/30">
+                      <span className="font-medium text-orange-300 text-sm">L5: AI Gateway</span>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-pink-500/20 rounded-md text-center border border-pink-500/30">
+                    <span className="font-medium text-pink-300">L6: Model & Inference</span>
+                  </div>
+                  <div className="p-3 bg-slate-500/20 rounded-md text-center border border-slate-500/30">
+                    <span className="font-medium text-slate-300">L7: Platform & Infrastructure</span>
+                  </div>
+                </div>
+                {/* Side Pillar */}
+                <div className="lg:w-32 p-3 bg-cyan-500/20 rounded-md border border-cyan-500/30 flex items-center justify-center">
+                  <span className="font-medium text-cyan-300 lg:writing-mode-vertical text-center">L3: Observability & Quality</span>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground mt-4">
+                <strong>Dependency Rule:</strong> Upper layers call down to lower layers. L3 (Observability) instruments all layers via telemetry.
+              </p>
+            </CardContent>
+          </Card>
           
           <div className="space-y-6">
             <Card className="border-purple-500/30 bg-purple-500/5" data-testid="card-workflow-layer">
@@ -80,47 +119,44 @@ export default function FoundationArchitecture() {
                     <Workflow className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 1: Workflow Orchestration</CardTitle>
-                    <Badge variant="outline" className="mt-1">Top Layer</Badge>
+                    <CardTitle className="text-lg">Layer 1: Workflow & Integration Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Application</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  The workflow layer orchestrates multi-step processes, connecting agents to business logic. It defines how data flows between systems, when agents are triggered, and how results are processed.
+                  <strong>Role:</strong> Coordinates end-to-end workflows and external integrations. Exposed to UIs and external systems via REST/GraphQL, webhooks, events, and file/SFTP channels.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Flow & Logic</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Down To</h4>
                     <FeatureList features={[
-                      "Flow Builder: Visual DAG design for multi-step workflows",
-                      "Classify: Route requests based on intent (95%+ accuracy)",
-                      "Condition: If-then-else branching logic",
-                      "Data Mapping: Transform schemas between systems"
+                      "Calls Agent & Domain Services (L2) as workflow steps",
+                      "Invokes AI Gateway (L5) for lightweight LLM calls",
+                      "Reads/writes via Data Layer (L4) for state & audit"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Document Processing</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Up To Clients</h4>
                     <FeatureList features={[
-                      "Email: Parse, classify, auto-respond (Gmail, Outlook)",
-                      "Excel Parser: Extract tables, formulas, named ranges",
-                      "Doc Parser: PDF, Word, PowerPoint extraction",
-                      "Code Editor: In-workflow code transformations"
+                      "REST/GraphQL APIs for web & mobile",
+                      "Webhooks for event-driven triggers",
+                      "File/SFTP channels for batch processing"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Integration</h4>
+                    <h4 className="font-medium text-sm mb-2">Key Capabilities</h4>
                     <FeatureList features={[
-                      "API: REST/GraphQL connectors with auth",
-                      "SFTP: Secure file transfer for batch processing",
-                      "Upload: File ingestion with validation",
-                      "Data Format: JSON, XML, CSV transformations"
+                      "Idempotency + retry strategy per step",
+                      "Versioned workflows & blue/green rollout",
+                      "Central error-handling & compensation (sagas)"
                     ]} />
                   </div>
                 </div>
                 <div className="mt-4 p-3 bg-purple-500/10 rounded-md">
                   <p className="text-xs text-muted-foreground">
-                    <strong>Enterprise Integrations:</strong> Oracle, Salesforce, PEGA, ServiceNow, Microsoft Dynamics 365, Snowflake, DocuSign, OneDrive. These connectors enable agents to read/write enterprise data securely.
+                    <strong>Enterprise Integrations:</strong> Oracle, Salesforce, PEGA, ServiceNow, Microsoft Dynamics 365, Snowflake, DocuSign, OneDrive.
                   </p>
                 </div>
               </CardContent>
@@ -133,22 +169,47 @@ export default function FoundationArchitecture() {
                     <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 2: Specialized Agent Types</CardTitle>
-                    <Badge variant="outline" className="mt-1">Agent Layer</Badge>
+                    <CardTitle className="text-lg">Layer 2: Agent & Domain Services Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Service / Domain</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Different domains require specialized agent capabilities. Each agent type is optimized for its modality (voice, UI, documents, web) with domain-specific tools and processing pipelines.
+                  <strong>Role:</strong> Encapsulates agent behaviors and domain rules behind APIs. Invoked from Workflow Layer with clear request/response contracts.
                 </p>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-4">
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Connects Up To L1</h4>
+                    <FeatureList features={[
+                      "Invoked as services from Workflow Layer",
+                      "Clear request/response contracts",
+                      "Contract tests between L1 and L2"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Connects Down To L4-L6</h4>
+                    <FeatureList features={[
+                      "Uses AI Gateway (L5) for all model calls",
+                      "Uses Data Layer (L4) for domain state & RAG",
+                      "May call Model Layer (L6) for embeddings/ML"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Key Capabilities</h4>
+                    <FeatureList features={[
+                      "Explicit service boundaries per agent type",
+                      "Domain model definitions (entities, value objects)",
+                      "Contract tests between L2 and L4/L5"
+                    ]} />
+                  </div>
+                </div>
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
                         <TableHead>Agent Type</TableHead>
                         <TableHead>Core Capabilities</TableHead>
-                        <TableHead>Key Components</TableHead>
                         <TableHead>Use Cases</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -160,9 +221,8 @@ export default function FoundationArchitecture() {
                             Voice Agent
                           </div>
                         </TableCell>
-                        <TableCell className="text-sm">Real-time speech processing, telephony integration, conversation flow</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Pipecat framework, TTS (Cartesia, ElevenLabs), Transport (Daily.co), Telephony (Twilio), Data Schema, Call Settings</TableCell>
-                        <TableCell className="text-sm">Call centers, voice assistants, IVR replacement, meeting bots</TableCell>
+                        <TableCell className="text-sm">Real-time speech, telephony integration, conversation flow</TableCell>
+                        <TableCell className="text-sm">Call centers, IVR replacement, meeting bots</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">
@@ -172,8 +232,7 @@ export default function FoundationArchitecture() {
                           </div>
                         </TableCell>
                         <TableCell className="text-sm">Browser automation, element detection, visual understanding</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Element Inspector, Workflow/Action mapping, Health Checker, Bolt.diy, Visual Designer, Chat Interface, Workbench</TableCell>
-                        <TableCell className="text-sm">RPA automation, testing, legacy system integration, form filling</TableCell>
+                        <TableCell className="text-sm">RPA, testing, legacy system integration</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">
@@ -183,8 +242,7 @@ export default function FoundationArchitecture() {
                           </div>
                         </TableCell>
                         <TableCell className="text-sm">Document understanding, semantic search, knowledge extraction</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Semantic Chunking, Reranking Vectors, Image Rotate/Crop, Qdrant Vector DB, ColBERT Embedding, Colqwen Embedding, LLM Extractive</TableCell>
-                        <TableCell className="text-sm">Knowledge bases, document Q&A, contract analysis, research</TableCell>
+                        <TableCell className="text-sm">Knowledge bases, document Q&A, research</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">
@@ -194,8 +252,7 @@ export default function FoundationArchitecture() {
                           </div>
                         </TableCell>
                         <TableCell className="text-sm">Web automation, data extraction, multi-page navigation</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Web Automation, Data Extraction, Task Reasoning, Browser Use, WebSocket, Remote Web (Anchor), LLM Extractive</TableCell>
-                        <TableCell className="text-sm">Web scraping, competitive analysis, price monitoring, data collection</TableCell>
+                        <TableCell className="text-sm">Web scraping, competitive analysis, monitoring</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">
@@ -204,9 +261,8 @@ export default function FoundationArchitecture() {
                             Rule Builder
                           </div>
                         </TableCell>
-                        <TableCell className="text-sm">Business rules, validation, code generation, condition logic</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Validation, Trigger Actions, Generate Condition, LangChain integration, Generate Code, Test Generated Code, LLM Generate</TableCell>
-                        <TableCell className="text-sm">Compliance automation, policy enforcement, business logic, rule engines</TableCell>
+                        <TableCell className="text-sm">Business rules, validation, code generation</TableCell>
+                        <TableCell className="text-sm">Compliance, policy enforcement, rule engines</TableCell>
                       </TableRow>
                     </TableBody>
                   </Table>
@@ -221,41 +277,42 @@ export default function FoundationArchitecture() {
                     <Eye className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 3: Observability & Evaluations</CardTitle>
-                    <Badge variant="outline" className="mt-1">Monitoring Layer</Badge>
+                    <CardTitle className="text-lg">Layer 3: Observability & Quality Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Governance / Cross-Cutting</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Production agents require comprehensive monitoring, evaluation, and alerting. This layer tracks agent behavior, measures quality, and enables continuous improvement through automated evaluation pipelines.
+                  <strong>Role:</strong> Cross-cuts the stack to measure, evaluate, and alert. Uses standard telemetry schema with trace IDs and correlation IDs propagated across all layers.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Monitoring</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects to All Layers</h4>
                     <FeatureList features={[
-                      "Latency tracking (p50, p95, p99 percentiles)",
-                      "Token usage and cost attribution",
-                      "Error rates and failure analysis",
-                      "Agent step-by-step tracing"
+                      "L1: Workflow metrics, throughput, failure modes",
+                      "L2: Per-agent success rate, reasoning traces",
+                      "L4: Slow queries, DB errors",
+                      "L5-L6: Model latencies, cache hit-rates, fallbacks",
+                      "L7: Infra health, autoscaling behavior"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Evaluations</h4>
+                    <h4 className="font-medium text-sm mb-2">Evaluation Pipelines</h4>
                     <FeatureList features={[
-                      "Accuracy: Answer correctness vs ground truth",
-                      "Efficiency: Tokens/steps per task completion",
-                      "Faithfulness: Grounding in retrieved context",
-                      "Relevance: Context quality for RAG"
+                      "Batch + streaming eval for LLM outputs",
+                      "Accuracy vs ground truth measurement",
+                      "Faithfulness to retrieved context",
+                      "Relevance scoring for RAG quality"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Alerting & Notification</h4>
+                    <h4 className="font-medium text-sm mb-2">SLOs & SLIs</h4>
                     <FeatureList features={[
-                      "Threshold-based alerts (latency > 5s)",
-                      "Anomaly detection (quality score drops)",
-                      "PagerDuty, Slack, email integrations",
-                      "Automated escalation workflows"
+                      "P95 latency targets per surface",
+                      "Accuracy thresholds by agent type",
+                      "Incident budgets and error margins",
+                      "Quality score regression alerts"
                     ]} />
                   </div>
                 </div>
@@ -264,7 +321,6 @@ export default function FoundationArchitecture() {
                   <Badge variant="outline" className="text-xs">OpenTelemetry</Badge>
                   <Badge variant="outline" className="text-xs">Langfuse</Badge>
                   <Badge variant="outline" className="text-xs">LangSmith</Badge>
-                  <Badge variant="outline" className="text-xs">Weights & Biases</Badge>
                   <Badge variant="outline" className="text-xs">AgentCore Evaluations</Badge>
                 </div>
               </CardContent>
@@ -277,41 +333,38 @@ export default function FoundationArchitecture() {
                     <Database className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 4: Database Builder</CardTitle>
-                    <Badge variant="outline" className="mt-1">Data Layer</Badge>
+                    <CardTitle className="text-lg">Layer 4: Data & Persistence Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Data</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Agents need to read, write, and transform data across multiple databases. The database builder layer provides unified access, schema management, and natural language interfaces for data operations.
+                  <strong>Role:</strong> Provides consistent data access and storage patterns. Canonical store for RAG corpora, logs, configuration, and domain entities.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Database Access</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Up to L1-L2</h4>
                     <FeatureList features={[
-                      "Connection pooling and management",
-                      "Multi-database support (Postgres, MySQL, MongoDB)",
-                      "Read replicas for query scaling",
-                      "Credential vault integration"
+                      "Exposes repositories/DB APIs for workflows",
+                      "Serves as canonical store for agents",
+                      "Provides RAG corpora access"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Data Operations</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Down to L7</h4>
                     <FeatureList features={[
-                      "Text-to-SQL generation (natural language queries)",
-                      "Schema introspection and documentation",
-                      "Data validation and type checking",
-                      "Batch operations for bulk processing"
+                      "Managed databases (RDS, Cloud SQL)",
+                      "Data lakes (S3, GCS, ADLS)",
+                      "Vector stores (OpenSearch, Pinecone)"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Management</h4>
+                    <h4 className="font-medium text-sm mb-2">Key Capabilities</h4>
                     <FeatureList features={[
-                      "Database Transfer: Cross-DB sync",
-                      "Import/Export: CSV, JSON, Parquet",
-                      "Chat Interface: NL queries to SQL",
-                      "One-Click Deployment: Managed setup"
+                      "Data contracts and versioning (schema registry)",
+                      "Data quality checks (Great Expectations-style)",
+                      "OLTP vs analytics vs vector store separation"
                     ]} />
                   </div>
                 </div>
@@ -325,41 +378,38 @@ export default function FoundationArchitecture() {
                     <Router className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 5: AI Proxy / Gateway</CardTitle>
-                    <Badge variant="outline" className="mt-1">Gateway Layer</Badge>
+                    <CardTitle className="text-lg">Layer 5: AI Gateway / Policy Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Gateway</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  The AI proxy layer sits between your agents and LLM providers. It handles routing, caching, rate limiting, and security - essential for production deployments with multiple models and high traffic.
+                  <strong>Role:</strong> Mediates all LLM/AI calls with traffic controls, caching, and policy. Provides a unified inference interface and enforces per-tenant limits.
                 </p>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Traffic Management</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Up to L1-L2</h4>
                     <FeatureList features={[
-                      "Routing: Model selection based on cost/latency",
-                      "Cache: Semantic caching (30-70% cost reduction)",
-                      "Retry: Automatic retry with exponential backoff",
-                      "Rate Limiting: Per-user, per-model quotas"
+                      "Unified /llm or /inference interface",
+                      "Per-tenant rate limits and routing",
+                      "Central prompt templates / library"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Security & Compliance</h4>
+                    <h4 className="font-medium text-sm mb-2">Connects Down to L6-L7</h4>
                     <FeatureList features={[
-                      "Audit: Full request/response logging",
-                      "Guardrails: Content filtering, PII redaction",
-                      "Authentication: API key management",
-                      "Encryption: TLS 1.3, at-rest encryption"
+                      "Routes to multiple model providers (L6)",
+                      "Tracks provider health and availability",
+                      "Runs on L7 infra (serverless, mesh)"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2">Fallback & Resilience</h4>
+                    <h4 className="font-medium text-sm mb-2">Key Capabilities</h4>
                     <FeatureList features={[
-                      "Model fallback chains (GPT-4 to Claude)",
-                      "Circuit breakers for provider outages",
-                      "Load balancing across regions",
-                      "Timeout management (default: 30s)"
+                      "Per-provider adapters (OpenAI, Anthropic, etc.)",
+                      "Semantic caching (30-70% cost reduction)",
+                      "Audit log pipeline feeding L3 and L4"
                     ]} />
                   </div>
                 </div>
@@ -380,15 +430,41 @@ export default function FoundationArchitecture() {
                     <Bot className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 6: LLM & Models</CardTitle>
-                    <Badge variant="outline" className="mt-1">Model Layer</Badge>
+                    <CardTitle className="text-lg">Layer 6: Model & Inference Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Model</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  The model layer provides access to foundation models from multiple providers. Choose based on capability, cost, latency, and compliance requirements. Most production systems use multiple models.
+                  <strong>Role:</strong> Hosts or brokers foundation models and ML services. Receives normalized requests from AI Gateway (not directly from random services).
                 </p>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-4">
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Connects Up to L5</h4>
+                    <FeatureList features={[
+                      "Normalized requests from AI Gateway",
+                      "Never called directly by L1/L2",
+                      "Standardized response format"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Connects Down to L7</h4>
+                    <FeatureList features={[
+                      "GPUs/TPUs/Trainium/Inferentia",
+                      "CPU clusters for lighter models",
+                      "Storage for model artifacts"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Key Capabilities</h4>
+                    <FeatureList features={[
+                      "Online inference vs offline/batch jobs",
+                      "Model registry (versions, metadata, scores)",
+                      "Shadow testing, canary, A/B rollouts"
+                    ]} />
+                  </div>
+                </div>
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
@@ -396,39 +472,28 @@ export default function FoundationArchitecture() {
                         <TableHead>Provider</TableHead>
                         <TableHead>Key Models</TableHead>
                         <TableHead>Strengths</TableHead>
-                        <TableHead>Pricing (per 1M tokens)</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       <TableRow>
                         <TableCell className="font-medium">OpenAI</TableCell>
-                        <TableCell className="text-sm">GPT-4o, GPT-4o-mini, o1, o3</TableCell>
+                        <TableCell className="text-sm">GPT-4o, o1, o3</TableCell>
                         <TableCell className="text-sm text-muted-foreground">Broad capabilities, vision, function calling</TableCell>
-                        <TableCell className="text-sm">$2.50-$15 input, $10-$60 output</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">Anthropic</TableCell>
-                        <TableCell className="text-sm">Claude Sonnet 4, Claude Haiku, Opus</TableCell>
+                        <TableCell className="text-sm">Claude Sonnet 4, Opus</TableCell>
                         <TableCell className="text-sm text-muted-foreground">Long context (200K), coding, safety</TableCell>
-                        <TableCell className="text-sm">$0.25-$15 input, $1.25-$75 output</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">Google</TableCell>
-                        <TableCell className="text-sm">Gemini 2.5 Pro, Gemini Flash</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Multimodal, long context (1M tokens)</TableCell>
-                        <TableCell className="text-sm">$1.25-$2.50 input, $5-$10 output</TableCell>
+                        <TableCell className="text-sm">Gemini 2.5 Pro, Flash</TableCell>
+                        <TableCell className="text-sm text-muted-foreground">Multimodal, 1M token context</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">Meta</TableCell>
-                        <TableCell className="text-sm">Llama 3.1 70B, Llama 3.1 405B</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Open source, self-hostable, fine-tunable</TableCell>
-                        <TableCell className="text-sm">$0.50-$5 (hosted), free (self-hosted)</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="font-medium">Hugging Face</TableCell>
-                        <TableCell className="text-sm">Mixtral, Phi-3, custom models</TableCell>
-                        <TableCell className="text-sm text-muted-foreground">Model variety, fine-tuning, inference endpoints</TableCell>
-                        <TableCell className="text-sm">Varies by model and instance</TableCell>
+                        <TableCell className="text-sm">Llama 3.1 70B, 405B</TableCell>
+                        <TableCell className="text-sm text-muted-foreground">Open source, self-hostable</TableCell>
                       </TableRow>
                     </TableBody>
                   </Table>
@@ -443,56 +508,122 @@ export default function FoundationArchitecture() {
                     <Cloud className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">Layer 7: Database & Hosting</CardTitle>
-                    <Badge variant="outline" className="mt-1">Infrastructure Layer</Badge>
+                    <CardTitle className="text-lg">Layer 7: Platform & Infrastructure Layer</CardTitle>
+                    <Badge variant="outline" className="mt-1">Infrastructure</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  The infrastructure layer provides compute, storage, and networking for your agentic AI systems. Choose based on existing infrastructure, compliance requirements, and global distribution needs.
+                  <strong>Role:</strong> Provides compute, storage, networking, identity, and CI/CD. Hosts microservices, gateways, DBs, vector stores, and UIs.
                 </p>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-4">
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Connects Up to All Layers</h4>
+                    <FeatureList features={[
+                      "Hosts all microservices and gateways",
+                      "Provides IAM, secrets, networking",
+                      "Supplies autoscaling and deployment pipelines"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Environment Strategy</h4>
+                    <FeatureList features={[
+                      "Dev / test / stage / prod environments",
+                      "Multi-region deployment options",
+                      "Infrastructure as Code (Terraform/CDK/Bicep)"
+                    ]} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-2">Global Traffic</h4>
+                    <FeatureList features={[
+                      "DNS and CDN management",
+                      "API gateways for latency and resilience",
+                      "Standardized deployment patterns"
+                    ]} />
+                  </div>
+                </div>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                   <div>
-                    <h4 className="font-medium text-sm mb-2 flex items-center gap-2">AWS</h4>
+                    <h4 className="font-medium text-sm mb-2">AWS</h4>
                     <FeatureList features={[
                       "Bedrock for models",
                       "Lambda for agents",
-                      "OpenSearch for vectors",
-                      "RDS/DynamoDB for data"
+                      "OpenSearch for vectors"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2 flex items-center gap-2">Azure</h4>
+                    <h4 className="font-medium text-sm mb-2">Azure</h4>
                     <FeatureList features={[
                       "Azure OpenAI Service",
                       "Azure Functions",
-                      "Cognitive Search",
-                      "Cosmos DB"
+                      "Cognitive Search"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2 flex items-center gap-2">Google Cloud</h4>
+                    <h4 className="font-medium text-sm mb-2">Google Cloud</h4>
                     <FeatureList features={[
                       "Vertex AI for models",
                       "Cloud Run for agents",
-                      "Vector Search",
-                      "AlloyDB / BigQuery"
+                      "Vector Search"
                     ]} />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm mb-2 flex items-center gap-2">Supabase</h4>
+                    <h4 className="font-medium text-sm mb-2">Databricks</h4>
                     <FeatureList features={[
-                      "pgvector for embeddings",
-                      "Edge Functions",
-                      "Realtime subscriptions",
-                      "Auth + Storage"
+                      "Unity Catalog",
+                      "MLflow for tracking",
+                      "Mosaic AI"
                     ]} />
                   </div>
                 </div>
               </CardContent>
             </Card>
           </div>
+
+          {/* Architecture Principles */}
+          <Card className="border-purple-500/30 bg-purple-500/5 mt-6">
+            <CardHeader>
+              <CardTitle className="text-lg">Architecture Principles & Extensibility</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <h4 className="font-medium text-sm mb-2 flex items-center gap-2">
+                    <ArrowDown className="w-4 h-4 text-purple-400" />
+                    Dependency Direction
+                  </h4>
+                  <FeatureList features={[
+                    "Upper layers depend on lower layers",
+                    "Lower layers never import higher ones",
+                    "L4 should not import L1/L2 code"
+                  ]} />
+                </div>
+                <div>
+                  <h4 className="font-medium text-sm mb-2 flex items-center gap-2">
+                    <Shield className="w-4 h-4 text-red-400" />
+                    Cross-Cutting Concerns
+                  </h4>
+                  <FeatureList features={[
+                    "Security (authn/authz, data access) via L3 + L5",
+                    "Compliance (PII, audit) via L3 + L5",
+                    "Telemetry propagated across all layers"
+                  ]} />
+                </div>
+                <div>
+                  <h4 className="font-medium text-sm mb-2 flex items-center gap-2">
+                    <Cog className="w-4 h-4 text-blue-400" />
+                    Extensibility Points
+                  </h4>
+                  <FeatureList features={[
+                    "New agent type: Add to L2 with L5 contracts",
+                    "New model provider: Add adapter in L6 via L5",
+                    "New data source: Add to L4 without changing L1/L2"
+                  ]} />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-12">
