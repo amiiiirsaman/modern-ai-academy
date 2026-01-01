@@ -192,12 +192,19 @@ export async function registerRoutes(
           ).join("\n\n")
         : "";
 
-      // Build citations
-      const citations = relevantChunks.map(chunk => ({
-        title: chunk.pageTitle,
-        url: chunk.pageUrl,
-        section: chunk.heading
-      }));
+      // Build unique citations (deduplicate by URL)
+      const seenUrls = new Set<string>();
+      const citations = relevantChunks
+        .filter(chunk => {
+          if (seenUrls.has(chunk.pageUrl)) return false;
+          seenUrls.add(chunk.pageUrl);
+          return true;
+        })
+        .map(chunk => ({
+          title: chunk.pageTitle,
+          url: chunk.pageUrl,
+          section: chunk.heading
+        }));
 
       // Build system prompt based on mode
       const modePrompt = mode === "expert"

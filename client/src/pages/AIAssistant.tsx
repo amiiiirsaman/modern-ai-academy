@@ -49,17 +49,59 @@ function formatMarkdown(text: string): JSX.Element[] {
   const lines = text.split('\n');
   
   lines.forEach((line, lineIndex) => {
-    if (lineIndex > 0) {
+    // Skip line breaks before headings and horizontal rules
+    if (lineIndex > 0 && !line.match(/^#{1,4}\s/) && !line.match(/^---+$/)) {
       elements.push(<br key={`br-${lineIndex}`} />);
+    }
+    
+    // Handle horizontal rules
+    if (line.match(/^---+$/)) {
+      elements.push(<hr key={`hr-${lineIndex}`} className="my-3 border-border/50" />);
+      return;
+    }
+    
+    // Handle headings (check from most specific to least)
+    const h4Match = line.match(/^####\s+(.+)$/);
+    const h3Match = line.match(/^###\s+(.+)$/);
+    const h2Match = line.match(/^##\s+(.+)$/);
+    const h1Match = line.match(/^#\s+(.+)$/);
+    
+    if (h4Match) {
+      elements.push(
+        <h5 key={`h4-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
+          {h4Match[1]}
+        </h5>
+      );
+      return;
+    }
+    if (h3Match) {
+      elements.push(
+        <h4 key={`h3-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
+          {h3Match[1]}
+        </h4>
+      );
+      return;
+    }
+    if (h2Match) {
+      elements.push(
+        <h3 key={`h2-${lineIndex}`} className="font-semibold text-base mt-4 mb-2 text-purple-300">
+          {h2Match[1]}
+        </h3>
+      );
+      return;
+    }
+    if (h1Match) {
+      elements.push(
+        <h2 key={`h1-${lineIndex}`} className="font-bold text-lg mt-4 mb-2">
+          {h1Match[1]}
+        </h2>
+      );
+      return;
     }
     
     let processedLine = line;
     const parts: JSX.Element[] = [];
     let partIndex = 0;
-    
-    const boldRegex = /\*\*(.+?)\*\*/g;
-    const italicRegex = /\*(.+?)\*/g;
-    const codeRegex = /`([^`]+)`/g;
     
     let lastIndex = 0;
     let match;
