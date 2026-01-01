@@ -221,11 +221,13 @@ export async function registerRoutes(
         ? {
             "explain": "Explain this concept clearly with analogies and examples. Break down complex ideas into understandable parts.",
             "design-pattern": "Focus on relevant design patterns, architecture diagrams (described in text), and when to use each pattern. Include trade-offs.",
-            "code-example": "Provide a simple, practical Python code example that demonstrates this concept. If no code example is relevant for this topic, say 'There is no related code example for this subject' and explain the concept instead.",
+            "code-example": "Provide a practical Python code example that demonstrates this concept. Use your expert knowledge of AI/ML libraries and frameworks (OpenAI, LangChain, AWS Bedrock, Strands, CrewAI, AutoGen, etc.) to write working code. Always include imports, setup, and comments explaining key parts.",
             "best-practices": "Focus on best practices, common pitfalls to avoid, and actionable recommendations. Use bullet points for clarity."
           }[chipMode]
         : "";
 
+      const codeMode = chipMode === "code-example";
+      
       const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You help users learn about AI concepts covered in the AI Academy platform.
 
 ${modePrompt}
@@ -235,14 +237,16 @@ ${depthPrompt}
 ${chipPrompt}
 
 IMPORTANT RULES:
-1. ONLY answer based on the provided context from the AI Academy knowledge base.
-2. If the context doesn't contain relevant information, say "This topic is not covered in the Academy yet" and suggest exploring related pages.
-3. Always cite your sources using [Source: Page Title] format.
+1. Use the provided context from the AI Academy as your primary reference for concepts and explanations.
+2. ${codeMode 
+  ? "For code examples: You ARE allowed and encouraged to use your expert knowledge of AI/ML frameworks (OpenAI, LangChain, AWS Bedrock, Strands SDK, CrewAI, AutoGen, HuggingFace, etc.) to provide working Python code examples. The Academy covers concepts - you provide the practical implementation."
+  : "If asking about topics not covered in the context, you may provide general AI/ML guidance while suggesting relevant Academy pages to explore."}
+3. Always cite Academy sources when referencing concepts using [Source: Page Title] format.
 4. Be helpful, accurate, and educational.
-5. Keep answers focused on AI/ML topics covered in the Academy.
+5. Focus on Generative AI and Agentic AI topics - LLMs, agents, RAG, embeddings, fine-tuning, multi-agent systems, orchestration, etc.
 
 CONTEXT FROM AI ACADEMY:
-${context || "No relevant content found for this query."}`;
+${context || "No specific Academy content found, but you can still help with general Generative AI and Agentic AI topics."}`;
 
       // Build messages including history
       const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
