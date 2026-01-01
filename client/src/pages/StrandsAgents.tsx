@@ -4,48 +4,42 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
-import { Bot, Zap, Cloud, Code, CheckCircle, XCircle, Minus, Package, Wrench, Brain, Rocket } from "lucide-react";
+import { Bot, Zap, Cloud, Code, CheckCircle, XCircle, Minus, Package, Wrench, Brain, Rocket, Settings, Shield, Play } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
 
-const installCode = `# Install Strands Agents
+const installCode = `# Core Strands Agents
 pip install strands-agents
 
-# Optional: Install with AWS Bedrock support
-pip install strands-agents[bedrock]
+# With AWS Bedrock support
+pip install "strands-agents[bedrock]"
 
-# Optional: Install with all providers
-pip install strands-agents[all]`;
+# With all supported providers
+pip install "strands-agents[all]"`;
 
-const basicAgentCode = `# Basic Strands Agent with Bedrock
-from strands import Agent
+const firstAgentCode = `from strands import Agent
 from strands.models import BedrockModel
 
-# Initialize the model
 model = BedrockModel(
     model_id="anthropic.claude-3-sonnet-20240229-v1:0",
-    region_name="us-east-1"
+    region_name="us-east-1",
 )
 
-# Create an agent with a system prompt
 agent = Agent(
     model=model,
     system_prompt="You are a helpful assistant that provides concise answers."
 )
 
-# Simple invocation
 response = agent("What is the capital of France?")
 print(response)  # "The capital of France is Paris."`;
 
-const toolsAgentCode = `# Strands Agent with Tools
-from strands import Agent, tool
+const toolsCode = `from strands import Agent, tool
 from strands.models import BedrockModel
 
-# Define custom tools using the @tool decorator
 @tool
 def get_weather(location: str) -> str:
     """Get the current weather for a location."""
-    # In production, call a real weather API
-    return f"The weather in {location} is sunny, 72°F"
+    # In production, call a weather API here
+    return f"The weather in {location} is sunny, 72°F."
 
 @tool
 def search_database(query: str) -> str:
@@ -53,7 +47,6 @@ def search_database(query: str) -> str:
     # In production, query your actual database
     return f"Found 3 results for: {query}"
 
-# Create agent with tools
 model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
 
 agent = Agent(
@@ -62,28 +55,23 @@ agent = Agent(
     system_prompt="You are an assistant with access to weather and database tools."
 )
 
-# The agent will automatically use tools when needed
 response = agent("What's the weather in Seattle and find info about Project Alpha?")
 print(response)`;
 
-const streamingAgentCode = `# Streaming Responses with Strands
-from strands import Agent
+const streamingCode = `from strands import Agent
 from strands.models import BedrockModel
 
 model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
 agent = Agent(model=model)
 
-# Stream the response token by token
-for chunk in agent.stream("Explain quantum computing in simple terms"):
+for chunk in agent.stream("Explain quantum computing in simple terms."):
     print(chunk, end="", flush=True)`;
 
-const multiAgentCode = `# Multi-Agent Collaboration with Strands
-from strands import Agent, Swarm
+const swarmCode = `from strands import Agent, Swarm
 from strands.models import BedrockModel
 
 model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
 
-# Create specialized agents
 researcher = Agent(
     model=model,
     name="researcher",
@@ -102,318 +90,448 @@ reviewer = Agent(
     system_prompt="You are a quality reviewer. Check for accuracy and clarity."
 )
 
-# Create a swarm for coordination
 swarm = Swarm(
     agents=[researcher, writer, reviewer],
     orchestrator_prompt="Coordinate agents to research, write, and review content."
 )
 
-# Execute multi-agent workflow
-result = swarm.run("Create a guide on AWS Lambda best practices")
+result = swarm.run("Create a guide on AWS Lambda best practices.")
 print(result)`;
 
-const agentCoreDeployCode = `# Deploy Strands Agent with AgentCore
-from bedrock_agentcore.runtime import BedrockAgentCoreApp
+const errorHandlingCode = `from strands import Agent
+from strands.models import BedrockModel
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+agent = Agent(model=model)
+
+def safe_call(prompt: str, retries: int = 2):
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            return agent(prompt)
+        except Exception as e:
+            last_err = e
+            if attempt == retries:
+                raise
+            # log and retry
+            continue`;
+
+const configCode = `import os
+from strands.models import BedrockModel
+
+model = BedrockModel(
+    model_id=os.environ.get("BEDROCK_MODEL_ID", "anthropic.claude-3-sonnet-20240229-v1:0"),
+    region_name=os.environ.get("AWS_REGION", "us-east-1"),
+)`;
+
+const agentCoreDeployCode = `from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from strands import Agent
 from strands.models import BedrockModel
 
 app = BedrockAgentCoreApp()
 
-# Initialize your Strands agent
-model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
-agent = Agent(model=model, system_prompt="Enterprise assistant")
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-4-20250514-v1:0")
+agent = Agent(model=model, system_prompt="Enterprise assistant.")
 
 @app.entrypoint
 def handle_request(payload: dict) -> dict:
-    """Handle incoming requests with Strands agent."""
-    user_message = payload.get("message", "")
-    
-    # Use Strands agent for processing
-    response = agent(user_message)
-    
-    return {
-        "response": response,
-        "status": "success"
-    }
+    message = payload.get("message", "")
+    response = agent(message)
+    return {"response": response, "status": "success"}
 
 if __name__ == "__main__":
-    app.run()`;
-
-const comparisonData = [
-  { feature: "Learning Curve", strands: "Low", langchain: "High", autogen: "Medium", crewai: "Medium" },
-  { feature: "AWS Integration", strands: "Native", langchain: "Plugin", autogen: "Plugin", crewai: "Plugin" },
-  { feature: "Production Ready", strands: true, langchain: true, autogen: false, crewai: true },
-  { feature: "Model Agnostic", strands: true, langchain: true, autogen: true, crewai: true },
-  { feature: "Streaming Support", strands: true, langchain: true, autogen: false, crewai: false },
-  { feature: "Multi-Agent", strands: true, langchain: true, autogen: true, crewai: true },
-  { feature: "Type Safety", strands: true, langchain: false, autogen: true, crewai: false },
-  { feature: "Minimal Boilerplate", strands: true, langchain: false, autogen: false, crewai: true },
-];
+    app.run()  # Local testing
+    # app.deploy()  # For deployment to AgentCore`;
 
 export default function StrandsAgents() {
   return (
     <PageLayout>
       <ContentPage
         title="Strands Agents Framework"
-        subtitle="AWS's lightweight, production-ready Python framework for building agentic AI applications."
-        badge="Open Source"
+        subtitle="AWS's lightweight, production-ready Python framework for building agentic AI applications on top of Bedrock and AgentCore."
+        badge="Agent SDK"
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Services", href: "/services/strands" },
-          { label: "Strands Agents", href: "/services/strands" },
+          { label: "Agentic AI", href: "/agentic" },
+          { label: "Agent SDK", href: "/agentic/strands" },
         ]}
       >
         <TLDRBox points={[
-          "Strands is AWS's lightweight, production-ready Python framework for AI agents",
-          "Build agents in under 5 lines of code with native AWS Bedrock support",
-          "Lower learning curve than LangChain with better AWS integration",
-          "Deploys seamlessly to AgentCore for enterprise production workloads"
+          "Strands is a lightweight, production-ready Python framework for AI agents, focused on AWS",
+          "Build a basic agent in a few lines of code with native Bedrock model support",
+          "Simpler learning curve than heavy graph-based frameworks while still supporting multi-agent patterns",
+          "Strands agents deploy directly to AgentCore, inheriting enterprise security, scaling, and observability"
         ]} />
+
+        <Card className="border-purple-500/30 bg-purple-500/5 mb-8">
+          <CardContent className="pt-6">
+            <p className="text-muted-foreground italic">
+              Strands is the default SDK for this Academy: you describe agent behavior in Strands; AgentCore runs and operates those agents in production.
+            </p>
+          </CardContent>
+        </Card>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Why Strands?</h2>
           <p className="text-muted-foreground mb-6">
-            Strands is AWS's answer to the complexity of existing agent frameworks. Built with simplicity, AWS integration, and production readiness in mind.
+            Strands is designed to reduce friction from idea to prototype to production on AWS.
           </p>
           
-          <div className="grid gap-4 md:grid-cols-4 mb-8">
-            {[
-              { icon: Zap, label: "Simple", desc: "Minimal boilerplate code" },
-              { icon: Cloud, label: "AWS Native", desc: "First-class Bedrock support" },
-              { icon: Rocket, label: "Production Ready", desc: "Built for enterprise scale" },
-              { icon: Brain, label: "Model Agnostic", desc: "Works with any LLM" }
-            ].map((item) => (
-              <Card key={item.label} className="border-border/50 text-center">
-                <CardContent className="pt-6">
-                  <item.icon className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                  <h4 className="font-medium">{item.label}</h4>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-green-400" />
+                  Simple
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Minimal boilerplate",
+                  "Clear primitives (Agent, tool, Swarm)",
+                  "Python-first with type hints"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Cloud className="w-4 h-4 text-orange-400" />
+                  AWS-Native
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "First-class Bedrock integration",
+                  "Streaming and configuration",
+                  "Designed for AgentCore runtime"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Rocket className="w-4 h-4 text-blue-400" />
+                  Production-Ready
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Patterns for deployment, retries",
+                  "Easy AgentCore wrapping",
+                  "Ship as versioned services"
+                ]} />
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Brain className="w-4 h-4 text-purple-400" />
+                  Model-Agnostic
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Bedrock by default",
+                  "Optional additional providers",
+                  "Same codebase, swap models"
+                ]} />
+              </CardContent>
+            </Card>
           </div>
+          
+          <Card className="border-cyan-500/30 bg-cyan-500/5">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground">
+                In this Academy, <span className="text-foreground font-medium">Strands is the primary way you define agents</span>; <span className="text-foreground font-medium">AgentCore is where those agents run</span>.
+              </p>
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Quick Start</h2>
           
-          <Card className="border-purple-500/30 bg-purple-500/5 mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
-                  <Package className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Installation</CardTitle>
-                  <Badge className="mt-1 bg-purple-500/20 text-purple-300">pip install</Badge>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
+          <div className="space-y-6">
+            <div>
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Installation</h3>
               <CodeBlock code={installCode} language="bash" title="Install Strands Agents" />
-            </CardContent>
-          </Card>
+            </div>
+            
+            <div>
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Your First Agent</h3>
+              <Card className="border-border/50 mb-4">
+                <CardContent className="pt-6">
+                  <p className="text-muted-foreground">
+                    Use this as the "Hello, Agent" example: the minimum to go from nothing to a working Bedrock-backed agent.
+                  </p>
+                </CardContent>
+              </Card>
+              <CodeBlock code={firstAgentCode} language="python" title="Basic Strands Agent with Bedrock" />
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Wrench className="w-6 h-6 text-orange-400" />
+            Tools: How Strands Agents Act
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Strands uses a Pythonic tool model: regular functions decorated with <code className="text-purple-400">@tool</code>.
+          </p>
           
-          <Card className="border-blue-500/30 bg-blue-500/5 mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Your First Agent</CardTitle>
-                  <Badge className="mt-1 bg-blue-500/20 text-blue-300">5 Lines of Code</Badge>
-                </div>
-              </div>
+          <Card className="border-orange-500/30 bg-orange-500/5 mb-4">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg">Defining Tools with @tool</CardTitle>
             </CardHeader>
             <CardContent>
-              <CodeBlock code={basicAgentCode} language="python" title="Basic Strands Agent" />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Adding Tools</h2>
-          
-          <Card className="border-cyan-500/30 bg-cyan-500/5 mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center">
-                  <Wrench className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Tool Integration</CardTitle>
-                  <Badge className="mt-1 bg-cyan-500/20 text-cyan-300">@tool Decorator</Badge>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                Define custom tools using the simple @tool decorator. Strands automatically handles tool discovery, validation, and execution.
+              <p className="text-muted-foreground mb-4">
+                Tools have typed signatures and docstrings. Strands automatically:
               </p>
-              <CodeBlock code={toolsAgentCode} language="python" title="Agent with Custom Tools" />
+              <FeatureList features={[
+                "Generates schemas from type hints",
+                "Validates tool inputs/outputs",
+                "Handles invocation and error propagation"
+              ]} />
             </CardContent>
           </Card>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Streaming Responses</h2>
           
-          <Card className="border-green-500/30 bg-green-500/5 mb-6">
-            <CardHeader>
-              <CardTitle className="text-xl">Real-time Output</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CodeBlock code={streamingAgentCode} language="python" title="Streaming Agent Responses" />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Multi-Agent Systems</h2>
+          <CodeBlock code={toolsCode} language="python" title="Agent with Custom Tools" />
           
-          <Card className="border-amber-500/30 bg-amber-500/5 mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Swarm Coordination</CardTitle>
-                  <Badge className="mt-1 bg-amber-500/20 text-amber-300">Multi-Agent</Badge>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                Build sophisticated multi-agent systems with Strands Swarm. Coordinate specialized agents for complex workflows.
+          <Card className="border-border/50 mt-4">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground italic">
+                Mental model: tools are capabilities your agent can call when necessary, with strong typing and simple registration.
               </p>
-              <CodeBlock code={multiAgentCode} language="python" title="Multi-Agent Swarm" />
             </CardContent>
           </Card>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Deploy with AgentCore</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Play className="w-6 h-6 text-cyan-400" />
+            Streaming Responses
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Streaming improves user experience and observability for long answers.
+          </p>
           
-          <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center">
-                  <Rocket className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Production Deployment</CardTitle>
-                  <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">AgentCore Runtime</Badge>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
+          <CodeBlock code={streamingCode} language="python" title="Streaming Token by Token" />
+          
+          <Card className="border-cyan-500/30 bg-cyan-500/5 mt-4">
+            <CardContent className="pt-6">
+              <h4 className="font-medium text-foreground mb-2">Use streaming in:</h4>
+              <FeatureList features={[
+                "Chat UIs where partial answers are helpful",
+                "Long-form content where latency matters more than strict atomic responses"
+              ]} />
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Bot className="w-6 h-6 text-purple-400" />
+            Multi-Agent with Strands Swarm
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Strands Swarm lets you orchestrate multiple specialized agents, aligning directly with the Multi-Agent Systems patterns in this Academy.
+          </p>
+          
+          <CodeBlock code={swarmCode} language="python" title="Swarm Coordination Example" />
+          
+          <Card className="border-purple-500/30 bg-purple-500/5 mt-4">
+            <CardContent className="pt-6">
+              <h4 className="font-medium text-foreground mb-2">When to use Swarm:</h4>
+              <FeatureList features={[
+                "Multi-step workflows like research → drafting → review",
+                "Clear separation of responsibilities (maker, checker, explainer) while keeping code readable"
+              ]} />
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Shield className="w-6 h-6 text-green-400" />
+            Error Handling & Retries
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            For production agents, wrap calls with defensive patterns.
+          </p>
+          
+          <CodeBlock code={errorHandlingCode} language="python" title="Safe Call with Retries" />
+          
+          <Card className="border-green-500/30 bg-green-500/5 mt-4">
+            <CardContent className="pt-6">
               <p className="text-muted-foreground">
-                Deploy your Strands agents to production using Bedrock AgentCore for enterprise-grade scaling and management.
+                This pattern makes it easier to integrate with monitoring and SLOs when running on AgentCore.
               </p>
-              <CodeBlock code={agentCoreDeployCode} language="python" title="AgentCore Deployment" />
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Settings className="w-6 h-6 text-blue-400" />
+            Configuration & Environments
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Strands is environment-aware so the same code runs in dev, staging, and prod with different configs.
+          </p>
+          
+          <CodeBlock code={configCode} language="python" title="Environment-Aware Configuration" />
+          
+          <Card className="border-blue-500/30 bg-blue-500/5 mt-4">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground">
+                Align environment variables with AgentCore runtime configuration so you can change models, regions, or endpoints per environment without code changes.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Rocket className="w-6 h-6 text-orange-400" />
+            Deploying Strands Agents to AgentCore
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            The recommended stack is: <span className="text-foreground font-medium">Strands for logic, AgentCore for runtime, security, and ops.</span>
+          </p>
+          
+          <h3 className="text-xl font-semibold mb-4 text-foreground">From Strands Agent to AgentCore Runtime</h3>
+          <CodeBlock code={agentCoreDeployCode} language="python" title="Deploy to AgentCore" />
+          
+          <Card className="border-orange-500/30 bg-orange-500/5 mt-4">
+            <CardContent className="pt-6">
+              <p className="text-muted-foreground">
+                This mirrors the Agent Runtime page, giving learners a concrete way to go from notebook to production.
+              </p>
             </CardContent>
           </Card>
         </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Framework Comparison</h2>
+          <p className="text-muted-foreground mb-6">
+            Highlight why someone should choose Strands over other options.
+          </p>
           
-          <Card className="border-border/50">
-            <CardContent className="pt-6 overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border/50">
-                    <th className="text-left py-3 px-4 font-medium">Feature</th>
-                    <th className="text-center py-3 px-4 font-medium text-purple-400">Strands</th>
-                    <th className="text-center py-3 px-4 font-medium text-muted-foreground">LangChain</th>
-                    <th className="text-center py-3 px-4 font-medium text-muted-foreground">AutoGen</th>
-                    <th className="text-center py-3 px-4 font-medium text-muted-foreground">CrewAI</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonData.map((row) => (
-                    <tr key={row.feature} className="border-b border-border/30">
-                      <td className="py-3 px-4">{row.feature}</td>
-                      <td className="py-3 px-4 text-center">
-                        {typeof row.strands === 'boolean' ? (
-                          row.strands ? <CheckCircle className="w-5 h-5 text-green-400 mx-auto" /> : <XCircle className="w-5 h-5 text-red-400 mx-auto" />
-                        ) : (
-                          <span className="text-purple-400 font-medium">{row.strands}</span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-center">
-                        {typeof row.langchain === 'boolean' ? (
-                          row.langchain ? <CheckCircle className="w-5 h-5 text-green-400 mx-auto" /> : <XCircle className="w-5 h-5 text-red-400 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">{row.langchain}</span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-center">
-                        {typeof row.autogen === 'boolean' ? (
-                          row.autogen ? <CheckCircle className="w-5 h-5 text-green-400 mx-auto" /> : <XCircle className="w-5 h-5 text-red-400 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">{row.autogen}</span>
-                        )}
-                      </td>
-                      <td className="py-3 px-4 text-center">
-                        {typeof row.crewai === 'boolean' ? (
-                          row.crewai ? <CheckCircle className="w-5 h-5 text-green-400 mx-auto" /> : <XCircle className="w-5 h-5 text-red-400 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">{row.crewai}</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
+          <div className="overflow-x-auto mb-6">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Feature</th>
+                  <th className="text-center py-3 px-4 font-semibold text-purple-400">Strands</th>
+                  <th className="text-center py-3 px-4 font-semibold text-muted-foreground">LangChain</th>
+                  <th className="text-center py-3 px-4 font-semibold text-muted-foreground">AutoGen</th>
+                  <th className="text-center py-3 px-4 font-semibold text-muted-foreground">CrewAI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Learning curve</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">Low</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Higher</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Medium</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Medium</Badge></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">AWS integration</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">Native</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Plugin-based</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Plugin-based</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Plugin-based</Badge></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Production runtime</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">AgentCore-ready</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Custom / vendor</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Custom</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Custom</Badge></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Model agnostic</td>
+                  <td className="py-3 px-4 text-center"><CheckCircle className="w-4 h-4 text-green-400 mx-auto" /></td>
+                  <td className="py-3 px-4 text-center"><CheckCircle className="w-4 h-4 text-green-400 mx-auto" /></td>
+                  <td className="py-3 px-4 text-center"><CheckCircle className="w-4 h-4 text-green-400 mx-auto" /></td>
+                  <td className="py-3 px-4 text-center"><CheckCircle className="w-4 h-4 text-green-400 mx-auto" /></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Streaming</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">Built-in</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Built-in</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Built-in</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Built-in</Badge></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Multi-agent</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-purple-500/20 text-purple-300">Swarm</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Graph/agents</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Multi-agent</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Multi-agent</Badge></td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Type safety</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">Python typing</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Varies</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Varies</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Varies</Badge></td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 text-foreground">Boilerplate</td>
+                  <td className="py-3 px-4 text-center"><Badge className="bg-green-500/20 text-green-300">Minimal</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Higher</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Medium</Badge></td>
+                  <td className="py-3 px-4 text-center"><Badge variant="outline" className="text-muted-foreground">Medium</Badge></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Key Advantages</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Key Advantages of Strands</h2>
           
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card className="border-border/50">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-400" />
-                  Pros
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+          <div className="grid gap-4 md:grid-cols-2 mb-8">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardContent className="pt-6">
                 <FeatureList features={[
-                  "Simplicity - minimal code to get started",
-                  "Native AWS/Bedrock integration",
-                  "Production-ready from day one",
-                  "Model-agnostic design",
-                  "Type-safe Python implementation",
-                  "Active development by AWS"
+                  "Simplicity – focus on business logic, not framework plumbing",
+                  "Native AWS/Bedrock integration – less glue code, better fit with AgentCore, IAM, and logging"
                 ]} />
               </CardContent>
             </Card>
             
-            <Card className="border-border/50">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Code className="w-5 h-5 text-blue-400" />
-                  Best For
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardContent className="pt-6">
                 <FeatureList features={[
-                  "Teams already using AWS",
-                  "Rapid prototyping needs",
-                  "Production agent deployments",
-                  "Multi-agent system development",
-                  "Bedrock-based applications",
-                  "Enterprise AI projects"
+                  "Production-first – easy to wrap in an AgentCore app and deploy as versioned service",
+                  "Model-agnostic – adapt as new models and providers appear"
                 ]} />
               </CardContent>
             </Card>
           </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Best For</h2>
+          
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6">
+              <FeatureList features={[
+                "Teams already building on AWS and Bedrock",
+                "Rapid prototyping that must graduate to enterprise production",
+                "Multi-agent systems where you prefer clear Python code over complex configuration graphs",
+                "Enterprise AI projects that need strong alignment between SDK and platform"
+              ]} />
+            </CardContent>
+          </Card>
         </section>
       </ContentPage>
     </PageLayout>

@@ -1,0 +1,279 @@
+Strands Agents Framework
+AWS’s lightweight, production-ready Python framework for building agentic AI applications on top of Bedrock and AgentCore.
+​
+
+Strands is the default SDK for this Academy: you describe agent behavior in Strands; AgentCore runs and operates those agents in production.
+​
+
+TL;DR
+Strands is a lightweight, production-ready Python framework for AI agents, focused on AWS.
+​
+
+Build a basic agent in a few lines of code with native Bedrock model support.
+
+Simpler learning curve than heavy graph-based frameworks while still supporting multi-agent patterns.
+
+Strands agents deploy directly to AgentCore, inheriting enterprise security, scaling, and observability.
+​
+
+Why Strands?
+Strands is designed to reduce friction from idea → prototype → production on AWS.
+
+Simple
+
+Minimal boilerplate; clear primitives (Agent, tool, Swarm).
+
+Python-first design with type hints and straightforward APIs.
+​
+
+AWS-native
+
+First-class integration with Amazon Bedrock for model access, streaming, and configuration.
+
+Designed to sit on top of AgentCore for runtime, identity, and observability.
+​
+
+Production-ready
+
+Patterns that map cleanly to production concerns (deployment, retries, monitoring).
+
+Easy to wrap in AgentCore handlers and ship as versioned services.
+
+Model-agnostic
+
+Bedrock by default, with optional support for additional providers in the same codebase.
+​
+
+In this Academy, Strands is the primary way you define agents; AgentCore is where those agents run.
+
+Quick Start
+Installation
+bash
+# Core Strands Agents
+pip install strands-agents
+
+# With AWS Bedrock support
+pip install "strands-agents[bedrock]"
+
+# With all supported providers
+pip install "strands-agents[all]"
+Your First Agent
+python
+from strands import Agent
+from strands.models import BedrockModel
+
+model = BedrockModel(
+    model_id="anthropic.claude-3-sonnet-20240229-v1:0",
+    region_name="us-east-1",
+)
+
+agent = Agent(
+    model=model,
+    system_prompt="You are a helpful assistant that provides concise answers."
+)
+
+response = agent("What is the capital of France?")
+print(response)  # "The capital of France is Paris."
+Use this as the “Hello, Agent” example: the minimum to go from nothing to a working Bedrock-backed agent.
+
+Tools: How Strands Agents Act
+Strands uses a Pythonic tool model: regular functions decorated with @tool.
+
+Defining Tools with @tool
+Tools have typed signatures and docstrings.
+
+Strands automatically:
+
+Generates schemas from type hints.
+
+Validates tool inputs/outputs.
+
+Handles invocation and error propagation.
+​
+
+python
+from strands import Agent, tool
+from strands.models import BedrockModel
+
+@tool
+def get_weather(location: str) -> str:
+    """Get the current weather for a location."""
+    # In production, call a weather API here
+    return f"The weather in {location} is sunny, 72°F."
+
+@tool
+def search_database(query: str) -> str:
+    """Search the company database for information."""
+    # In production, query your actual database
+    return f"Found 3 results for: {query}"
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+
+agent = Agent(
+    model=model,
+    tools=[get_weather, search_database],
+    system_prompt="You are an assistant with access to weather and database tools."
+)
+
+response = agent("What's the weather in Seattle and find info about Project Alpha?")
+print(response)
+Mental model: tools are capabilities your agent can call when necessary, with strong typing and simple registration.
+
+Streaming Responses
+Streaming improves user experience and observability for long answers.
+
+python
+from strands import Agent
+from strands.models import BedrockModel
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+agent = Agent(model=model)
+
+for chunk in agent.stream("Explain quantum computing in simple terms."):
+    print(chunk, end="", flush=True)
+Use streaming in:
+
+Chat UIs where partial answers are helpful.
+
+Long-form content where latency matters more than strict atomic responses.
+​
+
+Multi-Agent with Strands Swarm
+Strands Swarm lets you orchestrate multiple specialized agents, aligning directly with the Multi-Agent Systems patterns in this Academy.
+​
+
+Swarm Coordination Example
+python
+from strands import Agent, Swarm
+from strands.models import BedrockModel
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+
+researcher = Agent(
+    model=model,
+    name="researcher",
+    system_prompt="You are a research specialist. Find and summarize information."
+)
+
+writer = Agent(
+    model=model,
+    name="writer", 
+    system_prompt="You are a technical writer. Create clear documentation."
+)
+
+reviewer = Agent(
+    model=model,
+    name="reviewer",
+    system_prompt="You are a quality reviewer. Check for accuracy and clarity."
+)
+
+swarm = Swarm(
+    agents=[researcher, writer, reviewer],
+    orchestrator_prompt="Coordinate agents to research, write, and review content."
+)
+
+result = swarm.run("Create a guide on AWS Lambda best practices.")
+print(result)
+When to use Swarm:
+
+Multi-step workflows like research → drafting → review.
+
+Clear separation of responsibilities (maker, checker, explainer) while keeping code readable.
+​
+
+Error Handling & Retries
+For production agents, wrap calls with defensive patterns.
+
+python
+from strands import Agent
+from strands.models import BedrockModel
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+agent = Agent(model=model)
+
+def safe_call(prompt: str, retries: int = 2):
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            return agent(prompt)
+        except Exception as e:
+            last_err = e
+            if attempt == retries:
+                raise
+            # log and retry
+            continue
+This pattern makes it easier to integrate with monitoring and SLOs when running on AgentCore.
+​
+
+Configuration & Environments
+Strands is environment-aware so the same code runs in dev, staging, and prod with different configs.
+
+python
+import os
+from strands.models import BedrockModel
+
+model = BedrockModel(
+    model_id=os.environ.get("BEDROCK_MODEL_ID", "anthropic.claude-3-sonnet-20240229-v1:0"),
+    region_name=os.environ.get("AWS_REGION", "us-east-1"),
+)
+Align environment variables with AgentCore runtime configuration so you can change models, regions, or endpoints per environment without code changes.
+​
+
+Deploying Strands Agents to AgentCore
+The recommended stack is: Strands for logic, AgentCore for runtime, security, and ops.
+​
+
+From Strands Agent to AgentCore Runtime
+python
+from bedrock_agentcore.runtime import BedrockAgentCoreApp
+from strands import Agent
+from strands.models import BedrockModel
+
+app = BedrockAgentCoreApp()
+
+model = BedrockModel(model_id="anthropic.claude-3-sonnet-4-20250514-v1:0")
+agent = Agent(model=model, system_prompt="Enterprise assistant.")
+
+@app.entrypoint
+def handle_request(payload: dict) -> dict:
+    message = payload.get("message", "")
+    response = agent(message)
+    return {"response": response, "status": "success"}
+
+if __name__ == "__main__":
+    app.run()  # Local testing
+    # app.deploy()  # For deployment to AgentCore
+This mirrors the Agent Runtime page, giving learners a concrete way to go from notebook to production.
+​
+
+Framework Comparison
+Highlight why someone should choose Strands over other options.
+
+Feature	Strands	LangChain	AutoGen	CrewAI
+Learning curve	Low	Higher	Medium	Medium
+AWS integration	Native	Plugin-based	Plugin-based	Plugin-based
+Production runtime	AgentCore-ready	Custom / vendor	Custom	Custom
+Model agnostic	Yes	Yes	Yes	Yes
+Streaming	Built-in	Built-in	Built-in	Built-in
+Multi-agent	Swarm	Graph/agents	Multi-agent	Multi-agent
+Type safety	Python typing	Varies	Varies	Varies
+Boilerplate	Minimal	Higher	Medium	Medium
+Key Advantages of Strands
+Simplicity – focus on business logic, not framework plumbing.
+
+Native AWS/Bedrock integration – less glue code, better fit with AgentCore, IAM, and logging.
+
+Production-first – easy to wrap in an AgentCore app and deploy as a versioned service.
+
+Model-agnostic – adapt as new models and providers appear.
+​
+
+Best For
+Teams already building on AWS and Bedrock.
+
+Rapid prototyping that must graduate to enterprise production.
+
+Multi-agent systems where you prefer clear Python code over complex configuration graphs.
+
+Enterprise AI projects that need strong alignment between SDK and platform.
+
