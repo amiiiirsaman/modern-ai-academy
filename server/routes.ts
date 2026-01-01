@@ -167,11 +167,12 @@ export async function registerRoutes(
   // AI Academy Chatbot with RAG
   app.post("/api/academy-chat", async (req, res) => {
     try {
-      const { question, pageUrl, mode, depth, history, chipMode } = req.body as {
+      const { question, pageUrl, mode, depth, sourceMode, history, chipMode } = req.body as {
         question: string;
         pageUrl?: string;
         mode?: "helper" | "expert";
         depth?: "quick" | "standard" | "deep";
+        sourceMode?: "academy-only" | "academy-ai" | "academy-ai-web";
         history?: Array<{ role: "user" | "assistant"; content: string }>;
         chipMode?: "explain" | "design-pattern" | "code-example" | "best-practices";
       };
@@ -227,8 +228,37 @@ export async function registerRoutes(
         : "";
 
       const codeMode = chipMode === "code-example";
+      const effectiveSourceMode = sourceMode || "academy-ai";
       
-      const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You help users learn about AI concepts covered in the AI Academy platform.
+      // Build source mode instructions
+      let sourceInstructions = "";
+      if (effectiveSourceMode === "academy-only") {
+        sourceInstructions = `STRICT RULES:
+1. ONLY answer based on the provided context from the AI Academy knowledge base below.
+2. If the context doesn't contain relevant information, say "This topic is not covered in the Academy yet. Try switching to 'Academy + AI' mode for broader knowledge."
+3. Do NOT use any knowledge outside of the provided Academy context.
+4. Always cite your sources using [Source: Page Title] format.`;
+      } else if (effectiveSourceMode === "academy-ai") {
+        sourceInstructions = `RULES:
+1. Use the provided context from the AI Academy as your PRIMARY reference.
+2. ${codeMode 
+  ? "For code examples: You ARE allowed and encouraged to use your expert knowledge of AI/ML frameworks (OpenAI, LangChain, AWS Bedrock, Strands SDK, CrewAI, AutoGen, HuggingFace, etc.) to provide working Python code examples."
+  : "If the Academy context doesn't cover a topic, you MAY use your general AI/ML knowledge to help, but note when information comes from your training vs Academy content."}
+3. Always cite Academy sources when referencing them using [Source: Page Title] format.
+4. Be helpful, accurate, and educational.`;
+      } else if (effectiveSourceMode === "academy-ai-web") {
+        sourceInstructions = `RULES:
+1. Use the provided context from the AI Academy as your PRIMARY reference.
+2. You can supplement with your general AI/ML knowledge for topics not in the Academy.
+3. For cutting-edge topics, new releases, or current events - note that you should recommend the user check official documentation for the latest information.
+4. ${codeMode 
+  ? "For code examples: Provide working Python code examples using current best practices and latest API versions."
+  : "Provide comprehensive answers combining Academy knowledge, your training, and recommend official sources for the latest updates."}
+5. Always cite Academy sources when referencing them using [Source: Page Title] format.
+6. Note: Web search is simulated - recommend official docs for truly current information.`;
+      }
+      
+      const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You are connected to GPT-4o and help users learn about AI concepts.
 
 ${modePrompt}
 
@@ -236,17 +266,12 @@ ${depthPrompt}
 
 ${chipPrompt}
 
-IMPORTANT RULES:
-1. Use the provided context from the AI Academy as your primary reference for concepts and explanations.
-2. ${codeMode 
-  ? "For code examples: You ARE allowed and encouraged to use your expert knowledge of AI/ML frameworks (OpenAI, LangChain, AWS Bedrock, Strands SDK, CrewAI, AutoGen, HuggingFace, etc.) to provide working Python code examples. The Academy covers concepts - you provide the practical implementation."
-  : "If asking about topics not covered in the context, you may provide general AI/ML guidance while suggesting relevant Academy pages to explore."}
-3. Always cite Academy sources when referencing concepts using [Source: Page Title] format.
-4. Be helpful, accurate, and educational.
-5. Focus on Generative AI and Agentic AI topics - LLMs, agents, RAG, embeddings, fine-tuning, multi-agent systems, orchestration, etc.
+${sourceInstructions}
+
+Focus on: LLMs, agents, RAG, embeddings, fine-tuning, multi-agent systems, orchestration, prompt engineering, and AI frameworks.
 
 CONTEXT FROM AI ACADEMY:
-${context || "No specific Academy content found, but you can still help with general Generative AI and Agentic AI topics."}`;
+${context || (effectiveSourceMode === "academy-only" ? "No Academy content found for this query." : "No specific Academy content found, but you can still help with general Generative AI and Agentic AI topics.")}`;
 
       // Build messages including history
       const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [

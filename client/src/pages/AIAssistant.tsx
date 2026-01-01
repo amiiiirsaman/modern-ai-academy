@@ -18,7 +18,7 @@ import Navigation from "@/components/Navigation";
 import { 
   Send, RotateCcw, Bot, User, Loader2, Sparkles, BookOpen, 
   Code, Target, CheckCircle, ExternalLink, Zap, Brain, Settings2,
-  Copy, Check
+  Copy, Check, Globe, Database, Cpu
 } from "lucide-react";
 
 interface ChatMessage {
@@ -35,6 +35,13 @@ interface ChatResponse {
 
 type ChipMode = "explain" | "design-pattern" | "code-example" | "best-practices" | null;
 type DepthLevel = "quick" | "standard" | "deep";
+type SourceMode = "academy-only" | "academy-ai" | "academy-ai-web";
+
+const sourceOptions = [
+  { id: "academy-only" as const, label: "Academy Only", description: "Only Academy knowledge base" },
+  { id: "academy-ai" as const, label: "Academy + AI", description: "Academy + GPT-4o knowledge" },
+  { id: "academy-ai-web" as const, label: "Academy + Web", description: "Academy + AI + web search" },
+];
 
 const chipOptions = [
   { id: "explain" as const, label: "Explain", icon: BookOpen },
@@ -208,6 +215,7 @@ export default function AIAssistant() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"helper" | "expert">("helper");
   const [depth, setDepth] = useState<DepthLevel>("standard");
+  const [sourceMode, setSourceMode] = useState<SourceMode>("academy-ai");
   const [chipMode, setChipMode] = useState<ChipMode>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -225,6 +233,7 @@ export default function AIAssistant() {
         pageUrl: "/assistant",
         mode,
         depth,
+        sourceMode,
         history: messages.slice(-10),
         chipMode
       });
@@ -417,17 +426,51 @@ export default function AIAssistant() {
                       <Settings2 className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-64 p-4 space-y-4">
-                    <div className="flex items-center justify-between">
+                  <DropdownMenuContent align="end" className="w-72 p-4 space-y-4">
+                    <div className="space-y-2">
                       <Label className="text-sm flex items-center gap-2">
-                        <Brain className="w-4 h-4 text-purple-400" />
-                        Expert Mode
+                        <Database className="w-4 h-4 text-blue-400" />
+                        Knowledge Source
                       </Label>
-                      <Switch
-                        checked={mode === "expert"}
-                        onCheckedChange={(checked) => setMode(checked ? "expert" : "helper")}
-                        data-testid="switch-expert-mode"
-                      />
+                      <div className="grid gap-2">
+                        {sourceOptions.map((option) => (
+                          <div
+                            key={option.id}
+                            onClick={() => setSourceMode(option.id)}
+                            className={`flex items-center gap-3 p-2 rounded-md cursor-pointer transition-colors ${
+                              sourceMode === option.id 
+                                ? "bg-purple-500/20 border border-purple-500/50" 
+                                : "bg-muted/50 hover:bg-muted"
+                            }`}
+                            data-testid={`source-${option.id}`}
+                          >
+                            {option.id === "academy-only" && <Database className="w-4 h-4 text-blue-400" />}
+                            {option.id === "academy-ai" && <Cpu className="w-4 h-4 text-purple-400" />}
+                            {option.id === "academy-ai-web" && <Globe className="w-4 h-4 text-green-400" />}
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">{option.label}</p>
+                              <p className="text-xs text-muted-foreground">{option.description}</p>
+                            </div>
+                            {sourceMode === option.id && (
+                              <Check className="w-4 h-4 text-purple-400" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <div className="border-t border-border pt-4">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-sm flex items-center gap-2">
+                          <Brain className="w-4 h-4 text-purple-400" />
+                          Expert Mode
+                        </Label>
+                        <Switch
+                          checked={mode === "expert"}
+                          onCheckedChange={(checked) => setMode(checked ? "expert" : "helper")}
+                          data-testid="switch-expert-mode"
+                        />
+                      </div>
                     </div>
                     
                     <div className="space-y-2">
