@@ -39,7 +39,7 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/architecture/multi-agent", label: "Multi-Agent Systems" },
       { href: "/services/agentcore", label: "Agent Runtime" },
       { href: "/services/strands", label: "Agent SDK" },
-      { href: "/services/tools", label: "Tools" },
+      { href: "/services/tools", label: "Agent Tools" },
       { href: "/advanced/planning", label: "Planning & Reasoning" },
       { href: "/advanced/memory", label: "Memory Systems" },
       { href: "/advanced/rag", label: "RAG" },

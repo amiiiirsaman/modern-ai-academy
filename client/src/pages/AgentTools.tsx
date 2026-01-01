@@ -2,488 +2,669 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Database, 
-  Code, 
-  Globe, 
-  Brain, 
-  Settings, 
-  FileText,
-  Calculator,
-  Link,
-  Bot,
-  Shield,
-  Clock,
-  HardDrive,
-  Cloud,
-  Cpu
-} from "lucide-react";
-import { SiAmazon, SiGooglecloud } from "react-icons/si";
-
-interface ToolCategory {
-  id: string;
-  title: string;
-  icon: React.ReactNode;
-  description: string;
-  subcategories: {
-    name: string;
-    aws: string[];
-    azure: string[];
-    gcp: string[];
-  }[];
-}
-
-const toolCategories: ToolCategory[] = [
-  {
-    id: "data-access",
-    title: "Data Access & Retrieval",
-    icon: <Database className="w-5 h-5" />,
-    description: "Tools for knowledge bases, RAG, datastores, and document processing",
-    subcategories: [
-      {
-        name: "Knowledge Bases / RAG",
-        aws: ["Amazon Bedrock Knowledge Bases", "OpenSearch Serverless", "Aurora PG + pgvector"],
-        azure: ["Azure AI Search (Cognitive Search)", "Cosmos DB + vector search", "Fabric OneLake"],
-        gcp: ["Vertex AI Search & Conversation", "AlloyDB / Cloud SQL + pgvector", "BigQuery vector search"]
-      },
-      {
-        name: "Datastores / Queries",
-        aws: ["RDS", "Aurora", "DynamoDB", "Redshift", "Athena", "OpenSearch", "Timestream"],
-        azure: ["Azure SQL Database", "Cosmos DB", "Synapse Analytics", "Azure Data Explorer"],
-        gcp: ["Cloud SQL", "AlloyDB", "BigQuery", "Spanner", "Bigtable"]
-      },
-      {
-        name: "File I/O / Documents",
-        aws: ["S3", "EFS", "FSx", "Textract", "Rekognition", "Comprehend"],
-        azure: ["Blob Storage", "Data Lake Storage Gen2", "Form Recognizer", "Document Intelligence"],
-        gcp: ["Cloud Storage", "Document AI", "Vision API"]
-      }
-    ]
-  },
-  {
-    id: "computation",
-    title: "Computation & Transformation",
-    icon: <Calculator className="w-5 h-5" />,
-    description: "Serverless compute, code execution, and data processing tools",
-    subcategories: [
-      {
-        name: "Math / Calculator (Serverless)",
-        aws: ["Lambda", "Step Functions"],
-        azure: ["Azure Functions", "Logic Apps"],
-        gcp: ["Cloud Functions", "Cloud Run jobs"]
-      },
-      {
-        name: "Code Execution / Data Processing",
-        aws: ["SageMaker Notebooks/Processing", "EMR", "Glue", "Lambda", "ECS/EKS"],
-        azure: ["Azure Machine Learning", "Synapse Spark", "Databricks", "Functions", "Container Apps"],
-        gcp: ["Vertex AI Workbench / Pipelines", "Dataproc", "Dataflow", "Cloud Run"]
-      },
-      {
-        name: "Parsing & Formatting (JSON, CSV, dates)",
-        aws: ["Lambda/SageMaker code", "Glue for ETL"],
-        azure: ["Functions/Synapse/AML code", "Data Factory for ETL"],
-        gcp: ["Cloud Functions/Run", "Dataflow for ETL"]
-      }
-    ]
-  },
-  {
-    id: "external-systems",
-    title: "External Systems & APIs",
-    icon: <Globe className="w-5 h-5" />,
-    description: "HTTP callers, business app connectors, and automation tools",
-    subcategories: [
-      {
-        name: "HTTP / API Caller",
-        aws: ["Lambda", "API Gateway", "Bedrock Agents tool calling Lambda/HTTPS"],
-        azure: ["Logic Apps", "Functions", "API Management", "Azure OpenAI + Functions"],
-        gcp: ["Cloud Functions", "Cloud Run", "API Gateway", "Vertex AI Extensions"]
-      },
-      {
-        name: "Business Apps (Connectors)",
-        aws: ["AppFlow (Salesforce, Slack, etc.)", "Step Functions + Lambda integrations", "Bedrock Agent tools via Lambda"],
-        azure: ["Logic Apps + 100s of connectors", "Office 365, Dynamics, ServiceNow integrations"],
-        gcp: ["Workflows + connectors", "AppSheet/Apps Script", "Vertex AI Extensions (Workspace, BigQuery)"]
-      },
-      {
-        name: "Automation / RPA / Browser Control",
-        aws: ["Lambda/ECS/EKS with Playwright/Puppeteer", "Systems Manager"],
-        azure: ["Power Automate Desktop / Cloud Flows", "Functions with Playwright"],
-        gcp: ["Cloud Run/Functions with Playwright", "Workflows orchestration"]
-      }
-    ]
-  },
-  {
-    id: "model-ml",
-    title: "Model & ML Tools",
-    icon: <Brain className="w-5 h-5" />,
-    description: "LLM invocation, vision, speech, training, and fine-tuning",
-    subcategories: [
-      {
-        name: "Model Invocation (LLMs, Vision, Speech)",
-        aws: ["Amazon Bedrock (Claude, Llama, Nova)", "Comprehend", "Transcribe", "Translate", "Rekognition", "SageMaker endpoints"],
-        azure: ["Azure OpenAI Service (GPT-4.x, Phi)", "Azure AI Vision", "Speech", "Language", "ML endpoints"],
-        gcp: ["Vertex AI Gen AI (Gemini, Codey)", "Vision", "Speech-to-Text", "Natural Language", "custom endpoints"]
-      },
-      {
-        name: "Training / Fine-tuning / Batch Inference",
-        aws: ["SageMaker Training & Batch Transform", "SageMaker Pipelines", "Trainium/Inferentia", "Bedrock model customization"],
-        azure: ["Azure Machine Learning pipelines", "Azure OpenAI fine-tuning", "Azure Databricks ML"],
-        gcp: ["Vertex AI Training", "custom jobs", "AutoML", "Vertex AI Pipelines", "Gemini fine-tuning"]
-      }
-    ]
-  },
-  {
-    id: "utility",
-    title: "Utility & Orchestration",
-    icon: <Settings className="w-5 h-5" />,
-    description: "Memory, state management, scheduling, workflows, and security",
-    subcategories: [
-      {
-        name: "Memory / State (Session & Long-term)",
-        aws: ["DynamoDB", "ElastiCache (Redis)", "RDS/Aurora", "Bedrock Agents Memory"],
-        azure: ["Cosmos DB", "Azure Cache for Redis", "Azure SQL"],
-        gcp: ["Firestore", "Memorystore (Redis)", "Cloud SQL"]
-      },
-      {
-        name: "Scheduling & Workflow",
-        aws: ["Step Functions", "EventBridge Scheduler", "Batch", "MWAA (Airflow)"],
-        azure: ["Logic Apps", "Data Factory triggers", "Functions timers", "Azure Batch"],
-        gcp: ["Cloud Workflows", "Cloud Scheduler", "Composer (Airflow)", "Batch"]
-      },
-      {
-        name: "Security & Identity",
-        aws: ["IAM", "Cognito", "STS", "Secrets Manager", "KMS", "Bedrock Guardrails"],
-        azure: ["Entra ID (Azure AD)", "Managed Identities", "Key Vault", "RBAC", "Azure AI Content Safety"],
-        gcp: ["Cloud IAM", "Workload Identity", "Secret Manager", "KMS", "Vertex AI Safety filters"]
-      }
-    ]
-  }
-];
-
-function CloudIcon({ cloud }: { cloud: "aws" | "azure" | "gcp" }) {
-  const icons = {
-    aws: <SiAmazon className="w-4 h-4" />,
-    azure: <Cloud className="w-4 h-4" />,
-    gcp: <SiGooglecloud className="w-4 h-4" />
-  };
-  const colors = {
-    aws: "text-orange-500",
-    azure: "text-blue-500",
-    gcp: "text-red-500"
-  };
-  return <span className={colors[cloud]}>{icons[cloud]}</span>;
-}
-
-function ServiceBadge({ service }: { service: string }) {
-  return (
-    <Badge variant="secondary" className="text-xs font-normal whitespace-nowrap">
-      {service}
-    </Badge>
-  );
-}
-
-function ToolCategoryCard({ category }: { category: ToolCategory }) {
-  return (
-    <Card className="mb-6" data-testid={`card-tool-${category.id}`}>
-      <CardHeader className="pb-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center text-purple-400">
-            {category.icon}
-          </div>
-          <div>
-            <CardTitle className="text-lg">{category.title}</CardTitle>
-            <p className="text-sm text-muted-foreground">{category.description}</p>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm" data-testid={`table-${category.id}`}>
-            <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-3 px-2 font-semibold text-muted-foreground w-1/4">Subcategory</th>
-                <th className="text-left py-3 px-2 w-1/4">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="aws" />
-                    <span className="font-semibold text-orange-500">AWS</span>
-                  </div>
-                </th>
-                <th className="text-left py-3 px-2 w-1/4">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="azure" />
-                    <span className="font-semibold text-blue-500">Azure</span>
-                  </div>
-                </th>
-                <th className="text-left py-3 px-2 w-1/4">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="gcp" />
-                    <span className="font-semibold text-red-500">GCP</span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {category.subcategories.map((sub, idx) => (
-                <tr key={sub.name} className={idx < category.subcategories.length - 1 ? "border-b border-border/50" : ""}>
-                  <td className="py-3 px-2 font-medium text-foreground align-top">{sub.name}</td>
-                  <td className="py-3 px-2 align-top">
-                    <div className="flex flex-wrap gap-1">
-                      {sub.aws.map((service) => (
-                        <ServiceBadge key={service} service={service} />
-                      ))}
-                    </div>
-                  </td>
-                  <td className="py-3 px-2 align-top">
-                    <div className="flex flex-wrap gap-1">
-                      {sub.azure.map((service) => (
-                        <ServiceBadge key={service} service={service} />
-                      ))}
-                    </div>
-                  </td>
-                  <td className="py-3 px-2 align-top">
-                    <div className="flex flex-wrap gap-1">
-                      {sub.gcp.map((service) => (
-                        <ServiceBadge key={service} service={service} />
-                      ))}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function ComparisonSummary() {
-  const summaryData = [
-    {
-      category: "RAG & Vector Search",
-      aws: "Bedrock Knowledge Bases",
-      azure: "Azure AI Search",
-      gcp: "Vertex AI Search",
-      icon: <Database className="w-4 h-4" />
-    },
-    {
-      category: "Serverless Compute",
-      aws: "Lambda",
-      azure: "Azure Functions",
-      gcp: "Cloud Functions",
-      icon: <Cpu className="w-4 h-4" />
-    },
-    {
-      category: "LLM Platform",
-      aws: "Amazon Bedrock",
-      azure: "Azure OpenAI",
-      gcp: "Vertex AI",
-      icon: <Brain className="w-4 h-4" />
-    },
-    {
-      category: "Workflow Orchestration",
-      aws: "Step Functions",
-      azure: "Logic Apps",
-      gcp: "Cloud Workflows",
-      icon: <Settings className="w-4 h-4" />
-    },
-    {
-      category: "Document Processing",
-      aws: "Textract",
-      azure: "Document Intelligence",
-      gcp: "Document AI",
-      icon: <FileText className="w-4 h-4" />
-    },
-    {
-      category: "Memory / State",
-      aws: "DynamoDB + ElastiCache",
-      azure: "Cosmos DB + Redis",
-      gcp: "Firestore + Memorystore",
-      icon: <HardDrive className="w-4 h-4" />
-    },
-    {
-      category: "API Gateway",
-      aws: "API Gateway",
-      azure: "API Management",
-      gcp: "API Gateway",
-      icon: <Link className="w-4 h-4" />
-    },
-    {
-      category: "Security & Identity",
-      aws: "IAM + Cognito + KMS",
-      azure: "Entra ID + Key Vault",
-      gcp: "Cloud IAM + Secret Manager",
-      icon: <Shield className="w-4 h-4" />
-    }
-  ];
-
-  return (
-    <Card className="mb-8" data-testid="card-comparison-summary">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Cloud className="w-5 h-5 text-cyan-400" />
-          Quick Cloud Comparison
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">Key services for agentic AI across major cloud providers</p>
-      </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm" data-testid="table-comparison-summary">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-3 px-2 font-semibold text-muted-foreground">Category</th>
-                <th className="text-left py-3 px-2">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="aws" />
-                    <span className="font-semibold text-orange-500">AWS</span>
-                  </div>
-                </th>
-                <th className="text-left py-3 px-2">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="azure" />
-                    <span className="font-semibold text-blue-500">Azure</span>
-                  </div>
-                </th>
-                <th className="text-left py-3 px-2">
-                  <div className="flex items-center gap-2">
-                    <CloudIcon cloud="gcp" />
-                    <span className="font-semibold text-red-500">GCP</span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {summaryData.map((row, idx) => (
-                <tr key={row.category} className={idx < summaryData.length - 1 ? "border-b border-border/50" : ""}>
-                  <td className="py-3 px-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-cyan-400">{row.icon}</span>
-                      <span className="font-medium">{row.category}</span>
-                    </div>
-                  </td>
-                  <td className="py-3 px-2 text-orange-400/80">{row.aws}</td>
-                  <td className="py-3 px-2 text-blue-400/80">{row.azure}</td>
-                  <td className="py-3 px-2 text-red-400/80">{row.gcp}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
+import FeatureList from "@/components/FeatureList";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Database, Cpu, Globe, Brain, Settings, Shield, Search, Code, Zap, Server, Key, Cloud, Wrench } from "lucide-react";
+import TLDRBox from "@/components/TLDRBox";
 
 export default function AgentTools() {
   return (
     <PageLayout>
       <ContentPage
-        title="Agent Tool Categories"
-        subtitle="A comprehensive mapping of tool categories to cloud services for designing agents and agentic systems on AWS, Azure, and GCP."
-        badge="Multi-Cloud"
+        title="Agent Tools"
+        subtitle="Agents become powerful when they can safely read, compute, and act across your systems. This section focuses on what kinds of tools agents should have."
+        badge="Capabilities"
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Agent Frameworks", href: "/services/strands" },
-          { label: "Tools", href: "/services/tools" },
+          { label: "Agentic AI", href: "/agentic" },
+          { label: "Agent Tools", href: "/services/tools" },
         ]}
       >
-        <div className="flex flex-wrap gap-3 mb-8" data-testid="page-agent-tools">
-          <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30">
-            <SiAmazon className="w-3 h-3 mr-1" />
-            AWS
-          </Badge>
-          <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">
-            <Cloud className="w-3 h-3 mr-1" />
-            Azure
-          </Badge>
-          <Badge className="bg-red-500/20 text-red-400 border-red-500/30">
-            <SiGooglecloud className="w-3 h-3 mr-1" />
-            GCP
-          </Badge>
-        </div>
-        {/* Quick Summary */}
-        <ComparisonSummary />
+        <TLDRBox points={[
+          "Tools give agents the ability to read data, compute, and interact with external systems",
+          "Five key categories: Data Access, Computation, External APIs, Model/ML, and Utility/Orchestration",
+          "AWS is the primary cloud with mappings to Azure and GCP for multi-cloud strategies",
+          "Tools execute in AgentCore with identity, policies, and full observability"
+        ]} />
 
-        {/* Category Navigation */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-4 text-left">Detailed Tool Categories</h2>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {toolCategories.map((cat) => (
-              <a 
-                key={cat.id} 
-                href={`#${cat.id}`}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border text-sm hover-elevate"
-                data-testid={`link-category-${cat.id}`}
-              >
-                {cat.icon}
-                <span>{cat.title}</span>
-              </a>
-            ))}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Tool Categories (Mental Model First)</h2>
+          <p className="text-muted-foreground mb-6">
+            Think in terms of capability categories; each category can be implemented with different cloud services.
+          </p>
+          
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Database className="w-5 h-5 text-cyan-400" />
+                  1. Data Access & Retrieval
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Tools that let agents read and interpret data from knowledge bases, databases, and documents.
+                </p>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-xs mr-1">search_kb</Badge>
+                  <Badge variant="outline" className="text-xs mr-1">query_database</Badge>
+                  <Badge variant="outline" className="text-xs">read_document</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-orange-400" />
+                  2. Computation & Transformation
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Tools that let agents compute, transform, and process data beyond simple LLM math.
+                </p>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-xs mr-1">calculate_quote</Badge>
+                  <Badge variant="outline" className="text-xs mr-1">run_python</Badge>
+                  <Badge variant="outline" className="text-xs">parse_csv</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Globe className="w-5 h-5 text-purple-400" />
+                  3. External Systems & APIs
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Tools that connect agents to business systems and third-party APIs.
+                </p>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-xs mr-1">call_api</Badge>
+                  <Badge variant="outline" className="text-xs mr-1">create_ticket</Badge>
+                  <Badge variant="outline" className="text-xs">run_rpa_flow</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Brain className="w-5 h-5 text-green-400" />
+                  4. Model & ML Tools
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Tools that let agents call other models or ML workflows.
+                </p>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-xs mr-1">call_vision_model</Badge>
+                  <Badge variant="outline" className="text-xs mr-1">embed_text</Badge>
+                  <Badge variant="outline" className="text-xs">start_training_job</Badge>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Settings className="w-5 h-5 text-blue-400" />
+                  5. Utility & Orchestration
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Cross-cutting tools for state, scheduling, and control.
+                </p>
+                <div className="space-y-1">
+                  <Badge variant="outline" className="text-xs mr-1">save_memory</Badge>
+                  <Badge variant="outline" className="text-xs mr-1">start_workflow</Badge>
+                  <Badge variant="outline" className="text-xs">get_secret</Badge>
+                </div>
+              </CardContent>
+            </Card>
           </div>
-        </div>
+        </section>
 
-        {/* Detailed Categories */}
-        {toolCategories.map((category) => (
-          <div key={category.id} id={category.id}>
-            <ToolCategoryCard category={category} />
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Quick Cloud Comparison (By Category)</h2>
+          <p className="text-muted-foreground mb-6">
+            Use this as the high-level mapping; deeper tables follow in each category section.
+          </p>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Category</th>
+                  <th className="text-left py-3 px-4 font-semibold text-orange-400">AWS (primary)</th>
+                  <th className="text-left py-3 px-4 font-semibold text-blue-400">Azure</th>
+                  <th className="text-left py-3 px-4 font-semibold text-green-400">GCP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">RAG & vector search</td>
+                  <td className="py-3 px-4 text-muted-foreground">Bedrock Knowledge Bases, OpenSearch, Aurora pgvector</td>
+                  <td className="py-3 px-4 text-muted-foreground">Azure AI Search, Cosmos DB vectors</td>
+                  <td className="py-3 px-4 text-muted-foreground">Vertex AI Search, AlloyDB/BigQuery</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Serverless compute</td>
+                  <td className="py-3 px-4 text-muted-foreground">Lambda, Step Functions</td>
+                  <td className="py-3 px-4 text-muted-foreground">Azure Functions, Logic Apps</td>
+                  <td className="py-3 px-4 text-muted-foreground">Cloud Functions, Cloud Run</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">LLM platform</td>
+                  <td className="py-3 px-4 text-muted-foreground">Amazon Bedrock</td>
+                  <td className="py-3 px-4 text-muted-foreground">Azure OpenAI, Azure AI Studio</td>
+                  <td className="py-3 px-4 text-muted-foreground">Vertex AI (Gemini, etc.)</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Workflow orchestration</td>
+                  <td className="py-3 px-4 text-muted-foreground">Step Functions, EventBridge</td>
+                  <td className="py-3 px-4 text-muted-foreground">Logic Apps, Data Factory</td>
+                  <td className="py-3 px-4 text-muted-foreground">Cloud Workflows, Composer</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Document processing</td>
+                  <td className="py-3 px-4 text-muted-foreground">Textract, Comprehend, Rekognition</td>
+                  <td className="py-3 px-4 text-muted-foreground">Document Intelligence / Form Recognizer</td>
+                  <td className="py-3 px-4 text-muted-foreground">Document AI, Vision API</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">Memory / state</td>
+                  <td className="py-3 px-4 text-muted-foreground">DynamoDB, ElastiCache, RDS, AgentCore Memory</td>
+                  <td className="py-3 px-4 text-muted-foreground">Cosmos DB, Azure Cache for Redis</td>
+                  <td className="py-3 px-4 text-muted-foreground">Firestore, Memorystore, Cloud SQL</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="py-3 px-4 text-foreground">API gateway</td>
+                  <td className="py-3 px-4 text-muted-foreground">API Gateway, ALB</td>
+                  <td className="py-3 px-4 text-muted-foreground">API Management</td>
+                  <td className="py-3 px-4 text-muted-foreground">API Gateway</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 text-foreground">Security & identity</td>
+                  <td className="py-3 px-4 text-muted-foreground">IAM, Cognito, KMS, Guardrails</td>
+                  <td className="py-3 px-4 text-muted-foreground">Entra ID, Key Vault, RBAC, Content Safety</td>
+                  <td className="py-3 px-4 text-muted-foreground">Cloud IAM, Secret Manager, KMS</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        ))}
+        </section>
 
-        {/* Design Principles */}
-        <Card className="mt-8" data-testid="card-design-principles">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Bot className="w-5 h-5 text-purple-400" />
-              Agent Tool Design Principles
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-semibold text-foreground mb-3">Tool Selection Criteria</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 mt-1">1.</span>
-                    <span><strong className="text-foreground">Latency Requirements</strong> - Choose serverless for quick tasks, containers for complex processing</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 mt-1">2.</span>
-                    <span><strong className="text-foreground">Data Locality</strong> - Keep tools close to data sources to minimize transfer costs</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 mt-1">3.</span>
-                    <span><strong className="text-foreground">State Management</strong> - Use managed services for session and long-term memory</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 mt-1">4.</span>
-                    <span><strong className="text-foreground">Cost Optimization</strong> - Balance managed services vs. custom implementations</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground mb-3">Multi-Cloud Considerations</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-400 mt-1">1.</span>
-                    <span><strong className="text-foreground">Abstraction Layers</strong> - Use framework abstractions (LangChain, etc.) for portability</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-400 mt-1">2.</span>
-                    <span><strong className="text-foreground">API Standardization</strong> - Prefer OpenAI-compatible APIs where available</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-400 mt-1">3.</span>
-                    <span><strong className="text-foreground">Vendor Lock-in</strong> - Evaluate switching costs for each tool category</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-purple-400 mt-1">4.</span>
-                    <span><strong className="text-foreground">Regional Availability</strong> - Check service availability in target regions</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">Detailed Tool Categories</h2>
+          
+          <Tabs defaultValue="data" className="mb-6">
+            <TabsList className="mb-4 flex-wrap" data-testid="tabs-tool-categories">
+              <TabsTrigger value="data" data-testid="tab-data">Data Access</TabsTrigger>
+              <TabsTrigger value="compute" data-testid="tab-compute">Computation</TabsTrigger>
+              <TabsTrigger value="external" data-testid="tab-external">External APIs</TabsTrigger>
+              <TabsTrigger value="model" data-testid="tab-model">Model & ML</TabsTrigger>
+              <TabsTrigger value="utility" data-testid="tab-utility">Utility</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="data">
+              <Card className="border-cyan-500/30 bg-cyan-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Database className="w-5 h-5 text-cyan-400" />
+                    Data Access & Retrieval
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    <span className="font-medium text-foreground">What agents do:</span> Answer grounded questions, implement RAG, and combine structured + unstructured data.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Knowledge Bases / RAG</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Bedrock Knowledge Bases, OpenSearch Serverless, Aurora + pgvector</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Azure AI Search, Cosmos DB vector, Fabric OneLake</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Vertex AI Search, AlloyDB/Cloud SQL + pgvector, BigQuery vector search</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Datastores / Queries</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">RDS, Aurora, DynamoDB, Redshift, Athena, OpenSearch, Timestream</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Azure SQL, Cosmos DB, Synapse, Data Explorer</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud SQL, AlloyDB, BigQuery, Spanner, Bigtable</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">File I/O / Documents</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">S3, EFS, FSx, Textract, Rekognition, Comprehend</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Blob Storage, Data Lake Gen2, Document Intelligence</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud Storage, Document AI, Vision API</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="compute">
+              <Card className="border-orange-500/30 bg-orange-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Cpu className="w-5 h-5 text-orange-400" />
+                    Computation & Transformation
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    <span className="font-medium text-foreground">What agents do:</span> Perform business logic, aggregations, ETL, and heavy processing beyond the LLM.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Math / Calculator (Serverless)</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Lambda, Step Functions</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Functions, Logic Apps</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud Functions, Cloud Run jobs</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Code Execution / Data Processing</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">SageMaker Processing, EMR, Glue, Lambda, ECS/EKS</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Azure ML, Synapse Spark, Databricks, Functions, Container Apps</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Vertex AI Workbench/Pipelines, Dataproc, Dataflow, Cloud Run</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Parsing & Formatting</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Lambda/SageMaker/Glue-based ETL</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Functions/Synapse/AML, Data Factory</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Functions/Run, Dataflow</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="external">
+              <Card className="border-purple-500/30 bg-purple-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Globe className="w-5 h-5 text-purple-400" />
+                    External Systems & APIs
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    <span className="font-medium text-foreground">What agents do:</span> Call internal/external APIs, integrate with business apps, and automate tasks.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">HTTP / API Caller</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Lambda + API Gateway, Bedrock Agent tools → Lambda/HTTPS</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Functions, Logic Apps, API Management</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud Functions/Run, API Gateway, Vertex AI Extensions</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Business Apps (Connectors)</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">AppFlow, Step Functions + Lambda integrations, Bedrock tools</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Logic Apps + Office 365, Dynamics, ServiceNow connectors</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Workflows + connectors, AppSheet/Apps Script, Vertex Extensions</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Automation / RPA / Browser Control</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Lambda/ECS/EKS with Playwright/Puppeteer, Systems Manager</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Power Automate, Functions with Playwright</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud Run/Functions with Playwright, Workflows</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="model">
+              <Card className="border-green-500/30 bg-green-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Brain className="w-5 h-5 text-green-400" />
+                    Model & ML Tools
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    <span className="font-medium text-foreground">What agents do:</span> Call specialized models (vision, speech, code) and ML pipelines as tools.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Model Invocation (LLMs, Vision, Speech)</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Amazon Bedrock (Claude, Llama, Nova), Comprehend, Transcribe, Translate, Rekognition, SageMaker endpoints</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Azure OpenAI, Azure AI Vision, Speech, Language, ML endpoints</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Vertex AI Gen AI (Gemini, Codey), Vision, Speech-to-Text, Natural Language, custom endpoints</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Training / Fine-tuning / Batch Inference</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">SageMaker Training, Batch Transform, Pipelines, Bedrock customization, Trainium/Inferentia</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Azure ML pipelines, Azure OpenAI fine-tuning, Databricks ML</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Vertex AI Training, AutoML, Pipelines, Gemini fine-tuning</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="utility">
+              <Card className="border-blue-500/30 bg-blue-500/5 mb-4">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Settings className="w-5 h-5 text-blue-400" />
+                    Utility & Orchestration
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground mb-4">
+                    <span className="font-medium text-foreground">What agents do:</span> Persist state, schedule work, and ensure secure, policy-controlled behavior.
+                  </p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Memory / State (Session & Long-term)</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">DynamoDB, ElastiCache, RDS/Aurora, AgentCore Memory</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Cosmos DB, Azure Cache for Redis, Azure SQL</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Firestore, Memorystore, Cloud SQL</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Scheduling & Workflow</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">Step Functions, EventBridge Scheduler, Batch, MWAA (Airflow)</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Logic Apps, Data Factory triggers, Functions timers, Azure Batch</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud Workflows, Cloud Scheduler, Composer, Batch</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-medium text-foreground text-sm mb-2">Security & Identity</h4>
+                      <div className="grid gap-2 md:grid-cols-3 text-xs">
+                        <div className="p-2 rounded bg-orange-500/10 border border-orange-400/30">
+                          <p className="font-medium text-orange-300 mb-1">AWS</p>
+                          <p className="text-muted-foreground">IAM, Cognito, STS, Secrets Manager, KMS, Bedrock Guardrails</p>
+                        </div>
+                        <div className="p-2 rounded bg-blue-500/10 border border-blue-400/30">
+                          <p className="font-medium text-blue-300 mb-1">Azure</p>
+                          <p className="text-muted-foreground">Entra ID, Managed Identities, Key Vault, RBAC, AI Content Safety</p>
+                        </div>
+                        <div className="p-2 rounded bg-green-500/10 border border-green-400/30">
+                          <p className="font-medium text-green-300 mb-1">GCP</p>
+                          <p className="text-muted-foreground">Cloud IAM, Workload Identity, Secret Manager, KMS, Vertex Safety filters</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Wrench className="w-6 h-6 text-purple-400" />
+            Agent Tool Design Principles
+          </h2>
+          
+          <div className="grid gap-6 md:grid-cols-2 mb-8">
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Tool Selection Criteria</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Latency requirements</h4>
+                    <p className="text-xs text-muted-foreground">Use serverless for quick, stateless tasks (simple lookups, light transforms). Use containers or dedicated services for heavy or long-running tasks (ETL, ML training).</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Data locality</h4>
+                    <p className="text-xs text-muted-foreground">Keep tools close to data (same region/VPC) to reduce latency and egress cost. Avoid cross-region calls inside hot paths.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">State management</h4>
+                    <p className="text-xs text-muted-foreground">Use managed services (DynamoDB, Redis, Firestore) for session and long-term state. Design tools to be idempotent or safely retryable.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Cost optimization</h4>
+                    <p className="text-xs text-muted-foreground">Prefer managed services for low ops overhead. Consider self-hosted only where performance/control needs justify the cost.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Multi-Cloud Considerations</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Abstraction layers</h4>
+                    <p className="text-xs text-muted-foreground">Use frameworks (Strands tools, LangChain tools, etc.) to abstract cloud differences where it makes sense.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">API standardization</h4>
+                    <p className="text-xs text-muted-foreground">Favor APIs that follow common patterns (REST+JSON, OpenAI-compatible) to improve portability.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Vendor lock-in</h4>
+                    <p className="text-xs text-muted-foreground">Design tools with stable interfaces so you can swap underlying services without rewriting agents. Evaluate lock-in per category: RAG, compute, identity, storage.</p>
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-foreground text-sm mb-1">Regional availability & compliance</h4>
+                    <p className="text-xs text-muted-foreground">Check that required services are available in target regions. Respect data residency and compliance constraints.</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground">How Tools Connect to Strands & AgentCore</h2>
+          
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Code className="w-4 h-4 text-green-400" />
+                  In Strands
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  You implement tools as Python functions with <code className="text-purple-400">@tool</code>; the framework generates schemas, validates inputs, and exposes them to agents.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Server className="w-4 h-4 text-orange-400" />
+                  In AgentCore
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Tools execute inside the AgentCore runtime with identity, network boundaries, and policies enforced, and all calls traced for observability.
+                </p>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <Brain className="w-4 h-4 text-purple-400" />
+                  In Planning & Reasoning
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Agents learn when to call which tools based on plan, retrieved context, and policies.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </ContentPage>
     </PageLayout>
   );

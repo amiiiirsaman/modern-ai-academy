@@ -1,0 +1,300 @@
+Agent Tools
+Agents become powerful when they can safely read, compute, and act across your systems. This section focuses on what kinds of tools agents should have, then maps those capabilities to AWS (primary) and optionally Azure/GCP.
+​
+
+Tool Categories (Mental Model First)
+Think in terms of capability categories; each category can be implemented with different cloud services.
+
+1) Data Access & Retrieval
+Tools that let agents read and interpret data from knowledge bases, databases, and documents.
+​
+
+Typical tools:
+
+Knowledge / RAG search (search_kb, search_policies)
+
+Datastore query (query_database, query_metrics)
+
+Document/file access (read_document, extract_text)
+
+2) Computation & Transformation
+Tools that let agents compute, transform, and process data beyond simple LLM math.
+​
+
+Typical tools:
+
+Math/calculator (calculate_quote, compute_price)
+
+Code execution (run_python, run_sql_job)
+
+Parsing & formatting (normalize_dates, parse_csv)
+
+3) External Systems & APIs
+Tools that connect agents to business systems and third-party APIs.
+​
+
+Typical tools:
+
+HTTP/API caller (call_api)
+
+Business app connectors (create_ticket, update_crm_record)
+
+Automation / RPA (open_browser_task, run_rpa_flow)
+
+4) Model & ML Tools
+Tools that let agents call other models or ML workflows.
+​
+
+Typical tools:
+
+LLM/vision/speech callers (call_vision_model, transcribe_audio)
+
+Embedding / similarity (embed_text, semantic_search)
+
+Training / fine-tuning (start_training_job, run_batch_inference)
+
+5) Utility & Orchestration
+Cross-cutting tools for state, scheduling, and control.
+​
+
+Typical tools:
+
+Memory/state (save_memory, load_memory)
+
+Scheduling/workflow (start_workflow, schedule_job)
+
+Security/identity (assume_role, get_secret)
+
+Quick Cloud Comparison (By Category)
+Use this as the high-level mapping; deeper tables can follow.
+
+Category	AWS (primary)	Azure	GCP
+RAG & vector search	Bedrock Knowledge Bases, OpenSearch, Aurora pgvector	Azure AI Search, Cosmos DB vectors	Vertex AI Search, AlloyDB/BigQuery
+Serverless compute	Lambda, Step Functions	Azure Functions, Logic Apps	Cloud Functions, Cloud Run
+LLM platform	Amazon Bedrock	Azure OpenAI, Azure AI Studio	Vertex AI (Gemini, etc.)
+Workflow orchestration	Step Functions, EventBridge	Logic Apps, Data Factory	Cloud Workflows, Composer
+Document processing	Textract, Comprehend, Rekognition	Document Intelligence / Form Recognizer	Document AI, Vision API
+Memory / state	DynamoDB, ElastiCache, RDS, AgentCore Memory	Cosmos DB, Azure Cache for Redis	Firestore, Memorystore, Cloud SQL
+API gateway	API Gateway, ALB	API Management	API Gateway
+Security & identity	IAM, Cognito, KMS, Guardrails	Entra ID, Key Vault, RBAC, Content Safety	Cloud IAM, Secret Manager, KMS
+Detailed Tool Categories
+Keep your cloud tables, but start each section with “what agents do with these tools.”
+
+Data Access & Retrieval
+What agents do:
+
+Answer grounded questions, implement RAG, and combine structured + unstructured data.
+​
+
+Subcategories (with existing tables):
+
+Knowledge Bases / RAG
+
+AWS: Bedrock Knowledge Bases, OpenSearch Serverless, Aurora + pgvector
+
+Azure: Azure AI Search, Cosmos DB vector, Fabric OneLake
+
+GCP: Vertex AI Search, AlloyDB/Cloud SQL + pgvector, BigQuery vector search
+
+Datastores / Queries
+
+AWS: RDS, Aurora, DynamoDB, Redshift, Athena, OpenSearch, Timestream
+
+Azure: Azure SQL, Cosmos DB, Synapse, Data Explorer
+
+GCP: Cloud SQL, AlloyDB, BigQuery, Spanner, Bigtable
+
+File I/O / Documents
+
+AWS: S3, EFS, FSx, Textract, Rekognition, Comprehend
+
+Azure: Blob Storage, Data Lake Gen2, Document Intelligence
+
+GCP: Cloud Storage, Document AI, Vision API
+
+Computation & Transformation
+What agents do:
+
+Perform business logic, aggregations, ETL, and heavy processing beyond the LLM.
+​
+
+Subcategories:
+
+Math / Calculator (Serverless)
+
+AWS: Lambda, Step Functions
+
+Azure: Functions, Logic Apps
+
+GCP: Cloud Functions, Cloud Run jobs
+
+Code Execution / Data Processing
+
+AWS: SageMaker Processing, EMR, Glue, Lambda, ECS/EKS
+
+Azure: Azure ML, Synapse Spark, Databricks, Functions, Container Apps
+
+GCP: Vertex AI Workbench/Pipelines, Dataproc, Dataflow, Cloud Run
+
+Parsing & Formatting
+
+AWS: Lambda/SageMaker/Glue-based ETL
+
+Azure: Functions/Synapse/AML, Data Factory
+
+GCP: Functions/Run, Dataflow
+
+External Systems & APIs
+What agents do:
+
+Call internal/external APIs, integrate with business apps, and automate tasks.
+​
+
+Subcategories:
+
+HTTP / API Caller
+
+AWS: Lambda + API Gateway, Bedrock Agent tools → Lambda/HTTPS
+
+Azure: Functions, Logic Apps, API Management
+
+GCP: Cloud Functions/Run, API Gateway, Vertex AI Extensions
+
+Business Apps (Connectors)
+
+AWS: AppFlow, Step Functions + Lambda integrations, Bedrock tools
+
+Azure: Logic Apps + Office 365, Dynamics, ServiceNow connectors
+
+GCP: Workflows + connectors, AppSheet/Apps Script, Vertex Extensions
+
+Automation / RPA / Browser Control
+
+AWS: Lambda/ECS/EKS with Playwright/Puppeteer, Systems Manager
+
+Azure: Power Automate, Functions with Playwright
+
+GCP: Cloud Run/Functions with Playwright, Workflows
+
+Model & ML Tools
+What agents do:
+
+Call specialized models (vision, speech, code) and ML pipelines as tools.
+​
+
+Subcategories:
+
+Model Invocation (LLMs, Vision, Speech)
+
+AWS: Amazon Bedrock (Claude, Llama, Nova), Comprehend, Transcribe, Translate, Rekognition, SageMaker endpoints
+
+Azure: Azure OpenAI, Azure AI Vision, Speech, Language, ML endpoints
+
+GCP: Vertex AI Gen AI (Gemini, Codey), Vision, Speech-to-Text, Natural Language, custom endpoints
+
+Training / Fine-tuning / Batch Inference
+
+AWS: SageMaker Training, Batch Transform, Pipelines, Bedrock customization, Trainium/Inferentia
+
+Azure: Azure ML pipelines, Azure OpenAI fine-tuning, Databricks ML
+
+GCP: Vertex AI Training, AutoML, Pipelines, Gemini fine-tuning
+
+Utility & Orchestration
+What agents do:
+
+Persist state, schedule work, and ensure secure, policy-controlled behavior.
+​
+
+Subcategories:
+
+Memory / State (Session & Long-term)
+
+AWS: DynamoDB, ElastiCache, RDS/Aurora, AgentCore Memory
+
+Azure: Cosmos DB, Azure Cache for Redis, Azure SQL
+
+GCP: Firestore, Memorystore, Cloud SQL
+
+Scheduling & Workflow
+
+AWS: Step Functions, EventBridge Scheduler, Batch, MWAA (Airflow)
+
+Azure: Logic Apps, Data Factory triggers, Functions timers, Azure Batch
+
+GCP: Cloud Workflows, Cloud Scheduler, Composer, Batch
+
+Security & Identity
+
+AWS: IAM, Cognito, STS, Secrets Manager, KMS, Bedrock Guardrails
+
+Azure: Entra ID, Managed Identities, Key Vault, RBAC, AI Content Safety
+
+GCP: Cloud IAM, Workload Identity, Secret Manager, KMS, Vertex Safety filters
+
+Agent Tool Design Principles
+Tool Selection Criteria
+Latency requirements
+
+Use serverless for quick, stateless tasks (simple lookups, light transforms).
+
+Use containers or dedicated services for heavy or long-running tasks (ETL, ML training).
+​
+
+Data locality
+
+Keep tools close to data (same region/VPC) to reduce latency and egress cost.
+​
+
+Avoid cross-region calls inside hot paths.
+
+State management
+
+Use managed services (DynamoDB, Redis, Firestore) for session and long-term state.
+
+Design tools to be idempotent or safely retryable to simplify error handling.
+​
+
+Cost optimization
+
+Prefer managed services when you want low ops overhead.
+
+Consider self-hosted only where performance/control needs justify the cost.
+
+Multi-Cloud Considerations
+Abstraction layers
+
+Use frameworks (Strands tools, LangChain tools, etc.) to abstract cloud differences where it makes sense.
+​
+
+API standardization
+
+Favor APIs that follow common patterns (REST+JSON, OpenAI-compatible) to improve portability.
+
+Vendor lock-in
+
+Design tools with stable interfaces so you can swap underlying services (e.g., change search backend) without rewriting agents.
+
+Evaluate lock-in per category: RAG, compute, identity, storage.
+​
+
+Regional availability & compliance
+
+Check that required services are available in target regions.
+
+Respect data residency and compliance constraints when choosing tool backends.
+
+How Tools Connect to Strands & AgentCore
+In Strands
+
+You implement tools as Python functions with @tool; the framework generates schemas, validates inputs, and exposes them to agents.
+
+In AgentCore
+
+Tools execute inside the AgentCore runtime with identity, network boundaries, and policies enforced, and all calls traced for observability.
+​
+
+In Planning & Reasoning
+
+Agents learn when to call which tools based on plan, retrieved context, and policies.
+
