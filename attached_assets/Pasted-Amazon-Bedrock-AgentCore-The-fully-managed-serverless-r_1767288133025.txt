@@ -1,0 +1,432 @@
+Amazon Bedrock AgentCore
+The fully managed, serverless runtime that every AI agent in this Academy runs on—from prototype to production.
+
+AgentCore is the shared infrastructure under all agents: runtime, gateway, memory, tools, identity, observability, and policy, regardless of which agent framework you use.
+​
+
+TL;DR
+AgentCore is the production runtime for deploying and operating AI agents.
+
+Works with any framework (Strands, LangChain, AutoGen, CrewAI, etc.).
+​
+
+Three core jobs: Deploy & Run Securely, Operate at Scale, Observe & Improve.
+
+Provides built-in memory, tool registry, model gateway, identity, and policy, so you do not build infra from scratch.
+
+What Infrastructure Every Agent Runs On
+In this Academy, agents are just code until they run on AgentCore. Every agent ultimately runs on the same foundation:
+
+Runtime – serverless execution environment for agent code.
+
+Gateway – unified API and model access layer.
+
+Memory – short- and long-term storage of agent context.
+
+Tools – managed registry and sandboxed execution of tools.
+
+Identity – auth, permissions, and credential vending.
+
+Observability & Policy – tracing, metrics, evaluation, and behavioral guardrails.
+​
+
+Every agent you build here runs on the AgentCore runtime, behind the AgentCore gateway, with AgentCore memory, tools, identity, observability, and policies.
+
+High-Level Architecture
+AgentCore provides a layered architecture with Security and Observability as cross-cutting pillars.
+
+Clients
+
+Enterprise apps, chat UIs, playground, IDEs, and local apps call the Gateway.
+
+Orchestration & Gateway
+
+API and model gateway (model registry, embeddings, text generation, other model types).
+
+Agent/Tool registry; support for protocols like A2A, MCP, and 3rd-party connectors.
+​
+
+Runtime – Models, Agents, Tools
+
+Fully managed serverless runtime and container options.
+
+Executes agents, tools, and model calls inside isolated microVMs.
+
+Data & Memory
+
+Training data stores, vector and graph stores, ingestion pipelines.
+
+Agent memory stores for semantic and procedural state.
+​
+
+Operations
+
+Automation, version control, config and prompt management.
+
+Policy, governance, and cost management.
+
+Across all layers:
+
+Security Pillar – identity, access control, guardrails, risk management, governance.
+
+Observability Pillar – monitoring, tracing, user feedback, evaluation, and cost tracking.
+
+Agent Lifecycle on AgentCore
+How a typical agent moves from idea to production runtime:
+
+Develop locally
+
+Define your agent using Strands, LangChain, AutoGen, or other SDKs.
+
+Implement tools, prompts, and basic RAG/memory behavior.
+
+Wrap in a handler
+
+Create a function (e.g., agent_handler(payload)) that takes a request and returns a JSON response.
+
+Register & configure
+
+Connect your repo (Git/S3) to AgentCore.
+
+Configure runtime (memory size, timeout, concurrency, VPC).
+
+Attach identity (OAuth/IAM) and configure tools via the Gateway.
+
+Deploy & expose
+
+Deploy to an AgentCore environment (dev → staging → prod).
+
+Gateway exposes a versioned HTTP endpoint for your agent.
+
+Observe & improve
+
+Use logs, traces, metrics, and evaluators to tune prompts, tools, and models.
+
+Update agents and roll back safely with versioned deployments.
+​
+
+Three Core Pillars
+1) Deploy & Run Securely
+Serverless Agent Runtime
+
+Pay-per-use; no servers or clusters to manage.
+
+Auto-scales from 0 to thousands of concurrent executions.
+
+VPC integration for private resources and data.
+​
+
+Security & Identity Integration
+
+Deep integration with AWS IAM for fine-grained permissions on models, tools, and data.
+
+Multi-tenancy: isolated namespaces and runtimes per team, tenant, or environment.
+
+2) Operate at Scale
+Auto-scaling runtime
+
+MicroVM-based infrastructure optimized for LLM/agent workloads.
+
+Configurable concurrency, memory/CPU, and timeouts.
+
+Deployment workflow
+
+Git/S3 → AgentCore runtime → Gateway endpoint.
+
+Supports both fully managed and container-based deployments.
+
+3) Observe & Improve
+Monitoring & tracing
+
+Distributed tracing across LLM calls, tools, and agent steps.
+
+Dashboards for latency, errors, throughput, and token usage.
+​
+
+Evaluation & feedback
+
+LLM-as-judge quality evaluators.
+
+User feedback (thumbs up/down, ratings, corrections).
+
+Cost tracking and budget alerts.
+
+Core Services
+Runtime – Where Agents Execute
+A serverless execution environment similar to Lambda but tuned for agent workloads:
+
+Provisions microVMs on demand.
+
+Handles automatic scaling, retries, and fault tolerance.
+
+Supports both fully managed and container deployment options.
+​
+
+Example – Runtime configuration & deployment
+
+python
+from bedrock_agentcore.runtime import BedrockAgentCoreApp, RuntimeConfig
+
+# Configure the serverless runtime
+config = RuntimeConfig(
+    memory_size_mb=1024,
+    timeout_seconds=300,
+    max_concurrency=100,
+    vpc_config={
+        "subnet_ids": ["subnet-abc123"],
+        "security_group_ids": ["sg-def456"]
+    }
+)
+
+app = BedrockAgentCoreApp(config=config)
+
+@app.entrypoint
+def agent_handler(payload):
+    session_id = payload.get("session_id")
+    user_input = payload.get("message")
+    
+    # Your agent logic (Strands/LangChain/etc.)
+    response = process_with_agent(user_input, session_id)
+    
+    return {"response": response, "session_id": session_id}
+
+# Deploy to AgentCore with model gateway config
+app.deploy(
+    gateway_config={
+        "rate_limit": 1000,
+        "fallback_models": ["anthropic.claude-3-haiku", "amazon.nova-lite"]
+    }
+)
+Gateway – How Agents Are Reached
+The Gateway is the unified entry point for all clients and tools:
+
+Authenticates and rate-limits incoming requests.
+
+Routes requests to the correct agent runtime and model.
+
+Can auto-generate tools from API specs and bind them to agents.
+
+Every agent in this Academy is ultimately called via a Gateway endpoint, not directly against the raw runtime.
+
+Memory – What Agents Remember
+AgentCore provides built-in memory so agents can maintain context across sessions.
+
+Types of memory
+
+Semantic memory
+
+Stores facts, preferences, and entities extracted from conversations.
+
+Uses vector embeddings for semantic similarity search.
+
+Integrates with services like Amazon MemoryDB for high-performance retrieval.
+​
+
+Procedural memory
+
+Stores workflows, episodes, and past actions.
+
+Helps agents learn from prior runs or follow long-running processes.
+
+Example – Semantic memory with MemoryDB
+
+python
+from bedrock_agentcore.memory import MemoryClient, MemoryDBBackend
+
+# Initialize memory client
+memory = MemoryClient(
+    namespace="my-agent-namespace",
+    memory_type="semantic"  # or "procedural"
+)
+
+# Store a memory with semantic extraction
+memory.store(
+    content="User prefers dark mode and Python examples",
+    session_id="user-123",
+    metadata={"type": "preference", "importance": "high"}
+)
+
+# Retrieve relevant memories for context
+relevant_memories = memory.retrieve(
+    query="What are the user's UI preferences?",
+    session_id="user-123",
+    top_k=5
+)
+
+# Use MemoryDB for vector storage
+memory_db = MemoryDBBackend(
+    cluster_endpoint="my-memorydb-cluster.amazonaws.com",
+    vector_dimension=1536
+)
+
+memory.set_backend(memory_db)
+Tools – How Agents Affect the World
+AgentCore provides 100+ pre-built tools and supports custom tools with a ToolRegistry.
+
+Built-in tools: browser, code interpreter, RAG connectors, data sources, etc.
+
+Custom tools: defined via decorators with automatic schema generation.
+
+Supports protocols like MCP and A2A for standardized tool discovery and use.
+​
+
+Example – Custom tools with registry
+
+python
+from bedrock_agentcore.tools import ToolRegistry, tool
+from strands import Agent
+
+# Register custom tools
+registry = ToolRegistry()
+
+@registry.register
+@tool(name="query_database", description="Query product database")
+def query_database(query: str, filters: dict = None) -> dict:
+    """Execute SQL query against product database."""
+    return {"results": [...], "count": 42}
+
+@registry.register
+@tool(name="send_notification", description="Send user notification")
+def send_notification(user_id: str, message: str, channel: str = "email"):
+    """Send notification via specified channel."""
+    return {"status": "sent", "channel": channel}
+
+# Use with a Strands agent hosted on AgentCore
+agent = Agent(
+    model="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    tools=registry.get_tools()
+)
+Identity & Security – Who Agents Act As
+AgentCore integrates with enterprise identity providers and IAM so agents act within defined permission boundaries.
+
+OAuth 2.0 integration with Okta, Microsoft Entra, and Amazon Cognito.
+​
+
+Session credentials that specify which operations an agent may perform.
+
+IAM roles and policies to protect backend resources.
+
+Example – Scoped session credentials
+
+python
+from bedrock_agentcore.identity import IdentityManager, SessionCredentials
+
+identity = IdentityManager(
+    provider="okta",  # or "entra", "cognito"
+    client_id="your-client-id",
+    issuer_url="https://your-domain.okta.com"
+)
+
+async def authenticate_user(auth_code: str):
+    tokens = await identity.exchange_code(auth_code)
+    
+    session = SessionCredentials(
+        user_id=tokens.user_id,
+        permissions=["read:data", "write:reports"],
+        ttl_seconds=3600
+    )
+    return session
+
+@app.entrypoint
+def secure_agent(payload, credentials: SessionCredentials):
+    if credentials.has_permission("write:reports"):
+        return generate_report(payload)
+    else:
+        return {"error": "Insufficient permissions"}
+Observability – What You See
+AgentCore integrates with CloudWatch, X-Ray, and other observability tools using OpenTelemetry.
+
+Tracing for every LLM call, tool invocation, and agent decision.
+
+Metrics for request counts, latency, token usage, and cost.
+
+Evaluators for accuracy, safety, and UX quality.
+​
+
+Example – Tracing & metrics
+
+python
+from bedrock_agentcore.observability import Tracer, MetricsCollector
+
+tracer = Tracer(
+    service_name="my-agent",
+    export_to="cloudwatch"  # or "x-ray", "datadog"
+)
+
+@tracer.trace("agent_interaction")
+def process_request(user_input: str):
+    with tracer.span("llm_call") as span:
+        span.set_attribute("model", "claude-sonnet")
+        response = call_llm(user_input)
+        span.set_attribute("tokens", response.usage.total)
+    
+    with tracer.span("tool_execution"):
+        result = execute_tools(response.tool_calls)
+    
+    return result
+
+metrics = MetricsCollector(namespace="AgentMetrics")
+metrics.record("request_count", 1, {"agent": "support-bot"})
+metrics.record("response_latency", 1.5, {"agent": "support-bot"})
+metrics.record("token_usage", 1500, {"model": "claude-sonnet"})
+Policy & Agent Governance
+Policy in AgentCore lets you define and enforce behavioral boundaries so agents act autonomously but stay within compliance.
+
+Behavioral boundaries
+
+Allowed tools and actions per agent.
+
+Data access boundaries and redaction rules.
+
+Model and parameter restrictions.
+
+Required output formats for downstream systems.
+
+Compliance controls
+
+Industry-specific policy templates.
+
+Audit logging of policy decisions.
+
+Real-time enforcement with a central dashboard.
+​
+
+Example: a support agent can read tickets and write responses but cannot access payroll systems or export full customer datasets.
+
+AI-Ready Storage for RAG & Memory (S3 Vectors & Knowledge Bases)
+For large-scale RAG and agent memory, AgentCore integrates with S3 Vectors and Knowledge Bases:
+
+S3 Vectors:
+
+Up to 2B vectors per index and 20T vectors per bucket, with up to 90% lower cost than many traditional vector DBs.
+​
+
+Ideal for RAG, long-term agent memory, semantic search, and multimodal indexing.
+
+Knowledge Bases (Amazon Bedrock):
+
+Managed ingestion, chunking, embeddings, and vector search.
+
+Built-in connectors and metadata filters for enterprise knowledge.
+​
+
+Getting Started: From Notebook to AgentCore
+Build your agent locally with Strands, LangChain, or another SDK.
+
+Wrap it in an agent_handler(payload) function.
+
+Create a BedrockAgentCoreApp and configure runtime + Gateway.
+
+Deploy to AgentCore and get an HTTPS endpoint.
+
+Wire your front-end, workflows, or multi-agent orchestrators to that endpoint.
+
+When to use AgentCore
+
+You are moving agents from prototype to production.
+
+You need enterprise security, governance, and observability.
+
+You want framework-agnostic deployment without running your own infra.
+
+You prefer to focus on agent logic and use cases, not servers, scaling, and logging.
