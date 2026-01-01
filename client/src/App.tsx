@@ -88,7 +88,7 @@ import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
 import AgentTools from "@/pages/AgentTools";
 import BuyVsMake from "@/pages/BuyVsMake";
 import NotFound from "@/pages/not-found";
-import ChatSidebar from "@/components/ChatSidebar";
+import AIAssistant from "@/pages/AIAssistant";
 
 function Router() {
   return (
@@ -176,6 +176,7 @@ function Router() {
       <Route path="/executive/book5/cases" component={ExecutiveBook5CaseStudies} />
       <Route path="/executive/book5/agentic-ai" component={ExecutiveAgenticAI} />
       <Route path="/operations/legal" component={LegalCompliance} />
+      <Route path="/assistant" component={AIAssistant} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -188,7 +189,6 @@ function App() {
         <SidebarProvider>
           <Toaster />
           <Router />
-          <ChatSidebar />
         </SidebarProvider>
       </TooltipProvider>
     </QueryClientProvider>
