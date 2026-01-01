@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown } from "lucide-react";
+import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown, Bot } from "lucide-react";
 import { useSidebar } from "@/contexts/SidebarContext";
 import {
   Select,
@@ -364,6 +364,16 @@ export default function Navigation() {
                   data-testid="button-nav-executive"
                 >
                   Executive Leadership
+                </Button>
+              </Link>
+              <Link href="/assistant">
+                <Button 
+                  size="sm" 
+                  className="text-xs sm:text-sm px-2 sm:px-3 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white"
+                  data-testid="button-nav-assistant"
+                >
+                  <Bot className="w-3 h-3 mr-1" />
+                  <span className="hidden sm:inline">AI Assistant</span>
                 </Button>
               </Link>
               <Button
