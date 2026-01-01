@@ -17,7 +17,8 @@ import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import { 
   Send, RotateCcw, Bot, User, Loader2, Sparkles, BookOpen, 
-  Code, Target, CheckCircle, ExternalLink, Zap, Brain, Settings2
+  Code, Target, CheckCircle, ExternalLink, Zap, Brain, Settings2,
+  Copy, Check
 } from "lucide-react";
 
 interface ChatMessage {
@@ -44,19 +45,83 @@ const chipOptions = [
 
 const depthLabels = ["Quick", "Standard", "Deep"];
 
+function CodeBlock({ code, language }: { code: string; language?: string }) {
+  const [copied, setCopied] = useState(false);
+  
+  const handleCopy = () => {
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  
+  return (
+    <div className="my-3 rounded-md overflow-hidden bg-zinc-900 border border-zinc-700">
+      <div className="flex items-center justify-between px-4 py-2 bg-zinc-800 border-b border-zinc-700">
+        <span className="text-xs text-zinc-400 font-mono">{language || 'code'}</span>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={handleCopy}
+          className="h-6 px-2 text-xs text-zinc-400"
+          data-testid="button-copy-code"
+        >
+          {copied ? <Check className="w-3 h-3 mr-1" /> : <Copy className="w-3 h-3 mr-1" />}
+          {copied ? 'Copied' : 'Copy'}
+        </Button>
+      </div>
+      <pre className="p-4 overflow-x-auto text-sm font-mono text-zinc-100 leading-relaxed">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+}
+
 function formatMarkdown(text: string): JSX.Element[] {
+  const elements: JSX.Element[] = [];
+  
+  // Split by code blocks first
+  const codeBlockRegex = /```(\w*)\n([\s\S]*?)```/g;
+  let lastIndex = 0;
+  let match;
+  let blockIndex = 0;
+  
+  while ((match = codeBlockRegex.exec(text)) !== null) {
+    // Process text before code block
+    if (match.index > lastIndex) {
+      const textBefore = text.slice(lastIndex, match.index);
+      elements.push(...formatTextLines(textBefore, blockIndex));
+    }
+    
+    // Add code block
+    const language = match[1] || 'python';
+    const code = match[2].trim();
+    elements.push(<CodeBlock key={`codeblock-${blockIndex}`} code={code} language={language} />);
+    
+    lastIndex = match.index + match[0].length;
+    blockIndex++;
+  }
+  
+  // Process remaining text after last code block
+  if (lastIndex < text.length) {
+    elements.push(...formatTextLines(text.slice(lastIndex), blockIndex));
+  }
+  
+  return elements;
+}
+
+function formatTextLines(text: string, blockOffset: number): JSX.Element[] {
   const elements: JSX.Element[] = [];
   const lines = text.split('\n');
   
   lines.forEach((line, lineIndex) => {
     // Skip line breaks before headings and horizontal rules
     if (lineIndex > 0 && !line.match(/^#{1,4}\s/) && !line.match(/^---+$/)) {
-      elements.push(<br key={`br-${lineIndex}`} />);
+      elements.push(<br key={`br-${blockOffset}-${lineIndex}`} />);
     }
     
     // Handle horizontal rules
     if (line.match(/^---+$/)) {
-      elements.push(<hr key={`hr-${lineIndex}`} className="my-3 border-border/50" />);
+      elements.push(<hr key={`hr-${blockOffset}-${lineIndex}`} className="my-3 border-border/50" />);
       return;
     }
     
@@ -68,7 +133,7 @@ function formatMarkdown(text: string): JSX.Element[] {
     
     if (h4Match) {
       elements.push(
-        <h5 key={`h4-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
+        <h5 key={`h4-${blockOffset}-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
           {h4Match[1]}
         </h5>
       );
@@ -76,7 +141,7 @@ function formatMarkdown(text: string): JSX.Element[] {
     }
     if (h3Match) {
       elements.push(
-        <h4 key={`h3-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
+        <h4 key={`h3-${blockOffset}-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
           {h3Match[1]}
         </h4>
       );
@@ -84,7 +149,7 @@ function formatMarkdown(text: string): JSX.Element[] {
     }
     if (h2Match) {
       elements.push(
-        <h3 key={`h2-${lineIndex}`} className="font-semibold text-base mt-4 mb-2 text-purple-300">
+        <h3 key={`h2-${blockOffset}-${lineIndex}`} className="font-semibold text-base mt-4 mb-2 text-purple-300">
           {h2Match[1]}
         </h3>
       );
@@ -92,7 +157,7 @@ function formatMarkdown(text: string): JSX.Element[] {
     }
     if (h1Match) {
       elements.push(
-        <h2 key={`h1-${lineIndex}`} className="font-bold text-lg mt-4 mb-2">
+        <h2 key={`h1-${blockOffset}-${lineIndex}`} className="font-bold text-lg mt-4 mb-2">
           {h1Match[1]}
         </h2>
       );
@@ -103,36 +168,36 @@ function formatMarkdown(text: string): JSX.Element[] {
     const parts: JSX.Element[] = [];
     let partIndex = 0;
     
-    let lastIndex = 0;
-    let match;
+    let lastIdx = 0;
+    let inlineMatch;
     
     const combinedRegex = /(\*\*(.+?)\*\*)|(`([^`]+)`)|(\*([^*]+)\*)/g;
     
-    while ((match = combinedRegex.exec(processedLine)) !== null) {
-      if (match.index > lastIndex) {
-        parts.push(<span key={`text-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIndex, match.index)}</span>);
+    while ((inlineMatch = combinedRegex.exec(processedLine)) !== null) {
+      if (inlineMatch.index > lastIdx) {
+        parts.push(<span key={`text-${blockOffset}-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIdx, inlineMatch.index)}</span>);
       }
       
-      if (match[1]) {
-        parts.push(<strong key={`bold-${lineIndex}-${partIndex++}`} className="font-semibold">{match[2]}</strong>);
-      } else if (match[3]) {
-        parts.push(<code key={`code-${lineIndex}-${partIndex++}`} className="bg-muted-foreground/20 px-1.5 py-0.5 rounded text-sm font-mono">{match[4]}</code>);
-      } else if (match[5]) {
-        parts.push(<em key={`italic-${lineIndex}-${partIndex++}`} className="italic">{match[6]}</em>);
+      if (inlineMatch[1]) {
+        parts.push(<strong key={`bold-${blockOffset}-${lineIndex}-${partIndex++}`} className="font-semibold">{inlineMatch[2]}</strong>);
+      } else if (inlineMatch[3]) {
+        parts.push(<code key={`code-${blockOffset}-${lineIndex}-${partIndex++}`} className="bg-muted-foreground/20 px-1.5 py-0.5 rounded text-sm font-mono">{inlineMatch[4]}</code>);
+      } else if (inlineMatch[5]) {
+        parts.push(<em key={`italic-${blockOffset}-${lineIndex}-${partIndex++}`} className="italic">{inlineMatch[6]}</em>);
       }
       
-      lastIndex = match.index + match[0].length;
+      lastIdx = inlineMatch.index + inlineMatch[0].length;
     }
     
-    if (lastIndex < processedLine.length) {
-      parts.push(<span key={`text-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIndex)}</span>);
+    if (lastIdx < processedLine.length) {
+      parts.push(<span key={`text-${blockOffset}-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIdx)}</span>);
     }
     
     if (parts.length === 0) {
-      parts.push(<span key={`empty-${lineIndex}`}>{line}</span>);
+      parts.push(<span key={`empty-${blockOffset}-${lineIndex}`}>{line}</span>);
     }
     
-    elements.push(<span key={`line-${lineIndex}`}>{parts}</span>);
+    elements.push(<span key={`line-${blockOffset}-${lineIndex}`}>{parts}</span>);
   });
   
   return elements;
