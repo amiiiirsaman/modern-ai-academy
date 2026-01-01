@@ -212,10 +212,10 @@ export async function registerRoutes(
 
       const chipPrompt = chipMode
         ? {
-            "explain": "Explain this concept clearly with analogies if helpful.",
-            "design-pattern": "Focus on relevant design patterns, architecture, and when to use them.",
-            "code-example": "Include practical code examples to illustrate the concept.",
-            "best-practices": "Focus on best practices, common pitfalls, and recommendations."
+            "explain": "Explain this concept clearly with analogies and examples. Break down complex ideas into understandable parts.",
+            "design-pattern": "Focus on relevant design patterns, architecture diagrams (described in text), and when to use each pattern. Include trade-offs.",
+            "code-example": "Provide a simple, practical Python code example that demonstrates this concept. If no code example is relevant for this topic, say 'There is no related code example for this subject' and explain the concept instead.",
+            "best-practices": "Focus on best practices, common pitfalls to avoid, and actionable recommendations. Use bullet points for clarity."
           }[chipMode]
         : "";
 
