@@ -15,7 +15,6 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
-import { useSidebar } from "@/contexts/SidebarContext";
 import { 
   Send, RotateCcw, Bot, User, Loader2, Sparkles, BookOpen, 
   Code, Target, CheckCircle, ExternalLink, Zap, Brain, Settings2
@@ -45,8 +44,59 @@ const chipOptions = [
 
 const depthLabels = ["Quick", "Standard", "Deep"];
 
+function formatMarkdown(text: string): JSX.Element[] {
+  const elements: JSX.Element[] = [];
+  const lines = text.split('\n');
+  
+  lines.forEach((line, lineIndex) => {
+    if (lineIndex > 0) {
+      elements.push(<br key={`br-${lineIndex}`} />);
+    }
+    
+    let processedLine = line;
+    const parts: JSX.Element[] = [];
+    let partIndex = 0;
+    
+    const boldRegex = /\*\*(.+?)\*\*/g;
+    const italicRegex = /\*(.+?)\*/g;
+    const codeRegex = /`([^`]+)`/g;
+    
+    let lastIndex = 0;
+    let match;
+    
+    const combinedRegex = /(\*\*(.+?)\*\*)|(`([^`]+)`)|(\*([^*]+)\*)/g;
+    
+    while ((match = combinedRegex.exec(processedLine)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(<span key={`text-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIndex, match.index)}</span>);
+      }
+      
+      if (match[1]) {
+        parts.push(<strong key={`bold-${lineIndex}-${partIndex++}`} className="font-semibold">{match[2]}</strong>);
+      } else if (match[3]) {
+        parts.push(<code key={`code-${lineIndex}-${partIndex++}`} className="bg-muted-foreground/20 px-1.5 py-0.5 rounded text-sm font-mono">{match[4]}</code>);
+      } else if (match[5]) {
+        parts.push(<em key={`italic-${lineIndex}-${partIndex++}`} className="italic">{match[6]}</em>);
+      }
+      
+      lastIndex = match.index + match[0].length;
+    }
+    
+    if (lastIndex < processedLine.length) {
+      parts.push(<span key={`text-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIndex)}</span>);
+    }
+    
+    if (parts.length === 0) {
+      parts.push(<span key={`empty-${lineIndex}`}>{line}</span>);
+    }
+    
+    elements.push(<span key={`line-${lineIndex}`}>{parts}</span>);
+  });
+  
+  return elements;
+}
+
 export default function AIAssistant() {
-  const { isSidebarOpen } = useSidebar();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"helper" | "expert">("helper");
@@ -122,122 +172,122 @@ export default function AIAssistant() {
 
   return (
     <div className="h-screen flex flex-col bg-background">
-      <Navigation />
+      <Navigation hideSidebar />
       
-      <div className={`flex-1 flex flex-col pt-16 transition-all duration-300 ${isSidebarOpen ? 'lg:ml-64' : 'lg:ml-0'}`}>
-        <div className="flex-1 overflow-hidden">
-          <ScrollArea className="h-full">
-            <div className="max-w-3xl mx-auto px-4 py-6">
-              {messages.length === 0 ? (
-                <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center mb-6">
-                    <Sparkles className="w-10 h-10 text-purple-400" />
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold mb-3">How can I help you today?</h1>
-                  <p className="text-muted-foreground mb-8 max-w-md">
-                    Ask me anything about Generative AI, Agentic AI, RAG, Multi-Agent Systems, and all topics in the AI Academy.
-                  </p>
-                  <div className="flex flex-wrap gap-2 justify-center max-w-lg">
-                    <Badge 
-                      variant="outline" 
-                      className="cursor-pointer py-2 px-4 text-sm"
-                      onClick={() => setInput("What is RAG and how does it work?")}
-                    >
-                      What is RAG?
-                    </Badge>
-                    <Badge 
-                      variant="outline" 
-                      className="cursor-pointer py-2 px-4 text-sm"
-                      onClick={() => setInput("Explain single-agent vs multi-agent systems")}
-                    >
-                      Single vs Multi-Agent
-                    </Badge>
-                    <Badge 
-                      variant="outline" 
-                      className="cursor-pointer py-2 px-4 text-sm"
-                      onClick={() => setInput("What are the core agent patterns?")}
-                    >
-                      Core Agent Patterns
-                    </Badge>
-                    <Badge 
-                      variant="outline" 
-                      className="cursor-pointer py-2 px-4 text-sm"
-                      onClick={() => setInput("How do I get started with Amazon Bedrock?")}
-                    >
-                      Getting Started with Bedrock
-                    </Badge>
-                  </div>
+      <div className="flex-1 flex flex-col pt-16 overflow-hidden">
+        <div className="flex-1 overflow-y-auto">
+          <div className="max-w-3xl mx-auto px-4 py-6">
+            {messages.length === 0 ? (
+              <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center mb-6">
+                  <Sparkles className="w-10 h-10 text-purple-400" />
                 </div>
-              ) : (
-                <div className="space-y-6">
-                  {messages.map((message, idx) => (
-                    <div
-                      key={idx}
-                      className={`flex gap-4 ${message.role === "user" ? "justify-end" : "justify-start"}`}
-                    >
-                      {message.role === "assistant" && (
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0 mt-1">
-                          <Bot className="w-4 h-4 text-white" />
-                        </div>
-                      )}
-                      <div
-                        className={`rounded-2xl px-4 py-3 max-w-[85%] ${
-                          message.role === "user"
-                            ? "bg-purple-500 text-white"
-                            : "bg-muted"
-                        }`}
-                        data-testid={`message-${message.role}-${idx}`}
-                      >
-                        <p className="text-sm sm:text-base whitespace-pre-wrap leading-relaxed">{message.content}</p>
-                        {message.citations && message.citations.length > 0 && (
-                          <div className="mt-3 pt-3 border-t border-border/30">
-                            <p className="text-xs text-muted-foreground mb-2">Sources:</p>
-                            <div className="flex flex-wrap gap-1">
-                              {message.citations.map((citation, cidx) => (
-                                <Link key={cidx} href={citation.url}>
-                                  <Badge 
-                                    variant="outline" 
-                                    className="text-xs cursor-pointer hover:bg-purple-500/20"
-                                  >
-                                    <ExternalLink className="w-2 h-2 mr-1" />
-                                    {citation.title}
-                                  </Badge>
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      {message.role === "user" && (
-                        <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center flex-shrink-0 mt-1">
-                          <User className="w-4 h-4" />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {chatMutation.isPending && (
-                    <div className="flex gap-4 justify-start">
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                <h1 className="text-2xl sm:text-3xl font-bold mb-3">How can I help you today?</h1>
+                <p className="text-muted-foreground mb-8 max-w-md">
+                  Ask me anything about Generative AI, Agentic AI, RAG, Multi-Agent Systems, and all topics in the AI Academy.
+                </p>
+                <div className="flex flex-wrap gap-2 justify-center max-w-lg">
+                  <Badge 
+                    variant="outline" 
+                    className="cursor-pointer py-2 px-4 text-sm"
+                    onClick={() => setInput("What is RAG and how does it work?")}
+                  >
+                    What is RAG?
+                  </Badge>
+                  <Badge 
+                    variant="outline" 
+                    className="cursor-pointer py-2 px-4 text-sm"
+                    onClick={() => setInput("Explain single-agent vs multi-agent systems")}
+                  >
+                    Single vs Multi-Agent
+                  </Badge>
+                  <Badge 
+                    variant="outline" 
+                    className="cursor-pointer py-2 px-4 text-sm"
+                    onClick={() => setInput("What are the core agent patterns?")}
+                  >
+                    Core Agent Patterns
+                  </Badge>
+                  <Badge 
+                    variant="outline" 
+                    className="cursor-pointer py-2 px-4 text-sm"
+                    onClick={() => setInput("How do I get started with Amazon Bedrock?")}
+                  >
+                    Getting Started with Bedrock
+                  </Badge>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-6 pb-4">
+                {messages.map((message, idx) => (
+                  <div
+                    key={idx}
+                    className={`flex gap-4 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  >
+                    {message.role === "assistant" && (
+                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0 mt-1">
                         <Bot className="w-4 h-4 text-white" />
                       </div>
-                      <div className="rounded-2xl px-4 py-3 bg-muted">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Thinking...
+                    )}
+                    <div
+                      className={`rounded-2xl px-4 py-3 max-w-[85%] ${
+                        message.role === "user"
+                          ? "bg-purple-500 text-white"
+                          : "bg-muted"
+                      }`}
+                      data-testid={`message-${message.role}-${idx}`}
+                    >
+                      <div className="text-sm sm:text-base leading-relaxed">
+                        {message.role === "assistant" ? formatMarkdown(message.content) : message.content}
+                      </div>
+                      {message.citations && message.citations.length > 0 && (
+                        <div className="mt-3 pt-3 border-t border-border/30">
+                          <p className="text-xs text-muted-foreground mb-2">Sources:</p>
+                          <div className="flex flex-wrap gap-1">
+                            {message.citations.map((citation, cidx) => (
+                              <Link key={cidx} href={citation.url}>
+                                <Badge 
+                                  variant="outline" 
+                                  className="text-xs cursor-pointer hover:bg-purple-500/20"
+                                >
+                                  <ExternalLink className="w-2 h-2 mr-1" />
+                                  {citation.title}
+                                </Badge>
+                              </Link>
+                            ))}
+                          </div>
                         </div>
+                      )}
+                    </div>
+                    {message.role === "user" && (
+                      <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center flex-shrink-0 mt-1">
+                        <User className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {chatMutation.isPending && (
+                  <div className="flex gap-4 justify-start">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+                      <Bot className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="rounded-2xl px-4 py-3 bg-muted">
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Thinking...
                       </div>
                     </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </div>
-              )}
-            </div>
-          </ScrollArea>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex-shrink-0 border-t border-border bg-background">
           <div className="max-w-3xl mx-auto px-4 py-4">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex flex-wrap gap-2">
                 {chipOptions.map((chip) => (
                   <Badge

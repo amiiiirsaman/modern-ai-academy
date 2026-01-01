@@ -178,7 +178,11 @@ function getNavGroups(track: Track): NavGroup[] {
   }
 }
 
-export default function Navigation() {
+interface NavigationProps {
+  hideSidebar?: boolean;
+}
+
+export default function Navigation({ hideSidebar = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const [location, setLocation] = useLocation();
@@ -214,7 +218,8 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Fixed Sidebar - Desktop */}
+      {/* Fixed Sidebar - Desktop (hidden when hideSidebar is true) */}
+      {!hideSidebar && (
       <aside 
         className={`fixed top-0 left-0 h-full bg-background border-r border-border z-40 transition-all duration-300 hidden lg:block ${isSidebarOpen ? 'w-64' : 'w-0 overflow-hidden'}`}
         data-testid="sidebar"
@@ -308,14 +313,16 @@ export default function Navigation() {
           </nav>
         </div>
       </aside>
+      )}
 
       {/* Top Navigation Bar */}
-      <nav className={`fixed top-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300 ${isSidebarOpen ? 'lg:left-64' : 'lg:left-0'} left-0`} data-testid="navigation">
+      <nav className={`fixed top-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300 ${!hideSidebar && isSidebarOpen ? 'lg:left-64' : 'lg:left-0'} left-0`} data-testid="navigation">
         <div className="px-4 sm:px-6">
           <div className="flex items-center justify-between h-16 gap-2">
             {/* Left side: Sidebar toggle + Logo */}
             <div className="flex items-center gap-2 shrink-0">
-              {/* Sidebar Toggle - Desktop */}
+              {/* Sidebar Toggle - Desktop (hidden when hideSidebar is true) */}
+              {!hideSidebar && (
               <Button
                 variant="ghost"
                 size="icon"
@@ -325,6 +332,7 @@ export default function Navigation() {
               >
                 <Menu className="w-5 h-5" />
               </Button>
+              )}
 
               {/* Logo - Always visible */}
               <Link href="/" className="flex items-center gap-2" data-testid="link-home">
