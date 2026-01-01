@@ -43,7 +43,7 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/advanced/planning", label: "Planning & Reasoning" },
       { href: "/advanced/memory", label: "Memory Systems" },
       { href: "/advanced/rag", label: "RAG" },
-      { href: "/advanced/knowledge-graphs", label: "Knowledge Graphs & KBs" },
+      { href: "/advanced/knowledge-graphs", label: "Knowledge Bases" },
       { href: "/architecture/foundation", label: "Reference Architecture" },
       { href: "/architecture/gateways", label: "Gateway Patterns" },
       { href: "/advanced/specialized-agents", label: "Specialized Agents" },
