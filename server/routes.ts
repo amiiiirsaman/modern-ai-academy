@@ -167,14 +167,13 @@ export async function registerRoutes(
   // AI Academy Chatbot with RAG
   app.post("/api/academy-chat", async (req, res) => {
     try {
-      const { question, pageUrl, mode, depth, sourceMode, history, chipMode } = req.body as {
+      const { question, pageUrl, mode, depth, sourceMode, history } = req.body as {
         question: string;
         pageUrl?: string;
         mode?: "helper" | "expert";
         depth?: "quick" | "standard" | "deep";
         sourceMode?: "academy-only" | "academy-ai" | "academy-ai-web";
         history?: Array<{ role: "user" | "assistant"; content: string }>;
-        chipMode?: "explain" | "design-pattern" | "code-example" | "best-practices";
       };
 
       if (!question || typeof question !== 'string' || question.trim().length === 0) {
@@ -218,16 +217,6 @@ export async function registerRoutes(
         ? "Be very concise - provide the key point in 1-3 sentences."
         : "Provide a balanced answer with key details but stay focused.";
 
-      const chipPrompt = chipMode
-        ? {
-            "explain": "Explain this concept clearly with analogies and examples. Break down complex ideas into understandable parts.",
-            "design-pattern": "Focus on relevant design patterns, architecture diagrams (described in text), and when to use each pattern. Include trade-offs.",
-            "code-example": "Provide a practical Python code example that demonstrates this concept. Use your expert knowledge of AI/ML libraries and frameworks (OpenAI, LangChain, AWS Bedrock, Strands, CrewAI, AutoGen, etc.) to write working code. Always include imports, setup, and comments explaining key parts.",
-            "best-practices": "Focus on best practices, common pitfalls to avoid, and actionable recommendations. Use bullet points for clarity."
-          }[chipMode]
-        : "";
-
-      const codeMode = chipMode === "code-example";
       const effectiveSourceMode = sourceMode || "academy-ai";
       
       // Build source mode instructions
@@ -241,19 +230,16 @@ export async function registerRoutes(
       } else if (effectiveSourceMode === "academy-ai") {
         sourceInstructions = `RULES:
 1. Use the provided context from the AI Academy as your PRIMARY reference.
-2. ${codeMode 
-  ? "For code examples: You ARE allowed and encouraged to use your expert knowledge of AI/ML frameworks (OpenAI, LangChain, AWS Bedrock, Strands SDK, CrewAI, AutoGen, HuggingFace, etc.) to provide working Python code examples."
-  : "If the Academy context doesn't cover a topic, you MAY use your general AI/ML knowledge to help, but note when information comes from your training vs Academy content."}
-3. Always cite Academy sources when referencing them using [Source: Page Title] format.
-4. Be helpful, accurate, and educational.`;
+2. If the Academy context doesn't cover a topic, you MAY use your general AI/ML knowledge to help.
+3. For code examples: You ARE allowed and encouraged to use your expert knowledge of AI/ML frameworks (OpenAI, LangChain, AWS Bedrock, Strands SDK, CrewAI, AutoGen, HuggingFace, etc.) to provide working Python code examples when requested.
+4. Always cite Academy sources when referencing them using [Source: Page Title] format.
+5. Be helpful, accurate, and educational.`;
       } else if (effectiveSourceMode === "academy-ai-web") {
         sourceInstructions = `RULES:
 1. Use the provided context from the AI Academy as your PRIMARY reference.
 2. You can supplement with your general AI/ML knowledge for topics not in the Academy.
-3. For cutting-edge topics, new releases, or current events - note that you should recommend the user check official documentation for the latest information.
-4. ${codeMode 
-  ? "For code examples: Provide working Python code examples using current best practices and latest API versions."
-  : "Provide comprehensive answers combining Academy knowledge, your training, and recommend official sources for the latest updates."}
+3. For cutting-edge topics, new releases, or current events - recommend checking official documentation for the latest information.
+4. For code examples: Provide working Python code examples using current best practices when requested.
 5. Always cite Academy sources when referencing them using [Source: Page Title] format.
 6. Note: Web search is simulated - recommend official docs for truly current information.`;
       }
@@ -263,8 +249,6 @@ export async function registerRoutes(
 ${modePrompt}
 
 ${depthPrompt}
-
-${chipPrompt}
 
 ${sourceInstructions}
 

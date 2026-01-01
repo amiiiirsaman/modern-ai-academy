@@ -16,8 +16,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
 import { 
-  Send, RotateCcw, Bot, User, Loader2, Sparkles, BookOpen, 
-  Code, Target, CheckCircle, ExternalLink, Zap, Brain, Settings2,
+  Send, RotateCcw, Bot, User, Loader2, Sparkles,
+  ExternalLink, Zap, Brain, Settings2,
   Copy, Check, Globe, Database, Cpu
 } from "lucide-react";
 
@@ -33,7 +33,6 @@ interface ChatResponse {
   hasContent: boolean;
 }
 
-type ChipMode = "explain" | "design-pattern" | "code-example" | "best-practices" | null;
 type DepthLevel = "quick" | "standard" | "deep";
 type SourceMode = "academy-only" | "academy-ai" | "academy-ai-web";
 
@@ -41,13 +40,6 @@ const sourceOptions = [
   { id: "academy-only" as const, label: "Academy Only", description: "Only Academy knowledge base" },
   { id: "academy-ai" as const, label: "Academy + AI", description: "Academy + GPT-4o knowledge" },
   { id: "academy-ai-web" as const, label: "Academy + Web", description: "Academy + AI + web search" },
-];
-
-const chipOptions = [
-  { id: "explain" as const, label: "Explain", icon: BookOpen },
-  { id: "design-pattern" as const, label: "Pattern", icon: Target },
-  { id: "code-example" as const, label: "Code", icon: Code },
-  { id: "best-practices" as const, label: "Best Practices", icon: CheckCircle },
 ];
 
 const depthLabels = ["Quick", "Standard", "Deep"];
@@ -216,7 +208,6 @@ export default function AIAssistant() {
   const [mode, setMode] = useState<"helper" | "expert">("helper");
   const [depth, setDepth] = useState<DepthLevel>("standard");
   const [sourceMode, setSourceMode] = useState<SourceMode>("academy-ai");
-  const [chipMode, setChipMode] = useState<ChipMode>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -234,8 +225,7 @@ export default function AIAssistant() {
         mode,
         depth,
         sourceMode,
-        history: messages.slice(-10),
-        chipMode
+        history: messages.slice(-10)
       });
       return response.json() as Promise<ChatResponse>;
     },
@@ -259,19 +249,14 @@ export default function AIAssistant() {
     e.preventDefault();
     if (!input.trim() || chatMutation.isPending) return;
 
-    const question = chipMode 
-      ? `${chipMode === "explain" ? "Explain" : chipMode === "design-pattern" ? "Give me design patterns for" : chipMode === "code-example" ? "Show code example for" : "Best practices for"}: ${input.trim()}`
-      : input.trim();
-
-    setMessages(prev => [...prev, { role: "user", content: input.trim() }]);
+    const question = input.trim();
+    setMessages(prev => [...prev, { role: "user", content: question }]);
     setInput("");
-    setChipMode(null);
     chatMutation.mutate(question);
   };
 
   const handleNewConversation = () => {
     setMessages([]);
-    setChipMode(null);
   };
 
   const depthToValue = (d: DepthLevel): number[] => {
@@ -403,22 +388,7 @@ export default function AIAssistant() {
 
         <div className="flex-shrink-0 border-t border-border bg-background">
           <div className="max-w-3xl mx-auto px-4 py-4">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="flex flex-wrap gap-2">
-                {chipOptions.map((chip) => (
-                  <Badge
-                    key={chip.id}
-                    variant={chipMode === chip.id ? "default" : "outline"}
-                    className={`cursor-pointer py-1.5 px-3 text-xs ${chipMode === chip.id ? "bg-purple-500" : ""}`}
-                    onClick={() => setChipMode(chipMode === chip.id ? null : chip.id)}
-                    data-testid={`chip-${chip.id}`}
-                  >
-                    <chip.icon className="w-3 h-3 mr-1.5" />
-                    {chip.label}
-                  </Badge>
-                ))}
-              </div>
-              
+            <div className="flex items-center justify-end gap-2 mb-3">
               <div className="flex items-center gap-2">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -517,7 +487,7 @@ export default function AIAssistant() {
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={chipMode ? `${chipMode === "explain" ? "What to explain" : chipMode === "design-pattern" ? "Topic for patterns" : chipMode === "code-example" ? "What to code" : "Topic for best practices"}...` : "Message AI Academy Assistant..."}
+                placeholder="Message AI Academy Assistant..."
                 className="flex-1 h-12 text-base rounded-xl bg-muted border-0 focus-visible:ring-1 focus-visible:ring-purple-500"
                 disabled={chatMutation.isPending}
                 data-testid="input-chat-message"
