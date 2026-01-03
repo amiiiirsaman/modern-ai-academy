@@ -2,11 +2,13 @@
 
 ## Overview
 
-This is an educational learning platform covering both Generative AI and Agentic AI technologies. The application provides comprehensive documentation and learning paths for building intelligent AI systems - from foundation models to autonomous agents that think, plan, and act.
+This is an educational learning platform covering four pillars of modern AI technologies. The application provides comprehensive documentation and learning paths for building intelligent AI systems - from foundation models to autonomous agents, machine learning, and executive leadership.
 
 The platform covers:
 - **Generative AI**: Foundation models, fine-tuning, RAG, prompt engineering, LLM applications
 - **Agentic AI**: Agent frameworks, orchestration, multi-agent systems, memory systems, knowledge graphs
+- **Machine Learning**: Supervised/unsupervised learning, deep learning, reinforcement learning, MLOps
+- **Executive AI Leadership**: 75 chapters across 5 books on AI strategy, governance, and leadership
 
 The platform is designed as a modern SaaS-style documentation site with premium visual design (gradient-heavy, similar to Linear/Vercel) combined with educational platform clarity.
 

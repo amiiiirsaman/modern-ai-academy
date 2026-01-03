@@ -1,0 +1,273 @@
+2.1 Data Collection & Quality
+Key ideas
+
+Treat training data as a rebuildable pipeline, not a one‑off CSV: log sources, joins, filters, label logic, and extraction time so the same dataset can be regenerated for audits and debugging.
+​
+
+Capture schema (types, units, valid ranges) and time semantics (snapshot date, event time, prediction time) as part of the dataset documentation.
+​
+
+Pattern: Reproducible dataset spec
+
+Data sources: transactional tables, CRM exports, logs.
+​
+
+Transformations: filtering conditions, aggregations, window definitions.
+​
+
+Label construction: exact rules for defining target and prediction horizon.
+​
+
+2.2 Target‑Aware EDA
+Key ideas
+
+Exploratory analysis should always be target‑aware: inspect distributions overall and conditioned on the label (e.g., SalePrice by feature, churn by tenure buckets).
+​
+
+Correlation analysis on numeric features (with absolute correlation ranking to the target) quickly surfaces strong signals and multicollinearity clusters.
+​
+
+Workflow snippet
+
+Select only numeric features.
+​
+
+Drop ID and obvious leakage fields.
+​
+
+Compute correlation matrix and sort correlations with target by absolute value.
+​
+
+Visualize a heatmap for features exceeding a correlation threshold (e.g., 
+∣
+r
+∣
+>
+0.3
+∣r∣>0.3). 
+​
+
+2.3 Handling Missing Data
+Strategy comparison
+Strategy	When to use	Trade‑offs
+Drop rows	Low missing rate; no major bias risk. 
+​	Reduces sample size; can bias to cleaner subset. 
+​
+Mean/median imputation	Numeric, roughly symmetric features. 
+​	Shrinks variance; ignores feature relationships. 
+​
+Mode / “Unknown” category	Categorical with few levels. 
+​	May hide informative missingness. 
+​
+Model‑based imputation	Important features with structured patterns. 
+​	More complex; leakage risk if not time/fold‑aware. 
+​
+Explicit “missing” flags	Domains where missingness is behavioral. 
+​	Increases feature count; should be used selectively. 
+​
+Implementation pattern
+
+Numeric: impute median (fit on train only) + add is_missing flag.
+​
+
+Categorical: impute “Unknown” + optional is_missing flag when meaningful (e.g., missing employer name).
+​
+
+2.4 Scaling & Normalization
+Scaling methods
+Method	Definition	Best suited for
+Standardization	
+(
+x
+−
+μ
+)
+/
+σ
+(x−μ)/σ. 
+​	Linear/logistic models, SVMs, neural nets, PCA. 
+​
+Min‑max scaling	Map to 
+​ via min/max. 
+​	Gradient‑based methods with bounded inputs. 
+​
+Robust scaling	Use median and IQR. 
+​	Heavy‑tailed features with outliers. 
+​
+No scaling	Leave as is. 
+​	Tree‑based models (RF, GBM, decision trees). 
+​
+Model‑specific guidance
+
+Distance‑based and gradient‑based algorithms require scaling: KNN, K‑Means, SVM, linear/logistic regression, neural networks.
+​
+
+Tree‑based models work with raw scales; they split on order, not magnitude, so scaling is usually unnecessary.
+​
+
+Robustness pattern
+
+Combine robust scaling with outlier‑tolerant models when distributions are heavy‑tailed and true outliers must be retained.
+​
+
+2.5 Encoding Categorical Variables
+Encoding methods
+Technique	Advantages	Cautions
+One‑hot	Simple; interpretable; works for low cardinality. 
+​	High‑dimensional sparse matrices for many levels. 
+​
+Target encoding	Powerful for high cardinality; uses label signal. 
+​	High leakage risk; must be out‑of‑fold + smoothed. 
+​
+Hashing	Fixed dimensionality; streaming‑friendly. 
+​	Collisions; poor interpretability. 
+​
+Safe target‑encoding template
+
+Compute encodings using out‑of‑fold averages: each fold’s categories use statistics from other folds only.
+​
+
+Blend category mean with global mean using a smoothing factor that depends on category frequency.
+​
+
+Cardinality strategy
+
+Low cardinality (≤10–20): one‑hot is usually fine.
+​
+
+High cardinality: target encoding or hashing + regularization is preferred over raw one‑hot expansion.
+​
+
+2.6 Feature Engineering
+Core idea
+
+Feature engineering transforms raw fields into better representations of the underlying signal, often more impactful than switching model architectures.
+​
+
+Common transformations
+
+Scale adjustment: log or sqrt for skewed positive values (income, price, counts).
+​
+
+Ratios: debt‑to‑income, claims per exposure, revenue per user.
+​
+
+Rates over time: events per day/week, growth rates.
+​
+
+Aggregations: sum/mean/min/max over rolling windows or groups (e.g., customer, session, product).
+​
+
+Interaction pattern
+
+Start from domain hypotheses (e.g., “discount depth interacts with seasonality”) and create limited, meaningful interactions rather than all pairwise terms.
+​
+
+Use an initial tree/GBM to reveal useful thresholds and interactions, then codify them as explicit features (e.g., “large_area_low_quality”).
+​
+
+2.7 Feature Selection & Dimensionality Reduction
+Method landscape
+Category	Examples	Strengths	Weaknesses
+Filter	Correlation, mutual information, variance. 
+​	Fast, model‑agnostic.	Ignores interactions and non‑linear effects. 
+​
+Wrapper	RFE, stepwise selection with CV. 
+​	Uses model performance directly.	Computationally expensive; risk of overfitting. 
+​
+Embedded	L1/L2 penalties, tree importances. 
+​	Jointly learns model and feature weights.	Dependent on chosen model/hyperparameters. 
+​
+Regularization view
+
+L1 (Lasso) pushes some coefficients exactly to zero, acting as a built‑in feature selector for linear models.
+​
+
+L2 (Ridge) shrinks coefficients but rarely zeros them; it addresses multicollinearity and stabilizes estimates rather than performing hard selection.
+​
+
+Dimensionality reduction
+
+PCA and related techniques reduce high‑dimensional spaces (e.g., wide numeric feature sets, text vectors) to a smaller set of orthogonal components.
+​
+
+Components are less interpretable, so these methods are best where geometry and variance preservation matter more than direct feature explanation.
+​
+
+2.8 Algorithm‑Specific Data Prep Patterns
+Mapping table
+Algorithm family	Recommended preprocessing	Notes
+Linear / Logistic	Scaling, handle outliers, address multicollinearity. 
+​	Use L1/L2 to control complexity; inspect residuals. 
+​
+Distance‑based (KNN, K‑Means)	Strong scaling, handle outliers, remove uninformative dims. 
+​	Distance dominated by large‑scale or noisy features. 
+​
+Trees / RF / GBM	Basic imputation, sensible encoding; scaling optional. 
+​	Overfitting controlled via depth, sample, and feature subsampling. 
+​
+Neural networks	Scaling, robust encodings, careful initialization. 
+​	Sensitive to input scale and noise; regularization essential. 
+​
+Pipeline pattern
+
+Maintain separate preprocessing pipelines per model family (e.g., “tree pipeline” vs “linear/NN pipeline”) built on the same raw data but with different transformations.
+​
+
+2.9 Data Prep and Bias–Variance
+Concept
+
+Feature engineering and selection act as knobs on the bias–variance trade‑off: too simple → underfitting (high bias), too complex and noisy → overfitting (high variance).
+​
+
+Diagnostic pattern
+
+Monitor both training error and cross‑validated error as the feature set grows:
+
+Training error ↓ and CV error ↓: useful features being added.
+​
+
+Training error ↓ and CV error ↑: high variance, too many noisy or redundant features.
+​
+
+Practical adjustment
+
+To reduce variance: remove weak features, use stronger regularization, or apply dimensionality reduction.
+​
+
+To reduce bias: add informative domain features, remove overly restrictive regularization, or allow more interactions.
+​
+
+2.10 Leakage & Temporal Consistency
+Key leakage patterns
+
+Using features computed with information from the future relative to prediction time (e.g., “next 90 days revenue”).
+​
+
+Fitting imputers, scalers, or target encoders on the full dataset and then splitting, which lets validation/test rows influence feature statistics.
+​
+
+Time‑aware pipeline
+
+For time‑based problems, split by time (train on older data, validate on newer) and fit all preprocessing components only on training windows.
+​
+
+For target encoding and other label‑aware transforms, compute statistics in a fold‑ or time‑aware way so no sample sees its own label in its features.
+​
+
+2.11 Robustness to Outliers & Noise
+Transform patterns
+
+Use log or capped (winsorized) values for monetary and count features with extreme outliers to stabilize variance for linear models and distance‑based methods.
+​
+
+Prefer robust scalers (median/IQR) when outliers are genuine but rare, rather than removing them indiscriminately.
+​
+
+Interaction with models
+
+Tree‑based models can often tolerate raw outliers better than linear models because splits focus on order, but extreme values can still distort some splitting criteria.
+​
+
+For neural networks, unhandled outliers can destabilize training and gradients; combining robust scaling with clipping or transformations is common.
+​

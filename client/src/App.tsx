@@ -87,6 +87,8 @@ import ExecutiveBook5 from "@/pages/ExecutiveBook5";
 import ExecutiveFrameworks from "@/pages/ExecutiveFrameworks";
 import AgentTools from "@/pages/AgentTools";
 import BuyVsMake from "@/pages/BuyVsMake";
+import MLHome from "@/pages/MLHome";
+import MLIntro from "@/pages/MLIntro";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -177,6 +179,8 @@ function Router() {
       <Route path="/executive/book5/agentic-ai" component={ExecutiveAgenticAI} />
       <Route path="/operations/legal" component={LegalCompliance} />
       <Route path="/assistant" component={AIAssistant} />
+      <Route path="/ml" component={MLHome} />
+      <Route path="/ml/intro" component={MLIntro} />
       <Route component={NotFound} />
     </Switch>
   );

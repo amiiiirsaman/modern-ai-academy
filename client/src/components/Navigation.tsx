@@ -163,11 +163,71 @@ const executiveNavGroups: NavGroup[] = [
   },
 ];
 
-type Track = "genai" | "agentic" | "executive";
+const mlNavGroups: NavGroup[] = [
+  {
+    title: "ML OVERVIEW",
+    items: [
+      { href: "/ml", label: "ML Academy Home" },
+      { href: "/ml/paths", label: "Learning Paths" },
+    ],
+  },
+  {
+    title: "PART I: FUNDAMENTALS",
+    items: [
+      { href: "/ml/intro", label: "Introduction to ML" },
+      { href: "/ml/data-prep", label: "Data Prep & Feature Engineering" },
+      { href: "/ml/evaluation", label: "Cross-Validation & Evaluation" },
+      { href: "/ml/imbalanced", label: "Imbalanced Data" },
+    ],
+  },
+  {
+    title: "PART II: SUPERVISED LEARNING",
+    items: [
+      { href: "/ml/regression", label: "Regression" },
+      { href: "/ml/classification", label: "Classification" },
+      { href: "/ml/trees", label: "Trees & Ensembles" },
+    ],
+  },
+  {
+    title: "PART III: UNSUPERVISED LEARNING",
+    items: [
+      { href: "/ml/clustering", label: "Clustering" },
+      { href: "/ml/dimensionality", label: "Dimensionality Reduction" },
+      { href: "/ml/anomaly", label: "Anomaly Detection" },
+    ],
+  },
+  {
+    title: "PART IV: DEEP LEARNING",
+    items: [
+      { href: "/ml/neural-networks", label: "Neural Network Fundamentals" },
+      { href: "/ml/cnn", label: "CNNs" },
+      { href: "/ml/rnn", label: "RNNs & Sequence Models" },
+    ],
+  },
+  {
+    title: "PART V: RL & SPECIAL TOPICS",
+    items: [
+      { href: "/ml/reinforcement", label: "Reinforcement Learning" },
+      { href: "/ml/time-series", label: "Time Series" },
+      { href: "/ml/recommenders", label: "Recommender Systems" },
+      { href: "/ml/nlp", label: "NLP for ML" },
+    ],
+  },
+  {
+    title: "DEPLOYMENT & ETHICS",
+    items: [
+      { href: "/ml/mlops", label: "MLOps & Deployment" },
+      { href: "/ml/ethics", label: "Ethical AI & Best Practices" },
+    ],
+  },
+];
+
+type Track = "genai" | "agentic" | "executive" | "ml";
 
 function getTrackFromLocation(location: string): Track {
   if (location.startsWith("/genai")) return "genai";
   if (location.startsWith("/executive")) return "executive";
+  if (location.startsWith("/ml")) return "ml";
   return "agentic";
 }
 
@@ -175,6 +235,7 @@ function getNavGroups(track: Track): NavGroup[] {
   switch (track) {
     case "genai": return genaiNavGroups;
     case "executive": return executiveNavGroups;
+    case "ml": return mlNavGroups;
     default: return agenticNavGroups;
   }
 }
@@ -199,6 +260,9 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
         break;
       case "executive":
         setLocation("/executive");
+        break;
+      case "ml":
+        setLocation("/ml");
         break;
       default:
         setLocation("/platform/vision");
@@ -251,6 +315,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
               <SelectContent>
                 <SelectItem value="genai" data-testid="select-item-genai">Generative AI</SelectItem>
                 <SelectItem value="agentic" data-testid="select-item-agentic">Agentic AI</SelectItem>
+                <SelectItem value="ml" data-testid="select-item-ml">Machine Learning</SelectItem>
                 <SelectItem value="executive" data-testid="select-item-executive">Executive Leadership</SelectItem>
               </SelectContent>
             </Select>

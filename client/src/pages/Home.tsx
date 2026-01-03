@@ -38,6 +38,15 @@ const executiveTopics = [
   { title: "AI Governance", href: "/executive/book2", icon: Shield },
 ];
 
+const mlTopics = [
+  { title: "ML Fundamentals", href: "/ml/intro", icon: Brain },
+  { title: "Supervised Learning", href: "/ml/supervised", icon: Target },
+  { title: "Unsupervised Learning", href: "/ml/unsupervised", icon: Layers },
+  { title: "Deep Learning", href: "/ml/deep-learning", icon: Cpu },
+  { title: "Reinforcement Learning", href: "/ml/reinforcement", icon: Zap },
+  { title: "MLOps & Deployment", href: "/ml/mlops", icon: Settings },
+];
+
 function HeroSection() {
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden" data-testid="hero-section">
@@ -56,57 +65,74 @@ function HeroSection() {
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-6" data-testid="hero-description">
-          Master the three pillars of modern AI that are revolutionizing the data industry.
+          Master the four pillars of modern AI that are revolutionizing the data industry.
         </p>
         
-        <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto mb-10 text-left">
-          <Card className="bg-purple-500/10 border-purple-500/30 p-5">
-            <div className="flex items-start gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
-                <Brain className="w-5 h-5 text-purple-400" />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-10 text-left">
+          <Card className="bg-purple-500/10 border-purple-500/30 p-4">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
+                <Brain className="w-4 h-4 text-purple-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-1">Generative AI</h3>
-                <p className="text-sm text-purple-200/80">AI that creates new content - text, images, code. Powers chatbots and creative tools.</p>
+                <h3 className="font-semibold text-white text-sm mb-1">Generative AI</h3>
+                <p className="text-xs text-purple-200/80">AI that creates content - text, images, code.</p>
               </div>
             </div>
             <Link href="/genai/fundamentals">
-              <Button className="w-full bg-purple-600 text-white" data-testid="button-start-genai">
-                <Brain className="w-4 h-4 mr-2" />
+              <Button className="w-full bg-purple-600 text-white" size="sm" data-testid="button-start-genai">
+                <Brain className="w-3 h-3 mr-2" />
                 Start GenAI
               </Button>
             </Link>
           </Card>
-          <Card className="bg-blue-500/10 border-blue-500/30 p-5">
-            <div className="flex items-start gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
-                <Bot className="w-5 h-5 text-blue-400" />
+          <Card className="bg-blue-500/10 border-blue-500/30 p-4">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
+                <Bot className="w-4 h-4 text-blue-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-1">Agentic AI</h3>
-                <p className="text-sm text-blue-200/80">Autonomous AI systems that think, plan, and execute tasks independently.</p>
+                <h3 className="font-semibold text-white text-sm mb-1">Agentic AI</h3>
+                <p className="text-xs text-blue-200/80">Autonomous AI that thinks, plans, and acts.</p>
               </div>
             </div>
             <Link href="/platform/vision">
-              <Button className="w-full bg-blue-600 text-white" data-testid="button-start-agentic">
-                <Bot className="w-4 h-4 mr-2" />
+              <Button className="w-full bg-blue-600 text-white" size="sm" data-testid="button-start-agentic">
+                <Bot className="w-3 h-3 mr-2" />
                 Start Agentic
               </Button>
             </Link>
           </Card>
-          <Card className="bg-amber-500/10 border-amber-500/30 p-5">
-            <div className="flex items-start gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
-                <Crown className="w-5 h-5 text-amber-400" />
+          <Card className="bg-emerald-500/10 border-emerald-500/30 p-4">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                <BarChart3 className="w-4 h-4 text-emerald-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white mb-1">Executive AI</h3>
-                <p className="text-sm text-amber-200/80">75 chapters on AI leadership, strategy, governance, and executive excellence.</p>
+                <h3 className="font-semibold text-white text-sm mb-1">Machine Learning</h3>
+                <p className="text-xs text-emerald-200/80">Supervised, unsupervised, deep & RL.</p>
+              </div>
+            </div>
+            <Link href="/ml">
+              <Button className="w-full bg-emerald-600 text-white" size="sm" data-testid="button-start-ml">
+                <BarChart3 className="w-3 h-3 mr-2" />
+                Start ML
+              </Button>
+            </Link>
+          </Card>
+          <Card className="bg-amber-500/10 border-amber-500/30 p-4">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
+                <Crown className="w-4 h-4 text-amber-400" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white text-sm mb-1">Executive AI</h3>
+                <p className="text-xs text-amber-200/80">75 chapters on AI leadership & strategy.</p>
               </div>
             </div>
             <Link href="/executive">
-              <Button className="w-full bg-amber-600 text-white" data-testid="button-start-executive">
-                <Crown className="w-4 h-4 mr-2" />
+              <Button className="w-full bg-amber-600 text-white" size="sm" data-testid="button-start-executive">
+                <Crown className="w-3 h-3 mr-2" />
                 Start Executive
               </Button>
             </Link>
@@ -204,9 +230,9 @@ export default function Home() {
       
       <ContentSection title="Choose Your Learning Track">
         <p className="text-muted-foreground mb-8 max-w-2xl">
-          Three comprehensive learning paths covering the full spectrum of modern AI development and leadership.
+          Four comprehensive learning paths covering the full spectrum of modern AI development and leadership.
         </p>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+        <div className="grid gap-6 md:grid-cols-2 max-w-6xl mx-auto">
           <ExploreCard
             title="Generative AI"
             description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises."
@@ -226,6 +252,16 @@ export default function Home() {
             icon={Bot}
             gradient="bg-gradient-to-r from-blue-600 to-cyan-600"
             accentColor="text-blue-500"
+          />
+          <ExploreCard
+            title="Machine Learning"
+            description="Master supervised, unsupervised, deep learning, and reinforcement learning."
+            topics={mlTopics}
+            ctaText="Explore ML Academy"
+            ctaHref="/ml"
+            icon={BarChart3}
+            gradient="bg-gradient-to-r from-emerald-600 to-teal-600"
+            accentColor="text-emerald-500"
           />
           <ExploreCard
             title="Executive Leadership"
