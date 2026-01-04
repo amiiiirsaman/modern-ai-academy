@@ -1,0 +1,212 @@
+Chapter 6 – Regularized Regression (Ridge, Lasso, Elastic Net)
+
+This chapter deepens linear regression by adding regularization to control overfitting, handle many/collinear features, and improve generalization—core exam themes.
+​
+
+6.1 Why Regularization?
+Key ideas
+
+Regularization modifies the loss function by adding a penalty on coefficient size, discouraging overly complex models that overfit training data.
+​
+
+This directly connects to the bias–variance trade‑off: regularization typically increases bias slightly but reduces variance, often decreasing overall generalization error.
+​
+
+Conceptual form
+
+Standard linear regression minimizes MSE; regularized regression minimizes:
+
+Loss 
+=
+= MSE 
++
++ penalty(
+β
+β), where the penalty depends on method (L1, L2, or both).
+​
+
+6.2 Ridge, Lasso, Elastic Net – Side‑by‑Side
+Comparison table
+Method	Penalty term	Effect on coefficients	Typical use case
+Ridge (L2)	Adds 
+λ
+∑
+β
+j
+2
+λ∑β 
+j
+2
+ . 
+​	Shrinks all coefficients toward zero. 
+​	Many correlated features; want stability, not sparsity. 
+​
+Lasso (L1)	Adds (\lambda \sum	\beta_j	). 
+​
+Elastic Net	Mix of L1 and L2 penalties. 
+​	Shrinkage plus sparsity.	High‑dimensional, correlated features; balanced behavior. 
+​
+Hyperparameter 
+λ
+λ (often called 
+α
+α)
+
+Controls strength of regularization: higher 
+λ
+λ increases penalty, shrinking coefficients more aggressively.
+​
+
+λ
+λ is chosen via cross‑validation (Chapter 3, Chapter 29), not set arbitrarily.
+​
+
+6.3 Intuition & Geometry
+Ridge (L2)
+
+Penalizes large coefficients smoothly; prefers solutions where many features have small, non‑zero effects.
+​
+
+Especially helpful when features are correlated: it spreads weight across correlated predictors instead of choosing one arbitrarily.
+​
+
+Lasso (L1)
+
+Penalty geometry (diamond‑shaped constraint) encourages some coefficients to hit exactly zero, creating sparse models.
+​
+
+Acts as a feature selector: non‑zero coefficients indicate selected features.
+​
+
+Elastic Net
+
+Combines L1 and L2 benefits: group sparsity and stability in correlated groups of features.
+​
+
+6.4 Choosing Between Ridge, Lasso, and Elastic Net
+Decision table
+Scenario / Constraint	Recommended method
+Many features, many moderately useful, strong collinearity	Ridge or Elastic Net. 
+​
+Want automatic feature selection and simpler models	Lasso (or Elastic Net with strong L1). 
+​
+p
+≫
+n
+p≫n (more features than samples)	Elastic Net to avoid Lasso instability. 
+​
+Primary goal is prediction stability, not sparsity	Ridge. 
+​
+Exam‑style pattern
+
+“Correlated variables, need to reduce overfitting but keep them all”: answer leans toward Ridge.
+​
+
+“High‑dimensional features, want to drop unimportant ones”: answer leans toward Lasso or Elastic Net.
+​
+
+6.5 Regularization and Bias–Variance Trade‑off
+Behavior as 
+λ
+λ changes
+
+λ
+=
+0
+λ=0: plain OLS; low bias, high variance.
+​
+
+Small 
+λ
+λ: slight shrinkage; often improves generalization.
+​
+
+Very large 
+λ
+λ: coefficients pushed toward 0; high bias, low variance, underfitting.
+​
+
+Learning/validation curve pattern
+
+Plot validation error vs 
+λ
+λ; ideal region lies around the minimum, not at extremes.
+​
+
+Over‑regularized models show both training and validation errors high; under‑regularized models show train error low, validation error high.
+​
+
+6.6 Cross‑Validation & Hyperparameter Tuning
+Workflow
+
+Use K‑Fold CV (Chapter 3) to tune 
+λ
+λ (and the L1/L2 mixing parameter for Elastic Net).
+​
+
+For each candidate 
+λ
+λ:
+
+Fit model on training folds, compute MSE/RMSE on validation fold(s).
+​
+
+Select 
+λ
+λ that minimizes average validation error or uses a “1‑SE rule” for a slightly simpler model.
+​
+
+Exam‑oriented connection
+
+Regularization strength is never chosen by looking at test performance; it must be tuned on validation/CV only, with final test used once.
+​
+
+6.7 Practical Considerations & Pitfalls
+Scaling
+
+Features should be on comparable scales before applying regularization, especially for Lasso and Elastic Net; otherwise, penalties unfairly shrink features with larger numeric ranges.
+​
+
+Interpretability
+
+Ridge preserves all variables, which can complicate interpretation but stabilizes coefficients.
+​
+
+Lasso’s sparsity yields more interpretable models but can be unstable when predictors are highly correlated (small changes in data can change which variable is selected).
+​
+
+Collinearity
+
+With correlated predictors, Lasso may pick one and drop others; Ridge shrinks them collectively; Elastic Net tends to keep correlated groups together with shared shrinkage.
+​
+
+6.8 Summary Tables & Patterns (Exam‑Ready)
+Effect of Regularization Method
+Aspect	No Regularization	Ridge	Lasso	Elastic Net
+Overfitting control	Weak. 
+​	Good. 
+​	Good. 
+​	Very good. 
+​
+Feature selection	None. 
+​	No (keeps all). 
+​	Yes (sparse). 
+​	Yes (controlled). 
+​
+Collinearity handling	Poor. 
+​	Strong. 
+​	Can be unstable. 
+​	Better than Lasso alone. 
+​
+Interpretability	Moderate. 
+​	Lower with many feats. 
+​	Higher via sparsity. 
+​	Balanced. 
+​
+Design patterns
+Tabular regression with many features → Start with Ridge; if interpretability/feature selection needed, test Lasso/Elastic Net.
+​
+
+Sparse high‑dimensional text/one‑hot data → Lasso/Elastic Net are natural due to many irrelevant features.
+​
+
