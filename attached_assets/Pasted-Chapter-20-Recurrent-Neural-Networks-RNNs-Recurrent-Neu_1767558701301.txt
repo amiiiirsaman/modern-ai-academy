@@ -1,0 +1,168 @@
+Chapter 20 – Recurrent Neural Networks (RNNs)
+
+Recurrent Neural Networks process sequential data by maintaining a hidden state that summarizes past information, making them suited for time series, text, and other ordered signals.
+
+20.1 Why RNNs for Sequences?
+Key ideas
+
+Unlike feedforward networks, RNNs handle variable‑length sequences by applying the same cell repeatedly across time steps while carrying a hidden state forward.
+
+At each time step 
+t
+t, the network takes input 
+x
+t
+x 
+t
+  and previous hidden state 
+h
+t
+−
+1
+h 
+t−1
+ , producing a new hidden state 
+h
+t
+h 
+t
+  (and sometimes an output), allowing dependencies across time.
+
+Typical applications
+
+Time‑series forecasting and anomaly detection.
+
+Natural language tasks: next‑word prediction, sequence labeling, sentiment analysis.
+
+Sequence classification and sequence‑to‑sequence mapping (paired with encoders/decoders).
+
+20.2 Basic RNN Cell and Limitations
+Standard RNN cell
+
+Update form: 
+h
+t
+=
+ϕ
+(
+W
+x
+x
+t
++
+W
+h
+h
+t
+−
+1
++
+b
+)
+h 
+t
+ =ϕ(W 
+x
+ x 
+t
+ +W 
+h
+ h 
+t−1
+ +b), where 
+ϕ
+ϕ is an activation function (often tanh or ReLU).
+
+The same weights 
+W
+x
+,
+W
+h
+,
+b
+W 
+x
+ ,W 
+h
+ ,b are reused at each time step, enabling parameter sharing over time.
+
+Limitations
+
+Vanilla RNNs suffer from vanishing and exploding gradients, making it hard to learn long‑range dependencies in long sequences.
+
+In practice, basic RNNs are often replaced by more advanced recurrent units like LSTMs and GRUs for better stability.
+
+20.3 LSTM and GRU Units
+20.3.1 Long Short‑Term Memory (LSTM)
+Core idea
+
+LSTMs introduce a cell state and gating mechanisms (input, forget, and output gates) that control how information is added, removed, or exposed from the cell over time.
+
+This structure helps preserve important information across long time spans while forgetting irrelevant details.
+
+Key components
+
+Forget gate: decides what information to discard from the cell state.
+
+Input gate: decides which new information to add.
+
+Output gate: controls what part of the cell state is exposed as hidden state/output.
+
+20.3.2 Gated Recurrent Unit (GRU)
+Core idea
+
+GRUs simplify LSTMs by combining gates (reset and update) and merging cell/hidden state concepts into a single state, often with fewer parameters.
+
+They are typically easier to train and can perform comparably to LSTMs on many tasks.
+
+Summary table
+Unit	Gates / State	Strengths
+RNN	Single state, no gates	Simple, light, but struggles with long context.
+LSTM	Cell state + input/forget/output gates	Good at long‑range dependencies.
+GRU	Combined state with reset/update gates	Fewer parameters, often similar performance.
+20.4 RNN Architectures and Usage Patterns
+Architecture variants
+
+Many‑to‑one: sequence in, single prediction out (e.g., sentiment classification, sequence scoring).
+
+Many‑to‑many: sequence in, sequence out (e.g., tagging, translation when combined with encoder–decoder).
+
+Bidirectional RNNs: process sequence both forward and backward, then combine states, useful when full sequence is available (e.g., text classification).
+
+Preprocessing and batching
+
+Pad or truncate sequences to compatible lengths for batch training; maintain masks so the model ignores padding.
+
+Embedding layers commonly map discrete tokens (words, characters) to dense vectors before feeding into RNN/LSTM/GRU cells.
+
+20.5 Training, Regularization, and Practical Tips
+Training considerations
+
+Use appropriate sequence lengths: very long sequences can be truncated or split into manageable chunks.
+
+Gradient clipping (e.g., by norm) is often applied to control exploding gradients during backpropagation through time.
+
+Regularization
+
+Dropout can be applied to inputs and between recurrent layers (with care to preserve temporal coherence).
+
+Early stopping and validation monitoring help detect overfitting, especially when modeling noisy sequences.
+
+Practical patterns
+
+Start with GRU or LSTM over plain RNN cells for most real‑world sequence tasks.
+
+For tasks where global context and long‑range dependencies dominate, consider RNN architectures as a stepping stone toward attention‑based and Transformer models introduced later.
+
+20.6 RNN Playground Hooks
+For your platform:
+
+Allow learners to toggle between RNN, LSTM, and GRU cells; configure number of layers, hidden size, and sequence length.
+
+Visualize:
+
+Training and validation loss over epochs for each cell type.
+
+How predictions evolve step‑by‑step on simple sequences (e.g., next‑character or next‑value tasks), illustrating the impact of cell choice and sequence length.
+
