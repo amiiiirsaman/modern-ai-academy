@@ -1,0 +1,222 @@
+Chapter 23 – Value‑Based Methods
+
+Value‑based methods learn how good it is to be in a state or take an action in a state, and derive a policy by acting greedily with respect to these value estimates.
+​
+
+23.1 State and Action Value Functions
+Key ideas
+
+State value function 
+V
+π
+(
+s
+)
+V 
+π
+ (s) is the expected return when starting in state 
+s
+s and following policy 
+π
+π.
+​
+
+Action value function 
+Q
+π
+(
+s
+,
+a
+)
+Q 
+π
+ (s,a) is the expected return starting in state 
+s
+s, taking action 
+a
+a, then following 
+π
+π.
+​
+
+Control via values
+
+In value‑based control, the policy is typically derived by choosing, in each state, the action with the highest estimated action value 
+Q
+(
+s
+,
+a
+)
+Q(s,a) (greedy policy, possibly with exploration noise).
+​
+
+23.2 Bellman Optimality and Optimal Values
+Optimal value functions
+
+The optimal state value 
+V
+∗
+(
+s
+)
+V 
+∗
+ (s) is the maximum achievable expected return from state 
+s
+s over all policies.
+​
+
+The optimal action value 
+Q
+∗
+(
+s
+,
+a
+)
+Q 
+∗
+ (s,a) is the maximum achievable expected return from state 
+s
+s, taking action 
+a
+a, and behaving optimally thereafter.
+​
+
+Bellman optimality (conceptual)
+
+Optimal values satisfy recursive relationships: each value equals the best immediate reward plus discounted expected value of the next state under optimal behavior.
+​
+
+Once 
+Q
+∗
+(
+s
+,
+a
+)
+Q 
+∗
+ (s,a) is known, an optimal policy can be obtained by choosing, in each state, the action that maximizes 
+Q
+∗
+(
+s
+,
+a
+)
+Q 
+∗
+ (s,a).
+​
+
+23.3 Dynamic Programming Methods
+Policy evaluation and improvement
+
+Given a known model (transition probabilities, rewards), dynamic programming can iteratively evaluate a policy (policy evaluation) and then improve it by greedily updating actions with respect to the current values (policy improvement).
+​
+
+Value iteration (high‑level)
+
+Value iteration repeatedly applies the Bellman optimality update to approximate 
+V
+∗
+V 
+∗
+  or 
+Q
+∗
+Q 
+∗
+  until convergence, then derives a greedy policy from the resulting values.
+​
+
+Limitations
+
+Requires a full model of environment dynamics and is computationally expensive for large state spaces, motivating model‑free and sampled updates.
+​
+
+23.4 Temporal‑Difference Learning and Q‑Learning
+Temporal‑Difference (TD) idea
+
+TD methods update value estimates from experience by bootstrapping: they use current value estimates to update themselves based on single‑step transitions, without needing complete episodes or a known model.
+​
+
+TD prediction
+
+For state values, TD(0) updates 
+V
+(
+s
+)
+V(s) using observed reward plus discounted value of the next state, blending Monte Carlo and dynamic programming ideas.
+​
+
+Q‑Learning (off‑policy control)
+
+Q‑Learning estimates 
+Q
+∗
+(
+s
+,
+a
+)
+Q 
+∗
+ (s,a) directly by updating action values toward observed reward plus discounted max over next‑state actions.
+​
+
+It is off‑policy: the learning rule assumes greedy behavior in the future (via the max), even if the agent actually behaves with exploration (e.g., 
+ϵ
+ϵ‑greedy) during learning.
+​
+
+23.5 Deep Q‑Networks (DQN) and Stability Techniques
+From tables to function approximation
+
+In large or continuous state spaces, Q‑values are approximated with function approximators such as neural networks, giving rise to Deep Q‑Networks (DQN).
+​
+
+Stability practices
+
+Experience replay: store transitions in a buffer and sample mini‑batches for updates to break correlations between consecutive samples and improve data efficiency.
+​
+
+Target networks: maintain a separate, slowly updated network to compute target values, reducing oscillations and divergence.
+​
+
+Extensions
+
+Variants such as Double DQN, Dueling networks, and prioritized replay refine value estimation and sampling to reduce overestimation and focus learning on informative transitions.
+​
+
+23.6 Exploration, Evaluation, and Design Patterns
+Exploration with value‑based methods
+
+ϵ
+ϵ‑greedy remains a core strategy: act greedily most of the time but occasionally take random actions to explore.
+​
+
+More advanced approaches (e.g., exploration bonuses, optimistic initialization) adjust incentives or initial values to encourage visiting less‑known states.
+​
+
+Evaluation
+
+Monitor learning curves of average return or episode length over time to assess improvement.
+​
+
+Evaluate learned policies separately without exploration noise (purely greedy) to estimate true performance.
+​
+
+Practical patterns
+
+Use tabular Q‑Learning in small, discrete environments as a starting point for understanding value‑based control.
+​
+
+Transition to DQN‑style methods with replay and target networks in high‑dimensional settings (e.g., visual inputs, complex state spaces).
+​
+

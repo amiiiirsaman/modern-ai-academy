@@ -1,0 +1,217 @@
+Chapter 22 – Introduction to Reinforcement Learning
+
+Reinforcement Learning (RL) studies how an agent should act in an environment to maximize cumulative reward over time.
+​
+
+22.1 Core RL Concepts
+Key elements
+
+Agent: the decision‑maker that learns a policy for choosing actions.
+​
+
+Environment: everything the agent interacts with, providing observations and rewards.
+​
+
+State: representation of the environment’s situation at a given time.
+​
+
+Action: choice made by the agent in each state.
+​
+
+Reward: scalar feedback signal indicating the immediate desirability of the last action/state.
+​
+
+Goal
+
+Learn a policy (mapping from states to actions) that maximizes the expected return (discounted sum of future rewards).
+​
+
+22.2 Markov Decision Processes (MDPs)
+MDP formulation
+
+An MDP is defined by 
+(
+S
+,
+A
+,
+P
+,
+R
+,
+γ
+)
+(S,A,P,R,γ):
+
+S
+S: state space.
+
+A
+A: action space.
+
+P
+(
+s
+′
+∣
+s
+,
+a
+)
+P(s 
+′
+ ∣s,a): transition dynamics.
+
+R
+(
+s
+,
+a
+,
+s
+′
+)
+R(s,a,s 
+′
+ ): reward function.
+
+γ
+∈
+[
+0
+,
+1
+)
+γ∈[0,1): discount factor weighting future rewards.
+​
+
+Markov property
+
+The next state and reward depend only on the current state and action, not the full history, when the state is fully observable.
+​
+
+22.3 Value Functions and Policies
+Policy
+
+A policy 
+π
+(
+a
+∣
+s
+)
+π(a∣s) specifies how the agent behaves; it can be deterministic (single action per state) or stochastic (distribution over actions).
+​
+
+Value functions
+
+State value 
+V
+π
+(
+s
+)
+V 
+π
+ (s): expected return starting from state 
+s
+s and following policy 
+π
+π.
+​
+
+Action value 
+Q
+π
+(
+s
+,
+a
+)
+Q 
+π
+ (s,a): expected return starting from state 
+s
+s, taking action 
+a
+a, then following 
+π
+π.
+​
+
+Bellman equations (conceptual)
+
+Value functions satisfy recursive relationships: current value equals immediate reward plus discounted expected value of the next state, under the policy and environment dynamics.
+​
+
+22.4 Exploration vs Exploitation
+Trade‑off
+
+Exploitation: choosing actions believed to give the highest reward based on current knowledge.
+​
+
+Exploration: trying actions that might yield better long‑term rewards but are less certain.
+​
+
+Common strategies
+
+ϵ
+ϵ‑greedy: with probability 
+1
+−
+ϵ
+1−ϵ choose the best‑known action, with probability 
+ϵ
+ϵ pick a random action.
+​
+
+Decaying 
+ϵ
+ϵ: start with high exploration, gradually reduce as learning progresses.
+​
+
+22.5 Taxonomy of RL Methods
+Value‑based methods
+
+Learn value functions (e.g., Q‑values) and derive policies by acting greedily with respect to them; examples include Q‑learning and Deep Q‑Networks (DQNs).
+​
+
+Policy‑based methods
+
+Parameterize the policy directly and optimize it via gradient methods without explicitly learning value functions; examples include REINFORCE and policy gradient algorithms.
+​
+
+Actor–critic methods
+
+Combine both: an actor (policy) selects actions, while a critic estimates value functions to guide the actor’s updates.
+​
+
+22.6 Typical RL Applications and Patterns
+Applications
+
+Game playing (board games, video games) and simulated control tasks.
+​
+
+Robotics: navigation, manipulation, and control where rewards reflect task success.
+​
+
+Operations and resource management: dynamic pricing, inventory control, traffic signal control.
+​
+
+Design patterns
+
+Start in simulation when possible, as unsafe or expensive exploration in the real world can be problematic.
+​
+
+Carefully design rewards to reflect desired long‑term behavior and avoid unintended incentives.
+​
+
+22.7 RL Playground Hooks
+For your platform:
+
+Provide simple environments (gridworld, cart‑pole, basic maze) where learners can see how different policies change cumulative reward.
+​
+
+Visualize value functions and policies as they improve over training, and show the impact of exploration rate and discount factor on learned behavior.
+​
+
