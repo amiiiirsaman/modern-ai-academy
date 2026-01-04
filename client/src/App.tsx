@@ -102,6 +102,7 @@ import MLEnsembleMethods from "@/pages/MLEnsembleMethods";
 import MLProbabilisticClassifiers from "@/pages/MLProbabilisticClassifiers";
 import MLInstanceBased from "@/pages/MLInstanceBased";
 import MLClustering from "@/pages/MLClustering";
+import MLDimensionality from "@/pages/MLDimensionality";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -207,6 +208,7 @@ function Router() {
       <Route path="/ml/probabilistic-classifiers" component={MLProbabilisticClassifiers} />
       <Route path="/ml/instance-based" component={MLInstanceBased} />
       <Route path="/ml/clustering" component={MLClustering} />
+      <Route path="/ml/dimensionality" component={MLDimensionality} />
       <Route component={NotFound} />
     </Switch>
   );
