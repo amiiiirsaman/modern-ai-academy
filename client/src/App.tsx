@@ -114,6 +114,7 @@ import MLPolicyBased from "@/pages/MLPolicyBased";
 import MLRLApplications from "@/pages/MLRLApplications";
 import MLTimeSeries from "@/pages/MLTimeSeries";
 import MLRecommenders from "@/pages/MLRecommenders";
+import MLNLP from "@/pages/MLNLP";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -231,6 +232,7 @@ function Router() {
       <Route path="/ml/rl-applications" component={MLRLApplications} />
       <Route path="/ml/time-series" component={MLTimeSeries} />
       <Route path="/ml/recommenders" component={MLRecommenders} />
+      <Route path="/ml/nlp" component={MLNLP} />
       <Route component={NotFound} />
     </Switch>
   );
