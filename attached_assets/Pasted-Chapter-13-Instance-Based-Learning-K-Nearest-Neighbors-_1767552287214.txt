@@ -1,0 +1,163 @@
+Chapter 13 – Instance‑Based Learning (K‑Nearest Neighbors)
+
+Instance‑based methods make predictions by comparing new examples directly to stored training instances, rather than learning explicit global parameters.
+​
+
+13.1 Core Idea of Instance‑Based Learning
+Key ideas
+
+Instance‑based learning stores training examples and delays generalization until prediction time (“lazy learning”).
+​
+
+The most common method is K‑Nearest Neighbors (KNN): predictions are based on the labels of the 
+k
+k closest training instances in feature space.
+​
+
+When it fits
+
+Problems where similarity in feature space corresponds well to similarity in label (e.g., simple recommendation, local regression/classification, small tabular datasets).
+​
+
+13.2 K‑Nearest Neighbors for Classification and Regression
+KNN classification
+For a new point 
+x
+x, KNN finds the 
+k
+k closest training points according to a distance metric (commonly Euclidean), then predicts the majority class among these neighbors.
+​
+
+Optionally uses distance‑weighted voting, where closer neighbors have more influence than distant ones.
+​
+
+KNN regression
+For regression tasks, the prediction is typically the mean (or weighted mean) of the target values of the 
+k
+k nearest neighbors.
+​
+
+Key hyperparameters
+
+k
+k: number of neighbors; small 
+k
+k captures fine detail but can overfit, large 
+k
+k smooths predictions but may underfit.
+​
+
+Distance metric: Euclidean, Manhattan, or others; choice affects neighborhood shape and sensitivity to scaling.
+​
+
+13.3 Distance Metrics, Scaling, and Feature Design
+Distance metrics
+
+Euclidean distance is common for continuous features; Manhattan distance can be more robust in some settings.
+​
+
+For mixed or categorical features, appropriate encoding and possibly custom similarity functions are required.
+​
+
+Importance of scaling
+
+Features must be on comparable scales; otherwise, variables with larger numeric ranges dominate the distance computation.
+​
+
+Standardization or min‑max scaling, introduced in earlier chapters, is typically applied before running KNN.
+​
+
+Feature relevance
+
+Irrelevant or noisy features degrade performance because they distort distances; basic feature selection or dimensionality reduction can significantly improve KNN.
+​
+
+13.4 Bias–Variance Behavior and Choosing k
+Table: Effect of k on Model Behavior
+Setting of k	Bias	Variance	Behavior
+Very small (e.g., 1)	Low bias	High variance	Very sensitive to noise, can overfit. 
+​
+Moderate	Balanced	Balanced	Often good trade‑off. 
+​
+Very large	High bias	Low variance	Over‑smoothed, may ignore local patterns. 
+​
+Diagnostic patterns
+
+Plot validation accuracy (or error) vs 
+k
+k to find a region where performance is stable and robust.
+​
+
+If performance fluctuates strongly for nearby 
+k
+k values, the model is likely too sensitive to noise and distance metric choices.
+​
+
+13.5 Strengths, Weaknesses, and Use Cases
+Comparison table
+Aspect	Strengths	Weaknesses
+Conceptual simplicity	Easy to understand and implement. 
+​	Requires careful scaling and distance choice. 
+​
+Training	No explicit training step; store data. 
+​	Prediction is relatively slow for large datasets. 
+​
+Non‑linearity	Captures local, non‑linear decision boundaries. 
+​	Performance degrades in high dimensions. 
+​
+Robustness	Reasonably robust with good 
+k
+k. 
+​	Sensitive to irrelevant features and noise. 
+​
+Typical applications
+
+Small to medium‑sized tabular datasets where interpretability of “similar examples” is useful.
+​
+
+Educational and exploratory settings to illustrate local decision rules and the impact of distance metrics and feature scaling.
+​
+
+13.6 Practical Design Patterns
+Pattern 1 – Baseline local classifier
+
+After basic preprocessing (imputation, scaling), apply KNN with a range of 
+k
+k values and use cross‑validation to assess classification/regression metrics.
+​
+
+Pattern 2 – Feature space sanity check
+
+Use KNN performance to assess whether feature space reflects meaningful similarity: if even optimized KNN performs poorly, the feature representation may not align with the target.
+​
+
+Pattern 3 – Dimensionality and feature selection
+
+Combine KNN with simple feature selection or dimensionality reduction (e.g., PCA) to reduce noise and improve performance in moderately high‑dimensional settings.
+​
+
+13.7 Instance‑Based Learning Playground Hooks
+For your platform:
+
+Allow learners to:
+
+Vary 
+k
+k, distance metric, and feature scaling options.
+​
+
+Compare KNN classification and regression on the same dataset.
+​
+
+Visualize:
+
+Decision boundaries for 2D examples as 
+k
+k changes.
+
+How nearest neighbors shift when scaling is applied or features are added/removed.
+​
+
+This chapter positions instance‑based learning, especially KNN, as a simple yet powerful way to model local structure and as a reference point for understanding distance, scaling, and the bias–variance trade‑off in supervised learning.
+​
+
