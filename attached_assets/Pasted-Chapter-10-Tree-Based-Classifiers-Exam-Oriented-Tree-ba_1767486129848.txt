@@ -1,0 +1,170 @@
+Chapter 10 – Tree‑Based Classifiers (Exam‑Oriented)
+
+Tree‑based classifiers are core exam topics because they power many production‑grade systems and ensembles like Random Forests and Gradient Boosting.
+​
+
+10.1 Decision Tree Classifiers – Core Idea
+Key ideas
+
+A decision tree recursively splits the feature space into regions where most samples share the same label; internal nodes test feature conditions, leaves output class predictions.
+​
+
+Trees naturally capture non‑linear relationships and feature interactions without explicit feature engineering.
+​
+
+Splits and impurity
+
+Common impurity measures: Gini impurity and entropy, both quantify label mix within a node; the algorithm chooses splits that maximize impurity reduction (information gain).
+​
+
+10.2 Tree Construction and Hyperparameters
+Growth process
+
+At each node, the algorithm evaluates candidate splits over features (often using thresholds on numeric features or category partitions) and selects the best according to impurity reduction.
+​
+
+Key hyperparameters
+
+max_depth: maximum depth of the tree; deeper trees capture more complexity but risk overfitting.
+​
+
+min_samples_split, min_samples_leaf: minimum samples to split or be in a leaf; higher values regularize the tree.
+​
+
+max_leaf_nodes: cap on total leaves, controlling complexity and inference time.
+​
+
+Pros and cons table
+Aspect	Advantages	Disadvantages
+Interpretability	Tree paths are intuitive decision rules. 
+​	Large trees become hard to interpret. 
+​
+Data requirements	Handle numeric & categorical features. 
+​	Require regularization to avoid overfitting. 
+​
+Preprocessing	No scaling needed; robust to monotonic transforms. 
+​	Sensitive to small data changes (high variance). 
+​
+10.3 Overfitting, Pruning, and Bias–Variance
+Overfitting behavior
+
+Deep trees with few constraints can memorize training data, resulting in low training error and high test/CV error.
+​
+
+Regularization techniques
+
+Pre‑pruning: set depth, min samples per split/leaf, or max leaf nodes during training.
+​
+
+Post‑pruning: grow a large tree then prune branches that do not improve validation performance (used conceptually; some libraries support it directly).
+​
+
+Bias–variance
+
+Shallow trees → higher bias, lower variance.
+
+Deep trees → lower bias, higher variance.
+​
+
+10.4 Splitting Criteria and Handling Different Targets
+Impurity measures
+
+Gini impurity: favors pure splits and is efficient to compute.
+​
+
+Entropy: rooted in information theory, similar behavior to Gini; the split chosen often coincides.
+​
+
+Class probabilities
+
+Leaves typically store class proportions among training samples in the leaf; predictions can be either majority class or these probabilities.
+​
+
+Handling multi‑class
+
+Tree algorithms naturally extend to multi‑class classification by computing impurity over all classes.
+​
+
+10.5 Trees vs Other Classifiers
+Comparison table
+Aspect	Decision Tree Classifier	Logistic Regression	SVM / Linear Models
+Boundary shape	Non‑linear, axis‑aligned splits. 
+​	Linear (in feature space). 
+​	Linear or kernel‑based non‑linear. 
+​
+Feature scaling	Not required. 
+​	Recommended. 
+​	Required. 
+​
+Interpretability	High (for small/medium trees). 
+​	High (coefficients, odds). 
+​	Moderate to low (especially with kernels). 
+​
+Overfitting risk	High without constraints. 
+​	Moderate; regularization helps. 
+​	Depends on C, kernel, and data. 
+​
+Exam pattern
+
+“Need interpretable, rule‑based model that captures non‑linear interactions” → single decision tree is often appropriate.
+​
+
+10.6 Handling Imbalanced Data and Missing Values
+Imbalanced classes
+
+Trees can bias toward majority class; mitigate by:
+
+Using class weights or sample weights to penalize misclassification of minority more heavily.
+​
+
+Adjusting decision threshold using leaf probabilities and evaluating with F1/PR‑AUC (Chapters 3–4).
+​
+
+Missing values
+
+Common implementations require explicit handling (imputation) before training.
+​
+
+Some tree variants support surrogate splits or special handling of missing values, but conceptually, imputers in the preprocessing pipeline are standard.
+​
+
+10.7 From Single Trees to Ensembles (Preview)
+Limitations of single trees
+
+High variance, sensitive to data resampling.
+​
+
+Often outperformed by ensembles that aggregate many trees.
+​
+
+Bridge to Chapter 11
+
+Random Forests: reduce variance via bagging and random feature subsets.
+​
+
+Gradient Boosted Trees: sequentially correct residuals to achieve high accuracy.
+​
+
+This chapter sets up why ensembles of trees are default choices for many tabular classification problems in both industry and exams.
+​
+
+10.8 Exam‑Oriented Patterns
+Pattern 1 – Interpretable non‑linear classifier
+
+Use a decision tree with:
+
+Sensible max_depth, min_samples_leaf, and min_samples_split.
+​
+
+Evaluation via cross‑validation (Chapter 3) and metrics appropriate to class balance (Chapter 4).
+​
+
+Pattern 2 – Rapid prototype before ensembles
+
+Build a single tree to:
+
+Understand important splits and thresholds.
+
+Generate insight for feature engineering and domain discussion, then move to ensembles (Chapter 11) for performance.
+​
+

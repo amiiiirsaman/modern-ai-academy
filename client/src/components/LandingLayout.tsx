@@ -32,6 +32,11 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
                   Agentic AI
                 </Button>
               </Link>
+              <Link href="/ml">
+                <Button variant="ghost" size="sm" data-testid="link-ml-nav">
+                  ML
+                </Button>
+              </Link>
               <Link href="/executive">
                 <Button variant="ghost" size="sm" data-testid="link-executive-nav">
                   <Crown className="w-4 h-4 mr-1" />

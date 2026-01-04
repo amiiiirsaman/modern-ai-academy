@@ -1,0 +1,209 @@
+Chapter 9 – Support Vector Machines (SVMs, Exam‑Oriented)
+
+This chapter presents SVMs as margin‑based classifiers for both linear and non‑linear decision boundaries, with emphasis on hyperparameters, kernels, and when to choose SVMs in practice.
+​
+
+9.1 Core Idea: Maximum‑Margin Classifier
+Key ideas
+
+An SVM finds the hyperplane that maximizes the margin—the distance between the decision boundary and the closest training points (support vectors).
+​
+
+Maximizing margin improves generalization: wider margins typically mean lower variance models less sensitive to small perturbations in the data.
+​
+
+Hard vs soft margin
+
+Hard‑margin SVM assumes perfectly separable data and enforces zero training error; in practice this is rarely used due to noise.
+​
+
+Soft‑margin SVM introduces a penalty parameter 
+C
+C to balance margin width and misclassification: small 
+C
+C allows more violations (higher bias), large 
+C
+C fits training data more tightly (higher variance).
+​
+
+9.2 Linear vs Kernel SVMs
+Linear SVM
+Uses a linear decision function, suitable when classes are roughly linearly separable in the original feature space or in high‑dimensional sparse spaces (e.g., bag‑of‑words text).
+​
+
+Often competitive with logistic regression on large, sparse, linearly separable problems, especially when hinge loss and margin properties are desirable.
+​
+
+Kernel SVM
+Uses a kernel function 
+K
+(
+x
+i
+,
+x
+j
+)
+K(x 
+i
+ ,x 
+j
+ ) to implicitly project data into a higher‑dimensional feature space where a linear separator may exist.
+​
+
+Common kernels
+
+Kernel	Form / Intuition	Typical use case
+Linear	Dot product in original space.	High‑dimensional sparse data (text, some tabular). 
+​
+RBF (Gaussian)	Similarity via distance; local, smooth boundaries.	Non‑linear boundaries in low–medium dims. 
+​
+Polynomial	Captures interactions up to chosen degree.	Problems with known polynomial structure. 
+​
+9.3 Key Hyperparameters and Their Effects
+C (regularization / penalty)
+
+Controls trade‑off between maximizing margin and minimizing training error.
+
+Small 
+C
+C: wider margin, more misclassifications allowed → higher bias, lower variance.
+
+Large 
+C
+C: narrower margin, fewer misclassifications → lower bias, higher variance, risk of overfitting.
+​
+
+Kernel‑specific
+
+RBF kernel parameter 
+γ
+γ controls how far a single training example’s influence reaches:
+
+Small 
+γ
+γ: smoother decision boundary (more global influence).
+
+Large 
+γ
+γ: very tight, wiggly boundary (high variance).
+​
+
+Exam patterns
+
+“Model is overfitting” → decrease 
+C
+C or 
+γ
+γ for RBF SVM.
+​
+
+“Model underfits and misses complex structure” → increase 
+C
+C and/or 
+γ
+γ cautiously.
+​
+
+9.4 SVMs vs Other Classifiers
+Comparison table
+Aspect	SVM (linear/RBF)	Logistic Regression	Tree / Ensemble (RF/GBM)
+Decision boundary	Margin‑based; linear or kernel non‑linear.	Linear in feature space.	Highly non‑linear, piecewise.
+Output	Scores; probabilities need calibration.	Direct probabilities via logistic function.	Probabilities via averaging/voting.
+Scaling sensitivity	Requires feature scaling.	Benefits from scaling.	Largely insensitive.
+Interpretability	Moderate (support vectors, weights).	High (coefficients, odds).	Lower, especially for ensembles.
+Best use cases	Moderate‑sized, clean feature spaces, complex margins.	Simple baselines, interpretable models.	Strong tabular baselines, complex patterns.
+Key exam cue
+
+SVMs are often chosen in exam questions where margin, kernel non‑linearity, and moderate data size are highlighted, without strong emphasis on probability calibration or interpretability.
+​
+
+9.5 Practical Considerations
+Scaling and preprocessing
+
+Features should be scaled (e.g., standardization) so that no single feature dominates distance computations and margin geometry.
+​
+
+Categorical features must be encoded (one‑hot or similar) before using SVMs, as they operate on numeric vectors.
+​
+
+Imbalanced data
+
+Use class weights to give higher penalty to misclassification of minority class, or adjust decision thresholds on decision scores/probabilities.
+​
+
+Combine with metrics like F1, ROC‑AUC, and PR‑AUC as in Chapters 3–4.
+​
+
+Scalability
+
+Kernel SVMs do not scale well to very large datasets (training cost grows super‑linearly with sample size); linear SVM variants and other algorithms (e.g., linear models, tree ensembles) are preferred at scale.
+​
+
+9.6 Cross‑Validation and Model Selection
+Hyperparameter tuning
+
+Use K‑Fold cross‑validation to search over:
+
+Linear SVM: 
+C
+C.
+
+RBF SVM: pairs of 
+C
+C and 
+γ
+γ.
+​
+
+Workflow pattern
+
+Start with linear SVM as a baseline if features are high‑dimensional or approximately linearly separable.
+
+If performance is insufficient and dataset size allows, move to RBF kernel and tune 
+C
+,
+γ
+C,γ.
+​
+
+Bias–variance behavior
+
+High 
+C
+C and high 
+γ
+γ → low bias, high variance (overfitting).
+
+Low 
+C
+C and low 
+γ
+γ → high bias, low variance (underfitting).
+​
+
+9.7 Exam‑Oriented Design Patterns
+Pattern 1 – Non‑linear decision boundary, moderate dataset
+
+Data is not linearly separable; moderate size; interpretability is not top priority.
+
+Use RBF SVM with scaled features, tune 
+C
+,
+γ
+C,γ via CV, evaluate with ROC‑AUC and F1.
+​
+
+Pattern 2 – High‑dimensional sparse text classification
+
+Many features from term vectors; linearly separable or near‑separable:
+
+Consider linear SVM (hinge loss) vs logistic regression; SVM often offers strong performance with proper regularization.
+​
+
+Pattern 3 – Imbalanced margin‑sensitive classification
+
+Rare positives but clear boundary structure:
+
+Use SVM with class weights and tuned threshold; monitor precision/recall and PR‑AUC.
+​

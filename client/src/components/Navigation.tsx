@@ -323,12 +323,13 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                 currentTrack === "genai" ? "bg-gradient-to-br from-cyan-500 to-blue-500" : 
                 currentTrack === "executive" ? "bg-gradient-to-br from-amber-500 to-orange-500" :
+                currentTrack === "ml" ? "bg-gradient-to-br from-emerald-500 to-teal-500" :
                 "bg-gradient-to-br from-purple-500 to-blue-500"
               }`}>
                 {currentTrack === "executive" ? <Crown className="w-5 h-5 text-white" /> : <Sparkles className="w-5 h-5 text-white" />}
               </div>
               <span className="font-semibold text-lg">
-                {currentTrack === "genai" ? "GenAI" : currentTrack === "executive" ? "Executive" : "Agentic AI"}
+                {currentTrack === "genai" ? "GenAI" : currentTrack === "executive" ? "Executive" : currentTrack === "ml" ? "Machine Learning" : "Agentic AI"}
               </span>
             </Link>
           </div>
@@ -456,6 +457,15 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                   data-testid="button-nav-agentic"
                 >
                   Agentic AI
+                </Button>
+              </Link>
+              <Link href="/ml">
+                <Button 
+                  size="sm" 
+                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "ml" ? "bg-emerald-600/80 text-white" : "bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"}`}
+                  data-testid="button-nav-ml"
+                >
+                  ML
                 </Button>
               </Link>
               <Link href="/executive">
