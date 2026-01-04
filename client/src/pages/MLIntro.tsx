@@ -9,7 +9,7 @@ export default function MLIntro() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 1: Introduction to Machine Learning"
+        title="Introduction to Machine Learning"
         subtitle="What is ML for practitioners - understanding distributions, workflow, and problem framing."
         badge="Part I: Fundamentals"
         breadcrumbs={[

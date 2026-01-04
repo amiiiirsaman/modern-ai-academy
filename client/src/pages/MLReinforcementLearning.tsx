@@ -8,7 +8,7 @@ export default function MLReinforcementLearning() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 22: Introduction to Reinforcement Learning"
+        title="Introduction to Reinforcement Learning"
         subtitle="How an agent learns to act in an environment to maximize cumulative reward over time."
         badge="Part V: Reinforcement Learning"
         breadcrumbs={[

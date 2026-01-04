@@ -8,7 +8,7 @@ export default function MLInstanceBased() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 13: Instance-Based Learning"
+        title="Instance-Based Learning"
         subtitle="K-Nearest Neighbors and lazy learning for local predictions."
         badge="Part II-B: Classification"
         breadcrumbs={[

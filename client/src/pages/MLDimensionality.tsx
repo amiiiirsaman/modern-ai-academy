@@ -8,7 +8,7 @@ export default function MLDimensionality() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 15: Dimensionality Reduction"
+        title="Dimensionality Reduction"
         subtitle="Transform high-dimensional data into compact representations preserving useful structure."
         badge="Part III: Unsupervised Learning"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLHyperparameter() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 29: Hyperparameter Optimization"
+        title="Hyperparameter Optimization"
         subtitle="Systematically search for model settings that improve generalization performance."
         badge="Deployment and Practices"
         breadcrumbs={[

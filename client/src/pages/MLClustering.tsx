@@ -8,7 +8,7 @@ export default function MLClustering() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 14: Clustering Algorithms"
+        title="Clustering Algorithms"
         subtitle="Group similar data points without labels to reveal hidden structure."
         badge="Part III: Unsupervised Learning"
         breadcrumbs={[

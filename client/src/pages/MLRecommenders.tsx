@@ -8,7 +8,7 @@ export default function MLRecommenders() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 27: Recommendation Systems"
+        title="Recommendation Systems"
         subtitle="Suggest items to users by learning preferences from historical interactions and item information."
         badge="Specialized Topics"
         breadcrumbs={[

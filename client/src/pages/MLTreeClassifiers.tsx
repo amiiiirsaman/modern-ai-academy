@@ -8,7 +8,7 @@ export default function MLTreeClassifiers() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 10: Tree-Based Classifiers"
+        title="Tree-Based Classifiers"
         subtitle="Decision trees for classification: recursive splitting, impurity measures, and the foundation for ensemble methods."
         badge="Part II-B: Classification"
         breadcrumbs={[
@@ -287,7 +287,7 @@ export default function MLTreeClassifiers() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam Pattern
+                Common Pattern
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -366,14 +366,14 @@ export default function MLTreeClassifiers() {
                 <li><span className="font-medium text-foreground">Gradient Boosted Trees:</span> Sequentially correct residuals to achieve high accuracy</li>
               </ul>
               <p className="text-sm text-muted-foreground mt-3">
-                This chapter sets up why ensembles of trees are default choices for many tabular classification problems in both industry and exams.
+                This chapter sets up why ensembles of trees are default choices for many tabular classification problems in industry practice.
               </p>
             </CardContent>
           </Card>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">10.8 Exam-Oriented Patterns</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground">10.8 Common Design Patterns</h2>
           
           <div className="space-y-4">
             <Card className="border-blue-500/30 bg-blue-500/5">

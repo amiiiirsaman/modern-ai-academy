@@ -8,7 +8,7 @@ export default function MLConvNets() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 19: Convolutional Neural Networks (CNNs)"
+        title="Convolutional Neural Networks (CNNs)"
         subtitle="Specialized networks for spatial data using convolutions and pooling to learn local patterns."
         badge="Part IV: Deep Learning"
         breadcrumbs={[

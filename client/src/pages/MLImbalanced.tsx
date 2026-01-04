@@ -8,7 +8,7 @@ export default function MLImbalanced() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 4: Handling Imbalanced Data"
+        title="Handling Imbalanced Data"
         subtitle="Metrics, resampling techniques, and algorithm-level approaches for imbalanced classification problems."
         badge="Part I: Fundamentals"
         breadcrumbs={[

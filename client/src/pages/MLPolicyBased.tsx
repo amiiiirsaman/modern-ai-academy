@@ -8,7 +8,7 @@ export default function MLPolicyBased() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 24: Policy-Based Methods"
+        title="Policy-Based Methods"
         subtitle="Learn a policy directly and optimize it to maximize expected return."
         badge="Part V: Reinforcement Learning"
         breadcrumbs={[

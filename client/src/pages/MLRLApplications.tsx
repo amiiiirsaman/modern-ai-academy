@@ -8,7 +8,7 @@ export default function MLRLApplications() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 25: RL Applications"
+        title="RL Applications"
         subtitle="Where agents sequentially decide actions to maximize long-term reward under uncertainty."
         badge="Part V: Reinforcement Learning"
         breadcrumbs={[

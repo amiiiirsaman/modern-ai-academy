@@ -8,7 +8,7 @@ export default function MLNLP() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 28: Natural Language Processing (NLP)"
+        title="Natural Language Processing (NLP)"
         subtitle="Represent, understand, and generate human language for classification, search, translation, and dialogue."
         badge="Specialized Topics"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLProbabilisticClassifiers() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 12: Probabilistic Classifiers"
+        title="Probabilistic Classifiers"
         subtitle="Naive Bayes and Bayesian methods for text classification and baseline modeling."
         badge="Part II-B: Classification"
         breadcrumbs={[
@@ -115,7 +115,7 @@ export default function MLProbabilisticClassifiers() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam Cues
+                Key Indicators
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -173,7 +173,7 @@ export default function MLProbabilisticClassifiers() {
             <CardContent>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li>Baseline for text and simple categorical problems</li>
-                <li>Flagged in exam questions where <span className="font-medium text-foreground">simplicity, speed, and high-dimensional sparse features</span> are emphasized more than maximal accuracy</li>
+                <li>Best suited when <span className="font-medium text-foreground">simplicity, speed, and high-dimensional sparse features</span> are emphasized more than maximal accuracy</li>
               </ul>
             </CardContent>
           </Card>
@@ -214,7 +214,7 @@ export default function MLProbabilisticClassifiers() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-blue-400" />
-                Exam Pattern
+                Common Pattern
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -266,7 +266,7 @@ export default function MLProbabilisticClassifiers() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam-Oriented Takeaway
+                Key Takeaway
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -327,7 +327,7 @@ export default function MLProbabilisticClassifiers() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">12.7 Exam-Oriented Patterns</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground">12.7 Common Design Patterns</h2>
           
           <div className="space-y-4">
             <Card className="border-blue-500/30 bg-blue-500/5">

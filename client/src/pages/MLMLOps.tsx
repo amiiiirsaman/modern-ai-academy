@@ -8,7 +8,7 @@ export default function MLMLOps() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 31: MLOps and Production"
+        title="MLOps and Production"
         subtitle="Extend DevOps principles to ML systems with reliable pipelines, monitoring, and governance."
         badge="Deployment and Practices"
         breadcrumbs={[

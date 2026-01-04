@@ -8,7 +8,7 @@ export default function MLRecurrentNets() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 20: Recurrent Neural Networks (RNNs)"
+        title="Recurrent Neural Networks (RNNs)"
         subtitle="Process sequential data by maintaining hidden state that summarizes past information."
         badge="Part IV: Deep Learning"
         breadcrumbs={[

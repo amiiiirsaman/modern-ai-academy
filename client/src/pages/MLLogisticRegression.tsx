@@ -8,7 +8,7 @@ export default function MLLogisticRegression() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 8: Logistic Regression"
+        title="Logistic Regression"
         subtitle="The baseline classifier for binary and multi-class problems: sigmoid function, odds interpretation, and regularization."
         badge="Part II-B: Classification"
         breadcrumbs={[
@@ -392,7 +392,7 @@ export default function MLLogisticRegression() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">8.9 Exam-Oriented Patterns</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground">8.9 Common Design Patterns</h2>
           
           <div className="space-y-4">
             <Card className="border-blue-500/30 bg-blue-500/5">

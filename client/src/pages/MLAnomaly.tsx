@@ -8,7 +8,7 @@ export default function MLAnomaly() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 16: Anomaly Detection"
+        title="Anomaly Detection"
         subtitle="Identify unusual data points that deviate significantly from normal behavior."
         badge="Part III: Unsupervised Learning"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLNeuralNetworks() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 18: Neural Networks Fundamentals"
+        title="Neural Networks Fundamentals"
         subtitle="Learn complex mappings by stacking neurons into layers with non-linear activations."
         badge="Part IV: Deep Learning"
         breadcrumbs={[

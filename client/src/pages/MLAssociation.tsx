@@ -8,7 +8,7 @@ export default function MLAssociation() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 17: Association Rule Learning"
+        title="Association Rule Learning"
         subtitle="Discover if-then relationships between items in transactional data."
         badge="Part III: Unsupervised Learning"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLEnsembleMethods() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 11: Ensemble Methods"
+        title="Ensemble Methods"
         subtitle="Bagging, Random Forests, Boosting, and Stacking for high-performing ML systems."
         badge="Part II-B: Classification"
         breadcrumbs={[
@@ -175,7 +175,7 @@ export default function MLEnsembleMethods() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam Pattern
+                Common Pattern
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -250,7 +250,7 @@ export default function MLEnsembleMethods() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam Cues
+                Key Indicators
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -277,7 +277,7 @@ export default function MLEnsembleMethods() {
                   Sequentially trains weak learners (often shallow trees), <span className="font-medium text-foreground">re-weighting examples</span> so that later learners focus on previously misclassified samples.
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Combines learners with weights based on individual performance; common for simpler exam questions about boosting intuition.
+                  Combines learners with weights based on individual performance; common for understanding boosting intuition.
                 </p>
               </CardContent>
             </Card>
@@ -340,7 +340,7 @@ export default function MLEnsembleMethods() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-orange-400" />
-                Exam Pattern
+                Common Pattern
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -379,7 +379,7 @@ export default function MLEnsembleMethods() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Combine with Chapter 4 techniques: apply SMOTE/undersampling <span className="font-medium text-foreground">inside CV folds</span>, then train ensembles as classifiers.
+                  Combine with imbalanced data techniques: apply SMOTE/undersampling <span className="font-medium text-foreground">inside CV folds</span>, then train ensembles as classifiers.
                 </p>
               </CardContent>
             </Card>
@@ -440,7 +440,7 @@ export default function MLEnsembleMethods() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam-Oriented View
+                Practical Perspective
               </CardTitle>
             </CardHeader>
             <CardContent>

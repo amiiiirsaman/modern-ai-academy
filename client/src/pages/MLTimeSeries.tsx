@@ -8,7 +8,7 @@ export default function MLTimeSeries() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 26: Time Series Forecasting"
+        title="Time Series Forecasting"
         subtitle="Model future values using past observations, capturing trend, seasonality, cycles, and noise."
         badge="Specialized Topics"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLDataPrep() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 2: Data Preparation & Feature Engineering"
+        title="Data Preparation & Feature Engineering"
         subtitle="Building robust data pipelines, handling missing data, encoding, scaling, and engineering predictive features."
         badge="Part I: Fundamentals"
         breadcrumbs={[

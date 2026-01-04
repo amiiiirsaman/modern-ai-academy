@@ -8,7 +8,7 @@ export default function MLExplainability() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 33: Explainable and Interpretable ML"
+        title="Explainable and Interpretable ML"
         subtitle="Make model behavior understandable to humans at global and local levels."
         badge="Deployment and Practices"
         breadcrumbs={[

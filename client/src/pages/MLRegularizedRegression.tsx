@@ -8,7 +8,7 @@ export default function MLRegularizedRegression() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 6: Regularized Regression"
+        title="Regularized Regression"
         subtitle="Ridge, Lasso, and Elastic Net: control overfitting and handle high-dimensional or correlated features."
         badge="Part II-A: Regression"
         breadcrumbs={[
@@ -188,7 +188,7 @@ export default function MLRegularizedRegression() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam-Style Patterns
+                Common Patterns
               </CardTitle>
             </CardHeader>
             <CardContent>

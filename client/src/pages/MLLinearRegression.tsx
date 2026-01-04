@@ -8,7 +8,7 @@ export default function MLLinearRegression() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 5: Linear Regression"
+        title="Linear Regression"
         subtitle="Foundation regression technique: OLS fitting, assumptions, diagnostics, and practical patterns."
         badge="Part II-A: Regression"
         breadcrumbs={[

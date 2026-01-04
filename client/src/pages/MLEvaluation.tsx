@@ -8,7 +8,7 @@ export default function MLEvaluation() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 3: Cross-Validation & Evaluation"
+        title="Cross-Validation & Evaluation"
         subtitle="Estimating generalization, train-test strategies, CV methods, and performance metrics for regression and classification."
         badge="Part I: Fundamentals"
         breadcrumbs={[

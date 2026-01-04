@@ -8,7 +8,7 @@ export default function MLValueBased() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 23: Value-Based Methods"
+        title="Value-Based Methods"
         subtitle="Learn value functions and derive policies by acting greedily with respect to value estimates."
         badge="Part V: Reinforcement Learning"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLEthics() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 32: Ethical, Fair, and Responsible AI"
+        title="Ethical, Fair, and Responsible AI"
         subtitle="Ensure models are safe, non-discriminatory, transparent, and aligned with legal and societal expectations."
         badge="Deployment and Practices"
         breadcrumbs={[

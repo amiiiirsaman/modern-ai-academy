@@ -8,7 +8,7 @@ export default function MLDeployment() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 30: Model Deployment"
+        title="Model Deployment"
         subtitle="Make trained models available in production with appropriate latency, scalability, and monitoring."
         badge="Deployment and Practices"
         breadcrumbs={[

@@ -8,7 +8,7 @@ export default function MLMonitoring() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 34: Monitoring, Drift, and Experimentation"
+        title="Monitoring, Drift, and Experimentation"
         subtitle="Keep ML systems reliable by tracking data, detecting drift, and safely testing changes with controlled experiments."
         badge="Deployment and Practices"
         breadcrumbs={[

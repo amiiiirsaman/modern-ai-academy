@@ -8,7 +8,7 @@ export default function MLAdvancedRegression() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 7: Advanced Regression"
+        title="Advanced Regression"
         subtitle="Beyond linear models: SVR, decision trees, Random Forests, Gradient Boosting, and KNN for non-linear regression."
         badge="Part II-A: Regression"
         breadcrumbs={[
@@ -48,7 +48,7 @@ export default function MLAdvancedRegression() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-blue-400" />
-                Exam Pattern
+                Common Pattern
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -132,7 +132,7 @@ export default function MLAdvancedRegression() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam-Style Cues
+                Key Indicators
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -288,7 +288,7 @@ export default function MLAdvancedRegression() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam-Style Patterns
+                Common Patterns
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -354,7 +354,7 @@ export default function MLAdvancedRegression() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-blue-400" />
-                Exam Cues
+                Key Indicators
               </CardTitle>
             </CardHeader>
             <CardContent>

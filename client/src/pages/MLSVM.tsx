@@ -8,7 +8,7 @@ export default function MLSVM() {
   return (
     <PageLayout>
       <ContentPage
-        title="Chapter 9: Support Vector Machines"
+        title="Support Vector Machines"
         subtitle="Margin-based classifiers for linear and non-linear decision boundaries with kernel methods."
         badge="Part II-B: Classification"
         breadcrumbs={[
@@ -182,7 +182,7 @@ export default function MLSVM() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Exam Patterns
+                Common Patterns
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -246,12 +246,12 @@ export default function MLSVM() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-emerald-400" />
-                Key Exam Cue
+                Key Indicator
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                SVMs are often chosen in exam questions where <span className="font-medium text-foreground">margin, kernel non-linearity, and moderate data size</span> are highlighted, without strong emphasis on probability calibration or interpretability.
+                SVMs are often the right choice when <span className="font-medium text-foreground">margin, kernel non-linearity, and moderate data size</span> are requirements, without strong emphasis on probability calibration or interpretability.
               </p>
             </CardContent>
           </Card>
@@ -360,7 +360,7 @@ export default function MLSVM() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">9.7 Exam-Oriented Design Patterns</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground">9.7 Practical Design Patterns</h2>
           
           <div className="space-y-4">
             <Card className="border-blue-500/30 bg-blue-500/5">
