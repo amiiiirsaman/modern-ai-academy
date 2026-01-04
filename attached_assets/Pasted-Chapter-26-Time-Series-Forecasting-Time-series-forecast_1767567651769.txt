@@ -1,0 +1,145 @@
+Chapter 26 – Time Series Forecasting
+
+Time series forecasting models future values of a variable using its past observations, capturing components like trend, seasonality, cycles, and noise.
+​
+
+26.1 Time Series Basics
+Core characteristics
+
+A time series is a sequence of observations indexed in time order, usually collected at regular intervals (hourly, daily, monthly, etc.).
+​
+
+Typical components:
+
+Trend: long‑term increase/decrease.
+
+Seasonality: regular, calendar‑driven patterns.
+
+Cyclicity: longer, less regular cycles.
+
+Irregular/noise: residual random variation.
+​
+
+Visualization and diagnostics
+
+Line plots, decomposition (trend/seasonal/residual), and autocorrelation (ACF/PACF) help identify structure and guide model choice.
+​
+
+26.2 Classical Forecasting Methods
+Naïve and baseline methods
+
+Naïve (random walk): forecast equals the last observed value; seasonal naïve uses the last value from the same season (e.g., same day last week).
+​
+
+These baselines provide simple benchmarks for more complex models.
+
+Exponential smoothing family
+
+Simple Exponential Smoothing (SES): weighted average of past values with exponentially decaying weights; good when no clear trend/seasonality.
+​
+
+Extensions (Holt/Holt‑Winters) add components for trend and seasonality (additive or multiplicative) and can further damp long‑term trends.
+​
+
+AR, MA, and ARIMA
+
+AR (Autoregressive): future values are linear functions of past values.
+​
+
+MA (Moving Average): future values depend on past error terms.
+​
+
+ARIMA combines AR, differencing (“I” for Integrated), and MA to handle non‑stationary series with trend.
+​
+
+Seasonal ARIMA (SARIMA) adds seasonal terms to capture recurring patterns at fixed periods.
+​
+
+26.3 Machine Learning and Deep Learning Forecasting
+Feature‑based ML
+
+Many ML models (linear regression, random forests, gradient boosting) can forecast by using lag features (e.g., 
+y
+t
+−
+1
+,
+y
+t
+−
+2
+,
+…
+y 
+t−1
+ ,y 
+t−2
+ ,…) and calendar/exogenous variables as inputs.
+​
+
+Forecasting strategies:
+
+Recursive: model predicts one step ahead and feeds its own predictions back for multi‑step horizons.
+
+Direct: train separate models (or multi‑output models) for each forecast horizon.
+​
+
+Deep learning for time series
+
+RNNs, LSTMs, and sequence models can learn complex temporal dependencies from raw sequences.
+​
+
+CNNs and Transformer‑style architectures are also used for long‑range temporal patterns, often outperforming classic methods on large, complex datasets.
+​
+
+26.4 Seasonality, Multiple Series, and Hierarchies
+Seasonality and multiple seasonalities
+
+Many series exhibit multiple seasonal patterns (e.g., daily + weekly + yearly), requiring models that can represent several periodicities or engineered seasonal features.
+​
+
+Multivariate and exogenous inputs
+
+Including exogenous variables (weather, prices, promotions, events) can significantly improve forecasts when they explain part of the variation.
+​
+
+Hierarchical and grouped forecasting
+
+In hierarchical settings (e.g., national → regional → store), forecasts should be coherent across levels (child series sum to parents).
+​
+
+Hierarchical approaches may:
+
+Forecast at each level independently then reconcile, or
+
+Forecast at one level and allocate forecasts down using historical proportions or learned weights.
+​
+
+26.5 Evaluation, Backtesting, and Workflow
+Error metrics
+
+Common metrics: MAE, RMSE, MAPE and related scaled errors; choice depends on scale, presence of zeros, and business interpretability.
+​
+
+Backtesting
+
+Time‑series cross‑validation uses rolling or expanding windows rather than random splits to mimic real‑world forecasting (train on past, test on future).
+​
+
+Practical workflow
+
+Steps typically include:
+
+Data cleaning and handling missing values/outliers.
+
+Exploratory analysis and decomposition.
+
+Baseline classical models (naïve, exponential smoothing, ARIMA).
+
+ML/deep learning models if complexity and data volume justify it.
+
+Rigorous backtesting and metric comparison before deployment.
+​
+
+This chapter positions time series forecasting as a continuum from classical statistical models to modern ML and deep learning approaches, emphasizing trends, seasonality, multiple series, and hierarchical structure, along with sound evaluation practices.
+​

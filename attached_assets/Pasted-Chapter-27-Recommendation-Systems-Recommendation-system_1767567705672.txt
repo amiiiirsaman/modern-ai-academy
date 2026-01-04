@@ -1,0 +1,185 @@
+Chapter 27 – Recommendation Systems
+
+Recommendation systems suggest items (products, content, services) to users by learning their preferences from historical interactions and item information. They are central to search, e‑commerce, media, and social platforms.
+​
+
+27.1 Problem Setup and Types of Recommenders
+Core setup
+
+Data is typically a user–item interaction matrix (ratings, clicks, views, purchases), often very sparse, plus optional item and user metadata.
+​
+
+Main tasks include:
+
+Rating prediction: estimate a numeric preference (e.g., 1–5 stars).
+
+Top‑N recommendation: produce a ranked list of items per user.
+​
+
+High‑level categories
+
+Content‑based filtering.
+
+Collaborative filtering (neighborhood and model‑based).
+
+Matrix factorization and latent factor models.
+
+Hybrid systems that combine multiple approaches.
+​
+
+27.2 Content‑Based Recommendation
+Key idea
+
+Recommend items similar to those a user liked in the past, based on item features (content), not on the behavior of other users.
+​
+
+Components
+
+Item feature representation: e.g., text features (TF‑IDF, embeddings), categories, tags, structured attributes.
+
+User profile: aggregate of features from items the user interacted with (e.g., weighted average).
+​
+
+Scoring: similarity between user profile and candidate items (cosine similarity, dot product).
+​
+
+Strengths and limits
+
+Works well for new items (cold‑start on items) because it only needs item features.
+
+Limited ability to discover serendipitous items beyond what the user’s profile explicitly resembles.
+​
+
+27.3 Collaborative Filtering
+27.3.1 User‑Based and Item‑Based CF
+User‑based CF
+
+Find users with similar interaction patterns and recommend items that similar users liked but the target user has not seen.
+​
+
+Item‑based CF
+
+Compute item–item similarity from co‑occurrence or co‑rating patterns; recommend items similar to those the user interacted with, based on behavioral similarity, not explicit content.
+​
+
+27.3.2 Strengths and challenges
+Captures collective wisdom and complex tastes that are not easily expressed in item metadata.
+​
+
+Suffers from cold‑start (new users/items with little data) and sparsity issues when interactions are limited.
+​
+
+27.4 Matrix Factorization and Latent Factors
+Core idea
+
+Approximate the user–item interaction matrix 
+R
+R as a product of low‑rank matrices:
+R
+≈
+U
+V
+⊤
+R≈UV 
+⊤
+ , where 
+U
+U and 
+V
+V are low‑dimensional latent vectors for users and items.
+​
+
+Latent factors
+
+Each user is represented by a vector capturing hidden preferences; each item by a vector capturing hidden attributes.
+
+Predicted rating is often a dot product 
+r
+^
+u
+i
+=
+u
+u
+⊤
+v
+i
+r
+^
+  
+ui
+ =u 
+u
+⊤
+ v 
+i
+  (optionally with biases), learned to minimize prediction error with regularization.
+​
+
+Extensions
+
+Incorporate biases (user and item bias terms) to handle global effects.
+
+Add side information (features) to factorization models, or use neural/autoencoder‑based variants for implicit feedback (clicks, views).
+​
+
+Benefits
+
+Scales better than pure neighborhood CF on large, sparse data and captures latent preference structure that may not be obvious from raw features.
+​
+
+27.5 Ranking Metrics and Evaluation
+Pointwise error metrics
+
+For rating prediction tasks:
+
+RMSE, MAE measure how close predicted ratings are to true ratings.
+​
+
+Ranking‑oriented metrics
+
+Precision@K: fraction of recommended items in top K that are relevant.
+
+Recall@K: fraction of all relevant items that appear in top K.
+
+MAP (Mean Average Precision): averages precision across positions where relevant items occur.
+
+NDCG (Normalized Discounted Cumulative Gain): rewards placing relevant items higher in the ranked list using position‑discounted gains.
+​
+
+Offline vs online evaluation
+
+Offline: train/validation splits over historical interactions, using ranking metrics to compare models.
+
+Online: A/B testing in production, measuring business KPIs (CTR, engagement, conversion, revenue, satisfaction).
+​
+
+27.6 Practical Patterns and Hybrid Systems
+Cold‑start and sparsity
+
+New users: use popularity priors, short onboarding questionnaires, or content‑based methods until enough interactions accumulate.
+
+New items: rely on item metadata and content‑based similarity until collaborative signals emerge.
+​
+
+Hybrid recommenders
+
+Combine content‑based and collaborative signals, for example:
+
+Use content features as inputs to matrix factorization or deep models.
+
+Blend scores from multiple recommenders (weighted ensembles, stacking).
+​
+
+Production considerations
+
+Maintain candidate generation + ranking architecture:
+
+Candidate generation: fast, approximate retrieval of dozens–hundreds of likely items.
+
+Ranking: more complex model to score these candidates with rich features and optimized ranking metrics.
+​
+
+This chapter positions recommendation systems as a spectrum from content‑based and neighborhood collaborative filtering to latent factor models and ranking‑optimized pipelines, emphasizing how to represent users/items, handle sparsity and cold‑start, and evaluate recommendations with ranking‑focused metrics.
+​
+
