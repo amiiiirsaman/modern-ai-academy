@@ -1,0 +1,263 @@
+Chapter 12 – Probabilistic Classifiers (Naive Bayes & Bayesian Methods, Exam‑Oriented)
+
+This chapter focuses on Naive Bayes and related probabilistic ideas that appear in exams, especially for text, categorical data, and baseline modeling.
+​
+
+12.1 Bayesian View of Classification
+Key ideas
+
+Probabilistic classifiers model 
+P
+(
+Y
+∣
+X
+)
+P(Y∣X) explicitly, often via Bayes’ rule:
+P
+(
+Y
+∣
+X
+)
+∝
+P
+(
+X
+∣
+Y
+)
+ 
+P
+(
+Y
+)
+P(Y∣X)∝P(X∣Y)P(Y), where 
+P
+(
+Y
+)
+P(Y) is the prior and 
+P
+(
+X
+∣
+Y
+)
+P(X∣Y) is the likelihood.
+​
+
+Predictions can be made by selecting the class with highest posterior probability (MAP decision) or by using the probabilities directly for risk‑based decisions and thresholding.
+​
+
+Use cases
+
+Text classification (spam, sentiment), simple document/topic labeling, and problems where feature independence is a reasonable approximation.
+​
+
+12.2 Naive Bayes Classifiers
+Naive independence assumption
+
+Naive Bayes assumes features are conditionally independent given the class:
+P
+(
+X
+1
+,
+…
+,
+X
+n
+∣
+Y
+)
+=
+∏
+i
+P
+(
+X
+i
+∣
+Y
+)
+P(X 
+1
+ ,…,X 
+n
+ ∣Y)=∏ 
+i
+ P(X 
+i
+ ∣Y).
+​
+
+Despite being unrealistic in many settings, this assumption simplifies computation and often works surprisingly well, especially for text.
+​
+
+Common Naive Bayes variants
+Variant	Feature type / setting
+Gaussian NB	Continuous features modeled with Gaussian likelihoods. 
+​
+Multinomial NB	Count or frequency features (e.g., word counts). 
+​
+Bernoulli NB	Binary features (e.g., word present/absent). 
+​
+Exam cues
+
+“High‑dimensional text features, need a very fast baseline classifier” → Multinomial or Bernoulli Naive Bayes is often highlighted.
+​
+
+12.3 Strengths and Weaknesses of Naive Bayes
+Pros and cons table
+Aspect	Strengths	Weaknesses
+Speed	Extremely fast to train and predict. 
+​	Less flexible than discriminative models. 
+​
+Data hunger	Works well with limited data. 
+​	Strong independence assumption can misfit structure. 
+​
+High dimensions	Handles many features (e.g., vocab) efficiently. 
+​	Correlated features can hurt performance. 
+​
+Interpretability	Likelihoods and priors directly understandable. 
+​	Harder to reason about combined feature effects. 
+​
+When to use
+
+Baseline for text and simple categorical problems.
+
+Flagged in exam questions where simplicity, speed, and high‑dimensional sparse features are emphasized more than maximal accuracy.
+​
+
+12.4 Laplace Smoothing and Handling Zeros
+Zero‑frequency problem
+
+If a feature value never appears with a given class in training data, the corresponding likelihood 
+P
+(
+X
+i
+∣
+Y
+)
+P(X 
+i
+ ∣Y) becomes zero, collapsing the product for that class.
+​
+
+Laplace (add‑one) smoothing
+
+Adding a small constant (often 1) to counts ensures no probability is exactly zero; helps especially in text classification where unseen words appear frequently.
+​
+
+Exam pattern
+
+“Naive Bayes predicts zero probability for documents containing unseen term” → answer points toward smoothing (e.g., Laplace/add‑one).
+​
+
+12.5 Probabilistic Classifiers vs Discriminative Models
+Comparison table
+Aspect	Naive/Bayesian Classifiers	Logistic Regression / SVM
+Modeling approach	Generative (model 
+P
+(
+X
+∣
+Y
+)
+ 
+P
+(
+Y
+)
+P(X∣Y)P(Y)). 
+​	Discriminative (model 
+P
+(
+Y
+∣
+X
+)
+P(Y∣X) or boundary). 
+​
+Assumptions	Independence & parametric likelihoods. 
+​	Fewer distributional assumptions. 
+​
+Data efficiency	Often good with small data. 
+​	May need more data. 
+​
+Flexibility	Limited by likelihood form; independence. 
+​	More flexible decision boundaries. 
+​
+Exam‑oriented takeaway
+
+Naive Bayes is often framed as a fast, simple baseline for classification, particularly for NLP and some categorical data, while logistic regression/SVM/trees/ensembles are go‑to for higher accuracy when resources allow.
+​
+
+12.6 Evaluation, Imbalance, and Calibration
+Evaluation
+
+Same metrics as other classifiers (accuracy, precision, recall, F1, ROC‑AUC, PR‑AUC), with careful treatment for imbalanced data as in Chapters 3–4.
+​
+
+Imbalanced data
+
+Combine Naive Bayes with:
+
+Class priors reflecting true population or adjusted for costs.
+​
+
+Threshold tuning on posterior probabilities to emphasize precision or recall.
+​
+
+Calibration
+
+Naive Bayes probabilities can be poorly calibrated, especially under strong feature dependence; calibration techniques (e.g., Platt scaling, isotonic regression) improve probability quality if needed.
+​
+
+12.7 Exam‑Oriented Patterns
+Pattern 1 – Text classification baseline
+
+Use Multinomial Naive Bayes with:
+
+Bag‑of‑words / TF‑IDF features.
+
+Laplace smoothing.
+
+Evaluation via accuracy, F1, and ROC‑AUC as appropriate.
+​
+
+Pattern 2 – Small dataset, many categorical features
+
+Naive Bayes can offer robust performance when data are limited and feature correlations are not extreme.
+​
+
+Pattern 3 – Fast model comparison
+
+In AutoML or rapid prototyping flows, Naive Bayes serves as a quick baseline against which more complex models (logistic regression, SVMs, tree ensembles) are compared.
+​
+
+12.8 Probabilistic Classifier Playground Hooks
+For your platform:
+
+Allow learners to choose between:
+
+Gaussian, Multinomial, and Bernoulli Naive Bayes.
+​
+
+Controls:
+
+Smoothing parameter (e.g., alpha for Laplace), class prior options.
+​
+
+Visualize:
+
+Class conditional distributions for simple numeric examples.
+
+Confusion matrices and precision/recall/F1 changes as smoothing and priors vary.
+​
+
+This chapter provides the probabilistic perspective and Naive Bayes details that exams typically probe: independence assumption, variants, smoothing, strengths/weaknesses, and where Naive Bayes is favored vs discriminative models.
+​
+

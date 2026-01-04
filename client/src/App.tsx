@@ -93,6 +93,7 @@ import MLDataPrep from "@/pages/MLDataPrep";
 import MLEvaluation from "@/pages/MLEvaluation";
 import MLImbalanced from "@/pages/MLImbalanced";
 import MLLinearRegression from "@/pages/MLLinearRegression";
+import MLRegularizedRegression from "@/pages/MLRegularizedRegression";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -189,6 +190,7 @@ function Router() {
       <Route path="/ml/evaluation" component={MLEvaluation} />
       <Route path="/ml/imbalanced" component={MLImbalanced} />
       <Route path="/ml/linear-regression" component={MLLinearRegression} />
+      <Route path="/ml/regularized-regression" component={MLRegularizedRegression} />
       <Route component={NotFound} />
     </Switch>
   );
