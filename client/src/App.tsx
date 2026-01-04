@@ -90,6 +90,7 @@ import BuyVsMake from "@/pages/BuyVsMake";
 import MLHome from "@/pages/MLHome";
 import MLIntro from "@/pages/MLIntro";
 import MLDataPrep from "@/pages/MLDataPrep";
+import MLEvaluation from "@/pages/MLEvaluation";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -183,6 +184,7 @@ function Router() {
       <Route path="/ml" component={MLHome} />
       <Route path="/ml/intro" component={MLIntro} />
       <Route path="/ml/data-prep" component={MLDataPrep} />
+      <Route path="/ml/evaluation" component={MLEvaluation} />
       <Route component={NotFound} />
     </Switch>
   );
