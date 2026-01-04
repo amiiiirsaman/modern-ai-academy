@@ -195,9 +195,9 @@ const mlNavGroups: NavGroup[] = [
     items: [
       { href: "/ml/logistic-regression", label: "Ch 8: Logistic Regression" },
       { href: "/ml/svm", label: "Ch 9: Support Vector Machines" },
-      { href: "/ml/trees", label: "Ch 10: Tree-Based Classifiers" },
-      { href: "/ml/ensembles", label: "Ch 11: Ensemble Methods" },
-      { href: "/ml/probabilistic", label: "Ch 12: Probabilistic Classifiers" },
+      { href: "/ml/tree-classifiers", label: "Ch 10: Tree-Based Classifiers" },
+      { href: "/ml/ensemble-methods", label: "Ch 11: Ensemble Methods" },
+      { href: "/ml/probabilistic-classifiers", label: "Ch 12: Probabilistic Classifiers" },
       { href: "/ml/instance-based", label: "Ch 13: Instance-Based Learning" },
     ],
   },
