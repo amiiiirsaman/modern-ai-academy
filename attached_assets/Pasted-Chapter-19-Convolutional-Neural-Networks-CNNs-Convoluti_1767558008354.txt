@@ -1,0 +1,115 @@
+Chapter 19 – Convolutional Neural Networks (CNNs)
+
+Convolutional Neural Networks specialize in data with spatial or grid‑like structure (images, feature maps, some time‑series), using convolutions and pooling to learn local patterns that are shared across the input.
+​
+
+19.1 CNN Building Blocks
+Convolutional layers
+
+Apply learnable filters (kernels) that slide over the input and compute local dot products, producing feature maps that highlight patterns such as edges, textures, or shapes.
+​
+
+Filters are shared across spatial locations, drastically reducing parameters compared to fully connected layers and encoding translation invariance.
+​
+
+Pooling layers
+
+Downsample feature maps (e.g., max or average pooling) by summarizing local neighborhoods, reducing spatial resolution while retaining salient information.
+​
+
+Pooling helps with translation invariance and reduces computation and overfitting by shrinking intermediate representations.
+​
+
+19.2 Typical CNN Architecture
+Common structure
+
+Input (e.g., image) → stack of [Conv → Activation → Pool] blocks → one or more fully connected layers → output layer (e.g., softmax for classification).
+​
+
+Early layers learn low‑level features (edges, color contrasts); deeper layers learn higher‑level concepts (parts, objects).
+​
+
+Key hyperparameters
+Filter size (e.g., 3×3, 5×5), number of filters per layer.
+​
+
+Stride (step size of the filter movement) and padding (whether to pad borders).
+​
+
+Pooling type and window size (e.g., 2×2 max pooling).
+​
+
+19.3 Popular CNN Architectures and Patterns
+Classic families
+
+VGG‑style networks: deep stacks of small (3×3) convolutions with occasional pooling; simple but parameter‑heavy.
+​
+
+ResNet: introduces residual connections (skip connections) that add input of a block to its output, enabling very deep networks to train more easily by improving gradient flow.
+​
+
+Design patterns
+
+Use smaller filters (3×3) with deeper stacks rather than large filters; this increases expressive power with fewer parameters.
+​
+
+Combine convolutional blocks with batch normalization and ReLU to stabilize and accelerate training.
+​
+
+19.4 Applications of CNNs
+Image classification
+
+Map an input image to one of many categories (e.g., object recognition, medical image diagnosis) using stacked conv and pooling layers followed by fully connected classification heads.
+​
+
+Object detection and localization (high‑level)
+
+Extend base CNNs to predict bounding boxes and class labels for multiple objects in an image (e.g., anchor‑based methods, region proposals); these typically build on backbone CNN feature extractors.
+​
+
+Other domains
+
+Use 1D convolutions for sequence data (e.g., audio, some time‑series).
+​
+
+Apply CNN blocks to text embeddings or feature maps where local neighborhoods are meaningful.
+​
+
+19.5 Training, Regularization, and Transfer Learning
+Training and regularization
+
+CNNs are trained with gradient‑based optimization (e.g., SGD/Adam) and regularized using weight decay, dropout (often in fully connected layers), and data augmentation (random crops, flips, rotations) to improve generalization.
+​
+
+Batch normalization is commonly used after convolutional layers to stabilize training and allow higher learning rates.
+​
+
+Transfer learning
+
+A common practice is to start from a CNN pretrained on a large dataset (e.g., generic image corpus) and fine‑tune on a smaller task‑specific dataset.
+​
+
+Typical workflows:
+
+Use pretrained CNN as a fixed feature extractor and train a new output head.
+
+Fine‑tune some or all convolutional layers when enough labeled data are available.
+​
+
+19.6 CNN Playground Hooks
+For your platform:
+
+Let learners configure simple CNNs: number of conv layers, filters, kernel sizes, pooling types, and basic data augmentation options.
+​
+
+Visualize:
+
+Intermediate feature maps to show what early and deeper layers detect.
+​
+
+Effects of depth, filter count, and augmentation on training/validation accuracy curves.
+​
+
+This chapter introduces the core ideas of CNNs—convolution, pooling, architecture patterns, applications, and transfer learning—setting up more specialized deep learning topics in subsequent chapters.
+​
+
