@@ -117,6 +117,7 @@ import MLRecommenders from "@/pages/MLRecommenders";
 import MLNLP from "@/pages/MLNLP";
 import MLHyperparameter from "@/pages/MLHyperparameter";
 import MLDeployment from "@/pages/MLDeployment";
+import MLMLOps from "@/pages/MLMLOps";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -237,6 +238,7 @@ function Router() {
       <Route path="/ml/nlp" component={MLNLP} />
       <Route path="/ml/hyperparameter" component={MLHyperparameter} />
       <Route path="/ml/deployment" component={MLDeployment} />
+      <Route path="/ml/mlops" component={MLMLOps} />
       <Route component={NotFound} />
     </Switch>
   );
