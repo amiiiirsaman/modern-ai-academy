@@ -1,0 +1,151 @@
+Chapter 14 – Clustering Algorithms
+
+Clustering groups similar data points together without labels, revealing structure such as customer segments, behavior patterns, or anomaly groups.
+
+14.1 Clustering Basics
+Key ideas
+
+Clustering is an unsupervised task: the algorithm assigns points to groups based on similarity, not predefined targets.
+
+Different algorithms impose different notions of “cluster” (spherical blobs, density regions, chains, probabilistic components), so algorithm choice must match data geometry and scale.
+
+Common use cases
+
+Customer segmentation from behavior or demographics.
+
+Document grouping and topic exploration.
+
+Image feature clustering, anomaly pre‑screening, and pattern discovery in logs or sensor data.
+
+14.2 K‑Means Clustering
+Core idea
+
+K‑Means partitions data into 
+K
+K clusters by minimizing the sum of squared distances between points and their assigned centroids.
+
+The algorithm alternates between assigning points to nearest centroid and recomputing centroids as means of assigned points.
+
+Key properties
+
+Clusters are roughly spherical and similar in size in the feature space where K‑Means operates.
+
+The method is sensitive to initialization, feature scaling, and outliers.
+
+14.2.1 Choosing K and Evaluating K‑Means
+Choosing K
+
+Elbow method: plot within‑cluster sum of squares vs K and look for a point where marginal improvement flattens.
+
+Silhouette score: measures cohesion vs separation; higher average silhouette indicates better cluster structure.
+
+Evaluation patterns
+
+Internal metrics: silhouette, Davies–Bouldin, within‑cluster variance.
+
+External/business evaluation: interpretability of clusters, stability across runs, usefulness for downstream tasks.
+
+14.3 Hierarchical Clustering
+Core idea
+
+Hierarchical clustering builds a hierarchy of clusters, often visualized via a dendrogram, either by:
+
+Agglomerative: start with each point as its own cluster and merge.
+
+Divisive: start with one cluster and recursively split (less common in practice).
+
+Linkage criteria
+
+Single linkage: distance between closest points in clusters; can form “chain” shapes.
+
+Complete linkage: distance between farthest points; tends to form compact clusters.
+
+Average linkage: average pairwise distance; compromise between single and complete.
+
+Ward’s method: merges clusters that cause the smallest increase in total within‑cluster variance.
+
+When it fits
+
+Smaller datasets where detailed cluster structure is important.
+
+Situations where the full hierarchy is useful (e.g., nested customer segments).
+
+14.4 Density‑Based and Model‑Based Clustering
+14.4.1 DBSCAN (Density‑Based Spatial Clustering)
+Core idea
+
+DBSCAN groups points that are densely packed together and marks points in low‑density regions as noise or outliers.
+
+Two main parameters:
+
+eps: neighborhood radius.
+
+min_samples: minimum points to form a dense region.
+
+Strengths
+
+Finds clusters of arbitrary shape (not just spherical).
+
+Automatically identifies outliers as noise.
+
+Does not require specifying the number of clusters in advance.
+
+Limitations
+
+Parameter choice is critical and data‑dependent.
+
+Struggles when densities vary significantly among clusters or in very high dimensions.
+
+14.4.2 Gaussian Mixture Models (GMMs)
+Core idea
+
+Assumes data are generated from a mixture of Gaussian components; each component has its own mean and covariance.
+
+Uses soft assignments: each point has probabilities for belonging to each cluster, rather than a hard label only.
+
+Key properties
+
+Clusters can have different shapes and orientations (via covariance matrices).
+
+Useful when probabilistic cluster membership is needed (e.g., soft segmentation, uncertainty modeling).
+
+14.5 Comparing Clustering Algorithms
+14.5.1 Summary Table
+Algorithm	Assumed cluster shape	Needs K?	Handles noise/outliers	Best for
+K‑Means	Spherical, similar size	Yes	Poor–moderate	Large tabular data, quick segments
+Hierarchical	Varies with linkage; nested	Optional	Poor	Small data, hierarchical structure
+DBSCAN	Arbitrary density‑based shapes	No	Good (marks noise)	Irregular shapes, outlier detection
+GMM	Elliptical (Gaussian components)	Yes	Moderate	Soft assignments, overlapping groups
+14.5.2 Practical selection patterns
+Start with K‑Means for quick baselines on scaled numeric features.
+
+Use hierarchical clustering when hierarchy and interpretability matter more than scale.
+
+Use DBSCAN when clusters are irregular and outliers are important.
+
+Use GMM when soft assignments and different cluster covariances are needed.
+
+14.6 Preprocessing and Evaluation for Clustering
+Preprocessing
+
+Scale features (e.g., standardization) before distance‑based clustering to avoid dominance by high‑magnitude features.
+
+Consider dimensionality reduction (e.g., PCA) for very high‑dimensional data to reduce noise and improve distance meaning.
+
+Evaluation strategies
+
+Internal metrics: silhouette score, within‑cluster variance, etc.
+
+Stability checks: run algorithms with different seeds or subsamples to see if clusters are robust.
+
+External sense‑making: profile clusters using summary statistics, feature distributions, or downstream model performance (e.g., using cluster labels as features in supervised tasks).
+
+14.7 Clustering Playground Hooks
+For your platform:
+
+Let learners switch between K‑Means, hierarchical, DBSCAN, and GMM on sample datasets.
+
+Expose controls for K, linkage, eps, min_samples, and GMM component count and covariance type.
+
+Visualize cluster assignments in 2D/3D projections, silhouette scores, and cluster profiles to illustrate how algorithm choice and parameters change the discovered structure.
+

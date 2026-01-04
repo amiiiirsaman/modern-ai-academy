@@ -1,0 +1,147 @@
+Chapter 15 – Dimensionality Reduction
+
+Dimensionality reduction transforms high‑dimensional data into a lower‑dimensional representation that preserves as much useful structure as possible (variance, class separation, geometry). It is used for noise reduction, visualization, and speeding up downstream models.
+​
+
+15.1 Why Reduce Dimensionality?
+Key ideas
+
+High‑dimensional data (many features) can cause overfitting, increased computation, and counter‑intuitive distance behavior (“curse of dimensionality”).
+​
+
+Dimensionality reduction creates compact representations that retain most of the signal while discarding redundancy and noise.
+​
+
+Typical use cases
+Preprocessing step before clustering or classification to improve performance and robustness.
+​
+
+2D/3D visualization of complex datasets (e.g., embeddings, images, text features).
+​
+
+15.2 Linear Dimensionality Reduction – PCA and Friends
+15.2.1 Principal Component Analysis (PCA)
+Core idea
+
+PCA finds orthogonal directions (principal components) that capture the maximum variance in the data; the first few components often explain most of the variability.
+​
+
+Key properties
+
+Components are linear combinations of original features and are uncorrelated with each other.
+​
+
+Explained variance ratio indicates how much total variance each component captures, guiding how many components to keep.
+​
+
+Workflow pattern
+
+Standardize features → compute PCA → choose number of components to reach desired variance (e.g., 90–95%) → use transformed features in downstream models.
+​
+
+15.2.2 Other linear methods (high‑level)
+Singular Value Decomposition (SVD): matrix factorization closely related to PCA; often used on sparse matrices (e.g., text term–document matrices).
+​
+
+Linear Discriminant Analysis (LDA, as a dimensionality reducer): supervised method that finds projections maximizing class separation.
+​
+
+15.3 Non‑Linear Dimensionality Reduction
+15.3.1 t‑SNE (t‑Distributed Stochastic Neighbor Embedding)
+Core idea
+
+t‑SNE preserves local neighborhoods by mapping high‑dimensional distances into probabilities and minimizing divergence between high‑ and low‑dim distributions.
+​
+
+Key characteristics
+
+Excellent for 2D/3D visualization of high‑dimensional data (e.g., embeddings, image features).
+​
+
+Non‑parametric and primarily for visualization; not typically used as a feature transformation in production pipelines.
+​
+
+15.3.2 UMAP (Uniform Manifold Approximation and Projection)
+Core idea
+
+UMAP assumes data lies on a manifold and learns a low‑dimensional representation preserving both local and some global structure.
+​
+
+Properties
+
+Often faster and better at preserving global structure than t‑SNE, while still providing high‑quality visualizations.
+​
+
+Can be used both for visualization and, cautiously, as a feature transform prior to clustering or classification.
+​
+
+15.4 Choosing a Dimensionality Reduction Method
+Summary table
+Method	Type	Main goal	Typical use case
+PCA	Linear	Capture max variance, orthogonal comps. 
+​	Preprocessing, noise reduction, speed‑up. 
+​
+SVD	Linear	Factorize large/sparse matrices. 
+​	Text/topic features, latent factors. 
+​
+LDA (linear)	Linear, supervised	Maximize class separation. 
+​	Pre‑projection for classification. 
+​
+t‑SNE	Non‑linear	Preserve local neighborhoods. 
+​	2D/3D visualization of clusters. 
+​
+UMAP	Non‑linear	Preserve manifold structure. 
+​	Visualization; sometimes pre‑step for clustering. 
+​
+Selection patterns
+Use PCA when wanting a general‑purpose linear compression prior to clustering, regression, or classification.
+​
+
+Use t‑SNE or UMAP when the primary goal is visual exploration of high‑dimensional structure rather than model features.
+​
+
+15.5 Practical Considerations and Pitfalls
+Scaling and centering
+
+Standardize features before PCA/SVD to prevent high‑variance features from dominating components.
+​
+
+Interpretability
+
+PCA components are linear combinations of many features and can be harder to interpret; they trade simple meaning for mathematical convenience.
+​
+
+For highly regulated domains needing clear feature explanations, use reduction judiciously and maintain a mapping from components back to contributing features.
+​
+
+Model performance
+
+Dimensionality reduction can:
+
+Improve generalization by removing noise and redundancy.
+
+Hurt performance if informative features are discarded or if components lose information relevant to the target in supervised tasks.
+​
+
+Integration into pipelines
+
+Fit dimensionality reduction on training data only, then apply the learned transformation to validation and test sets to avoid leakage.
+​
+
+15.6 Dimensionality Reduction Playground Hooks
+For your platform:
+
+Allow learners to select PCA, t‑SNE, or UMAP and set parameters (e.g., number of components, perplexity or neighbors).
+​
+
+Visualize:
+
+Scree plots / explained variance curves for PCA.
+​
+
+2D/3D scatter plots showing cluster structures under different methods and parameter settings.
+​
+
+This chapter positions dimensionality reduction as a core tool for making high‑dimensional problems more tractable, improving model robustness, and enabling rich visual exploration of complex datasets.
+​
+

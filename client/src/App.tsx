@@ -101,6 +101,7 @@ import MLTreeClassifiers from "@/pages/MLTreeClassifiers";
 import MLEnsembleMethods from "@/pages/MLEnsembleMethods";
 import MLProbabilisticClassifiers from "@/pages/MLProbabilisticClassifiers";
 import MLInstanceBased from "@/pages/MLInstanceBased";
+import MLClustering from "@/pages/MLClustering";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -205,6 +206,7 @@ function Router() {
       <Route path="/ml/ensemble-methods" component={MLEnsembleMethods} />
       <Route path="/ml/probabilistic-classifiers" component={MLProbabilisticClassifiers} />
       <Route path="/ml/instance-based" component={MLInstanceBased} />
+      <Route path="/ml/clustering" component={MLClustering} />
       <Route component={NotFound} />
     </Switch>
   );

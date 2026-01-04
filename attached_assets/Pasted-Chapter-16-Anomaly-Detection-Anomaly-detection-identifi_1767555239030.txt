@@ -1,0 +1,177 @@
+Chapter 16 – Anomaly Detection
+
+Anomaly detection identifies unusual data points or patterns that deviate significantly from normal behavior, such as fraud, equipment failures, security incidents, or data quality issues.
+​
+
+16.1 Problem Framing and Types of Anomalies
+Key ideas
+
+Anomalies (outliers) are rare, unexpected observations that do not conform to the bulk of the data.
+​
+
+Anomaly detection is often used when labels are scarce or unavailable, making it a primarily unsupervised or semi‑supervised task.
+​
+
+Types of anomalies
+Point anomalies: individual observations that are unusual given the overall distribution (e.g., extremely high transaction amount).
+​
+
+Contextual anomalies: observations that are anomalous in a specific context (e.g., high temperature is normal midday but anomalous at night).
+​
+
+Collective anomalies: groups of observations that together are anomalous (e.g., a series of small but unusual API calls).
+​
+
+16.2 Statistical and Distance‑Based Methods
+16.2.1 Statistical approaches
+Concept
+
+Assume data follow some distribution (e.g., Gaussian); points in low‑probability regions (e.g., beyond a threshold number of standard deviations) are flagged as anomalies.
+​
+
+Properties
+
+Simple to interpret and implement when distributional assumptions are roughly valid.
+​
+
+Less effective when data distributions are multimodal or highly non‑Gaussian.
+​
+
+16.2.2 Distance and density methods
+k‑Nearest Neighbors (KNN) anomaly scores
+
+Use average distance to 
+k
+k nearest neighbors: points far from their neighbors are considered anomalous.
+​
+
+Local Outlier Factor (LOF)
+
+Compares local density of each point to the density of its neighbors; points with significantly lower local density are flagged as outliers.
+​
+
+Characteristics
+
+Capture local structure and can detect anomalies in regions where global thresholds fail.
+​
+
+Sensitive to feature scaling and high dimensionality; require careful preprocessing.
+​
+
+16.3 Isolation Forest and One‑Class SVM
+16.3.1 Isolation Forest
+Core idea
+
+Isolation Forest builds an ensemble of random trees that randomly split features; anomalies are easier to isolate and thus tend to have shorter average path lengths in the trees.
+​
+
+Properties
+
+Works well on high‑dimensional tabular data and can scale to large datasets.
+​
+
+Like other tree‑based methods, does not require feature scaling but can still benefit from sensible preprocessing.
+​
+
+16.3.2 One‑Class SVM
+Core idea
+
+Learns a boundary around the majority (normal) class in feature space; points lying outside this boundary are treated as anomalies.
+​
+
+Properties
+
+Suitable when training data primarily contain normal examples and anomalies are scarce or unlabeled.
+​
+
+Sensitive to kernel choice, feature scaling, and parameters such as nu (expected fraction of anomalies) and gamma (for RBF kernel).
+​
+
+16.4 Anomaly Detection vs Supervised Classification
+Comparison table
+Aspect	Anomaly Detection	Supervised Classification
+Labels	Few or none for anomalies. 
+​	Labeled examples for each class. 
+​
+Goal	Model “normal” behavior, flag deviations. 
+​	Learn boundaries between labeled classes. 
+​
+Class balance	Extremely skewed, anomalies rare. 
+​	Variable; imbalance handled via Chapter 4. 
+​
+When to choose	Scarce labels, evolving anomalies. 
+​	Sufficient labeled anomalies and normals. 
+​
+Design pattern
+
+When reliable anomaly labels become available at scale, it can be beneficial to reframe as supervised classification and apply imbalance techniques from Chapter 4.
+​
+
+16.5 Preprocessing, Evaluation, and Thresholding
+Preprocessing
+
+Handle missing values and outliers carefully; extreme values might be genuine anomalies or data errors.
+​
+
+Scale features for distance‑ and kernel‑based methods (KNN, LOF, One‑Class SVM) so that each dimension contributes appropriately.
+​
+
+Evaluation strategies
+
+When some labels exist: use precision, recall, F1, ROC‑AUC, and PR‑AUC focusing on the anomaly class.
+​
+
+When labels are absent: rely on:
+
+Manual inspection of top‑ranked anomalies.
+
+Business feedback, domain expert review.
+
+Stability across runs and parameter settings.
+​
+
+Threshold selection
+
+Many methods produce anomaly scores; a threshold converts scores into binary decisions.
+​
+
+Thresholds are often chosen by:
+
+Targeting a fraction of points (e.g., top 1% most anomalous).
+
+Validating against any available labeled sample or business constraints.
+​
+
+16.6 Practical Patterns and Use Cases
+Pattern 1 – Tabular anomaly detection with limited labels
+
+Apply Isolation Forest or One‑Class SVM after basic preprocessing.
+​
+
+Use anomaly scores to rank instances for investigation; refine model using feedback from analysts.
+​
+
+Pattern 2 – Local density anomalies
+
+Use LOF or KNN‑based methods where local density structure is important (e.g., spatial data, local behavior clusters).
+​
+
+Pattern 3 – Hybrid supervised/unsupervised approach
+
+Use an unsupervised anomaly detector to generate candidate anomalies; once some are labeled, train a supervised classifier with imbalance handling.
+​
+
+16.7 Anomaly Detection Playground Hooks
+For your platform:
+
+Allow switching between Isolation Forest, One‑Class SVM, KNN/LOF, and simple statistical thresholds.
+​
+
+Visualize:
+
+Anomaly scores and detected points over 2D/3D projections.
+
+How changing parameters (e.g., nu, contamination rate, eps, min_samples) affects which points are flagged.
+​
+
+This chapter positions anomaly detection as a toolkit for finding rare, unusual behavior when labels are sparse, tying together statistical, distance‑based, tree‑based, and one‑class methods along with their trade‑offs and practical usage patterns.
