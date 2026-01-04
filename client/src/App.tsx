@@ -111,6 +111,7 @@ import MLRecurrentNets from "@/pages/MLRecurrentNets";
 import MLReinforcementLearning from "@/pages/MLReinforcementLearning";
 import MLValueBased from "@/pages/MLValueBased";
 import MLPolicyBased from "@/pages/MLPolicyBased";
+import MLRLApplications from "@/pages/MLRLApplications";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -225,6 +226,7 @@ function Router() {
       <Route path="/ml/reinforcement-learning" component={MLReinforcementLearning} />
       <Route path="/ml/value-based" component={MLValueBased} />
       <Route path="/ml/policy-based" component={MLPolicyBased} />
+      <Route path="/ml/rl-applications" component={MLRLApplications} />
       <Route component={NotFound} />
     </Switch>
   );

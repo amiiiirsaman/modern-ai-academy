@@ -1,0 +1,119 @@
+Chapter 29 – Hyperparameter Optimization
+
+Hyperparameter optimization systematically searches for model settings (hyperparameters) that improve generalization performance, using structured search strategies, validation schemes, and stopping rules.
+​
+
+29.1 Hyperparameters and the Tuning Problem
+Key ideas
+
+Hyperparameters control model capacity and behavior (e.g., tree depth, learning rate, regularization strength, number of layers), and are not learned directly from the training loss.
+​
+
+Poor hyperparameters can cause underfitting, overfitting, or unstable training; systematic search paired with robust validation is essential for reliable models.
+​
+
+Tuning workflow (high‑level)
+
+Define search space → choose search strategy → evaluate candidates with cross‑validation or validation splits → select best configuration → retrain on full training data.
+​
+
+29.2 Grid Search and Random Search
+Grid search
+Enumerates all combinations of hyperparameters over predefined discrete grids (e.g., depth ∈ {3, 5, 7}, learning rate ∈ {0.01, 0.1}).
+​
+
+Simple and exhaustive over the grid, but becomes very expensive as the number of hyperparameters or grid resolution grows.
+​
+
+Random search
+Samples hyperparameter combinations at random from specified distributions or ranges (e.g., log‑uniform for learning rate).
+​
+
+Often finds good configurations more efficiently than grid search in high‑dimensional spaces, because performance is frequently sensitive to only a subset of hyperparameters.
+​
+
+Comparison table
+Aspect	Grid search	Random search
+Coverage	Exhaustive on defined grid. 
+​	Stochastic sampling of space. 
+​
+Efficiency	Poor in high dimensions. 
+​	Better for many hyperparameters. 
+​
+Implementation	Very simple. 
+​	Also simple, more flexible ranges. 
+​
+29.3 Bayesian and Adaptive Search
+Motivation
+
+Grid and random search treat evaluations independently; Bayesian methods use past evaluations to propose promising new configurations, aiming to reduce the number of expensive model trainings.
+​
+
+Bayesian optimization (conceptual)
+
+Build a surrogate model (e.g., Gaussian process, tree‑based regressor) mapping hyperparameters to validation performance, with uncertainty estimates.
+​
+
+Use an acquisition function (e.g., expected improvement) to choose the next hyperparameter set that balances exploration (try uncertain regions) and exploitation (refine good regions).
+​
+
+Variants and frameworks
+
+Tree‑structured Parzen Estimators (TPE) and other adaptive search algorithms scale better to high dimensions and mixed discrete/continuous spaces.
+​
+
+Successive halving / Hyperband‑style approaches allocate more resources (epochs, data) only to promising configurations, improving efficiency.
+​
+
+29.4 Early Stopping and CV‑Based Tuning
+Early stopping
+
+During training (especially for iterative models like boosted trees and neural networks), stop when validation loss stops improving for a configured patience window, instead of training for a fixed large number of iterations.
+​
+
+Acts as both a regularizer and a resource saver, preventing overfitting and reducing compute cost.
+​
+
+Cross‑validation (CV) for tuning
+
+Use K‑Fold or stratified K‑Fold CV to evaluate hyperparameter settings on multiple splits, reducing variance in performance estimates.
+​
+
+For time‑series or ordered data, use time‑series CV (rolling or expanding windows) rather than random shuffling to respect temporal structure.
+​
+
+Best‑practice pattern
+Nested process: inner CV loop for hyperparameter selection, outer CV or held‑out test set for unbiased performance estimation, avoiding leakage from repeated tuning on the same test data.
+​
+
+29.5 AutoML Concepts and Practical Patterns
+AutoML concepts
+
+AutoML systems automate parts of the ML pipeline:
+
+Model and hyperparameter search (often using random/Bayesian/search‑with‑bandits).
+
+Feature preprocessing choices (e.g., scaling, encoding).
+
+Ensembling of top models for robustness.
+​
+
+Advantages and considerations
+
+Reduce manual tuning effort and provide strong baselines, especially in tabular settings.
+​
+
+Still require careful metric selection, data splitting, and awareness of domain constraints (latency, interpretability, fairness).
+​
+
+Tuning design patterns
+Start with coarse random search or Bayesian search over wide ranges, then narrow around promising regions with finer search.
+​
+
+Combine early stopping and resource‑allocation schemes (e.g., fewer epochs or smaller samples for initial screening) to cheaply discard poor configurations.
+​
+
+Always keep a strictly untouched test set (or external validation) for final model assessment after tuning is complete.
+​
+
+This chapter presents hyperparameter optimization as a structured process, from simple grid and random search to Bayesian/adaptive methods, combined with early stopping, cross‑validated evaluation, and AutoML‑style automation to produce robust, well‑tuned models.

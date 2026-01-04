@@ -224,6 +224,7 @@ const mlNavGroups: NavGroup[] = [
       { href: "/ml/reinforcement-learning", label: "Ch 22: Introduction to RL" },
       { href: "/ml/value-based", label: "Ch 23: Value-Based Methods" },
       { href: "/ml/policy-based", label: "Ch 24: Policy-Based Methods" },
+      { href: "/ml/rl-applications", label: "Ch 25: RL Applications" },
     ],
   },
   {

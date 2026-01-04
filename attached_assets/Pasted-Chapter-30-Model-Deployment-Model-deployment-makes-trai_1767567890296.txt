@@ -1,0 +1,94 @@
+Chapter 30 – Model Deployment
+
+Model deployment makes trained models available in production so other systems or users can get predictions reliably, with appropriate latency, scalability, and monitoring.
+
+30.1 Batch vs Real‑Time Inference
+Batch inference
+
+Predictions are computed for many records at once on a schedule (e.g., nightly jobs), then stored for later use (e.g., daily churn scores, next‑day demand forecasts).
+
+Best when latency is not critical and inputs change relatively slowly; allows efficient use of compute and simpler infrastructure.
+
+Real‑time / online inference
+
+Predictions are computed on demand per request (e.g., API call during a web or mobile interaction), with strict latency budgets (milliseconds to low seconds).
+
+Needed when decisions depend on fresh context (current session, latest events) and must respond interactively.
+
+30.2 Online vs Offline Inference Patterns
+Offline (precomputed) inference
+
+Models run in background pipelines; outputs are stored in a database, cache, or feature store, then looked up at request time.
+
+Common pattern: precompute user scores, risk flags, or recommendations and serve them like any other data record.
+
+Online (on‑the‑fly) inference
+
+The live service receives inputs, performs feature transformation, calls the model, and returns predictions immediately.
+
+Often implemented as a stateless service exposing an HTTP/gRPC API, fronted by load balancers and integrated with authentication, logging, and monitoring.
+
+Hybrid approaches
+
+Use offline predictions for “base” scores and combine them with lightweight real‑time features via a smaller online model or rules, balancing freshness and cost.
+
+30.3 Latency, Throughput, and Scaling
+Latency and throughput
+
+Latency is per‑request response time; throughput is number of predictions per unit time.
+
+Real‑time APIs must meet tight p95/p99 latency SLOs, while batch systems focus more on overall job completion time and cost.
+
+Scaling strategies
+
+Horizontal scaling: run multiple instances of the inference service behind a load balancer; add or remove instances based on traffic.
+
+Use efficient model runtimes (e.g., optimized libraries, quantized models, hardware acceleration) to reduce per‑request compute cost and improve concurrency.
+
+30.4 Deployment Architectures and Environments
+Common architectures
+
+Embedded models: model logic bundled directly into application binaries or libraries (simple models, strict latency).
+
+Microservice pattern: model exposed as a separate service with its own lifecycle, enabling independent scaling and rolling updates.
+
+Serverless / function‑as‑a‑service: inference endpoints implemented as functions that auto‑scale with request volume, suitable for spiky or low‑average traffic.
+
+Environment considerations
+
+Containerization (e.g., Docker) standardizes dependencies and simplifies deployment across environments (dev, staging, prod).
+
+Separate staging/pre‑prod environments enable safe validation and load testing before promoting new versions to production.
+
+30.5 Production Concerns: Versioning, Monitoring, and Safety
+Model and schema versioning
+
+Assign explicit versions to models, input schemas, and feature pipelines; store metadata (training data, code, hyperparameters) for reproducibility and rollback.
+
+Support side‑by‑side deployment of multiple versions for A/B testing or incremental rollout.
+
+Monitoring and observability
+
+Track operational metrics (latency, error rates, throughput) and ML‑specific metrics (prediction distributions, input feature drift, performance on labeled holdout samples).
+
+Detect data drift, concept drift, and degradation of business KPIs to trigger retraining or rollback.
+
+Safety and rollout strategies
+
+Use canary or shadow deployments: send a fraction or copy of traffic to a new model while keeping the old model as primary until confidence is established.
+
+Implement timeouts, graceful degradation (fallback rules or baselines), and strict resource limits to protect upstream and downstream systems.
+
+30.6 Deployment Patterns by Use Case
+Low‑latency personalization / ranking
+
+Real‑time API with caching of frequently requested predictions or features, plus offline precomputation of heavy components (e.g., candidate generation for recommenders).
+
+Risk scoring and back‑office analytics
+
+Batch or micro‑batch pipelines that score large populations on schedules and feed dashboards, reports, or downstream systems.
+
+High‑criticality domains
+
+Strong emphasis on auditability, explainability, rigorous testing, human‑in‑the‑loop review, and tightly controlled deployment workflows (change management, approvals) before models influence critical decisions.
+
