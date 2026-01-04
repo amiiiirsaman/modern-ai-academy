@@ -1,0 +1,112 @@
+Chapter 34 – Monitoring, Drift, and Experimentation
+
+Monitoring and experimentation keep ML systems reliable after deployment by tracking data and performance, detecting drift, triggering retraining, and safely testing changes with controlled experiments.
+​
+
+34.1 Data and Concept Drift
+Types of drift
+
+Data (covariate) drift: the distribution of input features changes over time (e.g., new user behaviors, market shifts), even if the relationship between inputs and outputs stays similar.
+​
+
+Concept drift: the underlying relationship between inputs and target changes (e.g., what “high risk” looks like evolves), so the same inputs should now map to different outputs.
+​
+
+Detection
+
+Compare recent feature distributions to training baselines using statistical tests or distance measures; monitor target distributions and error patterns when labels are available.
+​
+
+34.2 Performance Monitoring and Retraining Triggers
+Performance monitoring
+
+Track predictive metrics (e.g., accuracy, AUC, F1, RMSE) on:
+
+Delayed labels from production.
+
+Periodic replays of recent data against updated ground truth.
+​
+
+Complement with business metrics (conversion, revenue, risk losses) to capture real‑world impact.
+​
+
+Retraining triggers
+
+Time‑based: retrain on a schedule (e.g., weekly, monthly) to incorporate new data.
+​
+
+Event‑based: retrain when monitored metrics or drift indicators cross defined thresholds, or after major business/process changes.
+​
+
+34.3 A/B Testing and Online vs Offline Evaluation
+Offline evaluation
+
+Use held‑out test sets or backtests to compare candidate models before deployment, ensuring they meet minimum performance and fairness criteria.
+​
+
+Offline tests are fast and safe but may not capture all real‑world effects (feedback loops, user adaptation, system integration issues).
+​
+
+A/B testing (online experiments)
+
+Randomly assign users, sessions, or traffic segments to control (current model) and treatment (new model) and measure differences in key metrics (KPIs).
+​
+
+Requires sufficient sample size and duration to detect meaningful effects with statistical confidence, while respecting guardrails on negative impact.
+​
+
+Experimentation patterns
+
+Start with small traffic share for new models (e.g., 5–10%), then ramp up gradually as evidence accumulates.
+​
+
+34.4 Bandit‑Style and Adaptive Experimentation
+Limitations of fixed A/B tests
+
+Standard A/B tests keep allocation fixed during the experiment, which can be inefficient if one variant is clearly better or worse.
+​
+
+Bandit approaches (high‑level)
+
+Multi‑armed bandits dynamically adjust traffic allocation based on observed performance, sending more traffic to better‑performing variants while still exploring alternatives.
+​
+
+Contextual bandits condition decisions on user/context features, bridging recommendation/personalization and experimentation.
+​
+
+Use cases
+
+Continuous optimization of ranking, pricing, or content selection policies where exploration and exploitation need to be balanced online.
+​
+
+34.5 Practical Monitoring and Operations Patterns
+Dashboards and alerts
+
+Build dashboards for:
+
+Input feature and prediction distributions over time.
+
+Performance metrics by segment (e.g., geography, device, demographic groups).
+
+Experiment results with confidence intervals and guardrail metrics.
+​
+
+Runbooks and processes
+
+Define clear runbooks for what to do when:
+
+Drift indicators exceed limits.
+
+Model performance degrades beyond thresholds.
+
+Experiments show regressions or mixed results.
+​
+
+Lifecycle integration
+
+Combine monitoring, drift detection, retraining, and experimentation into the broader MLOps pipeline so that models evolve safely and systematically rather than via ad‑hoc changes.
+​
+
+This chapter positions monitoring, drift handling, retraining strategies, and experimentation (including bandit‑style approaches) as core practices for keeping production ML systems robust, adaptive, and trustworthy over time.
+​
+

@@ -1,0 +1,143 @@
+Chapter 33 – Explainable & Interpretable ML
+
+Explainable and interpretable ML focuses on making model behavior understandable to humans, both at the whole‑model (global) level and per‑prediction (local) level.
+​
+
+33.0 Explain Like I’m 5 (Eli‑5)
+Imagine a model as a mystery box that decides things—like who gets a loan or which movie to show you.
+​
+
+Explainability is about opening that box enough to say, in simple language, “These were the main reasons for this decision.”
+​
+
+Sometimes we want to know what it usually cares about (global explanation), and sometimes we want to know why it made this specific decision for this person (local explanation).
+​
+
+33.1 Global vs Local Explanations
+Global explanations
+
+Describe how a model behaves on average: which features matter most overall, how predictions change across feature ranges, and what general rules the model has learned.
+​
+
+Examples: global feature importance rankings, global surrogate models (e.g., a shallow tree approximating a complex model).
+​
+
+Local explanations
+
+Explain a single prediction by showing which features pushed the output up or down for that specific instance.
+​
+
+Examples: per‑instance feature attributions (SHAP, LIME), local decision paths in a tree, or per‑instance partial plots.
+​
+
+33.2 Feature Importance
+Model‑based importance
+
+Tree‑based models expose impurity‑ or gain‑based feature importance, measuring how much each feature reduces loss across splits.
+​
+
+Permutation importance measures performance drop when a feature’s values are randomly shuffled, capturing how much the model actually relies on that feature.
+​
+
+Caveats
+
+Importance scores can be biased toward high‑cardinality or correlated features; inspecting correlations and using permutation‑based methods can provide a more faithful picture.
+​
+
+33.3 Partial Dependence and ICE Plots
+Partial Dependence Plots (PDP)
+
+PDPs show the average effect of one (or two) features on predictions, marginalizing over other features.
+​
+
+They help answer questions like, “On average, how does predicted risk change as age increases?”
+​
+
+Individual Conditional Expectation (ICE)
+
+ICE plots show the effect of a feature per instance, plotting one curve per sample, revealing heterogeneity and interactions that PDPs may hide.
+​
+
+Usage pattern
+
+Start with PDP to see global patterns, then add ICE curves (or centered ICE) to detect subgroups and non‑uniform effects.
+​
+
+33.4 SHAP and LIME
+LIME (Local Interpretable Model‑agnostic Explanations)
+
+LIME approximates the model locally around a specific instance with a simple interpretable model (e.g., a linear model) fitted on perturbed samples.
+​
+
+It produces local feature weights indicating how each feature contributed to that particular prediction.
+​
+
+SHAP (SHapley Additive exPlanations)
+
+SHAP is based on Shapley values from cooperative game theory, distributing a prediction’s deviation from a baseline among features in a principled way.
+​
+
+It provides both local attributions (per‑instance values) and global summaries (e.g., feature importance, SHAP dependence plots) from the same framework.
+​
+
+Comparison table
+Aspect	LIME	SHAP
+Principle	Local surrogate model. 
+​	Shapley value theory. 
+​
+Output	Local feature weights. 
+​	Consistent feature attributions. 
+​
+Scope	Primarily local. 
+​	Local and aggregated global. 
+​
+33.5 Monotonic and Constrained Models
+Monotonicity constraints
+
+Monotonic constraints enforce that predictions move only in a specified direction as certain features increase (e.g., predicted default risk should not decrease as number of prior defaults increases).
+​
+
+Some tree‑based and generalized additive models allow monotonic constraints per feature, which can improve trust and simplify validation with domain experts.
+​
+
+Interpretable model families
+
+Generalized Additive Models (GAMs) and boosted GAM variants model the prediction as a sum of simple, smooth feature effects (and possibly low‑order interactions), providing clear “feature vs outcome” curves.
+​
+
+Rule‑based and shallow tree models provide explicit decision logic, trading off some accuracy for transparency and ease of explanation.
+​
+
+Design pattern
+
+In high‑risk domains, start with inherently interpretable or constrained models where possible, then augment with post‑hoc explanations (PDP/ICE, SHAP/LIME) if more complex models are needed for performance.
+​
+
+33.6 Practical Patterns for Explainability
+Model selection and documentation
+
+Choose the simplest model class that meets performance requirements, especially in regulated or safety‑critical settings.
+​
+
+Document intended use, limitations, key features, and explanation methods, so stakeholders understand how to interpret outputs.
+​
+
+Combining tools
+
+Use global importance and PDP/ICE to understand overall behavior, then SHAP/LIME or local surrogates for case‑by‑case explanations (for example, “why was this loan denied?”).
+​
+
+Cross‑check explanations with domain experts to ensure they align with domain logic and do not reveal spurious correlations.
+​
+
+Integration into products
+
+Surface explanations in user interfaces at the right level of detail (e.g., top 3–5 contributing factors) and provide deeper drill‑downs for expert users.
+​
+
+Ensure explanation outputs themselves are logged and monitored, especially when they influence user trust or regulatory audits.
+​
+
+This updated chapter adds an intuitive Eli‑5 view while preserving a structured treatment of global/local explanations, feature importance, PDP/ICE, SHAP/LIME, and monotonic or constrained models as practical tools for making ML systems more transparent and trustworthy.
+​
+
