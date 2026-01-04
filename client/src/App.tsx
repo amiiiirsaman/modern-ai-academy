@@ -105,6 +105,7 @@ import MLClustering from "@/pages/MLClustering";
 import MLDimensionality from "@/pages/MLDimensionality";
 import MLAnomaly from "@/pages/MLAnomaly";
 import MLAssociation from "@/pages/MLAssociation";
+import MLNeuralNetworks from "@/pages/MLNeuralNetworks";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -213,6 +214,7 @@ function Router() {
       <Route path="/ml/dimensionality" component={MLDimensionality} />
       <Route path="/ml/anomaly" component={MLAnomaly} />
       <Route path="/ml/association" component={MLAssociation} />
+      <Route path="/ml/neural-networks" component={MLNeuralNetworks} />
       <Route component={NotFound} />
     </Switch>
   );
