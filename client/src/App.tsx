@@ -98,6 +98,7 @@ import MLAdvancedRegression from "@/pages/MLAdvancedRegression";
 import MLLogisticRegression from "@/pages/MLLogisticRegression";
 import MLSVM from "@/pages/MLSVM";
 import MLTreeClassifiers from "@/pages/MLTreeClassifiers";
+import MLEnsembleMethods from "@/pages/MLEnsembleMethods";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -199,6 +200,7 @@ function Router() {
       <Route path="/ml/logistic-regression" component={MLLogisticRegression} />
       <Route path="/ml/svm" component={MLSVM} />
       <Route path="/ml/tree-classifiers" component={MLTreeClassifiers} />
+      <Route path="/ml/ensemble-methods" component={MLEnsembleMethods} />
       <Route component={NotFound} />
     </Switch>
   );
