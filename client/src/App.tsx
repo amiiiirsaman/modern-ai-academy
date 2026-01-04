@@ -91,6 +91,7 @@ import MLHome from "@/pages/MLHome";
 import MLIntro from "@/pages/MLIntro";
 import MLDataPrep from "@/pages/MLDataPrep";
 import MLEvaluation from "@/pages/MLEvaluation";
+import MLImbalanced from "@/pages/MLImbalanced";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -185,6 +186,7 @@ function Router() {
       <Route path="/ml/intro" component={MLIntro} />
       <Route path="/ml/data-prep" component={MLDataPrep} />
       <Route path="/ml/evaluation" component={MLEvaluation} />
+      <Route path="/ml/imbalanced" component={MLImbalanced} />
       <Route component={NotFound} />
     </Switch>
   );

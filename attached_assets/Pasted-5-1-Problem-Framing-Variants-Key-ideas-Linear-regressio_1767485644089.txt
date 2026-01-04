@@ -1,0 +1,248 @@
+5.1 Problem Framing & Variants
+Key ideas
+
+Linear regression models a numeric target 
+Y
+Y as a linear combination of features 
+X
+X plus noise, often written as 
+Y
+=
+β
+0
++
+β
+1
+X
+1
++
+⋯
++
+β
+p
+X
+p
++
+ϵ
+Y=β 
+0
+ +β 
+1
+ X 
+1
+ +⋯+β 
+p
+ X 
+p
+ +ϵ.
+​
+
+For ML exams, focus on when linear regression is appropriate (roughly linear relationships, numeric targets, moderate feature counts) and how to diagnose its limitations.
+​
+
+Table: Common Linear Regression Use Cases
+Domain	Example target	Notes
+Real estate	House sale price	Classic tabular, strong baseline. 
+​
+Finance	Expected loss, credit limit, CLV	Requires careful treatment of outliers. 
+​
+Operations	Demand, throughput, lead time	Seasonality/holidays may need extra features. 
+​
+5.2 Model Fitting: OLS vs Gradient Descent
+Ordinary Least Squares (OLS)
+
+OLS minimizes mean squared error and has a closed‑form solution for 
+β
+β when features are well‑behaved; it computes parameters directly via matrix operations.
+​
+
+Provides exact solution (up to numerical stability) but can be expensive or unstable when features are many or highly collinear.
+​
+
+Gradient Descent
+
+Iteratively updates parameters in the direction that reduces loss (e.g., MSE); used when the number of features or samples makes closed‑form solutions inefficient.
+​
+
+Requires tuning learning rate and iterations but generalizes to many other models (logistic regression, neural networks).
+​
+
+Comparison: OLS vs Gradient Descent
+Aspect	OLS Closed‑Form	Gradient Descent
+Solution	Direct, analytic. 
+​	Iterative, approximate. 
+​
+Computation	Expensive for many features. 
+​	Scales to large 
+p
+p and 
+n
+n. 
+​
+Flexibility	Fixed to convex quadratic losses. 
+​	Works for many differentiable models. 
+​
+5.3 Assumptions and Diagnostics
+Core assumptions
+
+Linearity: relationship between features and target is approximately linear.
+​
+
+Homoscedasticity: residuals have constant variance across the range of predictions.
+​
+
+Independence: residuals are independent (especially important in time series).
+​
+
+Normality (for inference): residuals are roughly normally distributed for valid confidence intervals and hypothesis tests.
+​
+
+Diagnostic patterns
+
+Plot residuals vs predicted values to check for non‑linearity and heteroscedasticity.
+​
+
+Inspect residual distributions and Q‑Q plots to gauge normality.
+​
+
+For time‑ordered data, check residual autocorrelation to detect dependence violations.
+​
+
+5.4 Feature Engineering for Linear Models
+Transformations
+
+Apply log or sqrt transforms to skewed positive variables (e.g., income, price) to stabilize variance and make relationships more linear.
+​
+
+Create interaction terms and polynomial features (e.g., 
+x
+2
+x 
+2
+ , 
+x
+1
+x
+2
+x 
+1
+ x 
+2
+ ) when theory or EDA suggests non‑linear effects; control complexity with regularization (Chapter 6).
+​
+
+Multicollinearity
+
+Highly correlated features can make coefficient estimates unstable and inflate variance; typical detection uses correlation matrices and variance inflation factors (VIFs).
+​
+
+Mitigation options: drop redundant features, combine them, or move to regularized regression (Ridge/Lasso).
+​
+
+Table: When Linear Regression Is a Good Choice
+Condition	Suitability
+Tabular numeric target	Very suitable baseline. 
+​
+Approx. linear relationships	Strong candidate. 
+​
+High interpretability required	Coefficients are directly interpretable. 
+​
+Many correlated features	Use with caution; consider Ridge/Lasso (Chapter 6). 
+​
+5.5 Evaluation & Error Analysis (Regression Metrics)
+Metrics recap
+
+MSE, RMSE, MAE, and 
+R
+2
+R 
+2
+  are primary metrics for linear regression (Chapter 3).
+​
+
+For exam scenarios, learners should connect metric choice to business context: RMSE for penalizing large errors, MAE for robustness, 
+R
+2
+R 
+2
+  for explained variance.
+​
+
+Error analysis patterns
+
+Segment residuals by key dimensions (e.g., product type, customer segment, time period) to identify systematic bias.
+​
+
+Use learning curves to determine if more data or richer features would help; high, parallel train/val errors suggest model undercapacity vs the problem.
+​
+
+5.6 Regularization Preview (Bridge to Chapter 6)
+High‑level
+
+When feature count grows and multicollinearity increases, plain OLS can overfit or become unstable; regularization (Ridge, Lasso, Elastic Net in Chapter 6) adds penalties to control complexity.
+​
+
+Conceptually:
+
+Ridge (L2) shrinks coefficients toward zero, stabilizing estimates.
+​
+
+Lasso (L1) can push some coefficients exactly to zero, acting as feature selection.
+​
+
+Pattern
+
+Start with unregularized linear regression as a baseline; if cross‑validated error is unstable across folds, or coefficients are very sensitive to small changes, switch to regularized models.
+​
+
+5.7 Practical Design Patterns (Exam‑Oriented)
+Pattern 1 – Tabular baseline
+
+For a new regression problem, build a baseline with:
+
+Train/validation split or K‑Fold CV (Chapter 3).
+​
+
+Basic feature scaling and necessary transforms (Chapter 2).
+​
+
+OLS or equivalent linear regression and evaluate with RMSE/MAE and 
+R
+2
+R 
+2
+ .
+​
+
+Pattern 2 – Dealing with outliers
+
+When strong outliers dominate error, combine robust feature transforms (e.g., log, winsorization) with MAE or robust regression variants rather than relying solely on MSE.
+​
+
+Pattern 3 – Data‑limited scenarios
+
+With relatively small datasets, linear regression remains attractive due to low variance and interpretability, as long as assumptions are reasonable and cross‑validation is used for evaluation.
+​
+
+5.8 “Linear Regression Playground” Hooks
+These elements tie into your existing Playground vision.
+​
+
+Upload sample or custom CSV, choose target and feature set.
+
+Visualize:
+
+Scatter + regression line for single‑feature cases.
+
+Residual plots and error distributions.
+
+Show metrics (RMSE, MAE, 
+R
+2
+R 
+2
+ ) for train and validation, and let learners toggle:
+
+Feature transforms (log, polynomial degree).
+
+Regularization (hand‑off to Chapter 6 concepts).
