@@ -1,0 +1,118 @@
+Chapter 31 – MLOps and Production
+
+MLOps extends DevOps principles to machine learning systems, focusing on reliable, repeatable pipelines from data to deployed models, with strong monitoring and governance.
+​
+
+31.1 End‑to‑End ML Pipelines
+Key ideas
+
+An ML pipeline orchestrates steps from data ingestion and validation through feature engineering, training, evaluation, and deployment, so the same process can be rerun consistently.
+​
+
+Typical stages include: data extraction, data quality checks, feature computation, model training, hyperparameter tuning, evaluation against gates, packaging, and deployment.
+​
+
+Benefits
+
+Reproducibility: same code and configuration produce the same model artifacts.
+
+Automation: reduces manual error, shortens iteration cycles, and supports scheduled retraining.
+​
+
+31.2 Feature Stores and Data Contracts
+Feature stores
+
+A feature store is a centralized system for defining, computing, and serving features consistently across training and inference.
+​
+
+It usually has two serving modes:
+
+Batch: materialize features for offline training or batch scoring.
+
+Online: low‑latency lookup of the same features for real‑time inference.
+​
+
+Data contracts
+
+Data contracts define schemas, types, and quality expectations for data exchanged between teams/services, including allowed values, distributions, and SLAs.
+​
+
+They reduce “silent breakage” when upstream services change behavior, supporting early detection via schema and validation checks in pipelines.
+​
+
+31.3 CI/CD for Machine Learning
+Continuous Integration (CI)
+
+Automates tests for ML code and configuration: unit tests, data validation tests, and small‑scale training or smoke tests for pipelines.
+​
+
+Ensures that code changes do not break training, preprocessing, or inference logic.
+​
+
+Continuous Delivery/Deployment (CD)
+
+Automates packaging and deploying model services or batch jobs after passing quality gates.
+​
+
+ML‑specific CD often includes:
+
+Performance checks on validation/test data.
+
+Bias/fairness checks where required.
+
+Canary or shadow rollout stages before full promotion.
+​
+
+31.4 Training–Serving Skew
+Definition
+
+Training–serving skew is a mismatch between how data is processed during training and during inference, leading to degraded performance in production even if offline metrics looked good.
+​
+
+Common causes
+
+Different feature code paths for training vs serving (duplicated logic).
+
+Use of data that is only available at training time (future leakage) but not at prediction time.
+
+Differences in data freshness, distributions, or missing‑value handling between offline and online systems.
+​
+
+Mitigation strategies
+
+Share the same feature definitions and transformation code between training and serving (e.g., via a feature store or shared libraries).
+​
+
+Add checks in CI/CD to compare distributions and schemas between offline and online data, and monitor input feature drift in production.
+​
+
+31.5 Monitoring, Governance, and Operational Patterns
+Monitoring and alerting
+
+Track:
+
+System metrics: latency, error rates, throughput.
+
+Data metrics: feature distributions, missing rates, input schema violations.
+
+Model metrics: performance on delayed labels, business KPIs.
+​
+
+Governance and lineage
+
+Maintain lineage from deployed model back to training data, code version, configuration, and hyperparameters for auditability and rollback.
+​
+
+Document intended use, limitations, and risk controls for each model, especially in regulated domains.
+​
+
+Operational patterns
+
+Scheduled or triggered retraining pipelines based on data drift or performance degradation.
+
+Model registries to manage versions, approval states (staging/production), and deployment targets.
+​
+
+This chapter frames MLOps as the discipline that turns one‑off models into reliable, observable, and governed production systems, tying together pipelines, feature management, CI/CD, and training–serving consistency.
+​
+
