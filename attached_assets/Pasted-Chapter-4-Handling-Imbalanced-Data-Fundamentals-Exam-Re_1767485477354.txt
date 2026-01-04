@@ -1,0 +1,215 @@
+Chapter 4 – Handling Imbalanced Data (Fundamentals, Exam‑Ready Level)
+
+This chapter assumes learners understand basic classification, metrics, and cross‑validation from Chapters 2–3.
+​
+
+4.1 What Is Class Imbalance and Why It Matters
+Key ideas
+
+A classification dataset is imbalanced when one class is much rarer than the others (e.g., 0.1–5% minority rate), as in fraud, rare disease, outages, or severe churn.
+​
+
+In these settings, a naive majority classifier can achieve very high accuracy (e.g., 99% by always predicting “no fraud”) while completely failing on the minority class, so accuracy is no longer a meaningful primary metric.
+​
+
+Patterns
+
+Always start by computing class counts and percentages as part of Chapter 2 EDA and Chapter 3 evaluation; this drives metric choice, resampling strategies, and algorithm settings.
+​
+
+4.2 Metrics for Imbalanced Classification
+4.2.1 Confusion‑Matrix‑Based Metrics
+Definitions
+
+Precision: proportion of predicted positives that are truly positive.
+​
+
+Recall (TPR): proportion of actual positives that are correctly identified.
+​
+
+F1 score: harmonic mean of precision and recall, balancing both.
+​
+
+Usage
+
+For imbalanced data, precision and recall (and F1) should be reported alongside or instead of accuracy, because they directly measure performance on the minority class.
+​
+
+4.2.2 Balanced Accuracy, PR‑AUC, Cohen’s Kappa
+Balanced accuracy
+
+Defined as average of sensitivity and specificity, so each class contributes equally to the metric irrespective of prevalence.
+​
+
+PR‑AUC
+
+Area under the precision–recall curve; especially informative under strong imbalance because it focuses on the positive class and ignores true negatives.
+​
+
+Cohen’s Kappa
+
+Compares observed accuracy with accuracy expected by chance, useful in evaluation reports where label imbalance or annotator agreement is a concern.
+​
+
+Metric selection pattern
+
+Preferred metrics under imbalance: precision, recall, F1, PR‑AUC, balanced accuracy, and cost‑sensitive metrics derived from business costs, instead of raw accuracy.
+​
+
+4.3 Resampling Techniques (Data‑Level Strategies)
+4.3.1 Random Undersampling and Oversampling
+Random undersampling
+
+Randomly removes majority‑class samples until the class distribution is closer to balanced.
+​
+
+Pros: simple and fast, can significantly reduce training time; cons: discards potentially useful majority data and may harm performance if majority is very informative.
+​
+
+Random oversampling
+
+Randomly duplicates minority‑class samples to increase their frequency.
+​
+
+Pros: keeps all majority examples and is easy to implement; cons: increases overfitting risk because the same minority points are repeated many times.
+​
+
+4.3.2 SMOTE, ADASYN, Tomek Links, ENN
+SMOTE (Synthetic Minority Over‑sampling Technique)
+
+Creates synthetic minority samples by interpolating between existing minority instances and their nearest neighbors, rather than duplicating them.
+​
+
+Helps reduce overfitting relative to naive oversampling but can generate unrealistic samples in sparse regions or across class boundaries.
+​
+
+ADASYN
+
+Adaptive extension of SMOTE that focuses on more difficult minority samples (those near decision boundaries) and generates proportionally more synthetic points in those areas.
+​
+
+Tomek links and Edited Nearest Neighbors (ENN)
+
+Tomek links: identify borderline pairs of nearest neighbors from different classes and remove one or both to clean overlapping regions, usually by removing majority samples.
+​
+
+ENN: remove samples whose class differs from the majority of their nearest neighbors, effectively cleaning noisy or ambiguous points, often used after oversampling/SMOTE.
+​
+
+4.3.3 Resampling Workflow & Best Practices
+Integration with CV
+
+Perform any resampling inside cross‑validation folds (on the training portion only) to avoid training on synthetic examples derived from validation data and inflating metrics.
+​
+
+Combined strategies
+
+Common patterns: slight majority undersampling + SMOTE on minority to balance signal and noise, or SMOTE followed by Tomek links/ENN to synthesize then clean the boundary.
+​
+
+4.4 Algorithm‑Level Approaches
+4.4.1 Class Weights and Cost‑Sensitive Learning
+Class weights
+
+Many algorithms (logistic regression, SVM, trees, ensembles, NNs) allow specifying per‑class weights so that misclassifying a minority example incurs higher loss than misclassifying a majority example.
+​
+
+This embeds the imbalance directly into the loss function and often works well as a first‑line strategy, especially with tree ensembles and linear models.
+​
+
+Cost‑sensitive learning
+
+Extends class weighting by explicitly modeling different costs for false positives and false negatives; the objective becomes minimizing expected cost rather than generic error.
+​
+
+4.4.2 Threshold Moving and Calibration
+Threshold moving
+
+Instead of using the default probability threshold 0.5, choose a threshold that optimizes a target metric (F1, recall at a given precision, or expected profit) on validation data.
+​
+
+Particularly important when the positive class is rare: effective thresholds often lie well below 0.5 to capture enough positives.
+​
+
+Calibration
+
+Properly calibrated probability outputs (via Platt scaling, isotonic regression, or calibrated ensembles) ensure that predicted probabilities reflect true event frequencies, which is crucial for threshold and cost‑based decisions.
+​
+
+4.4.3 Algorithms and Imbalance
+Ensembles and anomaly methods
+
+Random Forests and Gradient Boosted Trees generally handle some imbalance reasonably well, and can be further improved via class weights and balanced subsampling (e.g., per‑class sampling in each tree).
+​
+
+For extreme imbalance (e.g., 1:10,000), anomaly detection or one‑class models (Isolation Forest, One‑Class SVM) are sometimes more appropriate than standard supervised classification, especially when negative class is well defined and positives are rare anomalies.
+​
+
+4.5 Evaluation & Cross‑Validation Under Imbalance
+Stratified splits
+
+Use Stratified train/test splits and Stratified K‑Fold CV so that each fold has approximately the same class proportions as the full dataset, stabilizing metric estimates for the minority class.
+​
+
+Metrics inside CV
+
+During cross‑validation and hyperparameter tuning (Chapter 3 and 29), focus on metrics robust to imbalance (F1, PR‑AUC, balanced accuracy) rather than accuracy; this leads to model choices better aligned with minority‑class performance.
+​
+
+Learning curves for the minority
+
+Learning curves that track recall or F1 for the minority class as a function of total training data and/or positive samples help decide whether collecting more labeled positives is more valuable than additional algorithmic complexity.
+​
+
+4.6 Bias–Variance Trade‑off with Imbalanced Data
+Trade‑off behavior
+
+Random oversampling and especially SMOTE/ADASYN reduce bias toward the majority class but can increase variance because the model becomes more sensitive to minority noise and synthetic points.
+​
+
+Aggressive undersampling reduces variance and training time but can increase bias by discarding informative majority examples and simplifying the decision boundary too much.
+​
+
+Regularization interplay
+
+Combining cost‑sensitive learning or class‑weighted loss with appropriate regularization (e.g., tuned tree depth, L1/L2 penalties for linear models) usually yields a more stable balance than relying on resampling alone.
+​
+
+4.7 Practical Design Patterns (Exam‑Oriented)
+Pattern 1 – First pass on an imbalanced dataset
+
+Use Stratified train/test split and Stratified K‑Fold.
+​
+
+Train a simple baseline (e.g., logistic regression or tree ensemble) with class weights, and evaluate with PR‑AUC and F1.
+​
+
+Pattern 2 – When positive class is very rare and data are limited
+
+Apply modest oversampling (or SMOTE) combined with regularization to avoid overfitting.
+​
+
+Avoid extreme undersampling of the majority; instead consider anomaly detection framing if positive labels are extremely scarce.
+​
+
+Pattern 3 – When business costs are asymmetric
+
+Encode costs via class weights and threshold tuning: set higher weight for the more expensive error type and validate thresholds that satisfy business constraints (e.g., minimum recall or precision).
+​
+
+4.8 Imbalanced Data Lab (Action‑Oriented Ideas)
+These concepts can feed directly into your “Imbalanced Data Lab” playground.
+​
+
+Allow switching between:
+
+No resampling, undersampling, oversampling, SMOTE, SMOTE+Tomek, ADASYN.
+
+Class‑weighted vs unweighted models.
+
+Different thresholds on predicted probabilities.
+
+Display side‑by‑side:
+
+Class distributions before/after resampling, confusion matrices, precision/recall/F1, PR‑AUC, and balanced accuracy for each configuration.
+​

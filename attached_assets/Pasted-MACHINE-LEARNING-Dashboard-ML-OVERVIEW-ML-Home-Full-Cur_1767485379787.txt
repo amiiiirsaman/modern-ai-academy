@@ -1,0 +1,69 @@
+MACHINE LEARNING
+├── Dashboard
+├── ML OVERVIEW
+│   ├── ML Home
+│   ├── Full Curriculum
+│   ├── Learning Paths
+│   └── ML Playground
+│
+├── PART I: FUNDAMENTALS
+│   ├── Chapter 1: Introduction to ML
+│   ├── Chapter 2: Data Preparation & Feature Engineering
+│   ├── Chapter 3: Cross-Validation & Model Evaluation
+│   └── Chapter 4: Handling Imbalanced Data
+│
+├── PART II: SUPERVISED LEARNING
+│   ├── Section A: Regression
+│   │   ├── Chapter 5: Linear Regression
+│   │   ├── Chapter 6: Regularized Regression
+│   │   └── Chapter 7: Advanced Regression
+│   │
+│   └── Section B: Classification
+│       ├── Chapter 8: Logistic Regression
+│       ├── Chapter 9: Support Vector Machines
+│       ├── Chapter 10: Tree-Based Classifiers
+│       ├── Chapter 11: Ensemble Methods
+│       ├── Chapter 12: Probabilistic Classifiers
+│       └── Chapter 13: Instance-Based Learning
+│
+├── PART III: UNSUPERVISED LEARNING
+│   ├── Chapter 14: Clustering Algorithms
+│   ├── Chapter 15: Dimensionality Reduction
+│   ├── Chapter 16: Anomaly Detection
+│   └── Chapter 17: Association Rule Learning
+│
+├── PART IV: DEEP LEARNING
+│   ├── Chapter 18: Neural Networks Fundamentals
+│   ├── Chapter 19: Convolutional Neural Networks (CNNs)
+│   ├── Chapter 20: Recurrent Neural Networks (RNNs)
+│   └── Chapter 21: Advanced Deep Learning Topics
+│       (incl. vision applications, attention, basic generative models)
+│
+├── PART V: REINFORCEMENT LEARNING
+│   ├── Chapter 22: Introduction to RL
+│   ├── Chapter 23: Value-Based Methods
+│   ├── Chapter 24: Policy-Based Methods
+│   └── Chapter 25: RL Applications
+│
+├── SPECIALIZED TOPICS (Optional)
+│   ├── Chapter 26: Time Series Forecasting
+│   │   (classical + ML forecasting concepts, seasonality, hierarchy)
+│   ├── Chapter 27: Recommendation Systems
+│   │   (content-based, collaborative filtering, matrix factorization, ranking metrics)
+│   └── Chapter 28: Natural Language Processing
+│       (text representation, topic modeling, sequence models, embeddings)
+│
+└── DEPLOYMENT & BEST PRACTICES (Optional)
+    ├── Chapter 29: Hyperparameter Optimization
+    │   (grid/random/Bayesian search, early stopping, CV-based tuning, AutoML concepts)
+    ├── Chapter 30: Model Deployment
+    │   (batch vs real-time, online/offline inference patterns, latency & scaling)
+    ├── Chapter 31: MLOps and Production
+    │   (pipelines, feature stores & data contracts, CI/CD for ML, training-serving skew)
+    ├── Chapter 32: Ethical, Fair, and Responsible AI
+    │   (bias sources, fairness metrics, mitigation, governance, privacy)
+    ├── Chapter 33: Explainable & Interpretable ML
+    │   (global/local explanations, feature importance, PDP/ICE, SHAP/LIME, monotonic models)
+    └── Chapter 34: Monitoring, Drift, and Experimentation
+        (data/concept drift, performance monitoring, retraining triggers,
+         A/B testing, online vs offline evaluation, bandit-style patterns)
