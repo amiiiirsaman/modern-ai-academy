@@ -109,6 +109,7 @@ import MLNeuralNetworks from "@/pages/MLNeuralNetworks";
 import MLConvNets from "@/pages/MLConvNets";
 import MLRecurrentNets from "@/pages/MLRecurrentNets";
 import MLReinforcementLearning from "@/pages/MLReinforcementLearning";
+import MLValueBased from "@/pages/MLValueBased";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
 
@@ -221,6 +222,7 @@ function Router() {
       <Route path="/ml/conv-nets" component={MLConvNets} />
       <Route path="/ml/recurrent-nets" component={MLRecurrentNets} />
       <Route path="/ml/reinforcement-learning" component={MLReinforcementLearning} />
+      <Route path="/ml/value-based" component={MLValueBased} />
       <Route component={NotFound} />
     </Switch>
   );
