@@ -1,0 +1,273 @@
+Chapter 7 – Advanced Regression (Exam‑Oriented)
+
+This chapter extends regression beyond basic/regularized linear models into non‑linear and ensemble methods commonly tested in AWS/associate‑level ML exams.
+​
+
+7.1 When “Linear + Regularization” Is Not Enough
+Key ideas
+
+Many real‑world targets show strong non‑linear relationships and interactions that linear/regularized models cannot capture even with basic feature engineering.
+​
+
+Advanced regression methods (SVR, trees, ensembles, KNN) expand hypothesis space and often deliver better performance at the cost of interpretability and tuning complexity.
+​
+
+Exam pattern
+
+If residual plots from linear/regularized models show curved patterns or strong segment‑specific errors, advanced non‑linear regression models are candidates.
+​
+
+7.2 Support Vector Regression (SVR)
+Concept
+
+SVR fits a function that deviates from targets by at most 
+ϵ
+ϵ while maximizing the margin; errors outside the 
+ϵ
+ϵ-tube are penalized via a cost parameter 
+C
+C.
+​
+
+Key hyperparameters
+
+C
+C: penalty for points outside the 
+ϵ
+ϵ margin (higher 
+C
+C → lower bias, higher variance).
+​
+
+ϵ
+ϵ: width of the insensitive zone; larger 
+ϵ
+ϵ ignores small errors.
+​
+
+Kernel (linear, RBF, polynomial) and kernel parameters (e.g., 
+γ
+γ for RBF) control non‑linearity.
+​
+
+Table: SVR Strengths and Weaknesses
+Aspect	Strengths	Weaknesses
+Non‑linearity	Captures complex relationships via kernels. 
+​	Kernel choice/tuning is non‑trivial. 
+​
+Robustness	Uses margin; can be robust to some outliers. 
+​	Sensitive to hyperparameters 
+C
+,
+γ
+,
+ϵ
+C,γ,ϵ. 
+​
+Scalability	Good for medium‑sized datasets. 
+​	Costly for very large 
+n
+n. 
+​
+Exam‑style cues
+
+“Moderate‑sized dataset, non‑linear boundary, robust regression desired”: SVR is a common answer.
+​
+
+7.3 Decision Trees for Regression
+Concept
+
+Regression trees split the feature space into regions and predict the mean target value within each leaf, naturally modeling non‑linear, interaction‑heavy patterns.
+​
+
+Key hyperparameters
+
+max_depth, min_samples_split, min_samples_leaf, max_leaf_nodes control complexity and overfitting.
+​
+
+Table: Regression Trees – Pros and Cons
+Aspect	Pros	Cons
+Interpretability	Tree structure is visually interpretable. 
+​	Deep trees become hard to interpret. 
+​
+Non‑linearity	Captures interactions automatically. 
+​	Can overfit without pruning/limits. 
+​
+Feature scaling	No need for scaling. 
+​	High variance for small data. 
+​
+Bias–variance
+
+Very deep trees: low bias, high variance, prone to overfitting.
+​
+
+Shallow / constrained trees: higher bias, lower variance, more robust but may underfit.
+​
+
+7.4 Ensemble Regression: Random Forests & Gradient Boosting
+7.4.1 Random Forest Regression
+Concept
+
+An ensemble of decision trees trained on bootstrap samples (bagging) with random feature subsets at each split; final prediction is often the average of individual tree outputs.
+​
+
+Key mechanisms
+
+Bagging reduces variance by averaging multiple diverse trees.
+​
+
+Random feature subsets decorrelate trees, improving ensemble effectiveness.
+​
+
+7.4.2 Gradient Boosting Regression
+Concept
+
+Sequentially builds trees where each new tree fits the residuals (errors) of the previous ensemble, effectively performing gradient descent in function space.
+​
+
+Key hyperparameters
+
+Number of trees, learning rate (shrinkage), tree depth, subsampling rates.
+​
+
+Table: Random Forest vs Gradient Boosting (Regression)
+Aspect	Random Forest	Gradient Boosting
+Training style	Trees in parallel (bagging). 
+​	Trees sequential (boosting). 
+​
+Main strength	Reduces variance; robust default. 
+​	High accuracy when tuned; handles complex patterns. 
+​
+Overfitting	Relatively resistant. 
+​	Can overfit if too many trees or high learning rate. 
+​
+Tuning effort	Moderate. 
+​	Higher: more hyperparameters. 
+​
+Exam‑style pattern
+
+“Need strong baseline, tabular data, non‑linear patterns, moderate tuning effort” → Random Forest.
+​
+
+“Maximize accuracy on tabular data and willing to tune carefully” → Gradient Boosting.
+​
+
+7.5 K‑Nearest Neighbors Regression
+Concept
+
+Predict target for a new point as the average (or weighted average) of the 
+k
+k nearest training samples in feature space.
+​
+
+Key hyperparameters
+
+Number of neighbors 
+k
+k, distance metric (e.g., Euclidean), weighting scheme (uniform vs distance‑weighted).
+​
+
+Table: KNN Regression – Pros and Cons
+Aspect	Pros	Cons
+Assumptions	Few parametric assumptions. 
+​	Sensitive to feature scaling. 
+​
+Non‑linearity	Captures local structure. 
+​	Performance degrades in high dimensions. 
+​
+Scalability	Simple to implement. 
+​	Prediction cost grows with dataset size. 
+​
+Exam cues
+
+KNN regression appears as a non‑parametric baseline and is used more in conceptual questions than as a recommended production solution for large‑scale problems.
+​
+
+7.6 Choosing an Advanced Regression Algorithm
+Algorithm selection table
+Scenario / Requirement	Recommended algorithms
+Strong non‑linearities, tabular data, good default choice	Random Forest, Gradient Boosting. 
+​
+Medium data, non‑linear, margin‑based model desired	SVR (with tuned kernel). 
+​
+Local smoothness, low‑dimensional features	KNN Regression. 
+​
+High‑dim sparse features (e.g., text, wide one‑hot)	Linear / regularized methods still competitive; ensembles with care. 
+​
+Integration with previous chapters
+
+Start with linear / regularized regression (Ch. 5–6); if performance plateau persists and diagnostics show non‑linearity, move to trees/ensembles or SVR.
+​
+
+7.7 Evaluation, Tuning, and Overfitting
+Cross‑validation
+
+Use K‑Fold CV (Chapter 3) to tune key hyperparameters:
+
+SVR: 
+C
+C, 
+ϵ
+ϵ, kernel, 
+γ
+γ.
+​
+
+Trees/ensembles: depth, number of trees, learning rate, sampling rates.
+​
+
+KNN: 
+k
+k, distance metric.
+​
+
+Overfitting patterns
+
+Trees/ensembles: very deep trees, no regularization → low train error, high validation error.
+​
+
+SVR: too large 
+C
+C or too low 
+ϵ
+ϵ → fits noise.
+​
+
+KNN: very small 
+k
+k → high variance; very large 
+k
+k → high bias.
+​
+
+7.8 Practical Design Patterns (Exam‑Oriented)
+Pattern 1 – Strong baseline for tabular regression
+
+Pipeline:
+
+Data prep (Chapter 2), stratified CV if relevant (Chapter 3).
+​
+
+Gradient Boosting or Random Forest with modest tuning (depth, number of trees).
+​
+
+Evaluate with RMSE/MAE and learning curves.
+​
+
+Pattern 2 – Small/medium dataset, non‑linear but smooth target
+
+Try SVR with RBF kernel; use CV grid search over 
+C
+C, 
+γ
+γ, and 
+ϵ
+ϵ.
+​
+
+Pattern 3 – Local behavior and interpretability of neighborhoods
+
+Use KNN Regression for exploratory analysis; inspect how predictions change as 
+k
+k varies, then replace with more scalable models for production.
+​
