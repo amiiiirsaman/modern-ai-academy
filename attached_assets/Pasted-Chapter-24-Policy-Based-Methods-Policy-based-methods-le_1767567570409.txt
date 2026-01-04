@@ -1,0 +1,243 @@
+Chapter 24 – Policy‑Based Methods
+
+Policy‑based methods learn a policy directly (a mapping from states to action probabilities) and optimize it to maximize expected return, instead of learning value functions first.
+​
+
+24.1 Direct Policy Optimization
+Key ideas
+
+The policy 
+π
+θ
+(
+a
+∣
+s
+)
+π 
+θ
+ (a∣s) is parameterized (often by a neural network with parameters 
+θ
+θ) and outputs a probability distribution over actions for each state.
+​
+
+The objective is to adjust 
+θ
+θ to maximize the expected return 
+J
+(
+θ
+)
+J(θ), often via gradient‑based optimization.
+​
+
+Why optimize the policy directly
+
+Handles continuous or large action spaces naturally by outputting continuous actions or parameters of action distributions.
+​
+
+Can learn stochastic policies that are important in partially observable or multi‑agent settings.
+​
+
+24.2 REINFORCE and the Policy Gradient Theorem
+Policy gradient idea
+
+The policy gradient theorem provides an expression for 
+∇
+θ
+J
+(
+θ
+)
+∇ 
+θ
+ J(θ) in terms of expectations of the log‑probability of actions times returns or advantages, enabling gradient ascent on the policy parameters.
+​
+
+REINFORCE algorithm (high‑level)
+
+Sample trajectories by following the current policy.
+
+For each action taken, compute an update proportional to 
+∇
+θ
+log
+⁡
+π
+θ
+(
+a
+t
+∣
+s
+t
+)
+∇ 
+θ
+ logπ 
+θ
+ (a 
+t
+ ∣s 
+t
+ ) times the return (or a return‑based signal) from that time step.
+​
+
+Perform gradient ascent on 
+θ
+θ using these estimates to increase the likelihood of actions that lead to higher returns.
+​
+
+Properties
+
+Model‑free and conceptually simple.
+
+Can suffer from high variance in gradient estimates, motivating variance‑reduction techniques.
+​
+
+24.3 Baselines, Advantages, and Variance Reduction
+Baselines
+
+Subtracting a baseline 
+b
+(
+s
+t
+)
+b(s 
+t
+ ) from the return in the gradient estimate does not change the expected gradient but can reduce variance significantly.
+​
+
+Common choice for baseline is an estimate of the state value 
+V
+π
+(
+s
+t
+)
+V 
+π
+ (s 
+t
+ ), often learned with a separate network.
+​
+
+Advantage functions
+
+The advantage 
+A
+π
+(
+s
+,
+a
+)
+=
+Q
+π
+(
+s
+,
+a
+)
+−
+V
+π
+(
+s
+)
+A 
+π
+ (s,a)=Q 
+π
+ (s,a)−V 
+π
+ (s) measures how much better an action is than the average action in a state.
+​
+
+Using advantage estimates instead of raw returns focuses updates on actions that outperform baseline behavior and reduces gradient variance.
+​
+
+24.4 Actor–Critic Methods
+Structure
+
+Actor: parameterized policy 
+π
+θ
+(
+a
+∣
+s
+)
+π 
+θ
+ (a∣s) that selects actions.
+
+Critic: parameterized value function (e.g., 
+V
+w
+(
+s
+)
+V 
+w
+ (s)) that evaluates states or state–action pairs.
+​
+
+Update pattern
+
+The critic learns to approximate value or advantage functions using TD‑style updates.
+
+The actor updates policy parameters using advantage‑weighted policy gradients, with the critic supplying the advantage signal.
+​
+
+Benefits
+
+Combines strengths of value‑based and policy‑based methods: lower‑variance gradients than pure REINFORCE and direct handling of continuous/stochastic policies.
+​
+
+24.5 Trust Regions and Proximal Policy Optimization
+Stability concern
+
+Large updates to policy parameters can drastically change behavior, destabilizing learning and hurting performance.
+​
+
+Trust region ideas (high‑level)
+
+Trust Region Policy Optimization (TRPO) constrains each update so the new policy does not diverge too far (e.g., in KL divergence) from the old policy.
+​
+
+Proximal Policy Optimization (PPO) uses a clipped surrogate objective to limit the magnitude of policy ratio changes, providing a more practical, stable implementation of trust‑region ideas.
+​
+
+Practical outcome
+
+These methods tend to provide more stable learning in complex environments, especially when combined with actor–critic structures and mini‑batch updates.
+​
+
+24.6 When to Use Policy‑Based Methods
+Strengths
+
+Natural for continuous action spaces (e.g., torques, steering angles) and high‑dimensional control.
+​
+
+Can represent inherently stochastic strategies, which are useful in partially observable and adversarial settings.
+​
+
+Limitations
+
+Gradient estimates are noisy; careful tuning of learning rates, baselines, and batch sizes is important.
+​
+
+Often more sample‑hungry than some value‑based methods in simple discrete environments.
+​
+
+Design patterns
+
+Use actor–critic (often with PPO‑style objectives) as a default for modern continuous‑control tasks.
+​
+
+Employ baselines/critics, advantage estimation, and entropy regularization to stabilize training and encourage sufficient exploration.
+​
+

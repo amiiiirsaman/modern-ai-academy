@@ -214,18 +214,15 @@ const mlNavGroups: NavGroup[] = [
     title: "PART IV: DEEP LEARNING",
     items: [
       { href: "/ml/neural-networks", label: "Ch 18: Neural Networks" },
-      { href: "/ml/cnn", label: "Ch 19: CNNs" },
-      { href: "/ml/rnn", label: "Ch 20: RNNs" },
-      { href: "/ml/advanced-dl", label: "Ch 21: Advanced Deep Learning" },
+      { href: "/ml/conv-nets", label: "Ch 19: CNNs" },
+      { href: "/ml/recurrent-nets", label: "Ch 20: RNNs" },
     ],
   },
   {
     title: "PART V: REINFORCEMENT LEARNING",
     items: [
-      { href: "/ml/rl-intro", label: "Ch 22: Introduction to RL" },
-      { href: "/ml/value-methods", label: "Ch 23: Value-Based Methods" },
-      { href: "/ml/policy-methods", label: "Ch 24: Policy-Based Methods" },
-      { href: "/ml/rl-applications", label: "Ch 25: RL Applications" },
+      { href: "/ml/reinforcement-learning", label: "Ch 22: Introduction to RL" },
+      { href: "/ml/value-based", label: "Ch 23: Value-Based Methods" },
     ],
   },
   {
