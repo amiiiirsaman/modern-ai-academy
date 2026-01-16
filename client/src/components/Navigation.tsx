@@ -81,6 +81,12 @@ const agenticNavGroups: NavGroup[] = [
       { href: "/advanced/trends", label: "Future Trends" },
     ],
   },
+  {
+    title: "ANALYTICS & BI",
+    items: [
+      { href: "/services/bi-tools", label: "BI Tools (QuickSight & Quick Suite)" },
+    ],
+  },
 ];
 
 const genaiNavGroups: NavGroup[] = [
