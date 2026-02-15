@@ -3,6 +3,7 @@ import LandingLayout from "@/components/LandingLayout";
 import ContentSection from "@/components/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useAuth } from "@/contexts/AuthContext";
 import heroVideo from "@assets/minimal_genai_agentic_video_1765666555382.mp4";
 import { 
   ArrowRight, Brain, Bot,
@@ -47,7 +48,9 @@ const mlTopics = [
   { title: "MLOps & Deployment", href: "/ml/mlops", icon: Settings },
 ];
 
-function HeroSection() {
+function HeroSection({ selectedTracks }: { selectedTracks: string[] }) {
+  const isTrackVisible = (trackId: string) => selectedTracks.includes(trackId);
+  
   return (
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden" data-testid="hero-section">
       <div className="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-background to-blue-900/30" />
@@ -57,26 +60,32 @@ function HeroSection() {
       
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
-          <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-purple-700 via-purple-600 to-blue-600 dark:from-white dark:via-purple-200 dark:to-blue-200 bg-clip-text text-transparent">
             Modern AI
           </span>
           <br />
-          <span className="text-white">Learning Academy</span>
+          <span className="text-gray-800 dark:text-white">Learning Academy</span>
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-6" data-testid="hero-description">
           Master the four pillars of modern AI that are revolutionizing the data industry.
         </p>
         
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto mb-10 text-left">
+        <div className={`grid gap-4 ${
+          selectedTracks.length === 1 ? 'grid-cols-1 max-w-md' :
+          selectedTracks.length === 2 ? 'grid-cols-1 md:grid-cols-2 max-w-3xl' :
+          selectedTracks.length === 3 ? 'grid-cols-1 md:grid-cols-3 max-w-5xl' :
+          'md:grid-cols-2 lg:grid-cols-4 max-w-6xl'
+        } mx-auto mb-10 text-left`}>
+          {isTrackVisible("genai") && (
           <Card className="bg-purple-500/10 border-purple-500/30 p-4">
             <div className="flex items-start gap-3 mb-3">
               <div className="w-9 h-9 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0">
                 <Brain className="w-4 h-4 text-purple-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm mb-1">Generative AI</h3>
-                <p className="text-xs text-purple-200/80">AI that creates content - text, images, code.</p>
+                <h3 className="font-semibold text-gray-800 dark:text-white text-sm mb-1">Generative AI</h3>
+                <p className="text-xs text-purple-700 dark:text-purple-200/80">AI that creates content - text, images, code.</p>
               </div>
             </div>
             <Link href="/genai/fundamentals">
@@ -86,14 +95,16 @@ function HeroSection() {
               </Button>
             </Link>
           </Card>
+          )}
+          {isTrackVisible("agentic") && (
           <Card className="bg-blue-500/10 border-blue-500/30 p-4">
             <div className="flex items-start gap-3 mb-3">
               <div className="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
                 <Bot className="w-4 h-4 text-blue-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm mb-1">Agentic AI</h3>
-                <p className="text-xs text-blue-200/80">Autonomous AI that thinks, plans, and acts.</p>
+                <h3 className="font-semibold text-gray-800 dark:text-white text-sm mb-1">Agentic AI</h3>
+                <p className="text-xs text-blue-700 dark:text-blue-200/80">Autonomous AI that thinks, plans, and acts.</p>
               </div>
             </div>
             <Link href="/platform/vision">
@@ -103,14 +114,16 @@ function HeroSection() {
               </Button>
             </Link>
           </Card>
+          )}
+          {isTrackVisible("ml") && (
           <Card className="bg-emerald-500/10 border-emerald-500/30 p-4">
             <div className="flex items-start gap-3 mb-3">
               <div className="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
                 <BarChart3 className="w-4 h-4 text-emerald-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm mb-1">Machine Learning</h3>
-                <p className="text-xs text-emerald-200/80">Supervised, unsupervised, deep & RL.</p>
+                <h3 className="font-semibold text-gray-800 dark:text-white text-sm mb-1">Machine Learning</h3>
+                <p className="text-xs text-emerald-700 dark:text-emerald-200/80">Supervised, unsupervised, deep & RL.</p>
               </div>
             </div>
             <Link href="/ml">
@@ -120,14 +133,16 @@ function HeroSection() {
               </Button>
             </Link>
           </Card>
+          )}
+          {isTrackVisible("executive") && (
           <Card className="bg-amber-500/10 border-amber-500/30 p-4">
             <div className="flex items-start gap-3 mb-3">
               <div className="w-9 h-9 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
                 <Crown className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm mb-1">Executive AI</h3>
-                <p className="text-xs text-amber-200/80">75 chapters on AI leadership & strategy.</p>
+                <h3 className="font-semibold text-gray-800 dark:text-white text-sm mb-1">Executive AI</h3>
+                <p className="text-xs text-amber-700 dark:text-amber-200/80">75 chapters on AI leadership & strategy.</p>
               </div>
             </div>
             <Link href="/executive">
@@ -137,6 +152,7 @@ function HeroSection() {
               </Button>
             </Link>
           </Card>
+          )}
         </div>
       </div>
     </section>
@@ -223,16 +239,33 @@ function ExploreCard({
 }
 
 export default function Home() {
+  const { user, isAuthenticated } = useAuth();
+  
+  // Default to all tracks visible if not logged in or no tracks selected
+  const selectedTracks = (isAuthenticated && user?.selectedTracks?.length) 
+    ? user.selectedTracks 
+    : ["genai", "agentic", "ml", "executive"];
+  
+  const isTrackVisible = (trackId: string) => selectedTracks.includes(trackId);
+  
+  // Count visible tracks for dynamic grid sizing
+  const visibleTrackCount = selectedTracks.length;
+  const gridClass = visibleTrackCount === 1 ? 'grid-cols-1 max-w-xl' :
+                    visibleTrackCount === 2 ? 'md:grid-cols-2 max-w-4xl' :
+                    visibleTrackCount === 3 ? 'md:grid-cols-2 lg:grid-cols-3 max-w-5xl' :
+                    'md:grid-cols-2 max-w-6xl';
+  
   return (
     <LandingLayout>
-      <HeroSection />
+      <HeroSection selectedTracks={selectedTracks} />
       <AIVisualSection />
       
       <ContentSection title="Choose Your Learning Track">
         <p className="text-muted-foreground mb-8 max-w-2xl">
           Four comprehensive learning paths covering the full spectrum of modern AI development and leadership.
         </p>
-        <div className="grid gap-6 md:grid-cols-2 max-w-6xl mx-auto">
+        <div className={`grid gap-6 ${gridClass} mx-auto`}>
+          {isTrackVisible("genai") && (
           <ExploreCard
             title="Generative AI"
             description="Foundation models, fine-tuning, RAG, and LLM applications for modern enterprises."
@@ -243,6 +276,8 @@ export default function Home() {
             gradient="bg-gradient-to-r from-purple-600 to-pink-600"
             accentColor="text-purple-500"
           />
+          )}
+          {isTrackVisible("agentic") && (
           <ExploreCard
             title="Agentic AI"
             description="Build autonomous agents that think, plan, and execute complex workflows."
@@ -253,6 +288,8 @@ export default function Home() {
             gradient="bg-gradient-to-r from-blue-600 to-cyan-600"
             accentColor="text-blue-500"
           />
+          )}
+          {isTrackVisible("ml") && (
           <ExploreCard
             title="Machine Learning"
             description="Master supervised, unsupervised, deep learning, and reinforcement learning."
@@ -263,6 +300,8 @@ export default function Home() {
             gradient="bg-gradient-to-r from-emerald-600 to-teal-600"
             accentColor="text-emerald-500"
           />
+          )}
+          {isTrackVisible("executive") && (
           <ExploreCard
             title="Executive Leadership"
             description="75 chapters across 5 books mastering AI strategy, governance, and leadership."
@@ -273,6 +312,7 @@ export default function Home() {
             gradient="bg-gradient-to-r from-amber-600 to-orange-600"
             accentColor="text-amber-500"
           />
+          )}
         </div>
       </ContentSection>
 

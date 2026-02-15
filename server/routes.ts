@@ -1,14 +1,31 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import OpenAI from "openai";
+import { BedrockRuntimeClient, ConverseCommand, type Message, type ContentBlock } from "@aws-sdk/client-bedrock-runtime";
 import { searchKnowledge, getPages, type KnowledgeChunk } from "./knowledgeBase";
+import authRouter from "./api/auth";
+import adminUsersRouter from "./api/admin/users";
+import adminRolesRouter from "./api/admin/roles";
+import adminFinanceRouter from "./api/admin/finance";
+import stripeRouter from "./api/stripe";
+import modulesRouter from "./api/modules";
+import progressRouter from "./api/progress";
+import assessmentsRouter from "./api/assessments";
+import certificatesRouter from "./api/certificates";
+import { testConnection } from "./db";
+import 'dotenv/config';
 
-// This is using Replit's AI Integrations service, which provides OpenAI-compatible API access without requiring your own OpenAI API key.
-const openai = new OpenAI({
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY
+// AWS Bedrock client for Nova Pro
+const bedrockClient = new BedrockRuntimeClient({
+  region: process.env.AWS_DEFAULT_REGION || "us-east-1",
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+  },
 });
+
+// Claude 3.5 Sonnet model ID (cross-region inference)
+const CLAUDE_MODEL_ID = "us.anthropic.claude-3-5-sonnet-20241022-v2:0";
 
 interface ChatMessage {
   role: "user" | "assistant" | "system";
@@ -28,10 +45,9 @@ interface AgentConfig {
 }
 
 const availableModels = [
-  { id: "gpt-4o", name: "GPT-4o (Latest)", provider: "OpenAI" },
-  { id: "gpt-4o-mini", name: "GPT-4o Mini", provider: "OpenAI" },
-  { id: "gpt-4-turbo", name: "GPT-4 Turbo", provider: "OpenAI" },
-  { id: "gpt-3.5-turbo", name: "GPT-3.5 Turbo", provider: "OpenAI" },
+  { id: "us.anthropic.claude-3-5-sonnet-20241022-v2:0", name: "Claude 3.5 Sonnet v2", provider: "AWS Bedrock" },
+  { id: "us.anthropic.claude-3-5-haiku-20241022-v1:0", name: "Claude 3.5 Haiku", provider: "AWS Bedrock" },
+  { id: "amazon.nova-pro-v1:0", name: "Amazon Nova Pro", provider: "AWS Bedrock" },
 ];
 
 function applyGuardrails(content: string, guardrails: AgentConfig['guardrails']): { blocked: boolean; reason?: string } {
@@ -81,6 +97,45 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Test database connection
+  await testConnection();
+
+  // Health check endpoint for load balancers and container orchestration
+  app.get("/api/health", async (_req, res) => {
+    try {
+      // Simple health check - could add DB ping here if needed
+      res.json({
+        status: "healthy",
+        timestamp: new Date().toISOString(),
+        uptime: process.uptime(),
+        version: process.env.npm_package_version || "1.0.0",
+      });
+    } catch (error) {
+      res.status(503).json({
+        status: "unhealthy",
+        timestamp: new Date().toISOString(),
+        error: "Service unavailable",
+      });
+    }
+  });
+  
+  // Register auth routes
+  app.use("/api/auth", authRouter);
+  
+  // Register admin routes
+  app.use("/api/admin/users", adminUsersRouter);
+  app.use("/api/admin/roles", adminRolesRouter);
+  app.use("/api/admin/finance", adminFinanceRouter);
+
+  // Register Stripe payment routes
+  app.use("/api/stripe", stripeRouter);
+
+  // Register content & progress routes
+  app.use("/api/modules", modulesRouter);
+  app.use("/api/progress", progressRouter);
+  app.use("/api/assessments", assessmentsRouter);
+  app.use("/api/certificates", certificatesRouter);
+  
   app.get("/api/models", (_req, res) => {
     res.json(availableModels);
   });
@@ -104,49 +159,42 @@ export async function registerRoutes(
         }
       }
       
-      const systemMessage: ChatMessage = {
-        role: "system",
-        content: config?.systemPrompt || "You are a helpful AI assistant focused on Agentic AI technologies. Provide accurate, educational responses about Amazon Bedrock, AgentCore, Strands Agents framework, and related services."
-      };
+      const systemPrompt = config?.systemPrompt || "You are a helpful AI assistant focused on Agentic AI technologies. Provide accurate, educational responses about Amazon Bedrock, AgentCore, Strands Agents framework, and related services.";
       
-      const allMessages = [systemMessage, ...messages];
+      const modelId = config?.model || CLAUDE_MODEL_ID;
+      const maxTokens = config?.maxTokens || 2048;
+      const temperature = config?.temperature ?? 0.7;
       
-      const modelId = config?.model || "gpt-4o";
+      // Convert messages to Bedrock format (exclude system messages, handle them separately)
+      const bedrockMessages: Message[] = messages
+        .filter(m => m.role !== "system")
+        .map(m => ({
+          role: m.role as "user" | "assistant",
+          content: [{ text: m.content }] as ContentBlock[],
+        }));
       
-      // Note: Some reasoning models (o1, o3) only support temperature=1
-      // For these models, we don't send the temperature parameter
-      const supportsCustomTemperature = !modelId.startsWith("o1") && !modelId.startsWith("o3");
+      console.log("Making Bedrock request with model:", modelId);
       
-      // Reasoning models (o1, o3) use "reasoning tokens" internally, so they need much higher
-      // max_completion_tokens to have enough left over for the actual response
-      const isReasoningModel = modelId.startsWith("o1") || modelId.startsWith("o3");
-      const effectiveMaxTokens = isReasoningModel 
-        ? Math.max(config?.maxTokens || 2048, 8192) // Minimum 8192 for reasoning models
-        : (config?.maxTokens || 2048);
+      const command = new ConverseCommand({
+        modelId,
+        messages: bedrockMessages,
+        system: [{ text: systemPrompt }],
+        inferenceConfig: {
+          maxTokens,
+          temperature,
+        },
+      });
       
-      const requestOptions: any = {
-        model: modelId,
-        messages: allMessages.map(m => ({ role: m.role, content: m.content })),
-        max_completion_tokens: effectiveMaxTokens,
-      };
+      const response = await bedrockClient.send(command);
       
-      // Only include temperature if the model supports custom values
-      if (supportsCustomTemperature && config?.temperature !== undefined) {
-        requestOptions.temperature = config.temperature;
-      }
+      console.log("Bedrock response received");
       
-      console.log("Making OpenAI request with options:", JSON.stringify(requestOptions, null, 2));
-      
-      const response = await openai.chat.completions.create(requestOptions);
-      
-      console.log("OpenAI response:", JSON.stringify(response, null, 2));
-      
-      const assistantMessage = response.choices[0]?.message?.content;
+      const assistantMessage = response.output?.message?.content?.[0]?.text;
       
       if (!assistantMessage) {
-        console.warn("Empty response from OpenAI. Response object:", JSON.stringify(response, null, 2));
+        console.warn("Empty response from Bedrock");
         return res.json({ 
-          response: "The AI model returned an empty response. This might be a temporary issue - please try again.",
+          response: "The AI model returned an empty response. Please try again.",
           model: modelId,
           usage: response.usage
         });
@@ -258,26 +306,34 @@ CONTEXT FROM AI ACADEMY:
 ${context || (effectiveSourceMode === "academy-only" ? "No Academy content found for this query." : "No specific Academy content found, but you can still help with general Generative AI and Agentic AI topics.")}`;
 
       // Build messages including history
-      const messages: Array<{ role: "system" | "user" | "assistant"; content: string }> = [
-        { role: "system", content: systemPrompt }
-      ];
+      const bedrockMessages: Message[] = [];
 
       if (history && Array.isArray(history)) {
-        messages.push(...history.slice(-6)); // Keep last 6 messages for context
+        for (const msg of history.slice(-6)) {
+          bedrockMessages.push({
+            role: msg.role as "user" | "assistant",
+            content: [{ text: msg.content }] as ContentBlock[],
+          });
+        }
       }
 
-      messages.push({ role: "user", content: question });
+      bedrockMessages.push({ role: "user", content: [{ text: question }] as ContentBlock[] });
 
       const maxTokens = depth === "deep" ? 1500 : depth === "quick" ? 300 : 800;
 
-      const response = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages,
-        max_completion_tokens: maxTokens,
-        temperature: 0.7
+      const command = new ConverseCommand({
+        modelId: CLAUDE_MODEL_ID,
+        messages: bedrockMessages,
+        system: [{ text: systemPrompt }],
+        inferenceConfig: {
+          maxTokens,
+          temperature: 0.7,
+        },
       });
 
-      const answer = response.choices[0]?.message?.content || "I couldn't generate a response. Please try again.";
+      const response = await bedrockClient.send(command);
+
+      const answer = response.output?.message?.content?.[0]?.text || "I couldn't generate a response. Please try again.";
 
       res.json({
         answer,

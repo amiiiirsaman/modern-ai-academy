@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown, Bot } from "lucide-react";
+import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import { useSidebar } from "@/contexts/SidebarContext";
 import {
   Select,
@@ -10,6 +11,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuLabel,
+} from "@/components/ui/dropdown-menu";
 
 interface NavItem {
   href: string;
@@ -256,6 +265,94 @@ const mlNavGroups: NavGroup[] = [
 
 type Track = "genai" | "agentic" | "executive" | "ml";
 
+function AdminPortalButton() {
+  const { user, isAuthenticated } = useAuth();
+
+  if (!isAuthenticated || user?.role !== "super_admin") return null;
+
+  return (
+    <Link href="/admin">
+      <Button 
+        size="sm" 
+        className="text-xs sm:text-sm px-2 sm:px-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white"
+        data-testid="button-nav-admin"
+      >
+        <Shield className="w-3 h-3 mr-1" />
+        <span className="hidden sm:inline">Admin Portal</span>
+      </Button>
+    </Link>
+  );
+}
+
+function AuthNavButtons() {
+  const { isAuthenticated, user, logout } = useAuth();
+  const [, navigate] = useLocation();
+
+  if (!isAuthenticated) {
+    return (
+      <Link href="/login">
+        <Button size="sm" variant="outline" className="text-xs sm:text-sm px-2 sm:px-3">
+          <LogIn className="w-3 h-3 mr-1" />
+          <span className="hidden sm:inline">Login</span>
+        </Button>
+      </Link>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button size="sm" variant="outline" className="text-xs sm:text-sm px-2 sm:px-3 gap-1">
+          <div className="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white text-[10px] font-bold">
+            {(user?.nickname || user?.name || "U")[0].toUpperCase()}
+          </div>
+          <span className="hidden sm:inline max-w-[80px] truncate">{user?.nickname || user?.name?.split(" ")[0] || "User"}</span>
+          <ChevronDown className="w-3 h-3 opacity-50" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuLabel className="font-normal">
+          <div className="flex flex-col space-y-1">
+            <p className="text-sm font-medium">{user?.name || "User"}</p>
+            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => navigate("/dashboard")}>
+          <LayoutDashboard className="w-4 h-4 mr-2" />
+          Dashboard
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => navigate("/profile")}>
+          <User className="w-4 h-4 mr-2" />
+          Profile
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => navigate("/settings")}>
+          <Settings className="w-4 h-4 mr-2" />
+          Settings
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => navigate("/certificates")}>
+          <Award className="w-4 h-4 mr-2" />
+          Certificates
+        </DropdownMenuItem>
+        {user?.role === "super_admin" && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => navigate("/admin")}>
+              <Shield className="w-4 h-4 mr-2" />
+              Admin Portal
+            </DropdownMenuItem>
+          </>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => { logout(); navigate("/login"); }} className="text-red-600 focus:text-red-600">
+          <LogOut className="w-4 h-4 mr-2" />
+          Logout
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function getTrackFromLocation(location: string): Track {
   if (location.startsWith("/genai")) return "genai";
   if (location.startsWith("/executive")) return "executive";
@@ -280,6 +377,14 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useSidebar();
   const [location, setLocation] = useLocation();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  
+  // Get user's selected tracks - only show all tracks for unauthenticated users
+  // For authenticated users, use their saved selectedTracks (or empty array if none saved yet)
+  const userTracks = isAuthenticated && user?.selectedTracks 
+    ? (user.selectedTracks.length > 0 ? user.selectedTracks : ["genai", "agentic", "ml", "executive"])
+    : ["genai", "agentic", "ml", "executive"];
+  const isTrackVisible = (track: string) => userTracks.includes(track);
   
   const currentTrack = getTrackFromLocation(location);
   const navGroups = getNavGroups(currentTrack);
@@ -310,7 +415,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
   };
 
   const topNavLinks = [
-    { href: "/", label: "Home" },
+    { href: "/home", label: "Home" },
   ];
 
   return (
@@ -324,7 +429,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
         <div className="h-full overflow-y-auto">
           {/* Logo */}
           <div className="p-4 border-b border-border">
-            <Link href="/" className="flex items-center gap-2" data-testid="sidebar-link-home">
+            <Link href="/home" className="flex items-center gap-2" data-testid="sidebar-link-home">
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                 currentTrack === "genai" ? "bg-gradient-to-br from-cyan-500 to-blue-500" : 
                 currentTrack === "executive" ? "bg-gradient-to-br from-amber-500 to-orange-500" :
@@ -346,17 +451,17 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                 <SelectValue placeholder="Select Track" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="genai" data-testid="select-item-genai">Generative AI</SelectItem>
-                <SelectItem value="agentic" data-testid="select-item-agentic">Agentic AI</SelectItem>
-                <SelectItem value="ml" data-testid="select-item-ml">Machine Learning</SelectItem>
-                <SelectItem value="executive" data-testid="select-item-executive">Executive Leadership</SelectItem>
+                {isTrackVisible("genai") && <SelectItem value="genai" data-testid="select-item-genai">Generative AI</SelectItem>}
+                {isTrackVisible("agentic") && <SelectItem value="agentic" data-testid="select-item-agentic">Agentic AI</SelectItem>}
+                {isTrackVisible("ml") && <SelectItem value="ml" data-testid="select-item-ml">Machine Learning</SelectItem>}
+                {isTrackVisible("executive") && <SelectItem value="executive" data-testid="select-item-executive">Executive Leadership</SelectItem>}
               </SelectContent>
             </Select>
           </div>
 
           {/* Dashboard Link */}
           <div className="p-2">
-            <Link href={currentTrack === "genai" ? "/genai" : currentTrack === "executive" ? "/executive" : "/"} data-testid="sidebar-link-dashboard">
+            <Link href={currentTrack === "genai" ? "/genai" : currentTrack === "executive" ? "/executive" : "/home"} data-testid="sidebar-link-dashboard">
               <Button
                 variant="ghost"
                 className={`w-full justify-start gap-2 ${location === "/" || location === "/genai" ? "bg-sidebar-accent text-sidebar-accent-foreground" : ""}`}
@@ -434,7 +539,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
               )}
 
               {/* Logo - Always visible */}
-              <Link href="/" className="flex items-center gap-2" data-testid="link-home">
+              <Link href="/home" className="flex items-center gap-2" data-testid="link-home">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shrink-0">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
@@ -444,54 +549,53 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
 
             <div className="flex-1" />
 
-            {/* Right side: GenAI/Agentic/Executive buttons + mobile menu */}
+            {/* Right side: Admin Portal + Track buttons + Auth + mobile menu */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-              <Link href="/genai">
-                <Button 
-                  size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "genai" ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
-                  data-testid="button-nav-genai"
-                >
-                  GenAI
-                </Button>
-              </Link>
-              <Link href="/platform/vision">
-                <Button 
-                  size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "agentic" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
-                  data-testid="button-nav-agentic"
-                >
-                  Agentic AI
-                </Button>
-              </Link>
-              <Link href="/ml">
-                <Button 
-                  size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "ml" ? "bg-emerald-600/80 text-white" : "bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"}`}
-                  data-testid="button-nav-ml"
-                >
-                  ML
-                </Button>
-              </Link>
-              <Link href="/executive">
-                <Button 
-                  size="sm" 
-                  className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "executive" ? "bg-amber-600/80 text-white" : "bg-amber-600/20 text-amber-300 border border-amber-500/30"}`}
-                  data-testid="button-nav-executive"
-                >
-                  Executive Leadership
-                </Button>
-              </Link>
-              <Link href="/assistant">
-                <Button 
-                  size="sm" 
-                  className="text-xs sm:text-sm px-2 sm:px-3 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white"
-                  data-testid="button-nav-assistant"
-                >
-                  <Bot className="w-3 h-3 mr-1" />
-                  <span className="hidden sm:inline">AI Assistant</span>
-                </Button>
-              </Link>
+              {isTrackVisible("genai") && (
+                <Link href="/genai">
+                  <Button 
+                    size="sm" 
+                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "genai" ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
+                    data-testid="button-nav-genai"
+                  >
+                    GenAI
+                  </Button>
+                </Link>
+              )}
+              {isTrackVisible("agentic") && (
+                <Link href="/platform/vision">
+                  <Button 
+                    size="sm" 
+                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "agentic" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
+                    data-testid="button-nav-agentic"
+                  >
+                    Agentic AI
+                  </Button>
+                </Link>
+              )}
+              {isTrackVisible("ml") && (
+                <Link href="/ml">
+                  <Button 
+                    size="sm" 
+                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "ml" ? "bg-emerald-600/80 text-white" : "bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"}`}
+                    data-testid="button-nav-ml"
+                  >
+                    ML
+                  </Button>
+                </Link>
+              )}
+              {isTrackVisible("executive") && (
+                <Link href="/executive">
+                  <Button 
+                    size="sm" 
+                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "executive" ? "bg-amber-600/80 text-white" : "bg-amber-600/20 text-amber-300 border border-amber-500/30"}`}
+                    data-testid="button-nav-executive"
+                  >
+                    Executive Leadership
+                  </Button>
+                </Link>
+              )}
+              <AuthNavButtons />
               <Button
                 variant="ghost"
                 size="icon"
@@ -509,7 +613,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
         {isOpen && (
           <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-md max-h-[80vh] overflow-y-auto">
             <div className="px-6 py-4">
-              <Link href="/" onClick={() => setIsOpen(false)}>
+              <Link href="/home" onClick={() => setIsOpen(false)}>
                 <Button
                   variant="ghost"
                   className="w-full justify-start gap-2 mb-2"

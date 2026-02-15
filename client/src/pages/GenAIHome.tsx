@@ -234,11 +234,11 @@ export default function GenAIHome() {
             </Badge>
             
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6" data-testid="heading-genai-title">
-              <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 dark:from-cyan-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
                 Generative AI
               </span>
               <br />
-              <span className="text-white">Learning Platform</span>
+              <span className="text-gray-800 dark:text-white">Learning Platform</span>
             </h1>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap mt-8">
@@ -249,7 +249,7 @@ export default function GenAIHome() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <Link href="/">
+              <Link href="/home">
                 <Button size="lg" variant="outline" data-testid="button-switch-agentic">
                   <Brain className="w-4 h-4 mr-2" />
                   Switch to Agentic AI

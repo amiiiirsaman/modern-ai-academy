@@ -4,8 +4,12 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider } from "@/contexts/SidebarContext";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 import Home from "@/pages/Home";
+import Login from "@/pages/Login";
+import Register from "@/pages/Register";
 import Vision from "@/pages/Vision";
 import CapabilityOverview from "@/pages/CapabilityOverview";
 import Portfolio from "@/pages/Portfolio";
@@ -71,7 +75,11 @@ import GenAIExecutives from "@/pages/GenAIExecutives";
 import CommunicationProtocols from "@/pages/CommunicationProtocols";
 import ReinforcementFineTuning from "@/pages/ReinforcementFineTuning";
 import BITools from "@/pages/BITools";
-import Dashboard from "@/pages/Dashboard";
+import Dashboard from "@/pages/DashboardNew";
+import Profile from "@/pages/Profile";
+import Settings from "@/pages/Settings";
+import Certificates from "@/pages/Certificates";
+import Pricing from "@/pages/Pricing";
 import Kiro from "@/pages/Kiro";
 import ExecutiveHome from "@/pages/ExecutiveHome";
 import ExecutiveBook1 from "@/pages/ExecutiveBook1";
@@ -123,12 +131,52 @@ import MLExplainability from "@/pages/MLExplainability";
 import MLMonitoring from "@/pages/MLMonitoring";
 import NotFound from "@/pages/not-found";
 import AIAssistant from "@/pages/AIAssistant";
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+import UserManagement from "@/pages/admin/UserManagement";
+import RoleManagement from "@/pages/admin/RoleManagement";
+import FinanceManagement from "@/pages/admin/FinanceManagement";
+import ContentManagement from "@/pages/admin/ContentManagement";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import AIFloatingButton from "@/components/AIFloatingButton";
+import AIChatSidebar from "@/components/AIChatSidebar";
+import { useState } from "react";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Login} />
+      <Route path="/home" component={Home} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/profile">
+        {() => <ProtectedRoute><Profile /></ProtectedRoute>}
+      </Route>
+      <Route path="/settings">
+        {() => <ProtectedRoute><Settings /></ProtectedRoute>}
+      </Route>
+      <Route path="/certificates">
+        {() => <ProtectedRoute><Certificates /></ProtectedRoute>}
+      </Route>
+      <Route path="/pricing" component={Pricing} />
+      
+      {/* Admin Routes - super_admin only */}
+      <Route path="/admin/users">
+        {() => <ProtectedRoute allowedRoles={["super_admin"]}><UserManagement /></ProtectedRoute>}
+      </Route>
+      <Route path="/admin/roles">
+        {() => <ProtectedRoute allowedRoles={["super_admin"]}><RoleManagement /></ProtectedRoute>}
+      </Route>
+      <Route path="/admin/finance">
+        {() => <ProtectedRoute allowedRoles={["super_admin"]}><FinanceManagement /></ProtectedRoute>}
+      </Route>
+      <Route path="/admin/content">
+        {() => <ProtectedRoute allowedRoles={["super_admin", "content_manager"]}><ContentManagement /></ProtectedRoute>}
+      </Route>
+      <Route path="/admin">
+        {() => <ProtectedRoute allowedRoles={["super_admin"]}><AdminDashboard /></ProtectedRoute>}
+      </Route>
+
       <Route path="/platform/vision" component={Vision} />
       <Route path="/platform/capabilities" component={CapabilityOverview} />
       <Route path="/platform/portfolio" component={Portfolio} />
@@ -251,14 +299,25 @@ function Router() {
 }
 
 function App() {
+  const [isChatSidebarOpen, setIsChatSidebarOpen] = useState(false);
+  
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <SidebarProvider>
-          <Toaster />
-          <Router />
-        </SidebarProvider>
-      </TooltipProvider>
+      <AuthProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <SidebarProvider>
+              <Toaster />
+              <Router />
+              <AIFloatingButton onOpenSidebar={() => setIsChatSidebarOpen(true)} />
+              <AIChatSidebar 
+                isOpen={isChatSidebarOpen} 
+                onClose={() => setIsChatSidebarOpen(false)} 
+              />
+            </SidebarProvider>
+          </TooltipProvider>
+        </ThemeProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

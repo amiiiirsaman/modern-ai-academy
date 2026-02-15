@@ -4,3 +4,16 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Terraform
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+.terraform.lock.hcl
+
+# Environment
+.env
+.env.local
+.env.production

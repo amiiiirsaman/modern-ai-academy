@@ -13,11 +13,11 @@ export default function Hero() {
       
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" data-testid="hero-title">
-          <span className="bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-purple-700 via-purple-600 to-blue-600 dark:from-white dark:via-purple-200 dark:to-blue-200 bg-clip-text text-transparent">
             Modern AI
           </span>
           <br />
-          <span className="text-white">Learning Academy</span>
+          <span className="text-gray-800 dark:text-white">Learning Academy</span>
         </h1>
         
         <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10" data-testid="hero-description">

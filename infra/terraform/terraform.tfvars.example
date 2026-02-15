@@ -1,0 +1,24 @@
+# ===========================================
+# AI Academy - Terraform Variables
+# ===========================================
+# Copy this file to terraform.tfvars and fill in your values
+# DO NOT commit terraform.tfvars to version control!
+
+# AWS Region (default: us-west-2)
+aws_region = "us-west-2"
+
+# Environment name
+environment = "production"
+
+# Application name (used for resource naming)
+app_name = "ai-academy"
+
+# Your domain name (optional - leave empty if not using custom domain)
+domain_name = ""
+
+# Database credentials
+db_username = "postgres"
+db_password = "YOUR_SECURE_DB_PASSWORD_HERE"
+
+# JWT Secret (min 32 characters)
+jwt_secret = "YOUR_SUPER_SECRET_JWT_KEY_MIN_32_CHARACTERS"

@@ -87,37 +87,37 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-/* Light mode - inverted for this dark-first theme */
+/* Light mode - improved contrast for readability */
 .light {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(0,0,0, .12);
+  --badge-outline: rgba(0,0,0, .08);
   --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
-  --border: 214 32% 91%;
+  --elevate-1: rgba(0,0,0, .05);
+  --elevate-2: rgba(0,0,0, .10);
+  --background: 220 20% 97%;
+  --foreground: 222 47% 8%;
+  --border: 220 20% 82%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --card-border: 214 32% 91%;
-  --sidebar: 210 40% 96%;
-  --sidebar-foreground: 222 47% 11%;
-  --sidebar-border: 214 32% 91%;
-  --sidebar-primary: 262 83% 58%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 210 40% 96%;
-  --sidebar-accent-foreground: 222 47% 11%;
-  --sidebar-ring: 262 83% 58%;
+  --card-foreground: 222 47% 8%;
+  --card-border: 220 20% 85%;
+  --sidebar: 220 25% 95%;
+  --sidebar-foreground: 222 47% 8%;
+  --sidebar-border: 220 20% 85%;
+  --sidebar-primary: 262 83% 55%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 25% 92%;
+  --sidebar-accent-foreground: 222 47% 8%;
+  --sidebar-ring: 262 83% 55%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  --popover-border: 214 32% 91%;
-  --primary: 262 83% 58%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222 47% 11%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
-  --accent: 24 95% 53%;
+  --popover-foreground: 222 47% 8%;
+  --popover-border: 220 20% 85%;
+  --primary: 262 83% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 25% 92%;
+  --secondary-foreground: 222 47% 8%;
+  --muted: 220 20% 94%;
+  --muted-foreground: 220 15% 35%;
+  --accent: 24 95% 50%;
   --accent-foreground: 0 0% 98%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
@@ -171,8 +171,15 @@
     @apply border-border;
   }
 
+  html {
+    /* Prevent layout shift when scrollbar appears/disappears */
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    /* Ensure body doesn't cause scrollbar flicker */
+    overflow-y: scroll;
   }
 }
 
@@ -287,3 +294,80 @@
     inset: -1px;
   }
 }
+
+/* High Contrast Mode */
+.high-contrast {
+  --foreground: 0 0% 100%;
+  --background: 0 0% 0%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 100%;
+  --border: 0 0% 40%;
+  --muted-foreground: 0 0% 85%;
+  --primary: 262 100% 70%;
+  --primary-foreground: 0 0% 0%;
+}
+
+.high-contrast.light {
+  --foreground: 0 0% 0%;
+  --background: 0 0% 100%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --border: 0 0% 30%;
+  --muted-foreground: 0 0% 25%;
+  --primary: 262 100% 40%;
+  --primary-foreground: 0 0% 100%;
+}
+
+/* Light mode overrides for accent text colors */
+/* Make light-colored text darker in light mode for better readability */
+.light .text-purple-300, .light .text-purple-400 { color: rgb(126, 34, 206) !important; } /* purple-700 */
+.light .text-blue-300, .light .text-blue-400 { color: rgb(29, 78, 216) !important; } /* blue-700 */
+.light .text-cyan-300, .light .text-cyan-400 { color: rgb(14, 116, 144) !important; } /* cyan-700 */
+.light .text-pink-300, .light .text-pink-400 { color: rgb(190, 24, 93) !important; } /* pink-700 */
+.light .text-emerald-300, .light .text-emerald-400 { color: rgb(4, 120, 87) !important; } /* emerald-700 */
+.light .text-amber-300, .light .text-amber-400 { color: rgb(180, 83, 9) !important; } /* amber-700 */
+.light .text-orange-300, .light .text-orange-400 { color: rgb(194, 65, 12) !important; } /* orange-700 */
+.light .text-green-300, .light .text-green-400 { color: rgb(21, 128, 61) !important; } /* green-700 */
+.light .text-red-300, .light .text-red-400 { color: rgb(185, 28, 28) !important; } /* red-700 */
+.light .text-yellow-300, .light .text-yellow-400 { color: rgb(161, 98, 7) !important; } /* yellow-700 */
+.light .text-indigo-300, .light .text-indigo-400 { color: rgb(67, 56, 202) !important; } /* indigo-700 */
+.light .text-violet-300, .light .text-violet-400 { color: rgb(109, 40, 217) !important; } /* violet-700 */
+.light .text-teal-300, .light .text-teal-400 { color: rgb(15, 118, 110) !important; } /* teal-700 */
+.light .text-rose-300, .light .text-rose-400 { color: rgb(190, 18, 60) !important; } /* rose-700 */
+.light .text-sky-300, .light .text-sky-400 { color: rgb(3, 105, 161) !important; } /* sky-700 */
+.light .text-lime-300, .light .text-lime-400 { color: rgb(77, 124, 15) !important; } /* lime-700 */
+.light .text-fuchsia-300, .light .text-fuchsia-400 { color: rgb(162, 28, 175) !important; } /* fuchsia-700 */
+
+/* Neutral grays - used in admin pages, forms, descriptions */
+.light .text-gray-100, .light .text-gray-200 { color: rgb(55, 65, 81) !important; } /* gray-700 */
+.light .text-gray-300, .light .text-gray-400 { color: rgb(75, 85, 99) !important; } /* gray-600 */
+
+/* Slate - used in GenAI/Agentic pages */
+.light .text-slate-100, .light .text-slate-200 { color: rgb(51, 65, 85) !important; } /* slate-700 */
+.light .text-slate-300, .light .text-slate-400 { color: rgb(71, 85, 105) !important; } /* slate-600 */
+
+/* Zinc - used in AI Assistant */
+.light .text-zinc-100, .light .text-zinc-200 { color: rgb(63, 63, 70) !important; } /* zinc-700 */
+.light .text-zinc-300, .light .text-zinc-400 { color: rgb(82, 82, 91) !important; } /* zinc-600 */
+
+/* White text on light backgrounds - CRITICAL (188 occurrences across files) */
+/* Target specific light background containers */
+.light .bg-white .text-white,
+.light .bg-gray-50 .text-white,
+.light .bg-gray-100 .text-white,
+.light .bg-slate-50 .text-white,
+.light .bg-slate-100 .text-white { color: rgb(17, 24, 39) !important; } /* gray-900 */
+
+/* White text in cards/sections that may have transparent or light backgrounds */
+.light [class*="bg-white/"] .text-white,
+.light [class*="bg-gray-50/"] .text-white { color: rgb(17, 24, 39) !important; }
+
+/* Gradient backgrounds that become light in light mode */
+.light .from-gray-50 .text-white,
+.light .from-white .text-white,
+.light .from-slate-50 .text-white { color: rgb(17, 24, 39) !important; }
+
+/* Common section/card patterns - handles nested text-white in light containers */
+.light .bg-gradient-to-br.from-gray-50 .text-white,
+.light .bg-gradient-to-r.from-gray-50 .text-white,
+.light .bg-gradient-to-br.from-white .text-white { color: rgb(17, 24, 39) !important; }
