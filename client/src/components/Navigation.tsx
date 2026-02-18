@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles, Home, ChevronDown, ChevronRight, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard } from "lucide-react";
+import { AILogo } from "@/components/AILogo";
+import { Menu, X, Home, ChevronDown, ChevronRight, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSidebar } from "@/contexts/SidebarContext";
 import {
@@ -540,9 +541,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
 
               {/* Logo - Always visible */}
               <Link href="/home" className="flex items-center gap-2" data-testid="link-home">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
+                <AILogo size={32} />
                 <span className="font-semibold text-sm sm:text-base whitespace-nowrap">Modern AI Academy</span>
               </Link>
             </div>

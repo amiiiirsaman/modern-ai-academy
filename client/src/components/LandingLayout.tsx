@@ -2,7 +2,8 @@ import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard, ChevronDown } from "lucide-react";
+import { AILogo } from "@/components/AILogo";
+import { Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard, ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,7 +30,7 @@ export default function LandingLayout({ children }: LandingLayoutProps) {
           <div className="flex items-center justify-between h-16">
             <Link href="/home">
               <div className="flex items-center gap-2 cursor-pointer" data-testid="link-logo">
-                <Sparkles className="w-6 h-6 text-purple-500" />
+                <AILogo size={28} />
                 <span className="font-bold text-lg">Modern AI Academy</span>
               </div>
             </Link>
