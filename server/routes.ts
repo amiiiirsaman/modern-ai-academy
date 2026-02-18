@@ -24,8 +24,8 @@ const bedrockClient = new BedrockRuntimeClient({
   },
 });
 
-// Claude 4.5 Sonnet model ID (cross-region inference)
-const CLAUDE_MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250215-v1:0";
+// Claude 3.5 Sonnet v2 model ID (cross-region inference)
+const CLAUDE_MODEL_ID = "us.anthropic.claude-3-5-sonnet-20241022-v2:0";
 
 interface ChatMessage {
   role: "user" | "assistant" | "system";
@@ -45,7 +45,7 @@ interface AgentConfig {
 }
 
 const availableModels = [
-  { id: "us.anthropic.claude-sonnet-4-5-20250215-v1:0", name: "Claude 4.5 Sonnet", provider: "AWS Bedrock" },
+  { id: "us.anthropic.claude-3-5-sonnet-20241022-v2:0", name: "Claude 3.5 Sonnet v2", provider: "AWS Bedrock" },
   { id: "us.anthropic.claude-3-5-haiku-20241022-v1:0", name: "Claude 3.5 Haiku", provider: "AWS Bedrock" },
   { id: "amazon.nova-pro-v1:0", name: "Amazon Nova Pro", provider: "AWS Bedrock" },
 ];
