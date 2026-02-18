@@ -25,6 +25,10 @@
         {
           "name": "PORT",
           "value": "5000"
+        },
+        {
+          "name": "AWS_DEFAULT_REGION",
+          "value": "us-east-1"
         }
       ],
       "secrets": [
