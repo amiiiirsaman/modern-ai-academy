@@ -42,6 +42,8 @@ Thumbs.db
 README.md
 CHANGELOG.md
 docs
+!docs/review
+!docs/review/page-status.json
 
 # Docker
 Dockerfile*
@@ -58,3 +60,9 @@ docker-compose*
 *.tmp
 *.temp
 .cache
+
+# Never ship: Terraform state (secrets), local test credentials, agent backups
+infra
+specs
+.page-review
+*.docx

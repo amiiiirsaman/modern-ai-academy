@@ -1,0 +1,10 @@
+# HTTPS for the public hostname; Caddy obtains and renews the certificate once DNS points here.
+academy.sammahdavian.ai {
+	encode gzip
+	reverse_proxy app:5000
+}
+
+# Plain HTTP by IP, for checks before DNS is in place.
+:80 {
+	reverse_proxy app:5000
+}

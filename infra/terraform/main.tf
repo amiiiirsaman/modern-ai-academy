@@ -320,7 +320,7 @@ resource "aws_db_instance" "main" {
 
   multi_az               = false # Set to true for production
   publicly_accessible    = false
-  skip_final_snapshot    = false
+  skip_final_snapshot    = true
   final_snapshot_identifier = "${var.app_name}-final-snapshot"
 
   tags = {
@@ -332,6 +332,7 @@ resource "aws_db_instance" "main" {
 # ECR Repository
 # ===========================================
 resource "aws_ecr_repository" "main" {
+  force_delete = true
   name                 = var.app_name
   image_tag_mutability = "MUTABLE"
 
@@ -369,6 +370,7 @@ resource "aws_ecr_lifecycle_policy" "main" {
 # Secrets Manager
 # ===========================================
 resource "aws_secretsmanager_secret" "database_url" {
+  recovery_window_in_days = 0
   name = "${var.app_name}/database-url"
 }
 
@@ -378,6 +380,7 @@ resource "aws_secretsmanager_secret_version" "database_url" {
 }
 
 resource "aws_secretsmanager_secret" "jwt_secret" {
+  recovery_window_in_days = 0
   name = "${var.app_name}/jwt-secret"
 }
 
