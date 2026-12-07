@@ -9,18 +9,12 @@
     "light",
     "dark"
   ],
-  "disabled": [
-    "missing-section-nav"
-  ],
+  "disabled": [],
   "counts": {
-    "missing-section-nav": 600,
-    "label-diagonal": 1700,
-    "overflow": 140,
-    "icon-stacked": 94,
-    "page-overflow": 28,
-    "cramped-columns": 28,
-    "stranded-card": 4,
-    "off-center": 4
+    "icon-stacked": 8,
+    "overflow": 84,
+    "page-overflow": 14,
+    "label-diagonal": 4
   },
   "updated": "2026-12-07"
 }
