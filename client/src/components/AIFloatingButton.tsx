@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sparkles, MessageCircle, Maximize2, X } from "lucide-react";
@@ -10,6 +10,20 @@ interface AIFloatingButtonProps {
 export default function AIFloatingButton({ onOpenSidebar }: AIFloatingButtonProps) {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
+
+  // Slide away while the reader scrolls down (it covered text), come back on any scroll up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > last && y > 200);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Hide on AI Assistant page since it already has full chat
   if (location === "/assistant") {
@@ -17,7 +31,7 @@ export default function AIFloatingButton({ onOpenSidebar }: AIFloatingButtonProp
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+    <div className={`fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 transition-transform duration-300 motion-reduce:transition-none ${tucked && !isOpen ? "translate-y-28" : ""}`}>
       {/* Popup Menu */}
       {isOpen && (
         <div className="mb-2 bg-card border border-border rounded-xl shadow-xl p-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
@@ -56,6 +70,7 @@ export default function AIFloatingButton({ onOpenSidebar }: AIFloatingButtonProp
         onClick={() => setIsOpen(!isOpen)}
         className={`w-14 h-14 rounded-full shadow-lg bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500 hover:from-purple-700 hover:via-blue-700 hover:to-cyan-600 text-white transition-all duration-300 ${isOpen ? 'rotate-0' : 'hover:scale-110'}`}
         size="icon"
+        aria-label={isOpen ? "Close assistant menu" : "Open the AI assistant"}
         data-testid="button-ai-floating"
       >
         {isOpen ? (

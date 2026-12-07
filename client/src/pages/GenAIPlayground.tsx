@@ -2,6 +2,8 @@ import ChatMarkdown from "@/components/ChatMarkdown";
 import { NewBadge } from "@/components/NewBadge";
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
+import PageFooterNav from "@/components/PageFooterNav";
+import { RouteBreadcrumbs } from "@/components/Breadcrumbs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -242,6 +244,7 @@ export default function GenAIPlayground() {
     <PageLayout>
       <div className="pt-20 pb-8 min-h-screen">
         <div className="max-w-7xl mx-auto px-6">
+          <RouteBreadcrumbs />
           <div className="flex items-center justify-between mb-6">
             <div>
               <Badge className="mb-2 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
@@ -609,6 +612,7 @@ export default function GenAIPlayground() {
           </div>
         </div>
       </div>
+      <div className="mx-auto max-w-5xl px-6 pb-16"><PageFooterNav /></div>
     </PageLayout>
   );
 }

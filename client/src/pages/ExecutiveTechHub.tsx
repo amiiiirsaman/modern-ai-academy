@@ -215,7 +215,7 @@ export default function ExecutiveTechHub() {
           {/* Where to go */}
           <section className="space-y-4">
             <SectionHeading id="pages" icon={Compass} title="How this section is organized" />
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 md:grid-cols-2">
               {[
                 { href: TECH_ROUTES.architecture, title: "Architecture", text: "Decision first, build or buy per component, NFRs as numbers, data, compute, the AI layer, integration, and the artifact." },
                 { href: TECH_ROUTES.security, title: "Security and identity", text: "Data classes, trust boundaries, STRIDE, compliance names that are not alternatives, identity protocols, multi-tenancy, agents." },

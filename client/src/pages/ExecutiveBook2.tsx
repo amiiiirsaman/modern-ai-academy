@@ -35,7 +35,7 @@ export default function ExecutiveBook2() {
           <Link href="/executive/book2/cases">
             <Button 
               size="lg" 
-              className="w-full py-6 text-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white gap-3" 
+              className="h-auto w-full whitespace-normal py-4 text-base leading-snug sm:py-6 sm:text-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white gap-3" 
               data-testid="link-case-studies"
             >
               <Target className="w-6 h-6" />
@@ -222,7 +222,7 @@ export default function ExecutiveBook2() {
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Right-size by tier <NewBadge kind="updated" />:</strong> Small models (Claude Haiku 5.5 from $0.10/$0.50, GPT-6 Luna $0.10/$0.50 per 1M input/output tokens) for classification and routing; workhorse models ($2/$10, Sonnet 5.5 or GPT-6.2 Sol) for extraction; frontier ($4 to $8 input, $20 to $40 output) only where the golden set proves the cheaper tier falls short. Energy and cost fall together.</span>
+                  <span className="text-muted-foreground"><strong>Right-size by tier:</strong> Small models (Claude Haiku 5.5 from $0.10/$0.50, GPT-6 Luna $0.10/$0.50 per 1M input/output tokens) for classification and routing; workhorse models ($2/$10, Sonnet 5.5 or GPT-6.2 Sol) for extraction; frontier ($4 to $8 input, $20 to $40 output) only where the golden set proves the cheaper tier falls short. Energy and cost fall together. <NewBadge className="ml-1" kind="updated" /></span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
@@ -708,7 +708,7 @@ export default function ExecutiveBook2() {
                 </div>
               </div>
               <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Scale of penalties <NewBadge kind="updated" />:</strong> In 2023 the Irish Data Protection Commission fined Meta EUR 1.2B (May, EU-US data transfers) and TikTok EUR 345M (September, children's data). For US health plans the binding rules are HIPAA, BAAs and state privacy law; GDPR applies only to EU personal data.</p>
+                <p className="text-xs text-muted-foreground"><strong>Scale of penalties:</strong> In 2023 the Irish Data Protection Commission fined Meta EUR 1.2B (May, EU-US data transfers) and TikTok EUR 345M (September, children's data). For US health plans the binding rules are HIPAA, BAAs and state privacy law; GDPR applies only to EU personal data. <NewBadge className="ml-1" kind="updated" /></p>
               </div>
             </CardContent>
           </Card>
@@ -766,7 +766,7 @@ export default function ExecutiveBook2() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Automated decisions <NewBadge kind="updated" />:</strong> GDPR Article 22 gives people the right not to be subject to solely automated decisions with legal or similarly significant effect; the information duties sit in Articles 13 to 15. For US payers, CMS requires Medicare Advantage medical necessity determinations to rest on the individual member's circumstances (CY 2024 MA final rule, CMS-4201-F, April 2023), and Section 1557 covers bias in decision support tools. Keep a clinician on every adverse determination and log the evidence the tool showed.</span>
+              <span className="text-muted-foreground"><strong>Automated decisions:</strong> GDPR Article 22 gives people the right not to be subject to solely automated decisions with legal or similarly significant effect; the information duties sit in Articles 13 to 15. For US payers, CMS requires Medicare Advantage medical necessity determinations to rest on the individual member's circumstances (CY 2024 MA final rule, CMS-4201-F, April 2023), and Section 1557 covers bias in decision support tools. Keep a clinician on every adverse determination and log the evidence the tool showed. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
@@ -1000,14 +1000,14 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                <span><strong>GenAI ops <NewBadge />:</strong> Eval gates on a golden set before every release, pinned model versions, prompt versioning</span>
+                <span><strong>GenAI ops:</strong> Eval gates on a golden set before every release, pinned model versions, prompt versioning <NewBadge className="ml-1" /></span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400" />
                 <span><strong>Monitoring:</strong> Latency, throughput, model drift, cost per outcome</span>
               </div>
               <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>Latency targets <NewBadge kind="updated" />:</strong> Sub-100 ms p99 applies to classical ML scoring only. For GenAI steps, set time to first token and end-to-end p95 per step, measured on your own workload; an LLM writing several hundred tokens takes seconds, not milliseconds.</p>
+                <p className="text-xs text-muted-foreground"><strong>Latency targets:</strong> Sub-100 ms p99 applies to classical ML scoring only. For GenAI steps, set time to first token and end-to-end p95 per step, measured on your own workload; an LLM writing several hundred tokens takes seconds, not milliseconds. <NewBadge className="ml-1" kind="updated" /></p>
               </div>
             </CardContent>
           </Card>
@@ -1196,7 +1196,7 @@ export default function ExecutiveBook2() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Cache the stable prefix <NewBadge kind="updated" />:</strong> Prompt cache reads cost 10% of base input on most Claude models, 5% on Opus 5.5 and Sonnet 5.5, and 2.5% on Fable 5.2. Put policy text and instructions first so they cache.</span>
+              <span className="text-muted-foreground"><strong>Cache the stable prefix:</strong> Prompt cache reads cost 10% of base input on most Claude models, 5% on Opus 5.5 and Sonnet 5.5, and 2.5% on Fable 5.2. Put policy text and instructions first so they cache. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
@@ -1297,7 +1297,7 @@ export default function ExecutiveBook2() {
           <div className="grid gap-2 md:grid-cols-2">
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Portability comes from evals, not libraries <NewBadge kind="updated" />:</strong> Call models through a gateway (Amazon Bedrock, Microsoft Foundry model router), keep a golden set that re-qualifies a new model in days, pin model versions, and keep a deprecation calendar. Claude, GPT and Gemini versions retire on vendor schedules.</span>
+              <span className="text-muted-foreground"><strong>Portability comes from evals, not libraries:</strong> Call models through a gateway (Amazon Bedrock, Microsoft Foundry model router), keep a golden set that re-qualifies a new model in days, pin model versions, and keep a deprecation calendar. Claude, GPT and Gemini versions retire on vendor schedules. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
@@ -1317,7 +1317,7 @@ export default function ExecutiveBook2() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>What to negotiate <NewBadge kind="updated" />:</strong> Model APIs commit to availability, not latency. Negotiate availability with service credits, throughput (provisioned capacity or quotas) and version-retirement notice. Set latency targets yourself as time to first token and p95 per step, measured on your own workload.</span>
+              <span className="text-muted-foreground"><strong>What to negotiate:</strong> Model APIs commit to availability, not latency. Negotiate availability with service credits, throughput (provisioned capacity or quotas) and version-retirement notice. Set latency targets yourself as time to first token and p95 per step, measured on your own workload. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />

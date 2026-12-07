@@ -220,7 +220,7 @@ export default function StrandsAgents() {
             Strands is designed to reduce friction from idea to prototype to production on AWS.
           </p>
           
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+          <div className="grid gap-4 md:grid-cols-2 mb-8">
             <Card className="border-green-500/30 bg-green-500/5">
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">

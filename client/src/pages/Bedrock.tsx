@@ -558,7 +558,7 @@ response = bedrock.create_guardrail(
             Bedrock Guardrails is now integrated into AgentCore policy (2026-06-17). Guardrails also offers Automated Reasoning checks, which validate a response against a formal policy (for example, a benefit rule) and report which rule passed or failed. For agents that must provably follow business rules, put deterministic enforcement outside the model: AgentCore Policy (GA) now, and pilot AWS Greenlight (preview). AWS has not stated how Greenlight relates to Automated Reasoning checks.
           </p>
           
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
+          <div className="grid gap-4 md:grid-cols-2 mb-6">
             <Card className="border-red-500/30 bg-red-500/5">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Content Filtering</CardTitle>
@@ -626,7 +626,7 @@ response = bedrock.create_guardrail(
             Cost Optimization <NewBadge kind="updated" />
           </h2>
           
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
+          <div className="grid gap-4 md:grid-cols-2 mb-6">
             <Card className="border-border/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg">Prompt Caching</CardTitle>

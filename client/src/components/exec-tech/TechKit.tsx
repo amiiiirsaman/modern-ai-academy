@@ -165,19 +165,7 @@ export function TechPageIntro({
           </Button>
         </Link>
       </div>
-      {jumpLinks && jumpLinks.length > 0 && (
-        <nav className="flex flex-wrap gap-2 text-sm" aria-label="On this page">
-          {jumpLinks.map((j) => (
-            <a
-              key={j.id}
-              href={`#${j.id}`}
-              className="rounded-md border border-border px-2.5 py-1 text-muted-foreground hover:text-foreground hover:border-purple-500/50 transition-colors"
-            >
-              {j.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      {/* jumpLinks are kept in the props for compatibility; the page's section navigator now lists the sections. */}
     </div>
   );
 }
@@ -201,8 +189,11 @@ export function SectionHeading({
   return (
     <Card
       id={id}
-      className="scroll-mt-24 border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-indigo-500/10"
+      className="scroll-mt-32 border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-indigo-500/10"
       data-testid={`section-${id}`}
+      data-section
+      data-section-label={title}
+      data-section-step={stepLabel?.replace(/^Step\s*/i, "") || undefined}
     >
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -314,7 +305,7 @@ export function RefTable({
   fresh?: Fresh;
 }) {
   return (
-    <Card className="border-border/60" data-testid={title ? `table-${slug(title)}` : undefined}>
+    <Card className="min-w-0 max-w-full border-border/60" data-testid={title ? `table-${slug(title)}` : undefined}>
       {title && (
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex flex-wrap items-center gap-2">

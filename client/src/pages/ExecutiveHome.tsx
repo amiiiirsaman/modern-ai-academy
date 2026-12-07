@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import PageLayout from "@/components/PageLayout";
+import PageFooterNav from "@/components/PageFooterNav";
 import JumpToChapter from "@/components/JumpToChapter";
 import { NewBadge } from "@/components/NewBadge";
 import {
@@ -452,6 +453,7 @@ export default function ExecutiveHome() {
         </div>
       </section>
       </div>
+      <div className="mx-auto max-w-5xl px-6 pb-16"><PageFooterNav /></div>
     </PageLayout>
   );
 }

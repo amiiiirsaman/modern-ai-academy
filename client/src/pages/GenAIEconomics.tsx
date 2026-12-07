@@ -176,7 +176,7 @@ export default function GenAIEconomics() {
             <Link href="/genai/models" className="text-sm text-cyan-400 underline">Full model landscape</Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tips.map((tip, idx) => {
               const Icon = tip.icon;
               return (

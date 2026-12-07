@@ -33,7 +33,7 @@ export default function ExecutiveBook4() {
           <Link href="/executive/book4/cases">
             <Button 
               size="lg" 
-              className="w-full py-6 text-lg bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white gap-3" 
+              className="h-auto w-full whitespace-normal py-4 text-base leading-snug sm:py-6 sm:text-lg bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white gap-3" 
               data-testid="link-case-studies"
             >
               <Target className="w-6 h-6" />
@@ -256,7 +256,7 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span><strong>AI vendor terms <NewBadge />:</strong> The clauses an AI leader signs off</span>
+                    <span><strong>AI vendor terms:</strong> The clauses an AI leader signs off <NewBadge className="ml-1" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• No training on inputs or outputs, in the contract, not only the policy page</p>
@@ -667,7 +667,7 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Working norms <NewBadge />:</strong> make challenge and decisions explicit</span>
+                    <span><strong>Working norms:</strong> make challenge and decisions explicit <NewBadge className="ml-1" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• Invite challenge by name: "What would make this fail?" Do not assume silence means agreement</p>
@@ -678,7 +678,7 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1 p-2 rounded bg-red-500/5 border border-red-500/20">
                   <div className="flex items-center gap-2 text-sm">
                     <AlertTriangle className="w-4 h-4 text-red-400" />
-                    <span><strong>Offshore PHI access <NewBadge />:</strong> the constraint that binds health plan staffing</span>
+                    <span><strong>Offshore PHI access:</strong> the constraint that binds health plan staffing <NewBadge className="ml-1" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• Client BAAs and contracts, and some state Medicaid contracts, restrict or forbid PHI access from outside the US</p>

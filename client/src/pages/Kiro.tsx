@@ -1,3 +1,4 @@
+import { SectionNavLayout } from "@/components/SectionNav";
 import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,31 +48,22 @@ export default function Kiro() {
 
   return (
     <PageLayout>
-      <div className="pt-24 pb-16">
-        <div className="max-w-5xl mx-auto px-6 space-y-8">
-        {/* Hero Section */}
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-orange-900/40 via-amber-900/30 to-yellow-900/20 border border-orange-500/20 p-8">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(251,146,60,0.15),transparent_50%)]" />
-          <div className="relative">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center">
-                <SiAmazon className="w-7 h-7 text-white" />
-              </div>
-              <div>
-                <h1 className="text-3xl font-bold" data-testid="text-page-title">Kiro IDE</h1>
-                <p className="text-muted-foreground">Amazon's Spec-Driven Agentic AI IDE</p>
-              </div>
-              <Badge className="ml-auto bg-orange-500/20 text-orange-300 border-orange-500/30">
+      <div className="pt-10 pb-16">
+        <SectionNavLayout
+          className="space-y-8"
+          header={
+            <header className="mb-12">
+              <Badge variant="secondary" className="mb-4 border-orange-500/30 bg-orange-500/15 text-orange-800 dark:text-orange-300">
                 GA Nov 2025; HIPAA eligible (excludes Kiro Web)
               </Badge>
-            </div>
-            <p className="text-lg text-muted-foreground max-w-3xl">
-              Kiro is AWS's spec-driven agentic IDE and CLI: it turns a request into requirements, a design
-              and a task list before writing code.
-            </p>
-          </div>
-        </div>
-
+              <h1 className="mb-4 text-4xl font-bold md:text-5xl" data-testid="text-page-title">Kiro IDE</h1>
+              <p className="text-xl text-muted-foreground">
+                Kiro is AWS's spec-driven agentic IDE and CLI: it turns a request into requirements, a design
+                and a task list before writing code.
+              </p>
+            </header>
+          }
+        >
         {/* What Makes Kiro Different */}
         <section>
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
@@ -462,7 +454,7 @@ export default function Kiro() {
             </Card>
           </div>
         </section>
-        </div>
+        </SectionNavLayout>
       </div>
     </PageLayout>
   );

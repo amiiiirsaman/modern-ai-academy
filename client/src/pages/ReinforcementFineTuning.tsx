@@ -102,7 +102,7 @@ def score_code_assignment(response_text: str, gold: dict) -> float:
             cloud vendor sells "RFT", it means the second.
           </p>
 
-          <div className="grid gap-4 md:grid-cols-4 mb-6">
+          <div className="grid gap-4 md:grid-cols-2 mb-6">
             <Card className="border-purple-500/30 bg-purple-500/5" data-testid="stat-improvement">
               <CardContent className="pt-6 text-center">
                 <div className="text-xl font-bold text-purple-400">Grader, not pairs</div>
@@ -240,9 +240,9 @@ def score_code_assignment(response_text: str, gold: dict) -> float:
 
         {/* Amazon Bedrock RFT */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2 flex-wrap">
-            <Brain className="w-6 h-6 text-purple-400" />
-            Amazon Bedrock Reinforcement Fine-Tuning <NewBadge kind="updated" />
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-start gap-2">
+            <Brain className="w-6 h-6 mt-1 shrink-0 text-purple-400" />
+            <span>Amazon Bedrock Reinforcement Fine-Tuning <NewBadge kind="updated" className="align-middle" /></span>
           </h2>
           <p className="text-muted-foreground mb-6">
             Launched 2025-12-03. Bedrock samples several responses per training prompt, scores them with your
@@ -304,9 +304,9 @@ def score_code_assignment(response_text: str, gold: dict) -> float:
 
         {/* Best Practices */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2 flex-wrap">
-            <BarChart3 className="w-6 h-6 text-yellow-400" />
-            What a Leader Should Ask Before Approving an RFT Project <NewBadge kind="updated" />
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-start gap-2">
+            <BarChart3 className="w-6 h-6 mt-1 shrink-0 text-yellow-400" />
+            <span>What a Leader Should Ask Before Approving an RFT Project <NewBadge kind="updated" className="align-middle" /></span>
           </h2>
 
           <div className="grid gap-4 md:grid-cols-2">

@@ -33,7 +33,7 @@ export default function ExecutiveBook3() {
           <Link href="/executive/book3/cases">
             <Button 
               size="lg" 
-              className="w-full py-6 text-lg bg-gradient-to-r from-violet-500 to-purple-500 hover:from-violet-600 hover:to-purple-600 text-white gap-3" 
+              className="h-auto w-full whitespace-normal py-4 text-base leading-snug sm:py-6 sm:text-lg bg-gradient-to-r from-violet-500 to-purple-500 hover:from-violet-600 hover:to-purple-600 text-white gap-3" 
               data-testid="link-case-studies"
             >
               <Target className="w-6 h-6" />
@@ -392,15 +392,15 @@ export default function ExecutiveBook3() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Share the platform pieces <NewBadge kind="updated" />:</strong> One model gateway, one eval harness, one retrieval service and one trace store across use cases. Each new use case then reuses them instead of rebuilding.</span>
+              <span className="text-muted-foreground"><strong>Share the platform pieces:</strong> One model gateway, one eval harness, one retrieval service and one trace store across use cases. Each new use case then reuses them instead of rebuilding. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>PHI goes where the BAA and the boundary are <NewBadge kind="updated" />:</strong> Run PHI on HIPAA-eligible managed services (for example Amazon Bedrock) inside the client's account, with private networking, logging and retention rules. The control is the trust boundary, not the building.</span>
+              <span className="text-muted-foreground"><strong>PHI goes where the BAA and the boundary are:</strong> Run PHI on HIPAA-eligible managed services (for example Amazon Bedrock) inside the client's account, with private networking, logging and retention rules. The control is the trust boundary, not the building. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Federated learning is niche <NewBadge kind="updated" />:</strong> Consider it only when data legally cannot be pooled. For payer-provider analytics, de-identification (45 CFR 164.514) or clean rooms (AWS Clean Rooms, Snowflake) are the usual answer.</span>
+              <span className="text-muted-foreground"><strong>Federated learning is niche:</strong> Consider it only when data legally cannot be pooled. For payer-provider analytics, de-identification (45 CFR 164.514) or clean rooms (AWS Clean Rooms, Snowflake) are the usual answer. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
@@ -635,7 +635,7 @@ export default function ExecutiveBook3() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Baseline before build <NewBadge kind="updated" />:</strong> No AI claim without a measured pre-AI number and a golden set the client agrees to.</span>
+              <span className="text-muted-foreground"><strong>Baseline before build:</strong> No AI claim without a measured pre-AI number and a golden set the client agrees to. <NewBadge className="ml-1" kind="updated" /></span>
             </div>
           </div>
         </div>
@@ -760,7 +760,7 @@ export default function ExecutiveBook3() {
                 <div className="space-y-2">
                   <div className="flex items-start gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
-                    <span><strong>Governance <NewBadge kind="updated" />:</strong> Assign data stewards per domain. Set quality and freshness thresholds per data product from the use case NFRs, and check them at ingestion; monthly provider rosters and 835 remits follow payment cycles, not daily refresh. Track lineage from source to model.</span>
+                    <span><strong>Governance:</strong> Assign data stewards per domain. Set quality and freshness thresholds per data product from the use case NFRs, and check them at ingestion; monthly provider rosters and 835 remits follow payment cycles, not daily refresh. Track lineage from source to model. <NewBadge className="ml-1" kind="updated" /></span>
                   </div>
                   <div className="flex items-start gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
@@ -806,7 +806,7 @@ export default function ExecutiveBook3() {
                   </div>
                   <div className="flex items-start gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
-                    <span><strong>Industrialization <NewBadge kind="updated" />:</strong> Budget production hardening (security review, eval gates, monitoring, runbooks) as a separate phase; it usually takes longer than the PoC.</span>
+                    <span><strong>Industrialization:</strong> Budget production hardening (security review, eval gates, monitoring, runbooks) as a separate phase; it usually takes longer than the PoC. <NewBadge className="ml-1" kind="updated" /></span>
                   </div>
                 </div>
                 <div className="p-2 rounded bg-orange-500/10 border border-orange-500/20">

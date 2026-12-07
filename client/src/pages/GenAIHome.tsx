@@ -2,8 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import PageLayout from "@/components/PageLayout";
+import PageFooterNav from "@/components/PageFooterNav";
 import JumpToChapter from "@/components/JumpToChapter";
 import { NewBadge } from "@/components/NewBadge";
 import {
@@ -96,8 +96,7 @@ const colorClasses: Record<string, { border: string; bg: string; icon: string }>
 
 export default function GenAIHome() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
+    <PageLayout>
       
       <section className="relative overflow-hidden py-20 md:py-32">
         <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-purple-500/10" />
@@ -236,7 +235,7 @@ export default function GenAIHome() {
         </div>
       </section>
 
-      <Footer />
-    </div>
+      <div className="mx-auto max-w-5xl px-6 pb-16"><PageFooterNav /></div>
+    </PageLayout>
   );
 }

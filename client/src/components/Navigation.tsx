@@ -1,4 +1,5 @@
-import { useState } from "react";
+import QuickSearch from "@/components/QuickSearch";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { AILogo } from "@/components/AILogo";
@@ -458,6 +459,21 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
   const navGroups = getNavGroups(currentTrack);
   const [expandedGroups, setExpandedGroups] = useState<string[]>(navGroups.map(g => g.title));
 
+  // Keep the current page's group open and its menu entry in view.
+  useEffect(() => {
+    const group = navGroups.find((g) => g.items.some((i) => i.href === location));
+    if (group) setExpandedGroups((prev) => (prev.includes(group.title) ? prev : [...prev, group.title]));
+    // Scroll only the page list (the logo, track picker and Dashboard stay pinned), never the window.
+    const t = setTimeout(() => {
+      const list = document.querySelector<HTMLElement>("[data-sidebar-scroller]");
+      const item = list?.querySelector<HTMLElement>("[data-sidebar-current]");
+      if (!list || !item) return;
+      const top = item.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+      if (top < list.scrollTop || top + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 3;
+    }, 50);
+    return () => clearTimeout(t);
+  }, [location]);
+
   const handleTrackChange = (track: Track) => {
     switch (track) {
       case "genai":
@@ -494,7 +510,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
         className={`fixed top-0 left-0 h-full bg-background border-r border-border z-40 transition-all duration-300 hidden lg:block ${isSidebarOpen ? 'w-64' : 'w-0 overflow-hidden'}`}
         data-testid="sidebar"
       >
-        <div className="h-full overflow-y-auto">
+        <div className="flex h-full flex-col">
           {/* Logo */}
           <div className="p-4 border-b border-border">
             <Link href="/home" className="flex items-center gap-2" data-testid="sidebar-link-home">
@@ -541,7 +557,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
           </div>
 
           {/* Nav Groups */}
-          <nav className="px-2 pb-4">
+          <nav className="min-h-0 flex-1 overflow-y-auto px-2 pb-4" data-sidebar-scroller>
             {navGroups.map((group) => (
               <div key={group.title} className="mb-2">
                 <button
@@ -559,7 +575,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                 {expandedGroups.includes(group.title) && (
                   <div className="space-y-0.5">
                     {group.items.map((item) => (
-                      <Link key={item.href} href={item.href} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
+                      <Link key={item.href} href={item.href} aria-current={location === item.href ? "page" : undefined} data-sidebar-current={location === item.href ? "" : undefined} data-testid={`sidebar-link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -617,6 +633,8 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
 
             {/* Right side: Admin Portal + Track buttons + Auth + mobile menu */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <QuickSearch />
+              <div className="hidden xl:flex items-center gap-1 sm:gap-2" data-testid="track-buttons">
               {isTrackVisible("genai") && (
                 <Link href="/genai">
                   <Button 
@@ -661,6 +679,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                   </Button>
                 </Link>
               )}
+              </div>
               <AuthNavButtons />
               <Button
                 variant="ghost"

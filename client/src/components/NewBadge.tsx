@@ -19,14 +19,14 @@ export function NewBadge({ kind = "new", label, className }: NewBadgeProps) {
     <Badge
       data-testid="badge-new"
       className={cn(
-        "gap-1 border-transparent align-middle",
+        "shrink-0 gap-1 whitespace-nowrap border-transparent align-middle",
         kind === "new"
           ? "bg-emerald-600 text-white hover:bg-emerald-600"
           : "bg-amber-500 text-black hover:bg-amber-500",
         className,
       )}
     >
-      <Sparkles className="h-3 w-3" aria-hidden="true" />
+      <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
       {text}
     </Badge>
   );

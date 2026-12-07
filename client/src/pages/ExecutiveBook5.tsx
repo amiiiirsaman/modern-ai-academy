@@ -33,7 +33,7 @@ export default function ExecutiveBook5() {
           <Link href="/executive/book5/cases">
             <Button 
               size="lg" 
-              className="w-full py-6 text-lg bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white gap-3" 
+              className="h-auto w-full whitespace-normal py-4 text-base leading-snug sm:py-6 sm:text-lg bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white gap-3" 
               data-testid="link-case-studies"
             >
               <Target className="w-6 h-6" />
@@ -243,7 +243,7 @@ export default function ExecutiveBook5() {
           </CardContent>
         </Card>
 
-        <div className="grid gap-4 md:grid-cols-3 mb-8">
+        <div className="mb-8">
           <Card className="border-indigo-500/20" id="chapter-70" data-testid="chapter-70">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
@@ -254,10 +254,10 @@ export default function ExecutiveBook5() {
             </CardHeader>
             <CardContent className="space-y-3">
               <p className="text-xs text-muted-foreground">The Dec 2026 developments that change what a health plan client can automate or where it can run models.</p>
-              <div className="space-y-3">
+              <div className="grid gap-x-8 gap-y-4 md:grid-cols-2 xl:grid-cols-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <span><strong>Multimodal:</strong> Claude Opus 5.5 / Fable 5.2 and GPT-6.2 take text and images and return text; Gemini 4 also takes audio and video. Voice runs on dedicated real-time models (GPT-Realtime-2.1, Gemini 4 Live, Nova 2 Sonic).</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
@@ -265,8 +265,8 @@ export default function ExecutiveBook5() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <span><strong>Computer use and browser agents:</strong> agents that operate screens and web portals, not just APIs</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
@@ -275,8 +275,8 @@ export default function ExecutiveBook5() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <span><strong>Open-weight models:</strong> run inside the client's VPC or data center</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
@@ -285,8 +285,8 @@ export default function ExecutiveBook5() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <span><strong>Claude on-premises:</strong> AWS AI Factories, announced 2026-12-02</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
@@ -295,8 +295,8 @@ export default function ExecutiveBook5() {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <div className="flex items-start gap-2 text-sm">
+                    <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                     <span><strong>Watch only:</strong> AI4Science (AlphaFold DB holds over 200M predicted structures), robotics and neuromorphic chips have little near-term bearing on payer operations.</span>
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export default function ExecutiveBook5() {
                         <span>The Capability Shift</span>
                       </div>
                       <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Generative AI <NewBadge kind="updated" />:</strong> Produces an answer, draft or extraction when asked. A person starts each task and checks the output.</p>
+                        <p>• <strong>Generative AI:</strong> Produces an answer, draft or extraction when asked. A person starts each task and checks the output. <NewBadge className="ml-1" kind="updated" /></p>
                         <p>• <strong>Agentic AI:</strong> Pursues a goal across steps: plans, calls tools (search, APIs, databases), checks results and continues. Current building blocks: Claude Agent SDK and Claude Managed Agents, OpenAI Agents SDK on the Responses API, Amazon Bedrock AgentCore, Microsoft Agent Framework, Google ADK 2.0.</p>
                         <p>• <strong>Key difference:</strong> Generative AI answers "What should I write?" Agentic AI answers "What should I do?"; then does it.</p>
                       </div>
@@ -523,7 +523,7 @@ export default function ExecutiveBook5() {
                       <div className="ml-6 text-sm text-muted-foreground space-y-1">
                         <p>• <strong>Legal liability:</strong> Who's responsible when an agent makes a harmful decision? Developer? Deployer? Operator? Unclear in most jurisdictions.</p>
                         <p>• <strong>Audit trails:</strong> Agent reasoning is often opaque. "Why did you do that?" may not have a clear answer.</p>
-                        <p>• <strong>Insurance gaps <NewBadge kind="updated" />:</strong> review professional liability and cyber policies for AI exclusions before an agent takes actions on client systems.</p>
+                        <p>• <strong>Insurance gaps:</strong> review professional liability and cyber policies for AI exclusions before an agent takes actions on client systems. <NewBadge className="ml-1" kind="updated" /></p>
                         <p>• <strong>Mitigation:</strong> Comprehensive logging, explainability requirements, clear human accountability chains, conservative deployment scope.</p>
                       </div>
                     </div>
@@ -533,7 +533,7 @@ export default function ExecutiveBook5() {
                         <span>Security & Adversarial Risks</span>
                       </div>
                       <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Goal hijack <NewBadge kind="updated" />:</strong> Indirect prompt injection through documents, emails, faxes and tickets the agent reads. Ranked first (ASI01) in the OWASP Top 10 for Agentic Applications (2026), with tool misuse (ASI02) next. Model hardening alone does not solve it.</p>
+                        <p>• <strong>Goal hijack:</strong> Indirect prompt injection through documents, emails, faxes and tickets the agent reads. Ranked first (ASI01) in the OWASP Top 10 for Agentic Applications (2026), with tool misuse (ASI02) next. Model hardening alone does not solve it. <NewBadge className="ml-1" kind="updated" /></p>
                         <p>• <strong>Data poisoning:</strong> Corrupted training or memory data leads to compromised agent decisions</p>
                         <p>• <strong>Agent impersonation:</strong> Attackers creating fake agents that appear legitimate to users or other agents</p>
                         <p>• <strong>Mitigation:</strong> least-privilege tools; policy enforced outside the model (Amazon Bedrock AgentCore Policy, written in Cedar); human approval for high-risk actions; sandboxed execution.</p>
@@ -629,7 +629,7 @@ export default function ExecutiveBook5() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span><strong>Security <NewBadge kind="updated" />:</strong> Post-quantum cryptography migration is the part to act on</span>
+                    <span><strong>Security:</strong> Post-quantum cryptography migration is the part to act on <NewBadge className="ml-1" kind="updated" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• "Harvest now, decrypt later"; adversaries storing encrypted data</p>
@@ -666,7 +666,7 @@ export default function ExecutiveBook5() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-rose-400" />
-                    <span><strong>Synthetic media <NewBadge kind="updated" />:</strong> deepfakes and fabricated documents</span>
+                    <span><strong>Synthetic media:</strong> deepfakes and fabricated documents <NewBadge className="ml-1" kind="updated" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• Payer angle: deepfake voices and synthetic documents in member and provider identity checks; require provenance and call-back verification</p>
@@ -675,7 +675,7 @@ export default function ExecutiveBook5() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <Sparkles className="w-4 h-4 text-rose-400" />
-                    <span><strong>Governance <NewBadge kind="updated" />:</strong> EU AI Act dates, US state laws, NIST AI RMF</span>
+                    <span><strong>Governance:</strong> EU AI Act dates, US state laws, NIST AI RMF <NewBadge className="ml-1" kind="updated" /></span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• EU AI Act: GPAI enforcement and Article 50 transparency from 2026-08-02; Annex III high-risk from 2027-12-02 and Annex I from 2028-08-02 (Digital Omnibus, Reg. (EU) 2026/1744). High-risk systems need a risk management system, documentation, logging, human oversight and a conformity assessment</p>

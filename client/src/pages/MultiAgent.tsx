@@ -227,7 +227,7 @@ export default function MultiAgent() {
               </p>
 
               <h4 className="font-medium mb-4">Architecture Components</h4>
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 mb-8">
+              <div className="grid gap-3 md:grid-cols-2 mb-8">
                 {useCaseArchitecture.map((comp) => (
                   <Card key={comp.name} className="border-border/50">
                     <CardContent className="pt-4">

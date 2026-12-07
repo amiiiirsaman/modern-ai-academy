@@ -184,7 +184,7 @@ export default function GenAISafety() {
         gradientColors="from-red-500 to-rose-500"
       >
         <div className="space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tips.map((tip, idx) => {
               const Icon = tip.icon;
               return (

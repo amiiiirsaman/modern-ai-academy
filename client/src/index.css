@@ -507,3 +507,48 @@ html:not(.dark) .text-stone-300:not(:is(.bg-slate-800,.bg-slate-900,.bg-slate-95
 html:not(.dark) .text-stone-400:not(:is(.bg-slate-800,.bg-slate-900,.bg-slate-950,.bg-gray-800,.bg-gray-900,.bg-gray-950,.bg-zinc-900,.bg-zinc-950,.bg-neutral-900,.bg-black,.bg-primary,pre,code)):not(:is(.bg-slate-800,.bg-slate-900,.bg-slate-950,.bg-gray-800,.bg-gray-900,.bg-gray-950,.bg-zinc-900,.bg-zinc-950,.bg-neutral-900,.bg-black,.bg-primary,pre,code) *) {
   color: #44403c;
 }
+
+/* Inside prose, a heading or paragraph that opens its own box (card, flex column, list item)
+   gets no top margin. Without this, prose margins push titles below and to the right of the
+   icon or step number beside them. Zero extra specificity, so utility classes like mt-4 still win. */
+@layer components {
+  .prose :where(div, li, section, article, header, a, span) > :where(h1, h2, h3, h4, h5, h6, p, ul, ol):first-child {
+    margin-top: 0;
+  }
+  /* Text beside an icon in a horizontal flex row: prose margins pushed it below the icon. */
+  .prose :where(.flex:not(.flex-col)) > :where(h1, h2, h3, h4, h5, h6, p, blockquote) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* Visible keyboard focus everywhere (Phase 6). Zero specificity: components with their own ring keep it. */
+@layer base {
+  :where(a, button, summary, [role="button"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  html { scroll-behavior: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+/* Phones: a wide prose table scrolls sideways inside its own box instead of being cut off. */
+@media (max-width: 639px) {
+  .prose :where(table):not(:where([class~="not-prose"] *)) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    /* Scroll shadows: an edge shadow shows only while there is more table that way. */
+    background:
+      linear-gradient(to right, hsl(var(--background)) 30%, transparent) left / 2rem 100% no-repeat local,
+      linear-gradient(to left, hsl(var(--background)) 30%, transparent) right / 2rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, hsl(var(--foreground) / 0.25), transparent) left / 0.75rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, hsl(var(--foreground) / 0.25), transparent) right / 0.75rem 100% no-repeat scroll;
+  }
+  .prose :where(th, td):not(:where([class~="not-prose"] *)) {
+    min-width: 7.5rem;
+  }
+}

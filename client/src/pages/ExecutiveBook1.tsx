@@ -724,7 +724,7 @@ export default function ExecutiveBook1() {
           <Link href="/executive/book1/cases">
             <Button 
               size="lg" 
-              className="w-full py-6 text-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white gap-3" 
+              className="h-auto w-full whitespace-normal py-4 text-base leading-snug sm:py-6 sm:text-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white gap-3" 
               data-testid="link-case-studies"
             >
               <Target className="w-6 h-6" />
