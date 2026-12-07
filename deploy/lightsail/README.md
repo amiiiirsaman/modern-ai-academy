@@ -11,11 +11,11 @@ One Lightsail instance (`ai-academy`, us-west-2a, bundle micro_3_0, $7/month, 1 
 ## Deploy a new version (from the repo root, on the dev machine)
 
 ```bash
-docker build --platform linux/amd64 -t ai-academy:latest .
-docker save ai-academy:latest | gzip -1 | ssh -i ~/.ssh/lightsail-us-west-2.pem ubuntu@54.200.31.76 \
-  "gunzip | sudo docker load && cd /opt/academy && sudo docker compose up -d --force-recreate app"
-curl -s -o /dev/null -w "%{http_code}\n" https://academy.sammahdavian.ai/api/health   # expect 200
+bash deploy/lightsail/deploy.sh             # tests, build, ship, wait healthy, verify HTTPS, log the SHA
+bash deploy/lightsail/deploy.sh --rollback  # restore the previous image
 ```
+
+The full procedure (pre-flight gates, settings and database changes, commit hygiene) is the project skill `.claude/skills/deploy-academy/SKILL.md`.
 
 If `docker-compose.yml` or `Caddyfile` changed, `scp` them to `/opt/academy/` first, then `sudo docker compose up -d`.
 
