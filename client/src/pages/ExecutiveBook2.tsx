@@ -46,7 +46,7 @@ export default function ExecutiveBook2() {
         </div>
 
         {/* Diagrams Section */}
-        <div className="grid gap-6 lg:grid-cols-2 mb-10">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-start mb-10">
           <TimelineDiagram
             title="Strategic Implementation Journey"
             events={[

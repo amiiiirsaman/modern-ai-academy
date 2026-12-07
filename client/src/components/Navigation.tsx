@@ -1,4 +1,5 @@
 import QuickSearch from "@/components/QuickSearch";
+import { SECTIONS } from "@/lib/sections";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -514,12 +515,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
           {/* Logo */}
           <div className="p-4 border-b border-border">
             <Link href="/home" className="flex items-center gap-2" data-testid="sidebar-link-home">
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                currentTrack === "genai" ? "bg-gradient-to-br from-cyan-500 to-blue-500" : 
-                currentTrack === "executive" ? "bg-gradient-to-br from-amber-500 to-orange-500" :
-                currentTrack === "ml" ? "bg-gradient-to-br from-emerald-500 to-teal-500" :
-                "bg-gradient-to-br from-purple-500 to-blue-500"
-              }`}>
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br ${SECTIONS.find((x) => x.key === currentTrack)?.logo ?? ""}`}>
                 {currentTrack === "executive" ? <Crown className="w-5 h-5 text-white" /> : <Sparkles className="w-5 h-5 text-white" />}
               </div>
               <span className="font-semibold text-lg">
@@ -634,52 +630,25 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
             {/* Right side: Admin Portal + Track buttons + Auth + mobile menu */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <QuickSearch />
-              <div className="hidden xl:flex items-center gap-1 sm:gap-2" data-testid="track-buttons">
-              {isTrackVisible("genai") && (
-                <Link href="/genai">
-                  <Button 
-                    size="sm" 
-                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "genai" ? "bg-purple-600/80 text-white" : "bg-purple-600/20 text-purple-300 border border-purple-500/30"}`}
-                    data-testid="button-nav-genai"
-                  >
-                    GenAI
-                  </Button>
-                </Link>
-              )}
-              {isTrackVisible("agentic") && (
-                <Link href="/platform/vision">
-                  <Button 
-                    size="sm" 
-                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "agentic" ? "bg-blue-600/80 text-white" : "bg-blue-600/20 text-blue-300 border border-blue-500/30"}`}
-                    data-testid="button-nav-agentic"
-                  >
-                    Agentic AI
-                  </Button>
-                </Link>
-              )}
-              {isTrackVisible("ml") && (
-                <Link href="/ml">
-                  <Button 
-                    size="sm" 
-                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "ml" ? "bg-emerald-600/80 text-white" : "bg-emerald-600/20 text-emerald-300 border border-emerald-500/30"}`}
-                    data-testid="button-nav-ml"
-                  >
-                    ML
-                  </Button>
-                </Link>
-              )}
-              {isTrackVisible("executive") && (
-                <Link href="/executive">
-                  <Button 
-                    size="sm" 
-                    className={`text-xs sm:text-sm px-2 sm:px-3 ${currentTrack === "executive" ? "bg-amber-600/80 text-white" : "bg-amber-600/20 text-amber-300 border border-amber-500/30"}`}
-                    data-testid="button-nav-executive"
-                  >
-                    Executive Leadership
-                  </Button>
-                </Link>
-              )}
-              </div>
+              <nav aria-label="Sections" className="hidden xl:flex items-center gap-0.5 rounded-lg border border-border bg-muted/40 p-0.5" data-testid="track-buttons">
+                {SECTIONS.filter((s) => isTrackVisible(s.key)).map((s) => {
+                  const active = currentTrack === s.key;
+                  return (
+                    <Link
+                      key={s.key}
+                      href={s.home}
+                      aria-current={active ? "page" : undefined}
+                      data-testid={`button-nav-${s.key}`}
+                      className={`inline-flex h-8 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors ${
+                        active ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:bg-background/60 hover:text-foreground"
+                      }`}
+                    >
+                      <span className={`h-2 w-2 rounded-full ${s.dot} ${active ? "" : "opacity-50"}`} aria-hidden="true" />
+                      {s.key === "executive" ? "Executive" : s.short}
+                    </Link>
+                  );
+                })}
+              </nav>
               <AuthNavButtons />
               <Button
                 variant="ghost"

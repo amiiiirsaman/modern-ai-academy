@@ -9,6 +9,8 @@ export interface PageSection {
   id: string;
   label: string;
   step?: string;
+  /** The section is a tab of the page's main tab bar: going to it selects the tab. */
+  tab?: boolean;
 }
 
 /** Below this many sections a page is short enough not to need a navigator. */
@@ -44,6 +46,13 @@ export function collectSections(root: HTMLElement): PageSection[] {
     const cards = stackedTitledCards(root);
     if (cards.length > nodes.length) nodes = cards;
   }
+  if (nodes.length < MIN_SECTIONS) {
+    // Tabbed pages: the main tab bar is the page's table of contents.
+    const tabs = pageTabs(root);
+    if (tabs.length >= MIN_SECTIONS) {
+      return tabs.map((t) => ({ id: t.id, label: headingText(t), tab: true }));
+    }
+  }
   const used = new Set<string>();
   return nodes.map((el) => {
     const label = el.dataset.sectionLabel || headingText(el);
@@ -55,6 +64,15 @@ export function collectSections(root: HTMLElement): PageSection[] {
     used.add(el.id);
     return { id: el.id, label, step: el.dataset.sectionStep || undefined };
   });
+}
+
+/** Tabs of the first visible tab bar on the page (Radix gives each trigger an id). */
+function pageTabs(root: HTMLElement): HTMLElement[] {
+  const list = Array.from(root.querySelectorAll<HTMLElement>("[role='tablist']")).find(
+    (l) => !l.closest("[data-section-nav], [data-no-section]") && (l.offsetParent !== null || l.getClientRects().length > 0),
+  );
+  if (!list) return [];
+  return Array.from(list.querySelectorAll<HTMLElement>("[role='tab']")).filter((t) => t.id);
 }
 
 /**
@@ -89,8 +107,20 @@ function stackedTitledCards(root: HTMLElement): HTMLElement[] {
 
 /** Scroll so the section's top sits just under the fixed bar (and the compact navigator on small screens). */
 export function scrollToSection(id: string, behavior: ScrollBehavior = "smooth") {
-  const el = document.getElementById(id);
+  let el = document.getElementById(id);
   if (!el) return;
+  if (el.getAttribute("role") === "tab") {
+    // Select the tab (Radix tabs switch on mousedown/focus as well as click), then bring the tab bar into view.
+    el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+    el.click();
+    const list = el.closest<HTMLElement>("[role='tablist']");
+    if (list) el = list;
+    const compact = document.querySelector<HTMLElement>("[data-section-nav-compact]");
+    const extra = compact && compact.offsetParent !== null ? compact.getBoundingClientRect().height : 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET - extra - 16;
+    if (top < window.scrollY) window.scrollTo({ top, behavior });
+    return;
+  }
   const compact = document.querySelector<HTMLElement>("[data-section-nav-compact]");
   const extra = compact && compact.offsetParent !== null ? compact.getBoundingClientRect().height : 0;
   const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET - extra - 16;
@@ -124,7 +154,18 @@ export function usePageSections(rootRef: RefObject<HTMLElement>) {
   }, [rootRef]);
 
   useEffect(() => {
-    if (sections.length === 0) return;
+    if (sections.length === 0 || !sections[0].tab) return;
+    // Tab sections: the current one is the selected tab.
+    const update = () => setActive(sections.find((x) => document.getElementById(x.id)?.getAttribute("aria-selected") === "true")?.id ?? null);
+    update();
+    const list = document.getElementById(sections[0].id)?.closest("[role='tablist']");
+    const mo = new MutationObserver(update);
+    if (list) mo.observe(list, { attributes: true, subtree: true, attributeFilter: ["aria-selected"] });
+    return () => mo.disconnect();
+  }, [sections]);
+
+  useEffect(() => {
+    if (sections.length === 0 || sections[0].tab) return;
     const onScroll = () => {
       const line = HEADER_OFFSET + 120;
       // Before the first section is reached nothing is current, so the picker reads "Jump to section...".
@@ -178,11 +219,11 @@ export function SectionRail({ sections, active }: { sections: PageSection[]; act
                 className={cn(
                   "-ml-px flex gap-2 border-l-2 py-1.5 pl-3 pr-1 text-sm leading-snug transition-colors",
                   on
-                    ? "border-purple-500 font-medium text-foreground"
+                    ? "border-[hsl(var(--section,var(--primary)))] font-medium text-foreground"
                     : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
                 )}
               >
-                {hasSteps && <span className={cn("w-5 shrink-0 text-right font-mono text-xs leading-5 tabular-nums", on ? "text-purple-500 dark:text-purple-300" : "text-muted-foreground/80")}>{s.step ?? ""}</span>}
+                {hasSteps && <span className={cn("w-5 shrink-0 text-right font-mono text-xs leading-5 tabular-nums", on ? "section-accent" : "text-muted-foreground/80")}>{s.step ?? ""}</span>}
                 <span>{s.label}</span>
               </a>
             </li>
@@ -238,7 +279,7 @@ export function SectionNavLayout({ children, className, header }: { children: Re
       <div className="min-w-0">
         <RouteBreadcrumbs />
         {header}
-        {hasNav && <SectionSelect sections={sections} active={active} className="xl:hidden" />}
+        {hasNav && !sections[0].tab && <SectionSelect sections={sections} active={active} className="xl:hidden" />}
         <div ref={ref} className={className}>{children}</div>
         <PageFooterNav />
       </div>

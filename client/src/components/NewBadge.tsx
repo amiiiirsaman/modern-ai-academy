@@ -1,5 +1,3 @@
-import { Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 /** The month the December 2026 content refresh landed. Change in one place. */
@@ -12,36 +10,38 @@ type NewBadgeProps = {
   className?: string;
 };
 
-/** Marks a section, card or row added or rewritten in the December 2026 refresh. */
+/**
+ * Marks a section, card or row added or rewritten in the December 2026 refresh.
+ * Inline it is a quiet dot in the section color (name on hover and for screen readers);
+ * the page states the refresh once, in its header (see PageFreshness).
+ */
 export function NewBadge({ kind = "new", label, className }: NewBadgeProps) {
-  const text = label ?? `${kind === "new" ? "New" : "Updated"} · ${CONTENT_REFRESH_LABEL}`;
+  const text = label ?? `${kind === "new" ? "New" : "Updated"} in ${CONTENT_REFRESH_LABEL}`;
   return (
-    <Badge
+    <span
       data-testid="badge-new"
-      className={cn(
-        "shrink-0 gap-1 whitespace-nowrap border-transparent align-middle",
-        kind === "new"
-          ? "bg-emerald-600 text-white hover:bg-emerald-600"
-          : "bg-amber-500 text-black hover:bg-amber-500",
-        className,
-      )}
-    >
-      <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
-      {text}
-    </Badge>
+      data-kind={kind}
+      title={text}
+      role="img"
+      aria-label={text}
+      className={cn("fresh-dot", className?.replace(/(^|\s)(text-\[\d+px\]|px-\S+|py-\S+)(?=\s|$)/g, " "))}
+    />
   );
 }
 
-/** A tinted wrapper that makes a whole block read as new without changing its layout. */
-export function NewSection({ children, className }: { children: React.ReactNode; className?: string }) {
+/** The one freshness chip a page shows, next to its eyebrow. */
+export function PageFreshness({ kind = "updated" }: { kind?: "new" | "updated" }) {
   return (
-    <div className={cn("rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-4", className)}>
-      <div className="mb-2">
-        <NewBadge />
-      </div>
-      {children}
-    </div>
+    <span className="eyebrow eyebrow-muted" data-testid="page-freshness">
+      <span className="fresh-dot" aria-hidden="true" />
+      {kind === "new" ? "New" : "Updated"} {CONTENT_REFRESH_LABEL}
+    </span>
   );
+}
+
+/** Kept for compatibility: a block added in the refresh. Renders its children unchanged. */
+export function NewSection({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={className}>{children}</div>;
 }
 
 export default NewBadge;

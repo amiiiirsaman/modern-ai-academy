@@ -1,5 +1,5 @@
-import { ReactNode, useRef } from "react";
-import { Badge } from "@/components/ui/badge";
+import { ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { PageFreshness } from "@/components/NewBadge";
 import { useLocation } from "wouter";
 import MarkComplete from "@/components/MarkComplete";
 import { MIN_SECTIONS, SectionRail, SectionSelect, usePageSections } from "@/components/SectionNav";
@@ -14,10 +14,14 @@ interface ContentPageProps {
   breadcrumbs?: { label: string; href?: string }[];
   gradientColors?: string;
   moduleSlug?: string;
+  /** Buttons under the lede (hub pages). */
+  actions?: ReactNode;
+  /** Render children without prose typography (hub pages built from cards). */
+  plain?: boolean;
   children: ReactNode;
 }
 
-export default function ContentPage({ title, subtitle, description, badge, breadcrumbs, gradientColors, moduleSlug, children }: ContentPageProps) {
+export default function ContentPage({ title, subtitle, description, badge, breadcrumbs, gradientColors, moduleSlug, actions, plain, children }: ContentPageProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [location] = useLocation();
   // Learning pages always use the menu trail, so every page reads Section > Group > Page.
@@ -26,6 +30,13 @@ export default function ContentPage({ title, subtitle, description, badge, bread
   const crumbs = trail ? [...trail.slice(0, -1), { label: title }] : breadcrumbs;
   const { sections, active } = usePageSections(contentRef);
   const hasNav = sections.length >= MIN_SECTIONS;
+  // The page states the Dec 2026 refresh once, in its header, when anything on it is marked.
+  const [fresh, setFresh] = useState<"new" | "updated" | null>(null);
+  useLayoutEffect(() => {
+    const marks = contentRef.current?.querySelectorAll<HTMLElement>("[data-testid='badge-new']");
+    if (!marks || marks.length === 0) return setFresh(null);
+    setFresh(Array.from(marks).some((m) => m.dataset.kind === "updated") ? "updated" : "new");
+  }, [location]);
 
   return (
     <div className="pt-10 pb-16">
@@ -42,15 +53,17 @@ export default function ContentPage({ title, subtitle, description, badge, bread
         {crumbs && <Breadcrumbs crumbs={crumbs} />}
 
         <header className="mb-12">
-          {badge && (
-            <Badge variant="secondary" className="mb-4 bg-purple-500/20 text-purple-300 border-purple-500/30">
-              {badge}
-            </Badge>
+          {(badge || fresh) && (
+            <div className="mb-4 flex flex-wrap items-center gap-2" data-testid="page-eyebrow">
+              {badge && <span className="eyebrow">{badge}</span>}
+              {fresh && <PageFreshness kind={fresh} />}
+            </div>
           )}
           <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="page-title">{title}</h1>
           {(subtitle || description) && (
             <p className="text-xl text-muted-foreground" data-testid="page-subtitle">{subtitle || description}</p>
           )}
+          {actions && <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-testid="page-actions">{actions}</div>}
         </header>
 
         {moduleSlug && (
@@ -59,9 +72,9 @@ export default function ContentPage({ title, subtitle, description, badge, bread
           </div>
         )}
         
-        {hasNav && <SectionSelect sections={sections} active={active} className="xl:hidden" />}
+        {hasNav && !sections[0].tab && <SectionSelect sections={sections} active={active} className="xl:hidden" />}
 
-        <div ref={contentRef} className="prose dark:prose-invert prose-purple max-w-none" data-testid="page-content">
+        <div ref={contentRef} className={plain ? "max-w-none" : "prose dark:prose-invert prose-purple max-w-none"} data-testid="page-content">
           {children}
         </div>
 

@@ -12,8 +12,8 @@
   "disabled": [],
   "counts": {
     "icon-stacked": 8,
-    "overflow": 84,
     "page-overflow": 14,
+    "overflow": 38,
     "label-diagonal": 4
   },
   "updated": "2026-12-07"

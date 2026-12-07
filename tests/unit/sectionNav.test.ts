@@ -36,6 +36,22 @@ describe("collectSections", () => {
     expect(s.every((x) => document.getElementById(x.id))).toBe(true);
   });
 
+  it("uses the page's tab bar as its sections when it has no headings", () => {
+    const r = root(`
+      <div role="tablist"><button role="tab" id="t-plan" aria-selected="true">Plan <span data-testid="badge-new"></span></button>
+      <button role="tab" id="t-act">Act</button><button role="tab" id="t-check">Check</button></div>
+      <div role="tabpanel"><h3>Panel</h3></div>`);
+    expect(collectSections(r)).toEqual([
+      { id: "t-plan", label: "Plan", tab: true },
+      { id: "t-act", label: "Act", tab: true },
+      { id: "t-check", label: "Check", tab: true },
+    ]);
+  });
+
+  it("ignores a tab bar with fewer than three tabs", () => {
+    expect(collectSections(root(`<div role="tablist"><button role="tab" id="a1">A</button><button role="tab" id="b1">B</button></div>`))).toEqual([]);
+  });
+
   it("returns nothing for a page without sections", () => {
     expect(collectSections(root(`<p>Short page</p><h3>Card title</h3>`))).toEqual([]);
   });

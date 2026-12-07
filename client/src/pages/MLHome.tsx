@@ -84,6 +84,15 @@ export default function MLHome() {
         title="Machine Learning Academy"
         subtitle="Master supervised, unsupervised, deep learning, and reinforcement learning to build intelligent systems."
         badge="ML Academy"
+        actions={
+          <Link href="/ml/intro">
+            <Button size="lg" className="w-full sm:w-auto" data-testid="button-start-ml">
+              <BookOpen className="w-4 h-4 mr-2" />
+              Begin at Chapter 1
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Machine Learning", href: "/ml" },
