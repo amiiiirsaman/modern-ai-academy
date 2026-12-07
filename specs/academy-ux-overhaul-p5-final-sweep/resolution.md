@@ -40,6 +40,19 @@ These need design or content decisions, or more than one night's work. None of t
 7. **Section button colors** in the top bar (four hues; inactive Executive reads as active).
 8. **Tabbed pages** (`/advanced/planning` and 10 others) have no rail, so their content starts further left. Exempt since Phase 4.
 
+### Deferrals: accepted by Sam (2026-12-07) and built
+
+| Item | What changed |
+|---|---|
+| 1. One hub template | `/genai` and `/executive` now use the same page component as `/ml`: breadcrumbs, eyebrow chip, title, lede, start buttons, then content. The marketing heroes are gone. `ContentPage` gained `actions` and `plain` props. |
+| 2. Freshness badges | Inline "New/Updated · Dec 2026" badges are now a small dot in the section color (name on hover and for screen readers). The page header shows one "Updated Dec 2026" chip when anything on the page is marked. One date format. |
+| 3. Tables and eyebrows | One table style on every learning page: framed container, muted header row, header text in the foreground color whatever color class the page set. One `.eyebrow` chip in the section color replaces the purple title badge. |
+| 4. H2 icons | Every section heading icon uses the section's color token (`--section`, set per section on `<main data-section>`). |
+| 5. 14 px floor | Paragraphs and lists set at 10 to 13 px render at 14 px on learning pages. |
+| 6. Card grids | Hub part cards size per row instead of to the tallest card on the page, chapter titles wrap instead of truncating, and each chapter links to its page. Book 2's diagram pair no longer stretches the shorter card. |
+| 7. Top-bar sections | One segmented switcher: neutral text with a section-color dot, the current section raised. Section colors are defined once in `client/src/lib/sections.ts` (GenAI cyan, Agentic violet, ML emerald, Executive amber) and the sidebar logo uses the same set. |
+| 8. Tabbed pages | A page with no headings but a tab bar of three or more tabs uses the tabs as its "On this page" rail, so its content starts at the same place as every other page; choosing a rail item selects the tab. Phones keep the tab bar alone. |
+
 ## Audit and tests
 
 - **UI gate** (660 audits, 0 errors). The self-test proves 11 checks, including the new `topbar-clipped`. It passed and ratcheted: `overflow` 140 → 84, `page-overflow` 22 → 14. `label-diagonal` is 4 and `icon-stacked` 94; every other check is 0.
@@ -48,8 +61,11 @@ These need design or content decisions, or more than one night's work. None of t
 - **Unit tests:** 320 of 320 pass.
 - **Deploy:** `deploy.sh --skip-ui` straight after the passing gate. Healthy, health 200, `fb2ec4f+uncommitted`.
 
+- **After the accepted deferrals** (2026-12-07): the first gate run failed on one new light-mode contrast issue (the GenAI hub's cyan "Read the briefing" link, 2.4:1). Section text now uses a darker shade of each section color in light mode (`--section-text`). Re-run: gate passed, self-test proves 11 checks, `overflow` 84 → 38 locked into the baseline. Final baseline: `overflow` 38, `page-overflow` 14, `icon-stacked` 8, `label-diagonal` 4; every other check 0. Unit tests: 323 of 323 (two new tests for tab-bar sections).
+
 ## Still open for Sam
 
-1. Agree, change or reject the eight proposed deferrals above.
-2. Ask for a commit and push of Phases 2 to 6 (nothing is committed yet), then a redeploy so the deploy log carries a clean SHA.
-3. Spot-check production.
+1. ~~Agree to the deferrals~~: accepted and built (uncommitted, not deployed).
+2. ~~Commit and push Phases 2 to 6~~: done (24d68a6, 836e22e, de02fad), deployed as de02fad.
+3. Commit, push and deploy the deferral work.
+4. Spot-check production.

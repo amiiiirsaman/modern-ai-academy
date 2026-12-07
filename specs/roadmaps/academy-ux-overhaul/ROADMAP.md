@@ -66,7 +66,7 @@ Done means:
 | 2 | Layout shell and section navigator, piloted on Executive Architecture | code | [p2](../../academy-ux-overhaul-p2-layout-navigator/) ([resolution](../../academy-ux-overhaul-p2-layout-navigator/resolution.md)) | ✅ done |
 | 3 | Named layout bugs | code | [p3](../../academy-ux-overhaul-p3-named-bugs/) ([resolution](../../academy-ux-overhaul-p3-named-bugs/resolution.md)) | ✅ done |
 | 4 | Roll out navigator and sectioning to all learning pages | code | [p4](../../academy-ux-overhaul-p4-rollout/) ([resolution](../../academy-ux-overhaul-p4-rollout/resolution.md)) | ✅ done |
-| 5 | Full sweep, hostile UX review, production release | code | [p5](../../academy-ux-overhaul-p5-final-sweep/resolution.md) | 🟡 built and deployed; waiting on Sam (deferrals, commit, spot-check) |
+| 5 | Full sweep, hostile UX review, production release | code | [p5](../../academy-ux-overhaul-p5-final-sweep/resolution.md) | 🟡 deferrals accepted and built (gate passed); waiting on commit, deploy and Sam's spot-check |
 | 6 | Design consistency and navigation polish across all pages | code | [p6](../../academy-ux-overhaul-p6-design-consistency/resolution.md) | ✅ done (review carried to Phase 5) |
 
 No investigation (`docs`) phase: the layout code is already mapped (shared `ContentPage`, `PageLayout`, the audit script). No closing revision phase either: no published investigation covers page layout.
@@ -251,6 +251,7 @@ No investigation (`docs`) phase: the layout code is already mapped (shared `Cont
 | 2026-12-07 | 6 | The audit measures a theme only after its class is applied, with transitions frozen. | The app boots dark and badges fade, which produced the light-theme contrast flake. |
 | 2026-12-07 | 6 | Phase 6 closed with its hostile-review criterion carried to Phase 5, which reviews the finished design once. | Matches the sequencing decision; the review is not skipped. |
 | 2026-12-07 | 5 | Hostile review: 3 reviewers, 54 screenshots (9 pages, every section and page type, 1440 light, 768 dark, 390 dark). The high findings are fixed and deployed; 8 design-system items are proposed as deferrals for Sam. New `topbar-clipped` audit check. | The exit gate needs every verified finding fixed or deferred with Sam's agreement. |
+| 2026-12-07 | 5 | Sam accepted all 8 deferrals. Built: hubs on the shared page component; one freshness chip per page with quiet inline dots; one table and eyebrow style; section colors defined once (`lib/sections.ts`, `--section` / `--section-text`) for heading icons, eyebrows and the segmented top-bar switcher; 14 px body-text floor; per-row card heights; tab bars act as the rail on tabbed pages. | Sam: "8 design items yes". Gate passed; `overflow` 84 → 38. |
 
 ## 6. Open Questions
 
