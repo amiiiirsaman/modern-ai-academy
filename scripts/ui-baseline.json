@@ -1,0 +1,26 @@
+{
+  "routes": 110,
+  "widths": [
+    390,
+    768,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "disabled": [
+    "missing-section-nav"
+  ],
+  "counts": {
+    "missing-section-nav": 600,
+    "label-diagonal": 1700,
+    "overflow": 140,
+    "icon-stacked": 94,
+    "page-overflow": 28,
+    "cramped-columns": 28,
+    "stranded-card": 4,
+    "off-center": 4
+  },
+  "updated": "2026-12-07"
+}

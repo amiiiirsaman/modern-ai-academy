@@ -11,7 +11,9 @@ One Lightsail instance (`ai-academy`, us-west-2a, bundle micro_3_0, $7/month, 1 
 ## Deploy a new version (from the repo root, on the dev machine)
 
 ```bash
-bash deploy/lightsail/deploy.sh             # tests, build, ship, wait healthy, verify HTTPS, log the SHA
+bash deploy/lightsail/deploy.sh             # tests, UI gate, build, ship, wait healthy, verify HTTPS, log the SHA
+bash deploy/lightsail/deploy.sh --check     # pre-flight gates only (needs the local app on port 5000)
+bash deploy/lightsail/deploy.sh --skip-ui   # skip the UI gate
 bash deploy/lightsail/deploy.sh --rollback  # restore the previous image
 ```
 

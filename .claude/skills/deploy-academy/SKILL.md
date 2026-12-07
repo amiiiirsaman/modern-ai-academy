@@ -13,16 +13,21 @@ Production is one Lightsail instance (54.200.31.76, $7/month) running Docker Com
 2. Gates before any deploy (all must pass):
    - `npx vitest run` passes.
    - `npx tsc --noEmit` shows no new errors (one known baseline error at `server/storage.ts:32`).
-   - For UI changes: `MSYS_NO_PATHCONV=1 node scripts/ui-audit.cjs http://localhost:5000 <out.json> [routeFilter]` reports 0 issues in light and dark mode.
+   - UI gate (deploy.sh runs it for you before building): `node scripts/ui-audit.cjs --self-test` passes, and `MSYS_NO_PATHCONV=1 node scripts/ui-audit.cjs http://localhost:5000 <out.json> --gate` audits all 110 learning pages at 390, 768 and 1440 px in both themes and fails if any check's count rises above `scripts/ui-baseline.json` or fewer routes are audited. While iterating, add a route filter (e.g. `/genai`) and drop `--gate`; a filtered run cannot pass the gate by design.
+   - When a fix lowers counts, ratchet the baseline down: rerun the full audit with `--update-baseline` (it refuses filtered runs and runs with errors) and commit `scripts/ui-baseline.json` with the fix. Never raise the baseline to make a deploy pass; fix the regression instead. `--shots <dir>` saves full-page screenshots for review.
    - For assistant/Bedrock changes: call `/api/academy-chat` locally and confirm a real answer.
 3. Current Claude models on Bedrock reject `temperature`/`top_p` and always think: keep `inferenceFor()` and `replyText()` in `server/routes.ts` when touching Bedrock calls.
 
 ## 2. Deploy
 
 ```bash
-bash deploy/lightsail/deploy.sh              # tests, build linux/amd64 image, ship, wait healthy, verify HTTPS
+bash deploy/lightsail/deploy.sh              # tests, UI gate, build linux/amd64 image, ship, wait healthy, verify HTTPS
+bash deploy/lightsail/deploy.sh --check      # run the pre-flight gates only; builds and ships nothing
 bash deploy/lightsail/deploy.sh --skip-tests # only when tests were just run
+bash deploy/lightsail/deploy.sh --skip-ui    # skip the UI gate (server-only change; say so in the report)
 ```
+
+The UI gate needs the local app running on port 5000 (`npm run dev`; override with `LOCAL_URL=...`); the script stops with a clear message if it is not. A full gate run takes several minutes. To test the script itself, use `--check`: never stub binaries on PATH, since a `C:/` path in PATH breaks on the colon and the real build runs.
 
 The script keeps the running image as `ai-academy:previous`, fails loudly at the first broken step, and appends the git SHA to `/opt/academy/deploys.log` on the server (marked `+uncommitted` when the tree is dirty; prefer deploying committed code).
 
