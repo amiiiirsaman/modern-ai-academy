@@ -1,155 +1,50 @@
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Server, Shield, Eye, Database, Key, Code, Globe, Cpu, Brain, Wrench, Activity, Zap, GitBranch, Settings, CheckCircle } from "lucide-react";
+import { Server, Shield, Database, Key, Globe, Brain, Wrench, Activity, Zap, CheckCircle } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
+import { NewBadge } from "@/components/NewBadge";
 
 export default function AgentCore() {
-  const runtimeConfigCode = `from bedrock_agentcore.runtime import BedrockAgentCoreApp, RuntimeConfig
+  const runtimeConfigCode = `from bedrock_agentcore.runtime import BedrockAgentCoreApp
 
-# Configure the serverless runtime
-config = RuntimeConfig(
-    memory_size_mb=1024,
-    timeout_seconds=300,
-    max_concurrency=100,
-    vpc_config={
-        "subnet_ids": ["subnet-abc123"],
-        "security_group_ids": ["sg-def456"]
-    }
-)
-
-app = BedrockAgentCoreApp(config=config)
+app = BedrockAgentCoreApp()
 
 @app.entrypoint
 def agent_handler(payload):
-    session_id = payload.get("session_id")
-    user_input = payload.get("message")
-    
-    # Your agent logic (Strands/LangChain/etc.)
-    response = process_with_agent(user_input, session_id)
-    
-    return {"response": response, "session_id": session_id}
+    user_input = payload.get("prompt")
+    # Your agent logic (Strands, LangGraph, Claude Agent SDK, etc.)
+    return {"result": run_agent(user_input)}
 
-# Deploy to AgentCore with model gateway config
-app.deploy(
-    gateway_config={
-        "rate_limit": 1000,
-        "fallback_models": ["anthropic.claude-3-haiku", "amazon.nova-lite"]
-    }
-)`;
+if __name__ == "__main__":
+    app.run()
 
-  const memoryCode = `from bedrock_agentcore.memory import MemoryClient, MemoryDBBackend
+# Deploy with the AgentCore CLI; VPC, scaling and identity are runtime
+# configuration, not code. Check calls against the current bedrock-agentcore SDK docs.`;
 
-# Initialize memory client
-memory = MemoryClient(
-    namespace="my-agent-namespace",
-    memory_type="semantic"  # or "procedural"
-)
+  const toolsCode = `from strands import Agent, tool
 
-# Store a memory with semantic extraction
-memory.store(
-    content="User prefers dark mode and Python examples",
-    session_id="user-123",
-    metadata={"type": "preference", "importance": "high"}
-)
+@tool
+def query_claims(member_id: str) -> dict:
+    """Return open claims for a member (read-only)."""
+    return {"claims": [...]}
 
-# Retrieve relevant memories for context
-relevant_memories = memory.retrieve(
-    query="What are the user's UI preferences?",
-    session_id="user-123",
-    top_k=5
-)
+# Placeholder: copy the exact model ID from the Bedrock console
+MODEL_ID = "<your-bedrock-model-id>"
 
-# Use MemoryDB for vector storage
-memory_db = MemoryDBBackend(
-    cluster_endpoint="my-memorydb-cluster.amazonaws.com",
-    vector_dimension=1536
-)
+agent = Agent(model=MODEL_ID, tools=[query_claims])
 
-memory.set_backend(memory_db)`;
-
-  const toolsCode = `from bedrock_agentcore.tools import ToolRegistry, tool
-from strands import Agent
-
-# Register custom tools
-registry = ToolRegistry()
-
-@registry.register
-@tool(name="query_database", description="Query product database")
-def query_database(query: str, filters: dict = None) -> dict:
-    """Execute SQL query against product database."""
-    return {"results": [...], "count": 42}
-
-@registry.register
-@tool(name="send_notification", description="Send user notification")
-def send_notification(user_id: str, message: str, channel: str = "email"):
-    """Send notification via specified channel."""
-    return {"status": "sent", "channel": channel}
-
-# Use with a Strands agent hosted on AgentCore
-agent = Agent(
-    model="us.anthropic.claude-sonnet-4-20250514-v1:0",
-    tools=registry.get_tools()
-)`;
-
-  const identityCode = `from bedrock_agentcore.identity import IdentityManager, SessionCredentials
-
-identity = IdentityManager(
-    provider="okta",  # or "entra", "cognito"
-    client_id="your-client-id",
-    issuer_url="https://your-domain.okta.com"
-)
-
-async def authenticate_user(auth_code: str):
-    tokens = await identity.exchange_code(auth_code)
-    
-    session = SessionCredentials(
-        user_id=tokens.user_id,
-        permissions=["read:data", "write:reports"],
-        ttl_seconds=3600
-    )
-    return session
-
-@app.entrypoint
-def secure_agent(payload, credentials: SessionCredentials):
-    if credentials.has_permission("write:reports"):
-        return generate_report(payload)
-    else:
-        return {"error": "Insufficient permissions"}`;
-
-  const observabilityCode = `from bedrock_agentcore.observability import Tracer, MetricsCollector
-
-tracer = Tracer(
-    service_name="my-agent",
-    export_to="cloudwatch"  # or "x-ray", "datadog"
-)
-
-@tracer.trace("agent_interaction")
-def process_request(user_input: str):
-    with tracer.span("llm_call") as span:
-        span.set_attribute("model", "claude-sonnet")
-        response = call_llm(user_input)
-        span.set_attribute("tokens", response.usage.total)
-    
-    with tracer.span("tool_execution"):
-        result = execute_tools(response.tool_calls)
-    
-    return result
-
-metrics = MetricsCollector(namespace="AgentMetrics")
-metrics.record("request_count", 1, {"agent": "support-bot"})
-metrics.record("response_latency", 1.5, {"agent": "support-bot"})
-metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
+# Shared tools (APIs, Lambda functions, MCP servers) belong behind
+# AgentCore Gateway so every agent gets the same auth and policy checks.`;
 
   return (
     <PageLayout>
       <ContentPage
         title="Amazon Bedrock AgentCore"
-        subtitle="The fully managed, serverless runtime that every AI agent in this Academy runs on—from prototype to production."
+        subtitle="AWS's managed platform for running, securing and operating AI agents in production, under the AWS BAA."
         badge="Production Runtime"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -159,59 +54,85 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
       >
         <TLDRBox points={[
           "AgentCore is the production runtime for deploying and operating AI agents",
-          "Works with any framework (Strands, LangChain, AutoGen, CrewAI, etc.)",
+          "Works with any framework (Strands, LangGraph, CrewAI, Microsoft Agent Framework, Claude Agent SDK, etc.)",
           "Three core jobs: Deploy & Run Securely, Operate at Scale, Observe & Improve",
-          "Provides built-in memory, tool registry, model gateway, identity, and policy"
+          "Provides managed memory, a tool and MCP gateway, identity, policy and evaluations; it is not a model router"
         ]} />
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">What Infrastructure Every Agent Runs On</h2>
-          <p className="text-muted-foreground mb-6">
-            In this Academy, agents are just code until they run on AgentCore. Every agent ultimately runs on the same foundation:
-          </p>
-          
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
-            {[
-              { icon: Server, label: "Runtime", desc: "Serverless execution environment for agent code", color: "text-orange-400" },
-              { icon: Globe, label: "Gateway", desc: "Unified API and model access layer", color: "text-purple-400" },
-              { icon: Brain, label: "Memory", desc: "Short- and long-term storage of agent context", color: "text-cyan-400" },
-              { icon: Wrench, label: "Tools", desc: "Managed registry and sandboxed execution of tools", color: "text-green-400" },
-              { icon: Key, label: "Identity", desc: "Auth, permissions, and credential vending", color: "text-yellow-400" },
-              { icon: Eye, label: "Observability & Policy", desc: "Tracing, metrics, evaluation, and behavioral guardrails", color: "text-blue-400" }
-            ].map((item) => (
-              <Card key={item.label} className="border-border/50">
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-3 mb-2">
-                    <item.icon className={`w-5 h-5 ${item.color}`} />
-                    <span className="font-semibold text-foreground">{item.label}</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
-                </CardContent>
-              </Card>
-            ))}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Updated for AWS re:Invent 2026 (Nov 30 to Dec 4, 2026).</span>
+        </div>
+
+        <section className="mb-12 rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-4" data-testid="section-agentcore-2026">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">AgentCore in December 2026 <NewBadge /></h2>
+          <div className="overflow-x-auto mb-4">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Capability</th>
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Status</th>
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Runtime, Memory, Gateway, Identity, Observability, Code Interpreter, Browser", "GA", "2025-10-13"],
+                  ["AgentCore Policy (Cedar-based, enforced outside agent code)", "GA", "2026-03-03"],
+                  ["AgentCore Evaluations", "GA", "2026-03-31"],
+                  ["AgentCore harness (config-defined agents)", "GA", "2026-06-17"],
+                  ["Optimization: recommendations and A/B testing", "GA", "2026-06-17"],
+                  ["Web Search on AgentCore; Bedrock Guardrails integrated into AgentCore policy", "Announced (status not stated)", "2026-06-17"],
+                  ["Memory fine-grained access control (episodic memory, tenant-partitioned access)", "Available", "2026-08-28"],
+                  ["AgentCore connections (simpler external tool integration)", "Preview", "Nov 2026"],
+                  ["AgentCore fleet cost visibility", "Announced (status not stated)", "Dec 2026"],
+                  ["AWS IAM for agents (per-agent identity in IAM policies and CloudTrail; works with AgentCore Runtime and Gateway)", "Preview", "2026-12-01"],
+                  ["AWS Greenlight (natural-language rules compiled to deterministic rules, enforced outside the agent)", "Preview", "2026-12-01"],
+                  ["Claude Managed Agents for Amazon Bedrock (AWS-operated Anthropic harness in your account)", "Preview", "2026-12-02"],
+                ].map(([cap, status, date]) => (
+                  <tr key={cap} className="border-b border-border/50">
+                    <td className="py-2 px-3 text-muted-foreground">{cap}</td>
+                    <td className="py-2 px-3 text-foreground">{status}</td>
+                    <td className="py-2 px-3 text-muted-foreground">{date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          
-          <Card className="border-purple-500/30 bg-purple-500/5">
-            <CardContent className="pt-6">
-              <p className="text-muted-foreground italic">
-                Every agent you build here runs on the AgentCore runtime, behind the AgentCore gateway, with AgentCore memory, tools, identity, observability, and policies.
-              </p>
-            </CardContent>
-          </Card>
+          <FeatureList features={[
+            "New agent builds on AWS start on AgentCore, not Amazon Bedrock Agents Classic (legacy name: Bedrock Agents), which is reported to be in maintenance (secondary source; confirm with AWS)",
+            "AgentCore is on the AWS HIPAA eligible services list; Greenlight, Bedrock Gateway and Claude Managed Agents are not yet listed, so keep PHI off them",
+            "How Greenlight relates to AgentCore Policy and Guardrails Automated Reasoning checks is not stated by AWS (unverified)",
+            "Pin model IDs and read each Bedrock model card's end-of-life date; plan migrations at least 6 months ahead",
+          ]} />
+          <div className="mt-4 grid gap-4 md:grid-cols-2" data-testid="agentcore-pricing-when-not">
+            <div className="rounded-md border border-border/60 p-3">
+              <h3 className="font-semibold text-foreground mb-1 flex flex-wrap items-center gap-2">Pricing model <NewBadge /></h3>
+              <p className="text-sm text-muted-foreground">Consumption-based per component (Runtime, Gateway, Memory, Identity, Observability); AWS has not published a single bundle price, so model cost per completed task from a pilot. Fleet cost visibility was announced in Dec 2026 for chargeback per agent and team.</p>
+            </div>
+            <div className="rounded-md border border-border/60 p-3">
+              <h3 className="font-semibold text-foreground mb-1 flex flex-wrap items-center gap-2">When not to use AgentCore <NewBadge /></h3>
+              <FeatureList features={[
+                "Fixed, known steps: that is a workflow, so use Step Functions",
+                "Claude-only agent where you want AWS to operate the harness: Claude Managed Agents for Bedrock (preview, not on the HIPAA list, so no PHI yet)",
+                "Existing Bedrock Agents Classic estates: maintain them, but start nothing new there",
+              ]} />
+            </div>
+          </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Agent Lifecycle on AgentCore</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Agent Lifecycle on AgentCore <NewBadge kind="updated" /></h2>
           <p className="text-muted-foreground mb-6">
             How a typical agent moves from idea to production runtime:
           </p>
           
           <div className="space-y-4">
             {[
-              { step: "1", title: "Develop locally", desc: "Define your agent using Strands, LangChain, AutoGen, or other SDKs. Implement tools, prompts, and basic RAG/memory behavior." },
+              { step: "1", title: "Develop locally", desc: "Define your agent using Strands, LangGraph, Microsoft Agent Framework, or other SDKs. Implement tools, prompts, and basic RAG/memory behavior." },
               { step: "2", title: "Wrap in a handler", desc: "Create a function (e.g., agent_handler(payload)) that takes a request and returns a JSON response." },
-              { step: "3", title: "Register & configure", desc: "Connect your repo (Git/S3) to AgentCore. Configure runtime (memory size, timeout, concurrency, VPC). Attach identity (OAuth/IAM) and configure tools via the Gateway." },
-              { step: "4", title: "Deploy & expose", desc: "Deploy to an AgentCore environment (dev → staging → prod). Gateway exposes a versioned HTTP endpoint for your agent." },
+              { step: "3", title: "Configure", desc: "Use the AgentCore CLI to set runtime options (network, VPC), attach inbound identity (OIDC or IAM), and register shared tools behind the Gateway." },
+              { step: "4", title: "Deploy and expose", desc: "Deploy to AgentCore Runtime (dev, staging, prod), or define the agent in configuration with the harness, and call it through its runtime endpoint from front ends, workflows or other agents." },
               { step: "5", title: "Observe & improve", desc: "Use logs, traces, metrics, and evaluators to tune prompts, tools, and models. Update agents and roll back safely with versioned deployments." }
             ].map((item) => (
               <Card key={item.step} className="border-border/50">
@@ -248,15 +169,15 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                     <h4 className="font-medium text-foreground text-sm mb-2">Serverless Agent Runtime</h4>
                     <FeatureList features={[
                       "Pay-per-use; no servers to manage",
-                      "Auto-scales from 0 to thousands",
+                      "Scales with demand; set concurrency limits and test at your expected peak",
                       "VPC integration for private resources"
                     ]} />
                   </div>
                   <div>
                     <h4 className="font-medium text-foreground text-sm mb-2">Security & Identity</h4>
                     <FeatureList features={[
-                      "Deep IAM integration for fine-grained permissions",
-                      "Multi-tenancy: isolated namespaces per team"
+                      "IAM integration; per-agent identity via IAM for agents (preview)",
+                      "Session isolation per user in the runtime"
                     ]} />
                   </div>
                 </div>
@@ -282,8 +203,8 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                   <div>
                     <h4 className="font-medium text-foreground text-sm mb-2">Deployment Workflow</h4>
                     <FeatureList features={[
-                      "Git/S3 → AgentCore → Gateway endpoint",
-                      "Fully managed & container options"
+                      "Code or container, deployed with the AgentCore CLI",
+                      "Harness option: define an agent in configuration (GA 2026-06-17)"
                     ]} />
                   </div>
                 </div>
@@ -309,8 +230,8 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                   <div>
                     <h4 className="font-medium text-foreground text-sm mb-2">Evaluation & Feedback</h4>
                     <FeatureList features={[
-                      "LLM-as-judge quality evaluators",
-                      "User feedback, cost tracking, alerts"
+                      "AgentCore Evaluations (GA 2026-03-31): offline and online",
+                      "Recommendations and A/B testing (GA 2026-06-17)"
                     ]} />
                   </div>
                 </div>
@@ -321,6 +242,7 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Core Services</h2>
+          <p className="text-muted-foreground mb-4">Six components: Runtime, Gateway, Memory, Tools (Code Interpreter, Browser, Web Search), Identity and Observability. Policy and Evaluations are covered below.</p>
           
           <Tabs defaultValue="runtime" className="mb-6">
             <TabsList className="mb-4 flex-wrap" data-testid="tabs-core-services">
@@ -337,7 +259,7 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Server className="w-5 h-5 text-orange-400" />
-                    Runtime – Where Agents Execute
+                    Runtime: Where Agents Execute
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -345,13 +267,13 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                     A serverless execution environment similar to Lambda but tuned for agent workloads:
                   </p>
                   <FeatureList features={[
-                    "Provisions microVMs on demand",
-                    "Handles automatic scaling, retries, and fault tolerance",
-                    "Supports both fully managed and container deployment options"
+                    "Session-isolated execution for long-running agent work",
+                    "Framework-agnostic: wrap any agent in one entrypoint",
+                    "Scaling is managed by the service, not by your code"
                   ]} />
                 </CardContent>
               </Card>
-              <CodeBlock code={runtimeConfigCode} language="python" title="Runtime Configuration & Deployment" />
+              <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={runtimeConfigCode} language="python" title="Minimal AgentCore Runtime entrypoint" /></div>
             </TabsContent>
             
             <TabsContent value="gateway">
@@ -359,21 +281,19 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Globe className="w-5 h-5 text-purple-400" />
-                    Gateway – How Agents Are Reached
+                    Gateway: How Agents Are Reached
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    The Gateway is the unified entry point for all clients and tools:
+                    AgentCore Gateway is a tool gateway, not a model router. It exposes your APIs, Lambda functions and MCP servers to agents as MCP tools, with authentication on both sides. <NewBadge kind="updated" />
                   </p>
                   <FeatureList features={[
-                    "Authenticates and rate-limits incoming requests",
-                    "Routes requests to the correct agent runtime and model",
-                    "Can auto-generate tools from API specs and bind them to agents"
+                    "Converts OpenAPI specs and Lambda functions into MCP tools",
+                    "Fronts existing MCP servers as targets",
+                    "Applies inbound auth and outbound credentials per tool; AgentCore Policy decides which calls are allowed",
+                    "Model choice and spend caps live elsewhere: Bedrock smart routing and Bedrock Gateway (both gated preview)"
                   ]} />
-                  <p className="text-muted-foreground mt-4 italic">
-                    Every agent in this Academy is ultimately called via a Gateway endpoint, not directly against the raw runtime.
-                  </p>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -383,34 +303,21 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Brain className="w-5 h-5 text-cyan-400" />
-                    Memory – What Agents Remember
+                    Memory: What Agents Remember
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    AgentCore provides built-in memory so agents can maintain context across sessions.
+                    AgentCore Memory is managed storage (GA October 2025); you do not bring a vector database. <NewBadge kind="updated" />
                   </p>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div>
-                      <h4 className="font-medium text-foreground text-sm mb-2">Semantic Memory</h4>
-                      <FeatureList features={[
-                        "Stores facts, preferences, entities from conversations",
-                        "Uses vector embeddings for similarity search",
-                        "Integrates with MemoryDB for high-performance retrieval"
-                      ]} />
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-foreground text-sm mb-2">Procedural Memory</h4>
-                      <FeatureList features={[
-                        "Stores workflows, episodes, and past actions",
-                        "Helps agents learn from prior runs",
-                        "Follows long-running processes"
-                      ]} />
-                    </div>
-                  </div>
+                  <FeatureList features={[
+                    "Short-term: session events for the current conversation",
+                    "Long-term: extracted facts, preferences and summaries across sessions",
+                    "Episodic memory and fine-grained, Cedar-governed, tenant-partitioned access (2026-08-28)",
+                    "Risk: memory poisoning. An injected instruction written to long-term memory persists, so validate writes and isolate by namespace"
+                  ]} />
                 </CardContent>
               </Card>
-              <CodeBlock code={memoryCode} language="python" title="Semantic Memory with MemoryDB" />
             </TabsContent>
             
             <TabsContent value="tools">
@@ -418,21 +325,21 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Wrench className="w-5 h-5 text-green-400" />
-                    Tools – How Agents Affect the World
+                    Tools: How Agents Affect the World
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    AgentCore provides 100+ pre-built tools and supports custom tools with a ToolRegistry.
+                    Built-in managed tools plus your own tools, defined in the agent framework and shared through the Gateway.
                   </p>
                   <FeatureList features={[
-                    "Built-in tools: browser, code interpreter, RAG connectors, data sources",
-                    "Custom tools: defined via decorators with automatic schema generation",
-                    "Supports protocols like MCP and A2A for standardized tool discovery"
+                    "Built-in: Code Interpreter, Browser, Web Search",
+                    "Custom: framework tools (for example Strands @tool) or Gateway targets",
+                    "Protocols: MCP for tools; A2A 1.0 for agent-to-agent across team boundaries"
                   ]} />
                 </CardContent>
               </Card>
-              <CodeBlock code={toolsCode} language="python" title="Custom Tools with Registry" />
+              <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={toolsCode} language="python" title="A Strands tool on AgentCore" /></div>
             </TabsContent>
             
             <TabsContent value="identity">
@@ -440,21 +347,26 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Key className="w-5 h-5 text-yellow-400" />
-                    Identity & Security – Who Agents Act As
+                    Identity & Security: Who Agents Act As
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
                     AgentCore integrates with enterprise identity providers and IAM so agents act within defined permission boundaries.
                   </p>
+                  <div className="mb-4 rounded-md border border-emerald-500/40 bg-emerald-500/5 p-3">
+                    <div className="mb-2"><NewBadge /></div>
+                    <p className="text-sm text-muted-foreground">
+                      AWS IAM for agents (preview, 2026-12-01) gives each agent or workload its own verifiable identity alongside IAM roles, usable in IAM policies and visible in CloudTrail. It works with EKS, AgentCore Runtime and AgentCore Gateway in all commercial Regions; IAM Credential Broker is also in preview. This answers "which agent did this" in access reviews.
+                    </p>
+                  </div>
                   <FeatureList features={[
-                    "OAuth 2.0 integration with Okta, Microsoft Entra, and Amazon Cognito",
-                    "Session credentials that specify which operations an agent may perform",
-                    "IAM roles and policies to protect backend resources"
+                    "Inbound: OIDC from Okta, Microsoft Entra or Amazon Cognito authenticates the caller",
+                    "Outbound: a token vault holds OAuth credentials so the agent calls tools on the user's behalf without seeing secrets",
+                    "IAM roles and policies still protect backend resources"
                   ]} />
                 </CardContent>
               </Card>
-              <CodeBlock code={identityCode} language="python" title="Scoped Session Credentials" />
             </TabsContent>
             
             <TabsContent value="observability">
@@ -462,21 +374,20 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardHeader className="pb-2">
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Activity className="w-5 h-5 text-blue-400" />
-                    Observability – What You See
+                    Observability: What You See
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    AgentCore integrates with CloudWatch, X-Ray, and other observability tools using OpenTelemetry.
+                    AgentCore Observability emits OpenTelemetry traces into CloudWatch, so you instrument once and use the existing ops tool.
                   </p>
                   <FeatureList features={[
-                    "Tracing for every LLM call, tool invocation, and agent decision",
-                    "Metrics for request counts, latency, token usage, and cost",
-                    "Evaluators for accuracy, safety, and UX quality"
+                    "Traces for each model call, tool call and agent step (OpenTelemetry GenAI conventions are still Development status)",
+                    "CloudWatch Observations (preview) adds agent views; fleet cost visibility supports chargeback",
+                    "Pair traces with AgentCore Evaluations on sampled production sessions"
                   ]} />
                 </CardContent>
               </Card>
-              <CodeBlock code={observabilityCode} language="python" title="Tracing & Metrics" />
             </TabsContent>
           </Tabs>
         </section>
@@ -484,10 +395,10 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
             <Shield className="w-6 h-6 text-rose-400" />
-            Policy & Agent Governance
+            Policy & Agent Governance <NewBadge kind="updated" />
           </h2>
           <p className="text-muted-foreground mb-6">
-            Policy in AgentCore lets you define and enforce behavioral boundaries so agents act autonomously but stay within compliance.
+            AgentCore Policy (GA 2026-03-03) is a Cedar-based policy engine that sits outside agent code, so a prompt-injected agent cannot rewrite its own limits. Bedrock Guardrails is now integrated into AgentCore policy (2026-06-17). For rules that must be provably followed (claims, prior authorization), pilot AWS Greenlight (preview); never rely on prompt instructions alone.
           </p>
           
           <div className="grid gap-6 md:grid-cols-2 mb-6">
@@ -499,7 +410,6 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <FeatureList features={[
                   "Allowed tools and actions per agent",
                   "Data access boundaries and redaction rules",
-                  "Model and parameter restrictions",
                   "Required output formats for downstream systems"
                 ]} />
               </CardContent>
@@ -511,9 +421,9 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Industry-specific policy templates",
-                  "Audit logging of policy decisions",
-                  "Real-time enforcement with central dashboard"
+                  "Policy decisions logged for audit",
+                  "Enforced on every tool call, outside the model",
+                  "Keep PHI on HIPAA-listed services only (AgentCore is listed)"
                 ]} />
               </CardContent>
             </Card>
@@ -522,10 +432,49 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
           <Card className="border-amber-500/30 bg-amber-500/5">
             <CardContent className="pt-6">
               <p className="text-muted-foreground">
-                <span className="font-medium text-foreground">Example:</span> A support agent can read tickets and write responses but cannot access payroll systems or export full customer datasets.
+                <span className="font-medium text-foreground">Example:</span> A claims-status agent may read claims and draft member letters, but cannot change adjudication, issue a denial or export member files. Denials route to a human reviewer. Policy logs every decision.
               </p>
             </CardContent>
           </Card>
+        </section>
+
+        <section className="mb-12 rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-4" data-testid="section-tenant-isolation">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">
+            <Shield className="w-6 h-6 text-emerald-400" />
+            Tenant Isolation for Multi-Client Agents <NewBadge />
+          </h2>
+          <p className="text-muted-foreground mb-4">
+            A consultancy running agents for several health plan clients must prove one client's PHI can never reach another's agent. Pick the model per client contract, not per project.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2 mb-4">
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Silo: account or runtime per client</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Separate AWS account (or at least a separate Runtime) per client",
+                  "Fits: PHI workloads, client-owned builds, contracts that require physical separation or client-held keys",
+                  "Cost: more accounts to run; use AWS Organizations and shared deployment pipelines",
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Pool: shared runtime, partitioned data</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Shared Runtime; AgentCore Memory namespaces partitioned per tenant with fine-grained access (2026-08-28)",
+                  "Per-tenant AgentCore Policy and per-tenant credentials in Identity",
+                  "Fits: de-identified or non-PHI accelerators, internal tools, early pilots",
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            <span className="font-medium text-foreground">For PHI, in either model:</span> run Runtime in a VPC with private endpoints and no public data path, use customer-managed KMS keys per client, and include cross-tenant leakage tests in the evaluation suite.
+          </p>
         </section>
 
         <section className="mb-12">
@@ -534,7 +483,7 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
             AI-Ready Storage for RAG & Memory
           </h2>
           <p className="text-muted-foreground mb-6">
-            For large-scale RAG and agent memory, AgentCore integrates with S3 Vectors and Knowledge Bases:
+            For large-scale RAG and agent memory, AgentCore integrates with S3 Vectors (GA 2025-12-02) and Knowledge Bases. For simple enterprise RAG, start with Amazon Bedrock Managed Knowledge Base (fully managed, GA 2026-06-17) before hand-assembling a vector store.
           </p>
           
           <div className="grid gap-6 md:grid-cols-2 mb-6">
@@ -543,20 +492,10 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
                 <CardTitle className="text-lg">S3 Vectors</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-400">2B</div>
-                    <p className="text-xs text-muted-foreground">vectors per index</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-cyan-400">20T</div>
-                    <p className="text-xs text-muted-foreground">vectors per bucket</p>
-                  </div>
-                </div>
                 <FeatureList features={[
-                  "Up to 90% lower cost than traditional vector DBs",
-                  "Ideal for RAG, long-term agent memory",
-                  "Semantic search and multimodal indexing"
+                  "GA 2025-12-02 in 14 Regions; integrates with Bedrock Knowledge Bases",
+                  "Lowest-cost option at large scale when latency can be relaxed",
+                  "Choose OpenSearch when you need high QPS or hybrid search"
                 ]} />
               </CardContent>
             </Card>
@@ -577,27 +516,7 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Getting Started: From Notebook to AgentCore</h2>
-          
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 mb-8">
-            {[
-              { step: "1", text: "Build your agent locally with Strands, LangChain, or another SDK" },
-              { step: "2", text: "Wrap it in an agent_handler(payload) function" },
-              { step: "3", text: "Create a BedrockAgentCoreApp and configure runtime + Gateway" },
-              { step: "4", text: "Deploy to AgentCore and get an HTTPS endpoint" },
-              { step: "5", text: "Wire your front-end, workflows, or multi-agent orchestrators to that endpoint" }
-            ].map((item) => (
-              <Card key={item.step} className="border-border/50 text-center">
-                <CardContent className="pt-6">
-                  <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-purple-400 font-bold text-sm">{item.step}</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{item.text}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          
+          <h2 className="text-2xl font-bold mb-4 text-foreground">When to Use AgentCore</h2>
           <Card className="border-green-500/30 bg-green-500/5">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
@@ -607,138 +526,16 @@ metrics.record("token_usage", 1500, {"model": "claude-sonnet"})`;
             </CardHeader>
             <CardContent>
               <FeatureList features={[
-                "You are moving agents from prototype to production",
-                "You need enterprise security, governance, and observability"
+                "The path varies per request, so a model must choose steps (otherwise use a workflow)",
+                "You need per-agent identity, policy outside the model, evaluations and traces under the AWS BAA"
               ]} />
             </CardContent>
           </Card>
         </section>
 
-        {/* Establishing the Foundation - AI Layered Stack (Kept at the end) */}
-        <section className="mb-12" data-testid="section-establishing-foundation">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Establishing the Foundation</h2>
-          <p className="text-muted-foreground mb-6">
-            A complete AI agent platform requires multiple interconnected layers. This reference architecture shows the key components spanning from client interfaces down to operational infrastructure, with Security and Observability as cross-cutting concerns.
-          </p>
-          
-          <div className="relative mb-8">
-            {/* Side Pillars - Security (Left) */}
-            <div className="hidden lg:flex absolute left-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
-              <div className="bg-gradient-to-b from-green-600 to-green-800 text-white text-xs font-bold py-4 px-1 rounded-l-lg h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed', transform: 'rotate(180deg)' }}>
-                SECURITY
-              </div>
-            </div>
-            
-            {/* Side Pillars - Observability (Right) */}
-            <div className="hidden lg:flex absolute right-0 top-0 bottom-0 w-8 flex-col items-center justify-center z-10">
-              <div className="bg-gradient-to-b from-blue-600 to-blue-800 text-white text-xs font-bold py-4 px-1 rounded-r-lg h-full flex items-center justify-center" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                OBSERVABILITY
-              </div>
-            </div>
-            
-            {/* Main Stack Container */}
-            <div className="lg:mx-10 space-y-2">
-              
-              {/* Layer 1: Clients */}
-              <div className="rounded-lg border-2 border-slate-400/50 bg-gradient-to-r from-slate-500/10 to-slate-600/10 p-4">
-                <div className="text-center mb-3">
-                  <Badge className="bg-slate-600 text-white font-bold">CLIENTS</Badge>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["Enterprise Apps", "Playground", "IDEs", "Local Apps"].map((item) => (
-                    <Badge key={item} variant="outline" className="bg-white/10 text-slate-200 border-slate-400/50 px-3 py-1">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Layer 2: Orchestration/Gateway */}
-              <div className="rounded-lg border-2 border-purple-500/50 bg-gradient-to-r from-purple-500/10 to-purple-600/10 p-4">
-                <div className="text-center mb-3">
-                  <Badge className="bg-purple-600 text-white font-bold">ORCHESTRATION</Badge>
-                </div>
-                
-                {/* Gateway Section */}
-                <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-400/30 mb-3">
-                  <p className="text-xs text-purple-300 font-semibold text-center mb-3">GATEWAY</p>
-                  <div className="grid md:grid-cols-2 gap-3">
-                    <div className="p-2 rounded bg-purple-500/20 border border-purple-400/40">
-                      <p className="text-xs text-purple-300 font-medium mb-2">Model Registry</p>
-                      <div className="flex flex-wrap gap-1">
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Embedding</Badge>
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Text Gen</Badge>
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">Others</Badge>
-                      </div>
-                    </div>
-                    <div className="p-2 rounded bg-purple-500/20 border border-purple-400/40">
-                      <p className="text-xs text-purple-300 font-medium mb-2">Agent/Tool Registry</p>
-                      <div className="flex flex-wrap gap-1">
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">A2A</Badge>
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">MCP</Badge>
-                        <Badge variant="outline" className="text-xs bg-white/5 text-purple-200 border-purple-400/30">3rd Party</Badge>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Layer 3: Runtime */}
-              <div className="rounded-lg border-2 border-orange-500/50 bg-gradient-to-r from-orange-500/10 to-orange-600/10 p-4">
-                <div className="text-center mb-3">
-                  <Badge className="bg-orange-600 text-white font-bold">RUNTIME - MODELS, AGENTS, TOOLS</Badge>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["Fully Managed", "Serverless", "Containers"].map((item) => (
-                    <Badge key={item} variant="outline" className="bg-white/10 text-orange-200 border-orange-400/50 px-3 py-1">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Layer 4: Data */}
-              <div className="rounded-lg border-2 border-cyan-500/50 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4">
-                <div className="text-center mb-3">
-                  <Badge className="bg-cyan-600 text-white font-bold">DATA</Badge>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["Training Data Store", "Vector Stores", "Graph Stores", "Ingestion Pipelines", "Agent Memory"].map((item) => (
-                    <Badge key={item} variant="outline" className="bg-white/10 text-cyan-200 border-cyan-400/50 px-3 py-1">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Layer 5: Operations */}
-              <div className="rounded-lg border-2 border-blue-500/50 bg-gradient-to-r from-blue-500/10 to-blue-600/10 p-4">
-                <div className="text-center mb-3">
-                  <Badge className="bg-blue-600 text-white font-bold">OPERATIONS</Badge>
-                </div>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["Automation", "Version Control", "Config Management", "Prompt Management"].map((item) => (
-                    <Badge key={item} variant="outline" className="bg-white/10 text-blue-200 border-blue-400/50 px-3 py-1">
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Mobile-friendly side pillars */}
-          <div className="lg:hidden mb-6 grid grid-cols-2 gap-4">
-            <div className="p-3 rounded-lg bg-green-500/10 border border-green-400/30 text-center">
-              <p className="text-xs text-green-300 font-semibold">SECURITY</p>
-              <p className="text-xs text-muted-foreground mt-1">Identity, Access Control, Guardrails, Risk, Governance</p>
-            </div>
-            <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-400/30 text-center">
-              <p className="text-xs text-blue-300 font-semibold">OBSERVABILITY</p>
-              <p className="text-xs text-muted-foreground mt-1">Monitoring, Tracing, Feedback, Evaluation, Costs</p>
-            </div>
-          </div>
-        </section>
+        <p className="mb-12 text-sm text-muted-foreground" data-testid="link-foundation">
+          For the cloud-neutral layered platform view (clients, orchestration, runtime, data, operations), see <a href="/architecture/foundation" className="text-primary underline">Foundation Architecture</a>.
+        </p>
       </ContentPage>
     </PageLayout>
   );

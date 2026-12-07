@@ -18,7 +18,7 @@ export default function CodeBlock({ code, language = "python", title }: CodeBloc
   };
 
   return (
-    <div className="rounded-lg overflow-hidden border border-border bg-muted/50" data-testid="code-block">
+    <div className="not-prose rounded-lg overflow-hidden border border-border bg-muted/50" data-testid="code-block">
       {title && (
         <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/30">
           <span className="text-sm font-medium text-muted-foreground">{title}</span>

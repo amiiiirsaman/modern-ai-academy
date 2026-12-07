@@ -4,101 +4,86 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { TrendingUp, Eye, Mic, Video, Brain, Network, Zap, Globe, Layers, Users, Cpu, Server, Smartphone, AlertTriangle, CheckCircle, FileText, Scissors, Filter } from "lucide-react";
+import { NewBadge } from "@/components/NewBadge";
+import { Link } from "wouter";
+import { TrendingUp, Eye, Mic, Video, Brain, Network, Zap, Globe, Layers, Users, Cpu, Server, Smartphone, AlertTriangle, CheckCircle, FileText, Scissors, Filter, HeartPulse } from "lucide-react";
 
 const multiModalCapabilities = [
   {
     modality: "Vision",
     capabilities: ["Document understanding", "Visual inspection", "Visual Q&A"],
-    models: ["GPT-4V", "Claude 3", "Gemini Pro Vision"],
+    models: ["Claude Opus 5.5", "GPT-6.2 Sol", "Gemini 4 Carbon / Neon / Hydrogen"],
     useCases: "Manufacturing QC, document processing, retail analytics"
   },
   {
     modality: "Audio",
-    capabilities: ["Transcription", "Audio analysis", "Voice assistants"],
-    models: ["Whisper", "Deepgram", "AssemblyAI"],
+    capabilities: ["Real-time speech-to-speech", "Transcription", "Voice assistants"],
+    models: ["GPT-Realtime-2.1", "Gemini 4 Live", "Nova 2 Sonic", "grok-voice-3.0", "MAI Realtime 1"],
     useCases: "Call centers, accessibility, content creation"
   },
   {
     modality: "Video",
     capabilities: ["Content moderation", "Sports analytics", "Surveillance"],
-    models: ["Twelve Labs", "Google Video AI", "AWS Rekognition"],
+    models: ["Gemini 4 (video input)", "Gemini Omni Flash (generation and editing)", "TwelveLabs (on Bedrock)", "Amazon Rekognition"],
     useCases: "Security, media, entertainment, retail"
-  }
-];
-
-const autonomousLearning = [
-  {
-    type: "Continuous Learning",
-    description: "Agents improve from interactions without explicit retraining",
-    benefit: "10-30% accuracy improvement over time",
-    challenge: "Preventing drift and maintaining safety"
-  },
-  {
-    type: "Self-Improvement",
-    description: "Agents identify and address their own weaknesses",
-    benefit: "Reduced maintenance overhead",
-    challenge: "Validating improvements are beneficial"
-  },
-  {
-    type: "Knowledge Accumulation",
-    description: "Build and refine knowledge bases from experience",
-    benefit: "Compound learning effects",
-    challenge: "Knowledge quality assurance"
-  },
-  {
-    type: "Reinforcement Learning",
-    description: "Learn optimal behaviors through trial and reward",
-    benefit: "Discovery of novel strategies",
-    challenge: "Reward specification and safety"
   }
 ];
 
 const scalePatterns = [
   {
-    scale: "Massive Systems",
-    agents: "1,000+",
-    coordination: "Hierarchical orchestration",
-    challenges: "Communication overhead, emergent behaviors"
+    scale: "Single Agent",
+    agents: "One agent, many tools",
+    coordination: "Model chooses tools in a loop",
+    challenges: "Tool sprawl, context growth"
   },
   {
-    scale: "Distributed Networks",
-    agents: "100-1,000",
-    coordination: "Peer-to-peer + central registry",
-    challenges: "Consistency, fault tolerance"
+    scale: "Orchestrator and Subagents",
+    agents: "Dominant 2026 pattern",
+    coordination: "Claude Agent SDK subagents, ADK 2.0 graphs, LangGraph, Microsoft Agent Framework workflows",
+    challenges: "Token cost multiplies with each agent; set hop limits"
   },
   {
-    scale: "Enterprise Teams",
-    agents: "10-100",
-    coordination: "Centralized orchestrator",
-    challenges: "Role clarity, conflict resolution"
+    scale: "Cross-Team Agents",
+    agents: "Across team or vendor boundaries",
+    coordination: "A2A 1.0 with signed Agent Cards",
+    challenges: "Identity, trust and audit across owners"
   }
 ];
 
 const communicationProtocols = [
-  { protocol: "MCP", focus: "Tool/resource access", adopters: "Claude, Cursor, IDEs" },
-  { protocol: "ACP", focus: "Agent-to-agent messaging", adopters: "Multi-framework systems" },
-  { protocol: "Agenspy", focus: "Enterprise multi-protocol", adopters: "Cross-vendor integration" }
+  { protocol: "MCP", focus: "Tool and context access. Spec 2026-07-28 is stateless (server/discover, version per request)", adopters: "Governed by the Agentic AI Foundation (Linux Foundation) since Dec 2025" },
+  { protocol: "A2A", focus: "Agent-to-agent tasks. 1.0 (Mar 2026): signed Agent Cards, multi-tenancy, multiple transports", adopters: "Joined the Agentic AI Foundation Aug 2026; 150+ organizations (project-reported)" },
+  { protocol: "ACP (legacy)", focus: "Agent messaging; merged into A2A in Aug 2025", adopters: "Use A2A for new work" }
+];
+
+const agentTrends2026 = [
+  { title: "Reasoning is a dial, not a model", body: "Thinking is built into every flagship and steered by an effort setting. Manual thinking budgets are deprecated; separate reasoning-model families are gone." },
+  { title: "1M context and 128K output are standard", body: "Every Anthropic, OpenAI and Gemini 4 flagship lists about 1M tokens. Agents can hold far more working state, but cost per loop grows with it." },
+  { title: "Computer use passed the human baseline", body: "OSWorld's human baseline (about 72%) was passed early in 2026. Claude Opus 5.5 reports 81.8% on OSWorld 2.1 (partial, vendor-reported). Claude in Chrome went GA in August 2026." },
+  { title: "Coding agents are the lead commercial use", body: "Claude Code, Codex, GitHub Copilot, Google Antigravity and Muse Code. Launches now headline agentic benchmarks such as Terminal-Bench rather than SWE-bench Verified." },
+  { title: "Protocols settled", body: "MCP 2026-07-28 made the protocol stateless; MCP and A2A 1.0 both sit in the Linux Foundation's Agentic AI Foundation." },
+  { title: "Frameworks consolidated", body: "Microsoft Agent Framework replaced AutoGen (legacy) and Semantic Kernel agents; Google ADK 2.0 went GA; the OpenAI Assistants API (retired) shut down August 26, 2026." },
+  { title: "Agents got identities and policy engines", body: "Microsoft Entra Agent ID, AgentCore Identity and Policy, Google Agent Identity, and AWS IAM for agents (preview, re:Invent 2026)." },
+  { title: "Managed memory became a platform feature", body: "AgentCore Memory adds episodic memory and fine-grained, tenant-partitioned access. Retention and privacy rules now belong in the design review." },
+  { title: "Open weights reached trillion scale", body: "Kimi K3.1 Pro leads open models. Amazon Ergo (Dec 1, 2026) is an open-weight model aimed at software engineering and agentic work, also served on Bedrock." },
+  { title: "Restricted-access variants for dual-use work", body: "Claude Mythos, GPT-6 Cyber and GPT-Rosalind are offered only to vetted or approved organizations." },
+  { title: "Agent success rates rose sharply", body: "Stanford's 2026 AI Index reports agent success on real-world tasks rising from 20% (2025) to 77.3% (single source). Treat it as direction, not a target for your use case." },
+  { title: "Long-running, durable agents", body: "Agents now run for hours or wait days for a human, so they checkpoint and resume: LangGraph 1.2 strict resume, Google ADK 2.0 Workflow Runtime, A2A input-required and auth-required task states, Claude Managed Agents for long-running tasks. The design question moves from 'which model' to 'where is run state stored, and under which BAA'.", isNew: true },
+  { title: "Agent governance and shadow-agent discovery", body: "Enterprises now inventory and govern agents like any other workload: AWS Continuum for agents (gated preview) discovers agents in an AWS estate; Microsoft Agent 365 adds agent governance and cost management (cost management in preview). The OWASP Top 10 for Agentic Applications (2026) ranks ASI01 Agent Goal Hijack (indirect prompt injection through email, documents and tickets) first. Model hardening alone does not stop it: least-privilege tools, policy outside the model and human approval for high-risk actions do.", isNew: true },
+];
+
+const healthPlanImplications = [
+  { title: "CMS-0057-F APIs due 2027-01-01", body: "Medicare Advantage, Medicaid, CHIP and QHP issuers must run FHIR Prior Authorization, Provider Access and Payer-to-Payer APIs. These are machine-readable interfaces an agent can call, so prior authorization and data-exchange agents get a standard integration point." },
+  { title: "CMS WISeR model (2026 to 2031)", body: "A voluntary CMMI model testing technology-assisted prior authorization, including AI, in Original Medicare from 2026-01-01 to 2031-12-31 in six states. Expect scrutiny of how AI recommendations are reviewed and appealed." },
+  { title: "Agent writes need policy plus clinician review", body: "Any agent that writes to claims or UM systems needs a policy engine outside the model and clinician review of adverse decisions. California SB 1120 (effective 2025-01-01) requires that medical-necessity denials, delays or modifications be made by a licensed physician or qualified clinician; AI may not supplant that judgment." },
 ];
 
 const edgeDeployment = {
   fundamentals: [
-    { name: "On-Device Inference", desc: "Run models directly on edge devices without cloud connectivity", benefit: "Zero latency, privacy" },
-    { name: "Model Compression", desc: "Quantization, pruning, distillation to reduce model size", benefit: "10-100x size reduction" },
-    { name: "Hybrid Architecture", desc: "Split processing between edge and cloud based on complexity", benefit: "Best of both worlds" },
-    { name: "Offline Capability", desc: "Full functionality without network connectivity", benefit: "Mission-critical reliability" }
+    { name: "On-Device Inference", desc: "Small open models now run on the device: Gemma 4 E2B and E4B (Apache 2.0) run in about 5 GB RAM at 4-bit", benefit: "No network round trip, data stays local" }
   ],
   design: [
-    { name: "Tiered Inference", desc: "Small models on-device, complex queries to cloud", tradeoff: "Latency vs. capability" },
-    { name: "Model Caching", desc: "Cache frequently-used models and responses locally", tradeoff: "Storage vs. performance" },
-    { name: "Adaptive Quality", desc: "Adjust model precision based on device capabilities", tradeoff: "Quality vs. availability" },
-    { name: "Federated Learning", desc: "Train models across devices without centralizing data", tradeoff: "Privacy vs. training speed" }
-  ],
-  inference: [
-    { technique: "INT8 Quantization", speedup: "2-4x", accuracy: "< 1% loss" },
-    { technique: "INT4 Quantization", speedup: "4-8x", accuracy: "1-3% loss" },
-    { technique: "Knowledge Distillation", speedup: "10-50x", accuracy: "2-5% loss" },
-    { technique: "Speculative Decoding", speedup: "2-3x", accuracy: "Lossless" }
+    { name: "Tiered Inference", desc: "Small model on the device or in your VPC for routine requests; escalate hard or high-stakes requests to a frontier model in the cloud", tradeoff: "Latency and cost vs. capability" }
   ]
 };
 
@@ -110,10 +95,9 @@ const contextEngineering = {
     { name: "Retrieval Augmentation", desc: "Store context externally, retrieve as needed", useCase: "Large knowledge bases" }
   ],
   pruning: [
-    { technique: "Attention-Based", desc: "Remove tokens with lowest attention scores", efficiency: "30-50% reduction" },
-    { technique: "Semantic Deduplication", desc: "Remove redundant or repetitive content", efficiency: "20-40% reduction" },
-    { technique: "Task-Relevant Filtering", desc: "Keep only context relevant to current task", efficiency: "40-60% reduction" },
-    { technique: "Token Merging", desc: "Merge similar tokens into representative embeddings", efficiency: "25-45% reduction" }
+    { technique: "Compaction", desc: "Summarize older turns when context grows; keep decisions, open tasks and key facts", efficiency: "Cuts tokens per turn" },
+    { technique: "Prompt Caching", desc: "Put the stable prefix first; cache reads cost 2.5-10% of input price on current Claude models", efficiency: "Cuts input cost" },
+    { technique: "Tool-Result Trimming", desc: "Return only the fields the next step needs, not whole API payloads", efficiency: "Cuts noise and cost" }
   ],
   hierarchical: [
     { level: "System", desc: "Persistent instructions and persona", priority: "Always retained" },
@@ -128,7 +112,7 @@ export default function EmergingTrends() {
     <PageLayout>
       <ContentPage
         title="Emerging Trends in Agentic AI"
-        subtitle="Multi-modal agents, autonomous learning, massive scale, and the future of agent ecosystems."
+        subtitle="What changed for agents in 2026, and which older ideas still matter for a build decision."
         badge="Chapter 19"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -136,13 +120,61 @@ export default function EmergingTrends() {
           { label: "Emerging Trends", href: "/advanced/trends" },
         ]}
       >
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Trends refreshed to December 6, 2026.</span>
+        </div>
         <TLDRBox points={[
-          "Multi-modal: Vision (GPT-4V, Claude 3), Audio (Whisper), Video (Twelve Labs) - unified reasoning across modalities",
-          "Autonomous learning: 10-30% accuracy improvement over time through continuous learning and self-improvement",
-          "Edge deployment: INT4 quantization (4-8x speedup), knowledge distillation (10-50x size reduction) enable on-device inference",
-          "Context engineering: Hierarchical context (System/Session/Working/Reference), pruning techniques (30-60% reduction)",
-          "Scale & protocols: 1,000+ agent systems, MCP (tools), ACP (agent messaging) for cross-vendor collaboration"
+          "2026 shifts: effort-controlled reasoning, 1M context, computer use past the human baseline, coding agents as the lead use case",
+          "Multi-modal: vision in every flagship (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4); dedicated real-time voice models from every major lab",
+          "Edge: small open models (Gemma 4 E2B/E4B) run on-device in about 5 GB RAM at 4-bit",
+          "Context engineering: compaction, prompt caching (cache reads 2.5-10% of input price on current Claude models) and tool-result trimming",
+          "Protocols: MCP (tools, spec 2026-07-28) and A2A 1.0 (agent-to-agent), both under the Agentic AI Foundation"
         ]} />
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 flex flex-wrap items-center gap-2">
+            <TrendingUp className="w-6 h-6 text-emerald-400" />
+            What Changed for Agents in 2026 <NewBadge />
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {agentTrends2026.map((t) => (
+              <Card key={t.title} className="border-emerald-500/30">
+                <CardContent className="pt-6">
+                  <h3 className="font-semibold text-sm mb-1 flex flex-wrap items-center gap-2">
+                    {t.title} {"isNew" in t && t.isNew ? <NewBadge /> : null}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{t.body}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <Card className="border-blue-500/30 bg-blue-500/5 mt-4" data-testid="card-health-plan-implications">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+                <HeartPulse className="w-5 h-5 text-blue-400" />
+                What this means for health plans <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-3">
+                {healthPlanImplications.map((h) => (
+                  <div key={h.title}>
+                    <p className="font-semibold text-sm mb-1">{h.title}</p>
+                    <p className="text-sm text-muted-foreground">{h.body}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground mt-4">
+                Sources: CMS-0057-F fact sheet (2024-01-17) and Federal Register (2024-02-08); CMS WISeR model coverage (DLA Piper, 2026-01); SB 1120 press release, sd13.senate.ca.gov.
+              </p>
+            </CardContent>
+          </Card>
+          <p className="text-sm text-muted-foreground mt-4">
+            This page is the forward-looking view. For framework, platform and protocol status tables, see{" "}
+            <Link href="/agentic/whats-new" className="text-primary underline">Agentic AI: What's New</Link>.
+          </p>
+        </section>
 
         <Tabs defaultValue="multimodal" className="mb-12">
           <div className="space-y-2 mb-6">
@@ -162,10 +194,10 @@ export default function EmergingTrends() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Eye className="w-6 h-6 text-purple-400" />
-                Multi-Modal Agents
+                Multi-Modal Agents <NewBadge kind="updated" />
               </h2>
               <p className="text-muted-foreground mb-6">
-                Next-generation agents that can see, hear, and reason across multiple modalities simultaneously.
+                Every 2026 flagship takes image input; real-time voice is a separate model class from each major lab.
               </p>
               
               <div className="grid gap-6 md:grid-cols-3">
@@ -212,7 +244,7 @@ export default function EmergingTrends() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    The frontier: agents that seamlessly combine multiple modalities for complex reasoning tasks.
+                    Most payer value is in document understanding: faxes, PDFs and scanned records with tables and handwriting.
                   </p>
                   <div className="grid gap-4 md:grid-cols-3">
                     <div className="text-center p-3 bg-muted/30 rounded-md">
@@ -239,51 +271,10 @@ export default function EmergingTrends() {
                 <Brain className="w-6 h-6 text-green-400" />
                 Autonomous Learning
               </h2>
-              <p className="text-muted-foreground mb-6">
-                Agents that improve themselves over time without explicit retraining or human intervention.
+              <p className="text-muted-foreground">
+                <NewBadge kind="updated" className="mr-2" />Agents do not learn between runs unless memory is designed in. Treat every "self-improving" claim as a hypothesis to measure on your golden set.
               </p>
-              
-              <div className="grid gap-4 md:grid-cols-2">
-                {autonomousLearning.map((item) => (
-                  <Card key={item.type} className="border-border/50" data-testid={`card-learning-${item.type.toLowerCase().replace(/\s+/g, '-')}`}>
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-lg">{item.type}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-3">{item.description}</p>
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="p-2 bg-green-500/10 rounded-md">
-                          <p className="text-xs font-semibold text-green-400">Benefit</p>
-                          <p className="text-xs text-muted-foreground">{item.benefit}</p>
-                        </div>
-                        <div className="p-2 bg-orange-500/10 rounded-md">
-                          <p className="text-xs font-semibold text-orange-400">Challenge</p>
-                          <p className="text-xs text-muted-foreground">{item.challenge}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
 
-              <Card className="border-green-500/30 bg-green-500/5 mt-6">
-                <CardContent className="pt-6">
-                  <div className="grid gap-4 md:grid-cols-3 text-center">
-                    <div>
-                      <p className="text-3xl font-bold text-green-400">10-30%</p>
-                      <p className="text-sm text-muted-foreground">Accuracy improvement over time</p>
-                    </div>
-                    <div>
-                      <p className="text-3xl font-bold text-green-400">50-70%</p>
-                      <p className="text-sm text-muted-foreground">Reduced maintenance overhead</p>
-                    </div>
-                    <div>
-                      <p className="text-3xl font-bold text-green-400">2-5x</p>
-                      <p className="text-sm text-muted-foreground">Compound learning effects</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             </section>
           </TabsContent>
           
@@ -291,10 +282,10 @@ export default function EmergingTrends() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Network className="w-6 h-6 text-cyan-400" />
-                Massive Scale Agent Systems
+                Scaling Agent Systems <NewBadge kind="updated" />
               </h2>
               <p className="text-muted-foreground mb-6">
-                From enterprise teams to massive distributed networks with thousands of agents.
+                Each agent re-reads its own context, so multi-agent runs multiply tokens. Add agents only when one agent with good tools fails your golden set.
               </p>
               
               <div className="grid gap-4 md:grid-cols-3 mb-6">
@@ -303,7 +294,7 @@ export default function EmergingTrends() {
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-start">
                         <CardTitle className="text-lg">{pattern.scale}</CardTitle>
-                        <Badge variant="outline" className="text-cyan-400">{pattern.agents} agents</Badge>
+                        <Badge variant="outline" className="text-cyan-400">{pattern.agents}</Badge>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -324,33 +315,17 @@ export default function EmergingTrends() {
 
               <Card className="border-cyan-500/30 bg-cyan-500/5">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-lg flex items-center gap-2">
+                  <CardTitle className="text-lg flex flex-wrap items-center gap-2">
                     <Users className="w-5 h-5 text-cyan-400" />
-                    Emergent Behaviors
+                    Multi-Agent Risks to Test For <NewBadge kind="updated" />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-4">
-                    At scale, agent systems exhibit emergent behaviors that weren't explicitly programmed. This is both an opportunity and a risk.
-                  </p>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div>
-                      <h4 className="font-semibold text-sm text-green-400 mb-2">Positive Emergence</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>Novel problem-solving strategies</li>
-                        <li>Efficient resource allocation</li>
-                        <li>Self-organizing task distribution</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-orange-400 mb-2">Risks to Manage</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>Unexpected feedback loops</li>
-                        <li>Goal drift from intended objectives</li>
-                        <li>Resource hoarding or conflicts</li>
-                      </ul>
-                    </div>
-                  </div>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li><strong className="text-foreground">Feedback loops:</strong> agents calling each other without end. Set hop limits and per-task spend caps.</li>
+                    <li><strong className="text-foreground">Goal drift and hijack:</strong> an injected instruction in one agent's input propagates to others (OWASP ASI01). Enforce policy at each tool call, not once at the entry point.</li>
+                    <li><strong className="text-foreground">Conflicting writes:</strong> two agents updating the same record. Give each system of record one owning agent or a workflow lock.</li>
+                  </ul>
                 </CardContent>
               </Card>
             </section>
@@ -360,10 +335,10 @@ export default function EmergingTrends() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Globe className="w-6 h-6 text-purple-400" />
-                Standardized Communication Protocols
+                Standardized Communication Protocols <NewBadge kind="updated" />
               </h2>
               <p className="text-muted-foreground mb-6">
-                Emerging standards enabling interoperability between agents from different vendors and frameworks.
+                By late 2026 the protocol question has largely settled: MCP for tools, A2A for agent-to-agent calls, both governed by the Linux Foundation's Agentic AI Foundation.
               </p>
               
               <div className="grid gap-4 md:grid-cols-3 mb-6">
@@ -390,7 +365,7 @@ export default function EmergingTrends() {
 
               <Card className="border-purple-500/30 bg-purple-500/5">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-lg">Future Vision: Agent Marketplaces</CardTitle>
+                  <CardTitle className="text-lg">Speculative: Agent Marketplaces</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
@@ -405,7 +380,7 @@ export default function EmergingTrends() {
                     <div className="text-center p-3 bg-muted/30 rounded-md">
                       <Network className="w-6 h-6 mx-auto text-purple-400 mb-2" />
                       <p className="font-semibold text-sm">Cross-Vendor</p>
-                      <p className="text-xs text-muted-foreground">LangGraph + AutoGen + CrewAI agents collaborate</p>
+                      <p className="text-xs text-muted-foreground">LangGraph, Microsoft Agent Framework and CrewAI agents collaborate over A2A</p>
                     </div>
                     <div className="text-center p-3 bg-muted/30 rounded-md">
                       <Globe className="w-6 h-6 mx-auto text-purple-400 mb-2" />
@@ -422,10 +397,10 @@ export default function EmergingTrends() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                 <Cpu className="w-6 h-6 text-orange-400" />
-                Edge Deployment
+                Edge Deployment <NewBadge kind="updated" />
               </h2>
               <p className="text-muted-foreground mb-6">
-                Running AI agents on edge devices for low-latency, privacy-preserving, and offline-capable applications.
+                Two facts matter for an agent build decision; the rest of edge AI rarely applies to payer workloads.
               </p>
 
               <div className="space-y-8">
@@ -472,26 +447,6 @@ export default function EmergingTrends() {
                     ))}
                   </div>
                 </div>
-
-                <Card className="border-orange-500/30 bg-orange-500/5">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Zap className="w-5 h-5 text-orange-400" />
-                      Efficient Inference Techniques
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                      {edgeDeployment.inference.map((item) => (
-                        <div key={item.technique} className="text-center p-3 bg-muted/30 rounded-md">
-                          <p className="font-semibold text-sm">{item.technique}</p>
-                          <p className="text-lg font-bold text-orange-400">{item.speedup}</p>
-                          <p className="text-xs text-muted-foreground">{item.accuracy}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
               </div>
             </section>
           </TabsContent>
@@ -503,7 +458,7 @@ export default function EmergingTrends() {
                 Context Engineering
               </h2>
               <p className="text-muted-foreground mb-6">
-                Advanced techniques for managing context windows, optimizing token usage, and maintaining coherent agent memory.
+                With 1M-token windows, the constraint is cost per turn, not space. These levers decide what stays in context.
               </p>
 
               <div className="space-y-8">
@@ -532,7 +487,7 @@ export default function EmergingTrends() {
                 <div>
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <Scissors className="w-5 h-5 text-purple-400" />
-                    Context Pruning Techniques
+                    Context Cost Levers <NewBadge kind="updated" />
                   </h3>
                   <div className="grid gap-4 md:grid-cols-2">
                     {contextEngineering.pruning.map((item) => (

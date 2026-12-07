@@ -38,7 +38,7 @@ type SourceMode = "academy-only" | "academy-ai" | "academy-ai-web";
 
 const sourceOptions = [
   { id: "academy-only" as const, label: "Academy Only", description: "Only Academy knowledge base" },
-  { id: "academy-ai" as const, label: "Academy + AI", description: "Academy + GPT-4o knowledge" },
+  { id: "academy-ai" as const, label: "Academy + AI", description: "Academy + Claude model knowledge" },
   { id: "academy-ai-web" as const, label: "Academy + Web", description: "Academy + AI + web search" },
 ];
 

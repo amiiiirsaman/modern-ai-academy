@@ -103,8 +103,10 @@ export default function Vision() {
           <div className="grid gap-4 md:grid-cols-3 mb-6">
             <Card className="border-purple-500/30">
               <CardContent className="pt-6">
-                <Target className="w-8 h-8 text-purple-400 mb-3" />
-                <h4 className="font-semibold mb-2">Plan & Reason</h4>
+                <div className="flex items-center gap-2 mb-2">
+                  <Target className="w-8 h-8 text-purple-400 shrink-0" />
+                  <h4 className="font-semibold">Plan & Reason</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Break complex goals into steps, handle dependencies, and adjust plans as new data arrives.
                 </p>
@@ -112,8 +114,10 @@ export default function Vision() {
             </Card>
             <Card className="border-blue-500/30">
               <CardContent className="pt-6">
-                <Wrench className="w-8 h-8 text-blue-400 mb-3" />
-                <h4 className="font-semibold mb-2">Interact with Tools</h4>
+                <div className="flex items-center gap-2 mb-2">
+                  <Wrench className="w-8 h-8 text-blue-400 shrink-0" />
+                  <h4 className="font-semibold">Interact with Tools</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Call external systems, APIs, databases, and knowledge bases to go beyond static model knowledge and affect real-world processes.
                 </p>
@@ -121,8 +125,10 @@ export default function Vision() {
             </Card>
             <Card className="border-green-500/30">
               <CardContent className="pt-6">
-                <Database className="w-8 h-8 text-green-400 mb-3" />
-                <h4 className="font-semibold mb-2">Store Memory</h4>
+                <div className="flex items-center gap-2 mb-2">
+                  <Database className="w-8 h-8 text-green-400 shrink-0" />
+                  <h4 className="font-semibold">Store Memory</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Maintain short-term and long-term memory so interactions become more contextual, personalized, and efficient over time.
                 </p>
@@ -271,8 +277,10 @@ export default function Vision() {
           <div className="grid gap-4 md:grid-cols-3 mb-8">
             <Card className="border-red-500/30">
               <CardContent className="pt-6 text-center">
-                <Shield className="w-10 h-10 text-red-400 mx-auto mb-3" />
-                <h4 className="font-semibold mb-2">Security</h4>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Shield className="w-10 h-10 text-red-400 shrink-0" />
+                  <h4 className="font-semibold">Security</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Fine-grained IAM, private network paths, encryption, and policy controls for data and tools.
                 </p>
@@ -280,8 +288,10 @@ export default function Vision() {
             </Card>
             <Card className="border-green-500/30">
               <CardContent className="pt-6 text-center">
-                <Settings className="w-10 h-10 text-green-400 mx-auto mb-3" />
-                <h4 className="font-semibold mb-2">Operations</h4>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Settings className="w-10 h-10 text-green-400 shrink-0" />
+                  <h4 className="font-semibold">Operations</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Managed runtimes, autoscaling, CI/CD integration, and lifecycle tools for deploying and updating agents.
                 </p>
@@ -289,8 +299,10 @@ export default function Vision() {
             </Card>
             <Card className="border-blue-500/30">
               <CardContent className="pt-6 text-center">
-                <Eye className="w-10 h-10 text-blue-400 mx-auto mb-3" />
-                <h4 className="font-semibold mb-2">Observability</h4>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Eye className="w-10 h-10 text-blue-400 shrink-0" />
+                  <h4 className="font-semibold">Observability</h4>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   Logging, tracing, metrics, and evaluation frameworks to understand and improve agent behavior over time.
                 </p>
@@ -454,7 +466,7 @@ export default function Vision() {
               <CardContent>
                 <p className="text-muted-foreground mb-4">For business-led teams seeking quick wins and immediate ROI without deep engineering.</p>
                 <FeatureList features={[
-                  "Amazon Quick Suite and Amazon Connect for customer and employee experiences",
+                  "AWS Quick (formerly Amazon Quick Suite) and Amazon Connect Customer for customer and employee experiences",
                   "Third-party solutions from AWS Marketplace with pre-built agents"
                 ]} />
                 <p className="text-sm text-muted-foreground mt-3 italic">Ideal for: Pilots, narrow use cases, and organizations testing value quickly.</p>

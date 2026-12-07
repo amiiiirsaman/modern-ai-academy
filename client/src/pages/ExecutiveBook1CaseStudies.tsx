@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PageLayout from "@/components/PageLayout";
+import { NewBadge } from "@/components/NewBadge";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,87 +12,98 @@ import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, 
 
 const caseStudies = [
   {
-    title: "GlobalTech's AI Transformation Journey",
-    situation: "GlobalTech, a $5B manufacturing company, faced declining margins and increasing competition from AI-enabled competitors. The CEO recognized the need for AI transformation but the executive team had varying levels of AI literacy, with some actively resistant to change.",
-    task: "As the newly appointed Chief AI Officer, you must develop and execute an AI strategy that gains executive buy-in, addresses skill gaps, and delivers measurable business value within 18 months.",
-    action: "1) Conducted AI maturity assessment across all business units. 2) Created personalized AI education tracks for each executive based on their role. 3) Identified 3 high-impact pilot projects with clear ROI potential. 4) Established an AI Center of Excellence with cross-functional representation. 5) Implemented monthly AI progress reviews with the board.",
-    result: "Within 12 months: 40% reduction in quality defects through AI-powered inspection, $12M annual savings from predictive maintenance, 85% of executives rated themselves 'AI-confident', and the company was recognized as an industry AI leader.",
-    lessons: ["Start with education before implementation", "Choose pilots with clear, measurable outcomes", "Make AI progress visible to build momentum", "Address resistance through involvement, not exclusion"]
+    title: "Illustrative: A Manufacturer's AI Transformation",
+    updated: false,
+    situation: "A fictional $5B manufacturer faced declining margins and competitors using AI in quality and maintenance. The executive team had uneven AI literacy, and some members actively resisted change.",
+    task: "As the newly appointed Chief AI Officer, develop and execute an AI strategy that gains executive buy-in, closes skill gaps, and delivers measurable value within 18 months.",
+    action: "1) Assessed AI maturity across business units and took a baseline for each candidate use case. 2) Created role-based AI education for each executive. 3) Chose 3 pilots with measurable outcomes and a golden set for each. 4) Set up a small AI center of excellence with a model inventory and release gates. 5) Reported progress to the board monthly against the baseline.",
+    result: "Illustrative figures: within 12 months, fewer quality defects from AI-assisted inspection and lower maintenance cost from predictive maintenance, each measured against the pre-pilot baseline. One pilot was stopped at its gate because it could not beat the existing process, which built credibility for the other two.",
+    lessons: ["Start with education before implementation", "Choose pilots with a baseline and a golden set", "Stopping a weak pilot builds trust", "Address resistance through involvement, not exclusion"]
   },
   {
-    title: "FinServ Bank's Responsible AI Crisis",
-    situation: "FinServ Bank deployed an AI-powered loan approval system that was later discovered to have significant bias against minority applicants. The issue was exposed by a journalist, causing reputational damage and regulatory scrutiny.",
-    task: "As the Chief Risk Officer, you must lead the crisis response, address the immediate bias issue, and establish frameworks to prevent future incidents.",
-    action: "1) Immediately suspended the biased model and reverted to human review. 2) Commissioned independent audit of all AI systems. 3) Established an AI Ethics Board with external members. 4) Implemented mandatory fairness testing for all AI models. 5) Published a public AI responsibility report with concrete commitments.",
-    result: "Regulatory investigation closed with no fines after demonstrating good faith response. Customer trust scores recovered within 6 months. The bank became an industry leader in responsible AI, attracting top talent who wanted to work on ethical AI. Three competitors later adopted FinServ's AI governance framework.",
-    lessons: ["Speed and transparency are critical in AI crises", "Independent oversight prevents groupthink", "Turn crises into opportunities for leadership", "Proactive governance prevents reactive firefighting"]
+    title: "Illustrative: A Bank's Biased Lending Model",
+    updated: true,
+    situation: "A fictional bank deployed an AI-assisted loan approval model that approved minority applicants at materially lower rates than comparable applicants. A journalist exposed it before internal monitoring did, and the regulator opened an investigation.",
+    task: "As the Chief Risk Officer, lead the response, remediate harm to applicants, and put in place the controls that should have caught it.",
+    action: "1) Suspended the model and reverted to human underwriting. 2) Re-reviewed every decision the model influenced since launch and re-offered credit where the applicant qualified. 3) Commissioned an independent review of all AI systems in the model inventory. 4) Made pre-release fairness testing on a golden set mandatory, with approval-rate monitoring by group in production. 5) Briefed the regulator early and often.",
+    result: "Illustrative outcome: remediation and re-review cost far more than the controls would have; the investigation ended in a consent order with an independent monitor and a multi-year compliance program; trust recovered slowly. Root cause: the model was never in an inventory, never tiered as high risk, and never tested for disparate impact before release.",
+    lessons: ["Pre-release fairness testing on a golden set is cheaper than remediation", "Every model belongs in an inventory with a risk tier", "Re-reviewing affected decisions is part of the cost", "Expect consent orders, not a clean exit"]
   },
   {
-    title: "RetailCo's AI-Human Collaboration Model",
-    situation: "RetailCo, a national retailer with 50,000 employees, feared that AI adoption would cause workforce unrest. Union representatives expressed concerns about job displacement. Employee surveys showed 70% anxiety about AI's impact on their roles.",
-    task: "As the CHRO, design and implement an AI adoption strategy that enhances rather than replaces human workers, while maintaining employee morale and productivity.",
-    action: "1) Created 'AI Ally' program positioning AI as employee augmentation. 2) Guaranteed no layoffs for 3 years for employees who completed AI upskilling. 3) Developed role-specific AI training curricula. 4) Established 'Human+AI' teams for every major project. 5) Created internal AI career pathways with clear progression.",
-    result: "Employee anxiety about AI dropped from 70% to 15%. Voluntary attrition decreased by 25%. Productivity increased 35% through AI augmentation. RetailCo won 'Best Workplace for AI Adoption' award. Union became an advocate for the company's AI approach.",
-    lessons: ["Communication and guarantees reduce fear", "Upskilling is cheaper than replacement", "Position AI as augmentation, not replacement", "Involve workers in AI design decisions"]
+    title: "Illustrative: A Health Plan's AI-Assisted Prior Authorization",
+    updated: true,
+    situation: "A fictional regional health plan (Medicare Advantage and Medicaid) receives prior authorization requests by fax and portal. Nurse reviewers are backlogged. CMS-0057-F requires 72-hour expedited and 7-day standard decisions from 2026 and a FHIR Prior Authorization API by 2027-01-01. Congress is scrutinizing AI denials (H.R. 6361, the Ban AI Denials in Medicare Act, introduced 2025-12-02).",
+    task: "As the AI lead, cut turnaround with AI-assisted intake and triage without creating denial risk or bias.",
+    action: "1) Measured a baseline: turnaround, auto-approval rate, appeal overturn rate. 2) Built a golden set of historical cases labeled independently by two nurse reviewers, with disagreements adjudicated. 3) Scoped the AI to extract clinical facts and match coverage criteria with citations; auto-approval only where criteria are clearly met; no auto-denial, every potential adverse determination goes to a clinician. 4) Pinned the model version, gated releases on the golden set, and monitored auto-approval rates by member demographics (ACA Section 1557). 5) Built intake on the FHIR Prior Authorization API path. 6) Briefed compliance and medical directors before launch.",
+    result: "Illustrative outcome: turnaround for complete standard requests fell well inside the 7-day requirement, appeal overturn rates did not rise, and reviewers spent their time on complex cases. A model version update was held for two weeks because it failed the golden set on oncology cases.",
+    lessons: ["Never auto-deny: a clinician owns every adverse determination", "The golden set is what lets you say yes or no to a model change", "Monitor approval rates by group, not just accuracy", "Build on the CMS-mandated API path, not around it"]
   }
 ];
 
 const simulations = [
   {
     title: "Board Presentation: Justifying AI Investment",
+    updated: false,
     scenario: "You're presenting a $15M AI initiative to a skeptical board. The CFO questions ROI, the COO worries about implementation risk, and one board member is concerned about AI ethics.",
     decisionPoints: [
-      { question: "The CFO asks: 'What's the payback period?'", options: ["18 months based on cost savings", "We'll measure success qualitatively", "ROI is uncertain but strategic necessity"] },
-      { question: "The COO asks: 'What if it fails?'", options: ["Phased approach limits exposure to $3M", "Our vendor guarantees success", "Failure is not an option"] },
-      { question: "A board member asks: 'How do we ensure ethical AI?'", options: ["Establish AI Ethics Board with external oversight", "Our team is trustworthy", "Ethics slows innovation"] }
+      { question: "The CFO asks: 'What's the payback period?'", options: ["18 months, from cost per outcome against a measured baseline", "We'll measure success qualitatively", "ROI is uncertain but strategic necessity"] },
+      { question: "The COO asks: 'What if it fails?'", options: ["Phased approach with gates limits exposure to $3M", "Our vendor guarantees success", "Failure is not an option"] },
+      { question: "A board member asks: 'How do we ensure ethical AI?'", options: ["Model inventory, risk tiering, fairness testing and an oversight board with external members", "Our team is trustworthy", "Ethics slows innovation"] }
     ],
-    bestPractice: "Lead with quantified business impact, acknowledge risks with mitigation strategies, and demonstrate ethical commitment through governance structures."
+    bestPractice: "Lead with quantified business impact against a baseline, acknowledge risks with mitigation and stage gates, and show governance through concrete artifacts: the model inventory, golden sets and release gates."
   },
   {
-    title: "Crisis Simulation: AI System Failure",
-    scenario: "Your customer service AI has been giving incorrect information for 48 hours before anyone noticed. 5,000 customers received wrong advice about their accounts. A reporter is asking for comment.",
+    title: "Crisis Simulation: GenAI Assistant Gives Wrong Answers",
+    updated: true,
+    scenario: "Your member services assistant has been giving incorrect benefit information for 48 hours before anyone noticed. About 5,000 members received wrong answers. The cause: the application called an unpinned model alias, the provider moved it to a new model version, and answer quality on your benefit questions dropped. A reporter is asking for comment.",
     decisionPoints: [
-      { question: "Immediate response priority?", options: ["Fix the technical issue first", "Notify affected customers immediately", "Prepare PR statement before any action"] },
-      { question: "What do you tell the reporter?", options: ["'We're investigating and will share findings'", "'No comment at this time'", "'Our AI is 99.9% accurate'"] },
-      { question: "Long-term remediation?", options: ["Implement monitoring and human oversight", "Remove AI from customer service", "Blame the vendor and switch providers"] }
+      { question: "Immediate technical response?", options: ["Roll back to the last pinned model and prompt version, then re-run the golden set", "Retrain the model on the bad answers", "Leave it running while the vendor investigates"] },
+      { question: "Member response?", options: ["Identify affected members from traces and send corrections", "Wait until the root cause report is final", "Post a general notice on the website only"] },
+      { question: "What do you tell the reporter?", options: ["'We found an error, corrected it, and are contacting affected members'", "'No comment at this time'", "'Our AI is 99.9% accurate'"] },
+      { question: "Long-term remediation?", options: ["Pin versions, gate every change on the golden set, monitor answer quality daily", "Remove AI from member services", "Blame the vendor and switch providers"] }
     ],
-    bestPractice: "Prioritize customer notification over PR, be transparent with media about investigation, and use incidents to strengthen governance rather than abandon AI."
+    bestPractice: "Roll back to the pinned version and confirm with the golden set before anything else, preserve the traces, use them to identify and correct affected members, be factual with media, then close the gap: pinned model versions, an eval gate on every change, and production quality monitoring. Prompt injection through a knowledge base document produces the same symptoms and gets the same playbook, plus removal of the poisoned content."
   }
 ];
 
 const templates = [
-  { 
-    name: "AI Governance Charter Checklist", 
-    description: "Comprehensive framework for establishing AI governance including roles, responsibilities, policies, and oversight mechanisms.",
+  {
+    name: "AI Governance Charter Checklist",
+    updated: true,
+    description: "Framework for establishing AI governance: roles, inventory, regulatory mapping, release controls and oversight.",
     items: [
       "Define AI governance scope and objectives",
-      "Identify and document AI governance roles (Executive Sponsor, AI Ethics Lead, Data Steward)",
-      "Establish AI Ethics Board with at least 2 external members",
+      "Identify and document AI governance roles (Executive Sponsor, AI Risk Lead, Data Steward, business owner per system)",
+      "Stand up a model inventory: every AI system, owner, purpose, PHI status, model and pinned version, vendor",
+      "Classify each system against EU AI Act tiers (Annex III high-risk obligations apply from 2027-12-02) and Colorado SB 26-189 (effective 2027-01-01)",
+      "Map controls once to NIST AI RMF 1.0 (with the GenAI Profile, NIST AI 600-1) and ISO/IEC 42001:2023",
+      "Require a golden set and an eval gate before any model, prompt or retrieval change ships",
+      "Keep a deprecation calendar of vendor model retirement dates and re-qualify before each one",
+      "Define agent tool permissions, agent identities and which actions need human approval",
+      "Establish an AI oversight board with at least 2 external members",
       "Create AI project approval workflow with 3 stages: proposal, review, approval",
-      "Document AI risk assessment criteria and thresholds",
-      "Define model monitoring and audit frequency (recommend: quarterly)",
-      "Create incident response and escalation procedures",
-      "Establish stakeholder communication protocols",
-      "Define success metrics and KPIs for AI governance",
+      "Create incident response and escalation procedures, including rollback to pinned versions",
       "Schedule annual governance charter review and update"
     ]
   },
-  { 
-    name: "Executive AI Literacy Assessment", 
+  {
+    name: "Executive AI Literacy Assessment",
+    updated: false,
     description: "Self-assessment tool for executives to evaluate their AI knowledge across technical, strategic, and ethical dimensions.",
     items: [
-      "Rate understanding of ML vs. deep learning vs. generative AI (1-5 scale)",
-      "Assess ability to evaluate AI vendor claims and capabilities",
-      "Review knowledge of AI regulatory landscape (EU AI Act, state laws)",
+      "Rate understanding of ML vs. deep learning vs. generative AI vs. agents (1-5 scale)",
+      "Assess ability to evaluate AI vendor claims on your own golden set",
+      "Review knowledge of AI regulatory landscape (EU AI Act dates, US state laws, CMS and Section 1557 rules for payers)",
       "Evaluate comfort level presenting AI strategy to board",
       "Assess understanding of AI bias types and mitigation strategies",
-      "Rate ability to translate business problems into AI opportunities",
+      "Rate ability to translate business problems into AI opportunities with a cost per outcome",
       "Review knowledge of AI implementation best practices",
       "Evaluate understanding of responsible AI principles"
     ]
   },
-  { 
-    name: "AI Strategy Communication Toolkit", 
+  {
+    name: "AI Strategy Communication Toolkit",
+    updated: false,
     description: "Templates for communicating AI strategy to different stakeholders: board, employees, customers, and regulators.",
     items: [
       "Prepare board-level AI strategy summary (2-page executive brief)",
@@ -104,8 +116,9 @@ const templates = [
       "Create AI success stories and case study templates"
     ]
   },
-  { 
-    name: "AI Risk Register Checklist", 
+  {
+    name: "AI Risk Register Checklist",
+    updated: false,
     description: "Structured format for identifying, assessing, and mitigating AI-related risks across the organization.",
     items: [
       "Identify all AI systems in production and development",
@@ -153,7 +166,7 @@ export default function ExecutiveBook1CaseStudies() {
       <ContentPage
         badge="Book 1"
         title="Case Studies & Exercises"
-        description="Apply Executive Leadership Foundations through real-world case studies, interactive simulations, and self-assessment tools."
+        description="Apply Executive Leadership Foundations through illustrative scenarios, interactive simulations, and self-assessment tools."
         gradientColors="from-purple-500 to-indigo-500"
       >
         <div className="space-y-8">
@@ -170,9 +183,9 @@ export default function ExecutiveBook1CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-purple-400" />
-                Real-World Case Studies (STAR Method)
+                Illustrative Scenarios (STAR Method) <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Learn from actual AI transformation journeys using Situation, Task, Action, Result framework</CardDescription>
+              <CardDescription>Composite scenarios built from common patterns, in Situation, Task, Action, Result form. Companies are fictional and all figures are illustrative.</CardDescription>
             </CardHeader>
           </Card>
 
@@ -183,7 +196,7 @@ export default function ExecutiveBook1CaseStudies() {
                   <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold">
                     {idx + 1}
                   </div>
-                  <CardTitle className="text-lg">{study.title}</CardTitle>
+                  <CardTitle className="text-lg">{study.title} {study.updated && <NewBadge kind="updated" />}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -233,7 +246,7 @@ export default function ExecutiveBook1CaseStudies() {
           {simulations.map((sim, idx) => (
             <Card key={idx} className="border-amber-500/20" data-testid={`simulation-${idx}`}>
               <CardHeader>
-                <CardTitle className="text-lg">{sim.title}</CardTitle>
+                <CardTitle className="text-lg">{sim.title} {sim.updated && <NewBadge kind="updated" />}</CardTitle>
                 <CardDescription>{sim.scenario}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -277,6 +290,7 @@ export default function ExecutiveBook1CaseStudies() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1">
                           <h4 className="font-medium text-foreground">{template.name}</h4>
+                          {template.updated && <NewBadge kind="updated" />}
                           <Badge variant="outline" className="text-xs">
                             {getCompletedCount(idx)}/{template.items.length} complete
                           </Badge>

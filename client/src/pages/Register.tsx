@@ -19,6 +19,7 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [error, setError] = useState("");
+  const [pendingNotice, setPendingNotice] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const passwordRequirements = [
@@ -52,8 +53,9 @@ export default function Register() {
     setIsLoading(true);
 
     try {
-      await register(email, password, name);
-      navigate("/home");
+      const result = await register(email, password, name);
+      if (result === "pending") setPendingNotice(true);
+      else navigate("/home");
     } catch (err: any) {
       setError(err.message || "Failed to create account. Please try again.");
     } finally {
@@ -92,6 +94,13 @@ export default function Register() {
 
           <form onSubmit={handleSubmit}>
             <CardContent className="space-y-4">
+              {pendingNotice && (
+                <Alert className="border-emerald-500/40 bg-emerald-500/10" data-testid="alert-pending-approval">
+                  <AlertDescription>
+                    Thanks. Your account is waiting for approval. You can log in once it is approved.
+                  </AlertDescription>
+                </Alert>
+              )}
               {error && (
                 <Alert variant="destructive" className="bg-red-500/10 border-red-500/30">
                   <AlertCircle className="h-4 w-4" />
@@ -202,7 +211,7 @@ export default function Register() {
               <Button
                 type="submit"
                 className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
-                disabled={isLoading || !agreeTerms}
+                disabled={isLoading || !agreeTerms || pendingNotice}
               >
                 {isLoading ? (
                   <>

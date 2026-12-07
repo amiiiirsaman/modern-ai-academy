@@ -1,31 +1,32 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers, BookOpen } from "lucide-react";
+import { Database, Search, FileText, CheckCircle2, Sparkles, FileQuestion, Bot, Layers, BookOpen, ShieldCheck, HeartPulse } from "lucide-react";
 import { FlowDiagram, ComparisonDiagram } from "@/components/FlowDiagram";
 
 const vectorStoresComparison = [
-  { store: "Pinecone", type: "Managed SaaS", hybridSearch: "Yes", openSource: "No", scale: "Billions", pricing: "$0.025/hr pods, serverless pay-per-query", bestFor: "Zero-ops teams, startups, quick production deployment" },
-  { store: "Amazon OpenSearch Serverless", type: "Managed AWS", hybridSearch: "Yes (k-NN + text)", openSource: "No (based on OS)", scale: "Billions", pricing: "OCU-hours (~$0.24/OCU-hr), storage $0.024/GB", bestFor: "AWS-native teams, existing OpenSearch users, enterprise compliance" },
-  { store: "Weaviate", type: "Open Source / Cloud", hybridSearch: "Yes (native)", openSource: "Yes (BSD-3)", scale: "100M+", pricing: "Free self-host, Cloud from $25/mo", bestFor: "Hybrid search critical, GraphQL preference, auto-vectorization" },
-  { store: "Qdrant", type: "Open Source / Cloud", hybridSearch: "Yes", openSource: "Yes (Apache 2.0)", scale: "Billions", pricing: "Free self-host, Cloud from $25/mo", bestFor: "High performance, rich filtering, Rust reliability" },
+  { store: "Amazon S3 Vectors", type: "Managed AWS (GA 2025-12)", hybridSearch: "No (pair with OpenSearch for hybrid)", openSource: "No", scale: "Large, relaxed latency", pricing: "Storage plus queries (see AWS pricing)", bestFor: "Lowest-cost vector storage at scale; integrates with Bedrock Knowledge Bases" },
+  { store: "Pinecone", type: "Managed SaaS", hybridSearch: "Yes", openSource: "No", scale: "Billions", pricing: "Serverless, usage-based", bestFor: "Zero-ops teams, startups, quick production deployment" },
+  { store: "Amazon OpenSearch Serverless", type: "Managed AWS", hybridSearch: "Yes (k-NN + text)", openSource: "No (based on OS)", scale: "Billions", pricing: "OCU-hours plus storage", bestFor: "AWS-native teams, existing OpenSearch users, enterprise compliance" },
+  { store: "Weaviate", type: "Open Source / Cloud", hybridSearch: "Yes (native)", openSource: "Yes (BSD-3)", scale: "100M+", pricing: "Free self-host or managed cloud", bestFor: "Hybrid search critical, GraphQL preference, auto-vectorization" },
+  { store: "Qdrant", type: "Open Source / Cloud", hybridSearch: "Yes", openSource: "Yes (Apache 2.0)", scale: "Billions", pricing: "Free self-host or managed cloud", bestFor: "High performance, rich filtering, Rust reliability" },
   { store: "Chroma", type: "Embedded", hybridSearch: "Limited", openSource: "Yes (Apache 2.0)", scale: "<1M vectors", pricing: "Free", bestFor: "Local dev, prototyping, tutorials, small apps" },
   { store: "pgvector", type: "PostgreSQL Extension", hybridSearch: "Manual (combine with FTS)", openSource: "Yes", scale: "10M+ (with tuning)", pricing: "Free (Postgres costs)", bestFor: "Existing Postgres teams, avoid new infrastructure" },
   { store: "Milvus", type: "Open Source / Cloud", hybridSearch: "Yes", openSource: "Yes (Apache 2.0)", scale: "Billions", pricing: "Free self-host, Zilliz Cloud managed", bestFor: "Large-scale production, GPU acceleration, ML pipelines" },
   { store: "Redis Vector Search", type: "Redis Module", hybridSearch: "Yes", openSource: "Yes (source available)", scale: "100M+", pricing: "Redis Enterprise pricing", bestFor: "Existing Redis users, low-latency requirements" },
 ];
 
+/* Current shortlist. Only Gemini Embedding 2 is verified current in the Dec 2026 dossier; confirm the rest in vendor docs. */
 const embeddingsComparison = [
-  { model: "OpenAI text-embedding-3-large", provider: "OpenAI", dimensions: "3072 (configurable)", mtebScore: "64.6", maxTokens: "8191", pricing: "$0.13/1M tokens", bestFor: "Maximum quality, production systems with budget" },
-  { model: "OpenAI text-embedding-3-small", provider: "OpenAI", dimensions: "1536 (configurable)", mtebScore: "62.3", maxTokens: "8191", pricing: "$0.02/1M tokens", bestFor: "Best value, general-purpose, quick start" },
-  { model: "Cohere embed-v3", provider: "Cohere", dimensions: "1024 (up to 4096)", mtebScore: "64.5", maxTokens: "512", pricing: "$0.10/1M tokens", bestFor: "Multilingual (100+ languages), search optimization" },
-  { model: "Voyage AI voyage-large-2", provider: "Voyage AI", dimensions: "1536", mtebScore: "68.3", maxTokens: "16000", pricing: "$0.12/1M tokens", bestFor: "Long documents, code search, legal/financial" },
-  { model: "BGE-large-en-v1.5", provider: "BAAI (Open Source)", dimensions: "1024", mtebScore: "63.6", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Self-hosting, no API costs, data privacy" },
-  { model: "E5-large-v2", provider: "Microsoft (Open Source)", dimensions: "1024", mtebScore: "62.0", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Zero-shot retrieval, academic/research" },
-  { model: "GTE-large", provider: "Alibaba (Open Source)", dimensions: "1024", mtebScore: "63.1", maxTokens: "512", pricing: "Free (self-host)", bestFor: "Multilingual, Asian languages, unified retrieval" },
-  { model: "Amazon Titan Embeddings V2", provider: "AWS Bedrock", dimensions: "1024", mtebScore: "~61", maxTokens: "8192", pricing: "$0.02/1M tokens", bestFor: "AWS-native, Bedrock integration, compliance" },
+  { model: "Gemini Embedding 2", provider: "Google (Gemini API, Gemini Enterprise Agent Platform)", status: "Current (Dec 2026)", notes: "Default candidate on Google Cloud" },
+  { model: "Bedrock catalog embedding models", provider: "Amazon and partners on Amazon Bedrock", status: "Current version and price to confirm", notes: "Default candidate on AWS; Bedrock is on the AWS HIPAA list (confirm feature scope before PHI). Pin the model version" },
+  { model: "OpenAI text-embedding family", provider: "OpenAI API", status: "Current version and price to confirm", notes: "Check BAA coverage before sending PHI" },
+  { model: "Cohere Embed family", provider: "Cohere (also on some cloud catalogs)", status: "Current version and price to confirm", notes: "Often shortlisted for multilingual search" },
+  { model: "Voyage AI family", provider: "Voyage AI", status: "Current version and price to confirm", notes: "Domain variants (for example code, legal)" },
+  { model: "Open-weight families (BGE, E5, GTE, Qwen embeddings)", provider: "Self-hosted", status: "Current version to confirm", notes: "No per-token cost; you run and patch the service" },
 ];
 
 const chunkingComparison = [
@@ -39,15 +40,16 @@ const chunkingComparison = [
 ];
 
 const rerankersComparison = [
-  { model: "Cohere Rerank v3", type: "API", maxDocs: "1000", latency: "~200ms (10 docs)", pricing: "$1.00/1K searches", accuracy: "State-of-art", bestFor: "Production, multilingual, best quality/price ratio" },
-  { model: "Cohere Rerank v3.5", type: "API", maxDocs: "1000", latency: "~250ms (10 docs)", pricing: "$2.00/1K searches", accuracy: "State-of-art+", bestFor: "Complex queries, reasoning-heavy, enterprise" },
-  { model: "Voyage AI Reranker", type: "API", maxDocs: "1000", latency: "~150ms (10 docs)", pricing: "$0.05/1K queries", accuracy: "Excellent", bestFor: "Cost-effective, long documents, code search" },
-  { model: "Jina Reranker v2", type: "API / Self-host", maxDocs: "Unlimited", latency: "~100ms (10 docs)", pricing: "Free tier, $0.018/1K", accuracy: "Very Good", bestFor: "Hybrid API/self-host, multilingual, budget-friendly" },
-  { model: "BGE Reranker Large", type: "Open Source", maxDocs: "Unlimited", latency: "~50ms (GPU)", pricing: "Free (self-host)", accuracy: "Very Good", bestFor: "Self-hosting, no API costs, data privacy requirements" },
-  { model: "ColBERT v2", type: "Open Source", maxDocs: "Unlimited", latency: "~30ms (GPU)", pricing: "Free (self-host)", accuracy: "Excellent", bestFor: "Late interaction, token-level matching, research" },
-  { model: "Cross-Encoder (MS MARCO)", type: "Open Source", maxDocs: "Unlimited", latency: "~100ms (GPU)", pricing: "Free (self-host)", accuracy: "Good", bestFor: "Academic, well-understood baseline, fine-tuning" },
-  { model: "FlashRank", type: "Open Source", maxDocs: "Unlimited", latency: "~10ms (CPU)", pricing: "Free (self-host)", accuracy: "Good", bestFor: "CPU-only deployment, edge devices, low latency" },
+  { model: "Bedrock catalog rerankers", type: "Managed API (AWS)", status: "Current models to confirm", notes: "Stays inside the AWS boundary; works with Bedrock Knowledge Bases" },
+  { model: "Cohere Rerank family", type: "API (also on some cloud catalogs)", status: "Current version and price to confirm", notes: "Widely used cross-encoder service" },
+  { model: "Voyage AI reranker family", type: "API", status: "Current version and price to confirm", notes: "Pairs with Voyage embeddings" },
+  { model: "Databricks Vector Search Reranker", type: "Managed (Databricks)", status: "Current (Databricks docs, 2026-12-03)", notes: "For teams already on Databricks" },
+  { model: "Open-source cross-encoders (BGE Reranker, ColBERT-style late interaction)", type: "Self-hosted", status: "Current version to confirm", notes: "No per-call cost; needs GPU serving for low latency" },
 ];
+
+/** Rewritten in the December 2026 refresh (stale model names replaced). */
+const NEW_TOPICS = new Set(["2026 Design Decisions", "Managed RAG: Azure and Google Cloud", "Document Parsing Services"]);
+const UPDATED_TOPICS = new Set(["Building Evaluation Test Sets", "Retrieval Evaluation Metrics", "RAG Pipeline", "Embeddings", "Hybrid Search", "Re-Ranking", "Query Transformation", "AWS Bedrock Knowledge Bases", "Document Processing"]);
 
 const chapters = [
   {
@@ -58,8 +60,8 @@ const chapters = [
       {
         name: "RAG Pipeline",
         items: [
-          { title: "What is RAG?", desc: "Retrieval-Augmented Generation grounds LLM responses in retrieved documents. Instead of relying solely on training knowledge, the model references actual documents. Reduces hallucinations by 40-60% by providing factual context. Essential for enterprise knowledge bases." },
-          { title: "Index Phase (Offline)", desc: "Prepare documents for search: 1) Chunk documents into passages (256-1024 tokens). 2) Generate embeddings for each chunk using models like OpenAI ada-002 or Cohere embed-v3. 3) Store embeddings + text in vector database. This is done once, then updated incrementally." },
+          { title: "What is RAG?", desc: "Retrieval-Augmented Generation grounds LLM responses in retrieved documents. Instead of relying solely on training knowledge, the model references actual documents. Lets answers cite their sources. Essential for enterprise knowledge bases." },
+          { title: "Index Phase (Offline)", desc: "Prepare documents for search: 1) Chunk documents into passages (256-1024 tokens). 2) Generate embeddings for each chunk using your chosen embedding model (pin its version; re-embed the corpus when it changes). 3) Store embeddings + text in vector database. This is done once, then updated incrementally." },
           { title: "Indexing Best Practices", desc: "Chunk size: 256-512 tokens for precise retrieval, 512-1024 for more context. Add overlap (50-100 tokens) between chunks. Include metadata: source, page, date. Deduplicate similar content. Re-index when documents change." },
           { title: "Retrieve Phase (Online)", desc: "When user queries: 1) Convert query to embedding using same model. 2) Search vector DB for top-k most similar chunks (cosine similarity). 3) Typical k=3-10 depending on context window and precision needs. 4) Optionally re-rank results for better relevance." },
           { title: "Generate Phase", desc: "Augment prompt with retrieved chunks: 'Based on the following context: [chunks]... Answer: [query]'. LLM synthesizes information from multiple sources into coherent response. Include source citations for transparency." },
@@ -70,34 +72,9 @@ const chapters = [
         name: "Embeddings",
         items: [
           { title: "What are Embeddings?", desc: "Dense vector representations that capture semantic meaning. Each chunk/query becomes a list of numbers (e.g., 1536 floats). Similar concepts have similar vectors (high cosine similarity). 'Dog' and 'puppy' are close; 'dog' and 'refrigerator' are far apart." },
-          { title: "Semantic Similarity", desc: "Embeddings enable meaning-based retrieval, not just keyword matching. 'How to fix a bug' matches 'debugging techniques' even with no shared words. Cosine similarity ranges from -1 (opposite) to 1 (identical). Threshold of 0.7+ typically indicates relevance." },
-          { title: "OpenAI ada-002 / text-embedding-3", desc: "ada-002: 1536 dimensions, $0.10 per 1M tokens. Widely used, good baseline. text-embedding-3-small: 1536 dims, better quality. text-embedding-3-large: 3072 dims, best quality, $0.13/1M tokens. Supports dimension reduction for cost savings." },
-          { title: "Cohere Embed v3", desc: "1024 dimensions by default (up to 4096). Strong multilingual support: 100+ languages. Input types: search_document vs search_query for asymmetric search. Competitive quality at $0.10/1M tokens. Best choice for international applications." },
-          { title: "Open Source: BGE, E5, GTE", desc: "BGE (BAAI): bge-large-en-v1.5, 1024 dims, top MTEB scores. E5 (Microsoft): e5-large-v2, strong zero-shot. GTE (Alibaba): Generalist Text Embedding - a unified model producing fixed-dimensional vectors for any text (sentences, paragraphs, documents) useful across NLP and retrieval tasks. Run on your GPUs: no per-token costs. Use sentence-transformers library." },
-          { title: "GTE Deep Dive", desc: "Generalist Text Embedding (GTE) from Alibaba DAMO Academy is trained on massive multi-task data for universal text representation. Key advantages: 1) Single model handles retrieval, clustering, classification, and semantic similarity. 2) Strong multilingual support especially Chinese/English. 3) Multiple sizes: gte-small (384 dims), gte-base (768 dims), gte-large (1024 dims). 4) Competitive with proprietary APIs at zero cost. Use when you need self-hosted, versatile embeddings without task-specific fine-tuning." },
-          { title: "Choosing an Embedding Model", desc: "For quick start: OpenAI text-embedding-3-small. For multilingual: Cohere Embed v3. For self-hosting: BGE-large or E5. For maximum quality: text-embedding-3-large. Always use the SAME model for indexing and querying." }
-        ]
-      },
-      {
-        name: "Vector Databases",
-        items: [
-          { title: "Pinecone", desc: "Fully managed, serverless vector database. No infrastructure to manage. Scales to billions of vectors. Pay-per-use: ~$0.025/hr for pods, or serverless pay-per-query. Free tier available. Best for: teams wanting zero ops, quick prototypes to production." },
-          { title: "Amazon OpenSearch Serverless", desc: "AWS-managed vector search using k-NN plugin. Supports hybrid search (vector + text). Auto-scales compute and storage. Pricing: ~$0.24/OCU-hour for compute, $0.024/GB storage. Integrates with AWS Bedrock Knowledge Bases. Best for: AWS-native teams, enterprise compliance, existing OpenSearch users." },
-          { title: "Weaviate", desc: "Open source with native hybrid search (vector + BM25 keyword). GraphQL API. Supports modules for auto-vectorization. Self-host or use Weaviate Cloud. Best for: hybrid search needs, teams wanting open source with managed option." },
-          { title: "Qdrant", desc: "Open source, written in Rust for performance. Rich filtering with payload indexes. Supports on-disk storage for large datasets. Best for: production workloads needing performance and filtering. Self-host or use Qdrant Cloud." },
-          { title: "Chroma", desc: "Lightweight, embedded vector database. Runs in-process with your Python app. No server needed for development. Limited scale (<1M vectors). Best for: local development, prototyping, tutorials, small apps." },
-          { title: "pgvector", desc: "PostgreSQL extension adding vector similarity search. Use your existing Postgres infrastructure. Supports IVFFlat and HNSW indexes. Best for: teams already on Postgres who want to avoid new databases. Limited to Postgres's scale." },
-          { title: "Milvus / Zilliz", desc: "Open source vector database designed for billion-scale. GPU acceleration support. Zilliz Cloud provides managed option. Best for: large-scale production ML pipelines, GPU infrastructure, high-throughput requirements." },
-          { title: "Choosing a Vector DB", desc: "Prototyping: Chroma. Existing Postgres: pgvector. AWS ecosystem: OpenSearch Serverless. Production managed: Pinecone or Zilliz. Production self-hosted: Qdrant, Weaviate, or Milvus. Hybrid search critical: Weaviate or OpenSearch." }
-        ]
-      },
-      {
-        name: "Chunking Strategies",
-        items: [
-          { title: "Fixed-Size Chunks", desc: "Split every N tokens (256-512 typical). Simple but may break mid-sentence or mid-idea. Add overlap (50-100 tokens) to preserve context." },
-          { title: "Semantic Chunking", desc: "Split at paragraph/section boundaries. Preserves logical units. Better retrieval quality but variable chunk sizes." },
-          { title: "Hierarchical Chunking", desc: "Create chunks at multiple granularities (paragraph, section, document). Retrieve at appropriate level for query type." },
-          { title: "Chunk Size Trade-offs", desc: "Small chunks: precise retrieval but may lack context. Large chunks: more context but may include irrelevant information. Test and optimize." }
+          { title: "Semantic Similarity", desc: "Embeddings enable meaning-based retrieval, not just keyword matching. 'How to fix a bug' matches 'debugging techniques' even with no shared words. Similarity scores are model-specific; set any cutoff from your golden set, and prefer top-k plus a reranker over a fixed threshold." },
+          { title: "Hosted embedding APIs", desc: "Examples: Gemini Embedding 2 (Google), OpenAI text-embedding family (current version to confirm), Cohere Embed. Several support separate query and document modes and reduced dimensions for storage savings. See the shortlist table above for status." },
+          { title: "Choosing an Embedding Model", desc: "Shortlist two or three candidates, then measure Recall@k on your own golden set; public MTEB rank does not predict your corpus. Use the same pinned model for indexing and querying, and budget a full re-embed when you switch." }
         ]
       }
     ]
@@ -110,7 +87,7 @@ const chapters = [
       {
         name: "Hybrid Search",
         items: [
-          { title: "Combining Dense and Sparse", desc: "Use both vector (semantic) and keyword (BM25) retrieval. 10-20% improvement over pure vector search on many benchmarks." },
+          { title: "Combining Dense and Sparse", desc: "Run vector (semantic) and keyword (BM25) retrieval side by side and merge the ranked lists. See 2026 Design Decisions for the baseline." },
           { title: "Reciprocal Rank Fusion", desc: "Combine results from multiple retrieval methods. Score = 1/(k + rank). Merge ranked lists while preserving relative ordering." },
           { title: "When Hybrid Helps", desc: "Specific terms (product codes, names) benefit from keyword. Conceptual queries benefit from semantic. Hybrid gets both." },
           { title: "Implementation", desc: "Weaviate, Vespa, and Elasticsearch support hybrid natively. Or implement manually by running both searches and merging." }
@@ -120,19 +97,31 @@ const chapters = [
         name: "Re-Ranking",
         items: [
           { title: "Why Re-Rank?", desc: "Bi-encoder embeddings are fast but approximate. Cross-encoders score query-document pairs directly for higher accuracy." },
-          { title: "Cross-Encoder Models", desc: "Cohere Rerank, BGE-Reranker, ColBERT. Take query and document as input, output relevance score. 5-15% accuracy improvement." },
-          { title: "Two-Stage Pipeline", desc: "First stage: fast retrieval of top-50-100 candidates. Second stage: rerank to get top-5-10. Balances speed and accuracy." },
-          { title: "Cost Consideration", desc: "Re-ranking adds latency (50-200ms) and cost. Only rerank when precision matters more than speed." }
+          { title: "Cross-Encoder Models", desc: "Cohere Rerank, BGE-Reranker, ColBERT. Take query and document as input, output relevance score. Measure the gain on your golden set." },
+          { title: "Cost Consideration", desc: "Re-ranking adds latency and cost; measure both on your stack. Only rerank when precision matters more than speed." }
         ]
       },
       {
         name: "Query Transformation",
         items: [
-          { title: "Why Transform Queries?", desc: "User queries are often short, ambiguous, or use different words than documents. Query transformation bridges this gap. Example: 'Python speed tips' might miss documents about 'optimizing Python performance'. Transformation improves recall 10-30%." },
+          { title: "Why Transform Queries?", desc: "User queries are often short, ambiguous, or use different words than documents. Query transformation bridges this gap. Example: 'Python speed tips' might miss documents about 'optimizing Python performance'. Measure recall with and without it." },
           { title: "HyDE (Hypothetical Document Embeddings)", desc: "Ask LLM to generate a hypothetical answer to the query. Embed that answer instead of the query. The hypothetical doc uses document-style language. Example: Query 'best database for RAG' to HyDE answer 'Vector databases like Pinecone and Weaviate are ideal for RAG...' to better embedding." },
           { title: "Multi-Query Retrieval", desc: "Generate 3-5 query variations using an LLM. Original: 'How to deploy ML models?' Variations: 'ML model deployment best practices', 'serving machine learning in production', 'MLOps deployment strategies'. Retrieve for each, merge results with RRF. Improves recall for ambiguous queries." },
           { title: "Step-Back Prompting", desc: "For complex questions, first ask a more general question. Original: 'What was Einstein's GPA in college?' Step-back: 'What do we know about Einstein's education?' Retrieve broader context first, then answer specific question. Helps with multi-hop reasoning." },
           { title: "Query Decomposition", desc: "Break complex queries into sub-questions. 'Compare RAG and fine-tuning for knowledge-intensive tasks' becomes: 1) 'What is RAG?', 2) 'What is fine-tuning?', 3) 'When to use each for knowledge tasks?' Retrieve for each, synthesize final answer. Essential for compound questions." }
+        ]
+      },
+      {
+        name: "2026 Design Decisions",
+        items: [
+          { title: "Baseline", desc: "Hybrid (dense plus BM25) plus a reranker is the production baseline: retrieve 50 to 100 candidates, rerank to 5 to 10. A 2026 financial benchmark found BM25 beat dense-only and hybrid plus reranker performed best." },
+          { title: "Long context vs RAG", desc: "1M-token windows did not replace RAG in enterprises. Use long context for single-document reasoning; use RAG for corpora, freshness and cost." },
+          { title: "Contextual retrieval", desc: "Prepend chunk-specific context before embedding and BM25 indexing. Cheap to run with prompt caching." },
+          { title: "Agentic RAG", desc: "The model decides what to search, checks sufficiency and iterates. It works on top of strong retrieval, not instead of it." },
+          { title: "GraphRAG", desc: "A specialized pattern for multi-hop, entity-centric questions, not a default." },
+          { title: "Permissions and citations", desc: "Filter by the user's access rights before ranking, so retrieval never surfaces a document the user cannot open. Require citations in every answer." },
+          { title: "Parsing", desc: "Benchmark document parsing separately from retrieval; extraction errors cap everything downstream." },
+          { title: "Security: retrieved text is untrusted", desc: "Retrieved documents are the main channel for indirect prompt injection (OWASP Top 10 for Agentic Applications 2026, ASI01). Delimit retrieved text, strip instructions, never let it trigger tools, and log retrieved chunks for audit." },
         ]
       },
       {
@@ -154,10 +143,7 @@ const chapters = [
       {
         name: "Document Processing",
         items: [
-          { title: "PDF Extraction", desc: "PyMuPDF, pdfplumber for text extraction. Handle tables, images, multi-column layouts. OCR for scanned documents." },
-          { title: "HTML Processing", desc: "Beautiful Soup, Trafilatura for clean text extraction. Remove navigation, ads, boilerplate. Preserve structure." },
-          { title: "Office Documents", desc: "python-docx for Word, openpyxl for Excel, python-pptx for PowerPoint. Preserve formatting and structure metadata." },
-          { title: "Structured Data", desc: "Convert databases, APIs, and structured sources to text. Include schema information for context." }
+          { title: "Parsing caps retrieval", desc: "Parsing quality caps retrieval quality: use a managed parser (Textract or Bedrock Data Automation, Document Intelligence or Content Understanding, Document AI) or an open-source library, and score extraction on a labeled sample." }
         ]
       },
       {
@@ -172,16 +158,33 @@ const chapters = [
       {
         name: "AWS Bedrock Knowledge Bases",
         items: [
-          { title: "Managed RAG", desc: "AWS handles chunking, embedding, vector storage. Connect to S3 and sync automatically. Minimal infrastructure management." },
-          { title: "Data Sources", desc: "S3 (files), Web Crawler, Confluence, SharePoint, Salesforce. Growing list of native connectors." },
-          { title: "Vector Stores", desc: "Amazon OpenSearch Serverless, Pinecone, Redis Enterprise Cloud. Choose based on existing infrastructure." },
-          { title: "Pricing", desc: "Pay for embedding generation, storage, and retrieval queries. Generally cost-effective for small-medium workloads." }
+          { title: "Managed Knowledge Base (GA 2026-06-17)", desc: "Fully managed RAG: 6 connectors, managed vector storage, Smart Parsing and an Agentic Retriever; automatic sync scheduling since 2026-09. Start here for simple RAG over SharePoint, Confluence or S3." },
+          { title: "Knowledge Bases (configurable)", desc: "Choose your own chunking, embedding model and vector store when the managed option is too rigid. Knowledge Bases is treated as a Bedrock feature, not listed separately for HIPAA; confirm with your AWS account team before indexing PHI." },
+          { title: "Vector Stores", desc: "Amazon S3 Vectors (GA 2025-12) for lowest-cost storage at scale with relaxed latency; OpenSearch when you need high QPS or hybrid search. S3 Vectors is not named separately on the AWS HIPAA list; confirm before storing PHI embeddings." },
+          { title: "Avoid for new builds", desc: "Amazon Kendra is in maintenance (no new customers)." }
+        ]
+      },
+      {
+        name: "Managed RAG: Azure and Google Cloud",
+        items: [
+          { title: "Microsoft Foundry IQ", desc: "Foundry's knowledge layer. SharePoint indexed source is GA; knowledge graphs and Microsoft-Retriever-1 are in preview (Ignite, Nov 2026). Check BAA scope on the Service Trust Portal before indexing PHI." },
+          { title: "Google RAG Engine and Vector Search", desc: "Managed retrieval on Gemini Enterprise Agent Platform. The platform is on the Google Cloud HIPAA covered-products list (updated 2026-11-11); use regional resources for PHI." },
+          { title: "Databricks Vector Search", desc: "Standard, Storage Optimized and High QPS endpoints plus a reranker and full-text search, for teams whose data already sits in Databricks." }
+        ]
+      },
+      {
+        name: "Document Parsing Services",
+        items: [
+          { title: "AWS", desc: "Amazon Textract (OCR, forms, tables; HIPAA eligible) and Amazon Bedrock Data Automation (documents, images, audio and video to structured output). Managed Knowledge Base adds Smart Parsing." },
+          { title: "Azure", desc: "Azure Document Intelligence (text, key-value pairs, tables) and Azure Content Understanding (documents, images, video to structured data)." },
+          { title: "Google Cloud", desc: "Document AI and Document AI Warehouse (both on the Google Cloud covered-products list)." },
+          { title: "Payer documents", desc: "Claim forms, EOBs, appeal letters and faxed clinical records need table and handwriting handling. Score extraction accuracy on a labeled sample before trusting downstream retrieval." }
         ]
       },
       {
         name: "Retrieval Evaluation Metrics",
         items: [
-          { title: "Precision@k", desc: "What percentage of retrieved documents are relevant? Formula: (relevant docs in top-k) / k. Example: retrieve 10 docs, 7 are relevant = Precision@10 = 0.70 (70%). Use when you care about result quality - every irrelevant doc wastes context window and may confuse the LLM. Target: 0.8+ for production RAG systems." },
+          { title: "Precision@k", desc: "What percentage of retrieved documents are relevant? Formula: (relevant docs in top-k) / k. Example: retrieve 10 docs, 7 are relevant = Precision@10 = 0.70 (70%). Use when every irrelevant doc wastes context and may mislead the model. Set the target per use case from your golden set." },
           { title: "Recall@k", desc: "What percentage of all relevant documents did we retrieve? Formula: (relevant docs in top-k) / (total relevant docs). Example: 20 relevant docs exist, top-10 retrieval finds 8 = Recall@10 = 0.40 (40%). Critical when missing relevant info is costly (legal, medical). Trade-off with precision: higher k improves recall but may hurt precision." },
           { title: "Mean Reciprocal Rank (MRR)", desc: "How high is the first relevant result ranked? Formula: 1/rank of first relevant doc, averaged across queries. Example: first relevant at position 3 = RR = 1/3 = 0.33. MRR of 0.5 means first relevant doc is typically at position 2. Ideal MRR = 1.0 (relevant doc always first). Use when users only look at top results." },
           { title: "NDCG@k (Normalized DCG)", desc: "Measures ranking quality with graded relevance (not just binary relevant/not). Penalizes relevant docs appearing lower in results. Range 0-1, higher is better. Formula accounts for position bias: highly relevant docs at top matter more. Use when you have multi-level relevance judgments (very relevant, somewhat relevant, not relevant)." },
@@ -193,7 +196,7 @@ const chapters = [
         items: [
           { title: "Golden Dataset Structure", desc: "Create pairs of (query, relevant_doc_ids). Minimum 50-100 query pairs for reliable metrics. Include diverse query types: factual, conceptual, multi-hop. Store as JSON: {query: 'How to...', relevant_ids: ['doc123', 'doc456']}. Version control your test sets." },
           { title: "Manual Annotation", desc: "Subject matter experts label which docs are relevant for each query. Most accurate but expensive and slow. Target 100-200 annotated queries for production systems. Use pooling: only judge top-50 retrieved docs, not entire corpus. Track inter-annotator agreement (Cohen's kappa > 0.7)." },
-          { title: "Synthetic Test Generation", desc: "Use LLMs to generate query-document pairs automatically. Method: for each doc, ask GPT-4 'What questions could this doc answer?' Creates (query, doc_id) pairs at scale. 10x faster than manual annotation. Validate 10-20% manually for quality. Ragas library automates this process." },
+          { title: "Synthetic Test Generation", desc: "Use LLMs to generate query-document pairs automatically. Method: for each doc, ask a capable model (e.g., Claude Sonnet 5.5) 'What questions could this doc answer?' Creates (query, doc_id) pairs at scale, much faster than manual annotation. Validate 10-20% manually for quality. Ragas library automates this process." },
           { title: "User Feedback Mining", desc: "Extract test cases from production logs. Users who clicked/used a document = implicit relevance signal. Users who reformulated query = potential negative example. Combine with explicit thumbs up/down feedback. Most realistic test set, but biased toward successful queries." },
           { title: "Test Set Maintenance", desc: "Update when documents change (new docs may be relevant to old queries). Re-annotate periodically (relevance judgments may shift). Track test set coverage: are all topics/doc types represented? Separate into dev set (tune retrieval) and held-out test set (final evaluation)." }
         ]
@@ -227,7 +230,7 @@ export default function GenAIRAG() {
       <ContentPage
         badge="Part V"
         title="Retrieval Augmented Generation (RAG)"
-        description="Master RAG pipelines from basic retrieval to advanced techniques like hybrid search, re-ranking, and query transformation. Build production-ready knowledge bases."
+        description="Ground model answers in your documents: hybrid retrieval plus reranking, embedding selection, security, evaluation, managed options on each cloud, and health plan corpora."
         gradientColors="from-green-500 to-emerald-500"
       >
         <FlowDiagram
@@ -242,11 +245,30 @@ export default function GenAIRAG() {
           ]}
         />
         
+        <Card className="border-rose-500/30 bg-rose-500/5 mb-10" data-testid="card-health-plan-rag">
+          <CardHeader>
+            <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+              <HeartPulse className="w-5 h-5 text-rose-400" />
+              Health plan RAG <NewBadge />
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+              <li><b className="text-foreground">Corpora:</b> medical policies, clinical criteria, provider manuals, CMS manuals, NCDs and LCDs, and benefit documents.</li>
+              <li><b className="text-foreground">Chunk by policy structure:</b> headings, criteria tables and effective dates, not fixed token windows.</li>
+              <li><b className="text-foreground">Index effective and retired dates</b> so answers cite the policy in force on the date of service.</li>
+              <li><b className="text-foreground">Enforce role-based access before ranking.</b> A user never sees a chunk they could not open.</li>
+              <li><b className="text-foreground">PHI:</b> indexes holding PHI run only on BAA-covered services (Amazon Bedrock is on the AWS HIPAA Eligible Services list, updated 2026-11-16). Knowledge Bases, Data Automation and S3 Vectors are not named separately on the AWS HIPAA list (2026-11-16); confirm coverage with your AWS account team before indexing PHI. Preview features are generally out of scope.</li>
+              <li><b className="text-foreground">Determinations:</b> every answer used in a determination cites its source, and a licensed clinician or human reviewer makes any adverse determination.</li>
+            </ul>
+          </CardContent>
+        </Card>
+
         <Card className="border-green-500/20 bg-green-500/5 mb-10" data-testid="table-vector-stores">
           <CardHeader>
-            <CardTitle className="text-lg">Vector Stores Comparison</CardTitle>
+            <CardTitle className="text-lg">Vector Stores Comparison <NewBadge kind="updated" /></CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              Compare managed, open-source, and embedded vector databases for RAG applications. Consider scale, hybrid search needs, and existing infrastructure.
+              Choosing a vector DB: start with what your cloud already runs (S3 Vectors or OpenSearch on AWS, pgvector if you run Postgres), and add a dedicated store only for scale, filtering or hybrid needs your platform lacks. Chroma is for prototypes.
             </p>
           </CardHeader>
           <CardContent>
@@ -259,7 +281,7 @@ export default function GenAIRAG() {
                     <TableHead>Hybrid Search</TableHead>
                     <TableHead>Open Source</TableHead>
                     <TableHead>Scale</TableHead>
-                    <TableHead>Pricing</TableHead>
+                    <TableHead>Pricing model</TableHead>
                     <TableHead>Best For</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -283,9 +305,9 @@ export default function GenAIRAG() {
 
         <Card className="border-purple-500/20 bg-purple-500/5 mb-10" data-testid="table-embeddings">
           <CardHeader>
-            <CardTitle className="text-lg">Embedding Models Comparison</CardTitle>
+            <CardTitle className="text-lg">Embedding models: shortlist and selection method <NewBadge kind="updated" /></CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              Choose embedding models based on quality (MTEB score), cost, and deployment flexibility. Use the same model for both indexing and querying.
+              Method: start from your cloud's catalog (it keeps data inside your BAA boundary), shortlist two or three models, and measure Recall@k on 100 or more real queries from your own corpus. Pin the version; switching models means re-embedding everything.
             </p>
           </CardHeader>
           <CardContent>
@@ -293,13 +315,10 @@ export default function GenAIRAG() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Model</TableHead>
-                    <TableHead>Provider</TableHead>
-                    <TableHead>Dimensions</TableHead>
-                    <TableHead>MTEB Score</TableHead>
-                    <TableHead>Max Tokens</TableHead>
-                    <TableHead>Pricing</TableHead>
-                    <TableHead>Best For</TableHead>
+                    <TableHead>Model or family</TableHead>
+                    <TableHead>Where</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Notes</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -307,11 +326,8 @@ export default function GenAIRAG() {
                     <TableRow key={idx} data-testid={`row-embedding-${idx}`}>
                       <TableCell className="font-medium">{row.model}</TableCell>
                       <TableCell>{row.provider}</TableCell>
-                      <TableCell>{row.dimensions}</TableCell>
-                      <TableCell>{row.mtebScore}</TableCell>
-                      <TableCell>{row.maxTokens}</TableCell>
-                      <TableCell className="text-sm">{row.pricing}</TableCell>
-                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                      <TableCell className="text-sm">{row.status}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.notes}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -359,9 +375,9 @@ export default function GenAIRAG() {
 
         <Card className="border-orange-500/20 bg-orange-500/5 mb-10" data-testid="table-rerankers">
           <CardHeader>
-            <CardTitle className="text-lg">Rerankers Comparison</CardTitle>
+            <CardTitle className="text-lg">Rerankers: options and selection method <NewBadge kind="updated" /></CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              Rerankers improve retrieval precision by re-scoring initial results. They add latency but typically boost relevance by 5-15%. Essential for production RAG.
+              Keep a reranker only if it lifts your golden-set precision enough to pay for its latency and cost.
             </p>
           </CardHeader>
           <CardContent>
@@ -369,13 +385,10 @@ export default function GenAIRAG() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Model</TableHead>
+                    <TableHead>Option</TableHead>
                     <TableHead>Type</TableHead>
-                    <TableHead>Max Docs</TableHead>
-                    <TableHead>Latency</TableHead>
-                    <TableHead>Pricing</TableHead>
-                    <TableHead>Accuracy</TableHead>
-                    <TableHead>Best For</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Notes</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -383,11 +396,8 @@ export default function GenAIRAG() {
                     <TableRow key={idx} data-testid={`row-reranker-${idx}`}>
                       <TableCell className="font-medium">{row.model}</TableCell>
                       <TableCell>{row.type}</TableCell>
-                      <TableCell>{row.maxDocs}</TableCell>
-                      <TableCell>{row.latency}</TableCell>
-                      <TableCell className="text-sm">{row.pricing}</TableCell>
-                      <TableCell>{row.accuracy}</TableCell>
-                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
+                      <TableCell className="text-sm">{row.status}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.notes}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -400,32 +410,20 @@ export default function GenAIRAG() {
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-purple-400" />
-              RAG Glossary: Key Acronyms and Metrics
+              RAG Glossary: Acronyms <NewBadge kind="updated" />
             </CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              Quick reference for technical terms and evaluation metrics used in RAG systems.
+              Acronyms not defined elsewhere on this page. Metrics are under Retrieval Evaluation Metrics; HyDE and RRF under Query Transformation and Hybrid Search.
             </p>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-3">
-                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Embedding & Retrieval Metrics</h4>
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Benchmarks</h4>
                 <div className="space-y-2">
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-purple-400">MTEB Score</p>
-                    <p className="text-xs text-muted-foreground">Massive Text Embedding Benchmark. A comprehensive benchmark evaluating embedding models across 56+ tasks including retrieval, classification, clustering, and semantic similarity. Scores range 0-100; higher is better. Industry standard for comparing embedding quality.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-purple-400">MRR (Mean Reciprocal Rank)</p>
-                    <p className="text-xs text-muted-foreground">Measures how high the first relevant result appears. Formula: average of 1/rank across queries. MRR of 0.5 means relevant docs typically at position 2. Perfect score is 1.0.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-purple-400">NDCG (Normalized Discounted Cumulative Gain)</p>
-                    <p className="text-xs text-muted-foreground">Measures ranking quality with graded relevance. Penalizes relevant results appearing lower. Range 0-1, considers position bias. Use when you have multi-level relevance judgments.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-purple-400">Precision@k / Recall@k</p>
-                    <p className="text-xs text-muted-foreground">Precision: % of top-k results that are relevant. Recall: % of all relevant docs found in top-k. Trade-off: higher k improves recall but may hurt precision.</p>
+                    <p className="text-xs text-muted-foreground">Massive Text Embedding Benchmark. Launched in 2022 with 56 tasks and since expanded (multilingual and domain editions). Useful for a first shortlist; it does not predict retrieval quality on your corpus.</p>
                   </div>
                 </div>
               </div>
@@ -434,11 +432,11 @@ export default function GenAIRAG() {
                 <div className="space-y-2">
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-blue-400">BGE (BAAI General Embedding)</p>
-                    <p className="text-xs text-muted-foreground">Open-source embedding models from Beijing Academy of AI. BGE-large-en-v1.5 achieves top MTEB scores. Free to self-host, supports multiple languages.</p>
+                    <p className="text-xs text-muted-foreground">Open-source embedding and reranker models from the Beijing Academy of AI. Free to self-host.</p>
                   </div>
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-blue-400">E5 (Embeddings from bidirectional Encoder representations)</p>
-                    <p className="text-xs text-muted-foreground">Microsoft's text embedding models. Strong zero-shot retrieval performance. E5-large-v2 competitive with commercial APIs.</p>
+                    <p className="text-xs text-muted-foreground">Microsoft's open text embedding models, often used for self-hosted retrieval.</p>
                   </div>
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-blue-400">GTE (Generalist Text Embedding)</p>
@@ -451,19 +449,11 @@ export default function GenAIRAG() {
                 </div>
               </div>
               <div className="space-y-3">
-                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Retrieval Techniques</h4>
+                <h4 className="font-semibold text-sm text-foreground border-b border-border/50 pb-1">Reranking Architectures</h4>
                 <div className="space-y-2">
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-green-400">HyDE (Hypothetical Document Embeddings)</p>
-                    <p className="text-xs text-muted-foreground">Query transformation technique. LLM generates hypothetical answer, embed that instead of query. Bridges vocabulary gap between queries and documents.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-green-400">RRF (Reciprocal Rank Fusion)</p>
-                    <p className="text-xs text-muted-foreground">Algorithm to merge results from multiple retrieval methods. Score = 1/(k + rank). Combines keyword and semantic search results effectively.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-green-400">ColBERT (Contextualized Late Interaction over BERT)</p>
-                    <p className="text-xs text-muted-foreground">Reranking architecture with token-level matching. Enables fine-grained relevance scoring. Faster than cross-encoders with similar quality.</p>
+                    <p className="text-xs text-muted-foreground">Reranking architecture with token-level matching. Enables fine-grained relevance scoring. Usually faster than a full cross-encoder; measure quality on your set.</p>
                   </div>
                 </div>
               </div>
@@ -481,10 +471,6 @@ export default function GenAIRAG() {
                   <div className="p-2 rounded-md bg-background/50 border border-border/30">
                     <p className="text-sm font-medium text-orange-400">IVF (Inverted File Index)</p>
                     <p className="text-xs text-muted-foreground">Clustering-based ANN algorithm. Partitions vectors into clusters, searches only relevant clusters. Lower memory than HNSW, slightly lower recall.</p>
-                  </div>
-                  <div className="p-2 rounded-md bg-background/50 border border-border/30">
-                    <p className="text-sm font-medium text-orange-400">OCU (OpenSearch Compute Unit)</p>
-                    <p className="text-xs text-muted-foreground">AWS billing unit for OpenSearch Serverless. Combines CPU, memory, storage. Priced ~$0.24/OCU-hour for search/indexing operations.</p>
                   </div>
                 </div>
               </div>
@@ -525,6 +511,8 @@ export default function GenAIRAG() {
                         <CardTitle className="text-lg flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-green-400" />
                           {topic.name}
+                          {NEW_TOPICS.has(topic.name) && <NewBadge />}
+                          {UPDATED_TOPICS.has(topic.name) && <NewBadge kind="updated" />}
                         </CardTitle>
                       </CardHeader>
                       <CardContent>

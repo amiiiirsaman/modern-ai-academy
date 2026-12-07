@@ -1,409 +1,92 @@
+import { useEffect } from "react";
+import { Link } from "wouter";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import ComparisonTable from "@/components/ComparisonTable";
 import ArchitectureShowcase from "@/components/ArchitectureShowcase";
 import TLDRBox from "@/components/TLDRBox";
-import { 
-  Layers, Cloud, Cpu, DollarSign, Zap, Brain, 
-  Building2, Globe, Lock, BarChart3, Sparkles 
+import { NewBadge } from "@/components/NewBadge";
+import {
+  Layers, Cloud, Cpu, DollarSign, Zap, Brain,
+  Building2, Globe, Lock, BarChart3, Sparkles, Gauge, ArrowRight
 } from "lucide-react";
 
+/*
+ * Model landscape as of 2026-12-06.
+ * Source of truth: docs/investigations/industry-update-2026-12.md, sections 1 and 2.
+ * Prices are list prices per million tokens (input / output), standard tier, USD.
+ * Do not add models, prices or dates that are not in that dossier.
+ */
+const LANDSCAPE_AS_OF = "2026-12-06";
+
 const llmComparisonData = [
-  { model: "GPT-5.2", provider: "OpenAI", released: "Nov 2025", contextWindow: "256K", inputCost: "$10.00", outputCost: "$30.00", reasoning: "Best", multimodal: true, speed: "Medium" },
-  { model: "GPT-5.1 Codex", provider: "OpenAI", released: "Sep 2025", contextWindow: "200K", inputCost: "$8.00", outputCost: "$24.00", reasoning: "Best", multimodal: true, speed: "Medium" },
-  { model: "GPT-4.1", provider: "OpenAI", released: "Apr 2025", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "GPT-4o", provider: "OpenAI", released: "May 2024", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "o4-mini", provider: "OpenAI", released: "Apr 2025", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "Best", multimodal: false, speed: "Medium" },
-  { model: "o3", provider: "OpenAI", released: "Apr 2025", contextWindow: "200K", inputCost: "$15.00", outputCost: "$60.00", reasoning: "Best", multimodal: false, speed: "Slow" },
-  { model: "o3-mini", provider: "OpenAI", released: "Jan 2025", contextWindow: "128K", inputCost: "$3.00", outputCost: "$12.00", reasoning: "High", multimodal: false, speed: "Medium" },
-  { model: "Claude 4.5 Opus", provider: "Anthropic", released: "Jun 2025", contextWindow: "200K", inputCost: "$15.00", outputCost: "$75.00", reasoning: "Best", multimodal: true, speed: "Medium" },
-  { model: "Claude 4.1 Opus", provider: "Anthropic", released: "May 2025", contextWindow: "200K", inputCost: "$12.00", outputCost: "$60.00", reasoning: "Best", multimodal: true, speed: "Medium" },
-  { model: "Claude 4.5 Sonnet", provider: "Anthropic", released: "Jun 2025", contextWindow: "200K", inputCost: "$3.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "Claude 4.5 Haiku", provider: "Anthropic", released: "Jun 2025", contextWindow: "200K", inputCost: "$0.80", outputCost: "$4.00", reasoning: "Good", multimodal: true, speed: "Very Fast" },
-  { model: "Gemini 3 Ultra", provider: "Google", released: "Dec 2025", contextWindow: "2M", inputCost: "$7.00", outputCost: "$21.00", reasoning: "Best", multimodal: true, speed: "Fast" },
-  { model: "Gemini 3 Pro", provider: "Google", released: "Dec 2025", contextWindow: "1M", inputCost: "$3.50", outputCost: "$10.50", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "Gemini 3 Flash", provider: "Google", released: "Dec 2025", contextWindow: "1M", inputCost: "$0.35", outputCost: "$1.05", reasoning: "Good", multimodal: true, speed: "Very Fast" },
-  { model: "Grok 4", provider: "xAI", released: "Jul 2025", contextWindow: "128K", inputCost: "$5.00", outputCost: "$15.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "Grok 3", provider: "xAI", released: "Feb 2025", contextWindow: "128K", inputCost: "$3.00", outputCost: "$9.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "Llama 4 Maverick", provider: "Meta", released: "Apr 2025", contextWindow: "128K", inputCost: "$1.50", outputCost: "$4.50", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "Llama 4 405B", provider: "Meta", released: "Apr 2025", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Medium" },
-  { model: "Mistral Large 3", provider: "Mistral", released: "Mar 2025", contextWindow: "128K", inputCost: "$2.00", outputCost: "$6.00", reasoning: "High", multimodal: true, speed: "Fast" },
-  { model: "DeepSeek-V3.1", provider: "DeepSeek", released: "Mar 2025", contextWindow: "128K", inputCost: "$0.27", outputCost: "$1.10", reasoning: "High", multimodal: false, speed: "Fast" },
-  { model: "DeepSeek-R1", provider: "DeepSeek", released: "Jan 2025", contextWindow: "64K", inputCost: "$0.14", outputCost: "$2.19", reasoning: "High", multimodal: false, speed: "Medium" },
+  { model: "Claude Fable 5.2", provider: "Anthropic", released: "2026-11-09", contextWindow: "1M / 128K", thinking: "Adaptive, always on (default high)", weights: "Closed", inputCost: "$8.00", outputCost: "$40.00" },
+  { model: "Claude Opus 5.5", provider: "Anthropic", released: "2026-09-22", contextWindow: "1M / 128K", thinking: "Adaptive, always on (default medium)", weights: "Closed", inputCost: "$4.00", outputCost: "$20.00" },
+  { model: "Claude Sonnet 5.5", provider: "Anthropic", released: "2026-09-28", contextWindow: "1M / 128K", thinking: "Adaptive (default high)", weights: "Closed", inputCost: "$2.00", outputCost: "$10.00" },
+  { model: "Claude Haiku 5.5", provider: "Anthropic", released: "2026-10-07", contextWindow: "1M / 128K", thinking: "Adaptive (default medium)", weights: "Closed", inputCost: "from $0.10", outputCost: "from $0.50" },
+  { model: "GPT-6.2 Astra", provider: "OpenAI", released: "2026-11-17", contextWindow: "1.05M / 128K", thinking: "Effort low to max", weights: "Closed", inputCost: "$8.00", outputCost: "$40.00" },
+  { model: "GPT-6.2 Sol", provider: "OpenAI", released: "2026-11-17", contextWindow: "1.05M / 128K", thinking: "Effort low to max", weights: "Closed", inputCost: "$2.00", outputCost: "$10.00" },
+  { model: "GPT-6.1 Terra", provider: "OpenAI", released: "2026-10-26", contextWindow: "1.05M / 128K", thinking: "Effort none to max", weights: "Closed", inputCost: "$1.00", outputCost: "$5.00" },
+  { model: "GPT-6 Luna", provider: "OpenAI", released: "2026-09-22", contextWindow: "1.05M / 128K", thinking: "Effort none to max", weights: "Closed", inputCost: "$0.10", outputCost: "$0.50" },
+  { model: "Gemini 4 Carbon", provider: "Google", released: "2026-11-10", contextWindow: "1M / 64K", thinking: "Not stated in docs", weights: "Closed", inputCost: "$4.00", outputCost: "$20.00" },
+  { model: "Gemini 4 Neon", provider: "Google", released: "2026-11-18", contextWindow: "1M / 64K", thinking: "Not stated in docs", weights: "Closed", inputCost: "$3.00", outputCost: "$15.00" },
+  { model: "Gemini 4 Hydrogen", provider: "Google", released: "2026-11-12 (single source)", contextWindow: "1M / 64K", thinking: "Four configurable levels (single source)", weights: "Closed", inputCost: "$1.50", outputCost: "$7.50" },
+  { model: "Gemini 3.8 Flash", provider: "Google", released: "2026-09-02 (GA)", contextWindow: "Not stated", thinking: "Not stated", weights: "Closed", inputCost: "$0.75", outputCost: "$3.75" },
+  { model: "Muse Wonder", provider: "Meta", released: "2026-10-12", contextWindow: "Not stated", thinking: "Not stated", weights: "Closed", inputCost: "$4.00", outputCost: "$20.00" },
+  { model: "grok-4.7", provider: "xAI", released: "2026-09-21", contextWindow: "500K", thinking: "Encrypted reasoning (Responses API)", weights: "Closed", inputCost: "$2.00", outputCost: "$6.00" },
+  { model: "Amazon Ergo", provider: "Amazon", released: "2026-12-01", contextWindow: "Not stated", thinking: "Not stated", weights: "Open", inputCost: "$1.00 (single source)", outputCost: "$3.00 (single source)" },
 ];
 
 const llmColumns = [
   { key: "model", label: "Model", sortable: true },
-  { key: "provider", label: "Provider", sortable: true },
+  { key: "provider", label: "Lab", sortable: true },
   { key: "released", label: "Released", sortable: true },
-  { key: "contextWindow", label: "Context", sortable: true },
+  { key: "contextWindow", label: "Context / max out" },
+  { key: "thinking", label: "Thinking control" },
+  { key: "weights", label: "Weights", type: "badge" as const },
   { key: "inputCost", label: "Input/1M", sortable: true, type: "text" as const },
   { key: "outputCost", label: "Output/1M", sortable: true, type: "text" as const },
-  { key: "reasoning", label: "Reasoning", type: "badge" as const },
-  { key: "multimodal", label: "Multimodal", type: "boolean" as const },
-  { key: "speed", label: "Speed", type: "badge" as const },
+];
+
+const openWeightModels = [
+  { model: "Kimi K3.1 Pro", lab: "Moonshot", date: "API 2026-10-23; weights about 2026-11-04", size: "2.8T MoE, 104B active, 1M context", license: "MIT-style, large-operator conditions", note: "Top open-weights model on AA Index v5 (46)" },
+  { model: "Muse Spark Open", lab: "Meta", date: "2026-10-15", size: "816B MoE, 42B active, 1M context, multimodal", license: "Muse Model License", note: "Also on SageMaker AI, Model Garden, Microsoft Foundry (single source)" },
+  { model: "Mistral Large 4", lab: "Mistral", date: "Preview 2026-10-06; weights later in Oct", size: "About 1.05T MoE, about 52B active, multimodal", license: "Open weights", note: "Trained in Mistral's own European datacenters" },
+  { model: "Amazon Ergo", lab: "Amazon", date: "2026-12-01", size: "Reported about 1.1T total, about 55B active (to confirm against the AWS model card)", license: "Amazon Ergo Open-Weights License", note: "Software engineering and agents; Bedrock or Hugging Face" },
+  { model: "DeepSeek V4-Pro / V4.1-Flash", lab: "DeepSeek", date: "V4-Pro GA 2026-08-13; V4.1-Flash 2026-09-10", size: "V4-Pro 1.6T / 49B active; 1M context", license: "MIT", note: "V4.1-Flash-1017 adds image input" },
+  { model: "Qwen4-35B-A3B", lab: "Alibaba", date: "2026-12-04", size: "35B MoE, about 3B active, 1M context, multimodal", license: "Apache 2.0 (secondary source)", note: "Closed sibling: Qwen4-Max (2026-11-16)" },
+  { model: "Gemma 4", lab: "Google", date: "2026-04-02", size: "E2B, E4B, 26B MoE, 31B dense", license: "Apache 2.0", note: "E2B / E4B run in about 5 GB RAM at 4-bit" },
+  { model: "Mistral Small 4", lab: "Mistral", date: "2026-03-16", size: "Unifies reasoning, vision and coding", license: "Apache 2.0", note: "Single source" },
+  { model: "gpt-oss-120b / 20b", lab: "OpenAI", date: "Aug 2025", size: "", license: "Apache 2.0", note: "Still OpenAI's only open models; successor status unverified" },
+];
+
+/* Embeddings and rerankers: only Gemini Embedding 2 is verified current in the Dec 2026 dossier. */
+const embeddingNotes = [
+  { name: "Gemini Embedding 2 (Google)", text: "Current Google embedding model (Gemini API and Gemini Enterprise Agent Platform)." },
+  { name: "Amazon Bedrock", text: "Choose an embedding model and a reranker from the Bedrock catalog; pin the version. Current model versions and prices to confirm in the console." },
+  { name: "Selection rule", text: "Pick on your own retrieval golden set (recall@k on real queries), not a public leaderboard. Changing the embedding model means re-embedding the whole corpus." },
 ];
 
 const cloudComparisonData = [
-  { provider: "Azure AI Foundry", models: "GPT-5, Claude, Grok, DeepSeek, Llama, Mistral (50+)", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Enterprise" },
-  { provider: "AWS Bedrock", models: "Claude, Llama, Titan, Mistral, Cohere", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "AWS shops" },
-  { provider: "Google Vertex", models: "Gemini 3, Model Garden (100+)", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
-  { provider: "OpenAI API", models: "Full OpenAI lineup", rag: false, agents: true, guardrails: false, fineTuning: true, bestFor: "Startups" },
-  { provider: "Anthropic API", models: "Claude family", rag: false, agents: false, guardrails: true, fineTuning: false, bestFor: "Safety focus" },
+  { provider: "Amazon Bedrock", models: "Claude 5.5 family and Fable 5.2, Amazon Ergo, Nova 2 Lite and Sonic; GPT-6 Sol (superseded on the OpenAI API by GPT-6.2 Sol), GPT-6 Luna and GPT-6 Cyber for eligible customers", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "AWS shops" },
+  { provider: "Microsoft Foundry", models: "Claude, OpenAI models, Muse Spark Open and others", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "Microsoft shops" },
+  { provider: "Gemini Enterprise Agent Platform", models: "Gemini 4, Claude (Google- and Anthropic-managed), Model Garden incl. Muse Spark Open", rag: true, agents: true, guardrails: true, fineTuning: true, bestFor: "GCP users" },
+  { provider: "OpenAI API", models: "GPT-6.x lineup, GPT-Realtime-2.1, GPT-Image-2.6", rag: true, agents: true, guardrails: false, fineTuning: true, bestFor: "OpenAI-first" },
+  { provider: "Claude API", models: "Claude 5.5 family and Fable 5.2; Claude Agent SDK and Managed Agents", rag: false, agents: true, guardrails: true, fineTuning: false, bestFor: "Claude-first" },
 ];
 
 const cloudColumns = [
-  { key: "provider", label: "Provider", sortable: true },
-  { key: "models", label: "Available Models" },
-  { key: "rag", label: "Managed RAG", type: "boolean" as const },
+  { key: "provider", label: "Platform", sortable: true },
+  { key: "models", label: "Frontier models (Dec 2026)" },
+  { key: "rag", label: "Managed retrieval (hosted file search or knowledge base)", type: "boolean" as const },
   { key: "agents", label: "Agent Framework", type: "boolean" as const },
   { key: "guardrails", label: "Guardrails", type: "boolean" as const },
   { key: "fineTuning", label: "Fine-Tuning", type: "boolean" as const },
   { key: "bestFor", label: "Best For", type: "badge" as const },
-];
-
-// Architecture comparison data: Transformers vs SSMs
-const architectureComparisonData = [
-  { 
-    architecture: "Transformer", 
-    type: "Attention-Based", 
-    complexity: "O(n²)", 
-    memory: "KV Cache grows with sequence", 
-    contextLength: "Up to 2M (expensive)", 
-    inferenceSpeed: "Baseline", 
-    trainingSpeed: "Parallel (fast)", 
-    retrieval: "Excellent", 
-    icl: "Excellent",
-    maturity: "Production",
-    examples: "GPT-4, Claude, Gemini, Llama"
-  },
-  { 
-    architecture: "Mamba 1", 
-    type: "Selective SSM", 
-    complexity: "O(n)", 
-    memory: "Fixed state (no KV cache)", 
-    contextLength: "1M+ (efficient)", 
-    inferenceSpeed: "5x faster", 
-    trainingSpeed: "Parallel scan", 
-    retrieval: "Limited", 
-    icl: "Moderate",
-    maturity: "Research",
-    examples: "Mamba-3B, Codestral Mamba"
-  },
-  { 
-    architecture: "Mamba 2", 
-    type: "SSD (State Space Duality)", 
-    complexity: "O(n)", 
-    memory: "16x larger state (64-256)", 
-    contextLength: "1M+ (efficient)", 
-    inferenceSpeed: "5x faster", 
-    trainingSpeed: "2-8x faster than Mamba 1", 
-    retrieval: "Improved", 
-    icl: "Improved",
-    maturity: "Research",
-    examples: "Mamba2-2.7B"
-  },
-  { 
-    architecture: "RWKV", 
-    type: "RNN-Transformer Hybrid", 
-    complexity: "O(n)", 
-    memory: "O(1) constant (no cache)", 
-    contextLength: "Unlimited (theoretically)", 
-    inferenceSpeed: "Very fast (RNN mode)", 
-    trainingSpeed: "Parallel (like Transformer)", 
-    retrieval: "Weaker", 
-    icl: "Moderate",
-    maturity: "Production",
-    examples: "RWKV-7 Goose (14B)"
-  },
-  { 
-    architecture: "Hyena", 
-    type: "Convolutional", 
-    complexity: "O(n log n)", 
-    memory: "Moderate", 
-    contextLength: "100K+ efficient", 
-    inferenceSpeed: "2-100x faster at long seq", 
-    trainingSpeed: "Fast (FFT convolutions)", 
-    retrieval: "Moderate", 
-    icl: "Moderate",
-    maturity: "Research",
-    examples: "StripedHyena-7B"
-  },
-  { 
-    architecture: "Jamba", 
-    type: "Hybrid (Mamba + Attention)", 
-    complexity: "O(n) SSM + O(n²) attention", 
-    memory: "Reduced (fewer attention layers)", 
-    contextLength: "256K", 
-    inferenceSpeed: "8x faster generation", 
-    trainingSpeed: "Fast hybrid", 
-    retrieval: "Good (attention layers)", 
-    icl: "Good",
-    maturity: "Production",
-    examples: "Jamba 1.5 Mini/Large"
-  },
-];
-
-const architectureColumns = [
-  { key: "architecture", label: "Architecture", sortable: true },
-  { key: "type", label: "Type" },
-  { key: "complexity", label: "Complexity", sortable: true },
-  { key: "memory", label: "Memory Usage" },
-  { key: "contextLength", label: "Context Length" },
-  { key: "inferenceSpeed", label: "Inference Speed" },
-  { key: "retrieval", label: "Retrieval", type: "badge" as const },
-  { key: "icl", label: "In-Context Learning", type: "badge" as const },
-  { key: "maturity", label: "Maturity", type: "badge" as const },
-];
-
-// Efficient Attention Methods Comparison
-const attentionMethodsData = [
-  {
-    method: "Standard MHA",
-    fullName: "Multi-Head Attention",
-    complexity: "O(n²)",
-    kvCacheSize: "100% (H heads)",
-    speedup: "Baseline",
-    qualityLoss: "None",
-    memoryUsage: "High (grows with seq²)",
-    bestFor: "Maximum quality",
-    usedBy: "GPT-4, Claude, Gemini (base)",
-    maturity: "Standard"
-  },
-  {
-    method: "Flash Attention 2",
-    fullName: "IO-Aware Exact Attention",
-    complexity: "O(n²) compute, O(n) memory",
-    kvCacheSize: "100%",
-    speedup: "2-4x",
-    qualityLoss: "0% (exact)",
-    memoryUsage: "5-20x less",
-    bestFor: "All production LLMs",
-    usedBy: "Llama 3, Claude, Mistral, GPT-4",
-    maturity: "Standard"
-  },
-  {
-    method: "Flash Attention 3",
-    fullName: "H100-Optimized Attention",
-    complexity: "O(n²) compute, O(n) memory",
-    kvCacheSize: "100%",
-    speedup: "2-4x over FA2",
-    qualityLoss: "0% (exact)",
-    memoryUsage: "Optimal on H100",
-    bestFor: "Hopper GPUs (H100/H200)",
-    usedBy: "Latest frontier models",
-    maturity: "New"
-  },
-  {
-    method: "GQA",
-    fullName: "Grouped-Query Attention",
-    complexity: "O(n²)",
-    kvCacheSize: "12.5-25% (G groups)",
-    speedup: "2-4x inference",
-    qualityLoss: "1-2%",
-    memoryUsage: "4-8x less KV cache",
-    bestFor: "Production serving",
-    usedBy: "Llama 3, Mistral, Qwen",
-    maturity: "Standard"
-  },
-  {
-    method: "MQA",
-    fullName: "Multi-Query Attention",
-    complexity: "O(n²)",
-    kvCacheSize: "3% (1 KV head)",
-    speedup: "4-10x inference",
-    qualityLoss: "3-5%",
-    memoryUsage: "Minimal KV cache",
-    bestFor: "Edge, high throughput",
-    usedBy: "Falcon 40B, PaLM",
-    maturity: "Mature"
-  },
-  {
-    method: "MLA",
-    fullName: "Multi-Head Latent Attention",
-    complexity: "O(n²)",
-    kvCacheSize: "5-10% (compressed)",
-    speedup: "3-5x inference",
-    qualityLoss: "<1%",
-    memoryUsage: "Latent compression",
-    bestFor: "Quality + efficiency",
-    usedBy: "DeepSeek-V2/V3",
-    maturity: "New"
-  },
-  {
-    method: "Sliding Window",
-    fullName: "Local Window Attention",
-    complexity: "O(n × w)",
-    kvCacheSize: "Fixed window only",
-    speedup: "Linear scaling",
-    qualityLoss: "2-5% (context limited)",
-    memoryUsage: "O(w) per layer",
-    bestFor: "Very long contexts",
-    usedBy: "Mistral (4K window)",
-    maturity: "Standard"
-  },
-  {
-    method: "Linear Attention",
-    fullName: "Kernel-Approximated Attention",
-    complexity: "O(n × d²)",
-    kvCacheSize: "Constant (d²)",
-    speedup: "2-24x throughput",
-    qualityLoss: "5-10%",
-    memoryUsage: "Constant O(d²)",
-    bestFor: "Ultra-long sequences",
-    usedBy: "TransNormerLLM, BASED",
-    maturity: "Research"
-  },
-  {
-    method: "Ring Attention",
-    fullName: "Distributed Sequence Attention",
-    complexity: "O(n/d) per device",
-    kvCacheSize: "Distributed",
-    speedup: "Scales with devices",
-    qualityLoss: "0%",
-    memoryUsage: "Split across GPUs",
-    bestFor: "1M+ token training",
-    usedBy: "Gemini, research",
-    maturity: "Research"
-  },
-  {
-    method: "Infini-Attention",
-    fullName: "Infinite Context Attention",
-    complexity: "O(n) with compression",
-    kvCacheSize: "Compressive memory",
-    speedup: "Infinite context",
-    qualityLoss: "Varies",
-    memoryUsage: "Bounded",
-    bestFor: "Streaming, infinite context",
-    usedBy: "Google Research",
-    maturity: "Research"
-  },
-];
-
-const attentionMethodsColumns = [
-  { key: "method", label: "Method", sortable: true },
-  { key: "fullName", label: "Full Name" },
-  { key: "complexity", label: "Complexity", sortable: true },
-  { key: "kvCacheSize", label: "KV Cache" },
-  { key: "speedup", label: "Speedup" },
-  { key: "qualityLoss", label: "Quality Loss" },
-  { key: "bestFor", label: "Best For" },
-  { key: "usedBy", label: "Used By" },
-  { key: "maturity", label: "Status", type: "badge" as const },
-];
-
-// Quantization Methods Comparison
-const quantizationMethodsData = [
-  {
-    method: "FP32",
-    fullName: "32-bit Floating Point",
-    bitsPerWeight: "32 bits",
-    memorySavings: "Baseline",
-    qualityLoss: "None",
-    inferenceSpeed: "Slowest",
-    calibrationNeeded: "No",
-    hardware: "Any GPU/CPU",
-    bestFor: "Training only",
-    examples: "70B = 280GB VRAM"
-  },
-  {
-    method: "FP16 / BF16",
-    fullName: "16-bit Floating Point",
-    bitsPerWeight: "16 bits",
-    memorySavings: "2x",
-    qualityLoss: "None",
-    inferenceSpeed: "Fast",
-    calibrationNeeded: "No",
-    hardware: "Modern GPUs",
-    bestFor: "Standard inference",
-    examples: "70B = 140GB VRAM"
-  },
-  {
-    method: "INT8",
-    fullName: "8-bit Integer",
-    bitsPerWeight: "8 bits",
-    memorySavings: "4x",
-    qualityLoss: "<1%",
-    inferenceSpeed: "Faster",
-    calibrationNeeded: "Sometimes",
-    hardware: "Most GPUs",
-    bestFor: "Production serving",
-    examples: "70B = 70GB VRAM"
-  },
-  {
-    method: "GPTQ",
-    fullName: "GPT Quantization",
-    bitsPerWeight: "2-8 bits (usually 4)",
-    memorySavings: "4-8x",
-    qualityLoss: "1-3%",
-    inferenceSpeed: "Fast on GPU",
-    calibrationNeeded: "Yes (128-1024 samples)",
-    hardware: "NVIDIA GPU required",
-    bestFor: "GPU inference, vLLM",
-    examples: "70B = 35GB (4-bit)"
-  },
-  {
-    method: "AWQ",
-    fullName: "Activation-Aware Weight Quantization",
-    bitsPerWeight: "4 bits",
-    memorySavings: "4x (from FP16)",
-    qualityLoss: "0.5-2%",
-    inferenceSpeed: "Fastest 4-bit",
-    calibrationNeeded: "Yes (activation-aware)",
-    hardware: "NVIDIA GPU required",
-    bestFor: "Production GPU, vLLM",
-    examples: "Better quality than GPTQ"
-  },
-  {
-    method: "GGUF/GGML",
-    fullName: "GPT-Generated Unified Format",
-    bitsPerWeight: "2-8 bits (Q4_K_M common)",
-    memorySavings: "4-16x",
-    qualityLoss: "1-5%",
-    inferenceSpeed: "Fast CPU/hybrid",
-    calibrationNeeded: "No (pre-quantized)",
-    hardware: "CPU, Apple Silicon, GPU",
-    bestFor: "Local/edge, llama.cpp",
-    examples: "70B = 35-40GB (Q4)"
-  },
-  {
-    method: "EXL2",
-    fullName: "ExLlamaV2 Format",
-    bitsPerWeight: "2-8 bits (variable)",
-    memorySavings: "4-8x",
-    qualityLoss: "0.5-2%",
-    inferenceSpeed: "Fastest consumer GPU",
-    calibrationNeeded: "Yes",
-    hardware: "NVIDIA GPU (RTX)",
-    bestFor: "Local GPU inference",
-    examples: "Optimized CUDA kernels"
-  },
-  {
-    method: "bitsandbytes",
-    fullName: "Dynamic Quantization",
-    bitsPerWeight: "4-8 bits",
-    memorySavings: "2-4x",
-    qualityLoss: "1-2%",
-    inferenceSpeed: "Moderate",
-    calibrationNeeded: "No (on-the-fly)",
-    hardware: "NVIDIA GPU",
-    bestFor: "Fine-tuning (QLoRA)",
-    examples: "HuggingFace integrated"
-  },
-];
-
-const quantizationColumns = [
-  { key: "method", label: "Method", sortable: true },
-  { key: "bitsPerWeight", label: "Bits/Weight" },
-  { key: "memorySavings", label: "Memory Savings" },
-  { key: "qualityLoss", label: "Quality Loss" },
-  { key: "inferenceSpeed", label: "Speed" },
-  { key: "calibrationNeeded", label: "Calibration" },
-  { key: "hardware", label: "Hardware" },
-  { key: "bestFor", label: "Best For" },
 ];
 
 const architectureNodes = [
@@ -414,154 +97,176 @@ const architectureNodes = [
   { id: "response", label: "Response", icon: Sparkles, color: "orange" },
 ];
 
+type LabCard = {
+  lab: string;
+  family: string;
+  border: string;
+  gradient: string;
+  rows: { name: string; tag: string; text: string }[];
+  note?: string;
+};
+
+const labCards: LabCard[] = [
+  {
+    lab: "Anthropic",
+    family: "Claude 5 family",
+    border: "border-orange-500/20 bg-orange-500/5",
+    gradient: "from-orange-500 to-red-500",
+    rows: [
+      { name: "Claude Fable 5.2", tag: "Hardest work", text: "Demanding reasoning and long-horizon agentic work. 1M / 128K. $8 / $40. Released 2026-11-09." },
+      { name: "Claude Opus 5.5", tag: "Recommended default", text: "Anthropic's default for most workloads. Effort low, medium, high, xhigh, max. Thinking cannot be turned off. $4 / $20; fast mode $8 / $40. Released 2026-09-22." },
+      { name: "Claude Sonnet 5.5", tag: "Workhorse", text: "1M / 128K, adaptive thinking (default high). $2 / $10. Released 2026-09-28." },
+      { name: "Claude Haiku 5.5", tag: "Small", text: "From $0.10 / $0.50. Anthropic says about 75% cheaper to run than its predecessor (vendor-reported). Released 2026-10-07." },
+    ],
+    note: "Claude Mythos 5.2 (2026-11-09) is limited to vetted organizations. All current Claude models take text and image input and produce text.",
+  },
+  {
+    lab: "OpenAI",
+    family: "GPT-6 family (named tiers)",
+    border: "border-green-500/20 bg-green-500/5",
+    gradient: "from-green-500 to-emerald-500",
+    rows: [
+      { name: "GPT-6.2 Astra", tag: "Frontier", text: "1.05M / 128K, effort low to max. $8 / $40. Released 2026-11-17." },
+      { name: "GPT-6.2 Sol", tag: "Everyday", text: "1.05M / 128K, effort low to max. $2 / $10. Released 2026-11-17." },
+      { name: "GPT-6.1 Terra", tag: "Fast", text: "Visual reasoning and computer use. Effort none to max. $1 / $5. Released 2026-10-26." },
+      { name: "GPT-6 Luna", tag: "High volume", text: "Effort none to max. $0.10 / $0.50. Released 2026-09-22." },
+    ],
+    note: "Restricted: GPT-6 Cyber and GPT-Rosalind (life sciences, approved orgs). Voice: GPT-Live-1.1, GPT-Realtime-2.1. Image: GPT-Image-2.6.",
+  },
+  {
+    lab: "Google",
+    family: "Gemini 4 family (element names)",
+    border: "border-blue-500/20 bg-blue-500/5",
+    gradient: "from-blue-500 to-purple-500",
+    rows: [
+      { name: "Gemini 4 Carbon", tag: "Hardest", text: "1M / 64K; text, image, audio, video, documents in. $4 / $20 (launched at an introductory $2 / $10). Released 2026-11-10." },
+      { name: "Gemini 4 Neon", tag: "Balanced", text: "1M / 64K. $3 / $15. Released 2026-11-18." },
+      { name: "Gemini 4 Hydrogen", tag: "Fast", text: "Everyday coding and agentic work. 1M / 64K. Four configurable thinking levels (single source). $1.50 / $7.50. Released 2026-11-12 (single source)." },
+      { name: "Gemini 3.8 Flash", tag: "Flash tier", text: "$0.75 / $3.75, rising to $1.50 / $7.50 on 2027-01-01. GA 2026-09-02." },
+    ],
+    note: "Gemini 4 Live handles real-time voice and video (128K / 64K). Gemini 4 Argon is deprecated and routes to Carbon after 2026-12-15.",
+  },
+  {
+    lab: "Meta, xAI, Microsoft",
+    family: "Other closed frontier",
+    border: "border-purple-500/20 bg-purple-500/5",
+    gradient: "from-purple-500 to-pink-500",
+    rows: [
+      { name: "Muse Wonder (Meta)", tag: "Frontier", text: "Meta's first frontier model, closed. Meta Model API and Muse Code. $4 / $20. Released 2026-10-12." },
+      { name: "grok-4.7 (xAI)", tag: "Coding", text: "500K context. $2 / $6; prompts over 200K bill at double. Released 2026-09-21. Grok 5 not released." },
+      { name: "MAI Code 2 (Microsoft)", tag: "Coding", text: "GA in GitHub Copilot (Ignite, 2026-11-17). Foundry availability unverified. Microsoft's price-performance claim is vendor-reported." },
+    ],
+  },
+];
+
 export default function GenAIModels() {
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
   return (
     <PageLayout>
       <ContentPage
         badge="Part II"
         title="Foundation Models & Cloud Providers"
-        subtitle="Comprehensive comparison of frontier LLMs from OpenAI, Anthropic, Google, and open-source. Latest 2024-2025 models with pricing, capabilities, and cloud provider analysis."
+        subtitle="The current frontier and open-weight models, what they cost, how thinking is controlled, and how to choose. Landscape as of 2026-12-06."
       >
+        <div className="not-prose mb-6 flex flex-wrap items-center gap-3" data-testid="models-refresh-strip">
+          <NewBadge kind="updated" />
+          <Badge variant="outline" className="border-cyan-500/40 text-cyan-300">Landscape verified as of {LANDSCAPE_AS_OF}</Badge>
+          <Link href="/genai/whats-new" className="inline-flex items-center gap-1 text-sm text-cyan-400 underline">
+            What changed in 2026 <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
         <TLDRBox points={[
-          "GPT-5.2, Claude 4.5 Opus, and Gemini 3 Ultra are the current frontier models for complex reasoning",
-          "Azure AI Foundry now offers 50+ models including GPT-5, Claude, Grok, DeepSeek - only cloud with both OpenAI & Anthropic",
-          "xAI Grok 4 (NEW) available on Azure - strong for finance, healthcare, and legal applications",
-          "DeepSeek-V3.1 and DeepSeek-R1 provide near-frontier capabilities at 90%+ lower cost",
-          "Model Router on Azure auto-selects optimal model per prompt for cost/quality optimization"
+          "Four-way frontier race: Anthropic (Claude Fable 5.2, Opus 5.5), OpenAI (GPT-6.2 Astra, Sol), Google (Gemini 4 Carbon, Neon, Hydrogen) and Meta (Muse Wonder). All four flagships ship 1M-token context.",
+          "List prices converged: about $4 to $8 input / $20 to $40 output at the top, $2 / $10 for the workhorse tier, $0.10 / $0.50 for small models (Haiku 5.5, GPT-6 Luna).",
+          "Reasoning is a dial, not a separate model: every flagship has an effort setting, and Fable 5.2 and Opus 5.5 do not allow thinking off.",
+          "Open weights reached trillion scale: Kimi K3.1 Pro leads, with Muse Spark Open, Mistral Large 4, DeepSeek V4, Qwen4 and Amazon Ergo close behind.",
+          "Default pick for most workloads: Claude Opus 5.5 (Anthropic's recommendation); route by step, not by vendor loyalty.",
         ]} />
 
         <Tabs defaultValue="models" className="space-y-6">
           <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid" data-testid="models-tabs">
             <TabsTrigger value="models" data-testid="tab-models">LLM Comparison</TabsTrigger>
-            <TabsTrigger value="architectures" data-testid="tab-architectures">Model Architectures</TabsTrigger>
+            <TabsTrigger value="architectures" data-testid="tab-architectures">Architectures</TabsTrigger>
             <TabsTrigger value="providers" data-testid="tab-providers">Cloud Providers</TabsTrigger>
             <TabsTrigger value="architecture" data-testid="tab-architecture">Deployment</TabsTrigger>
             <TabsTrigger value="selection" data-testid="tab-selection">Selection Guide</TabsTrigger>
           </TabsList>
 
           <TabsContent value="models" className="space-y-6">
+            <div className="not-prose flex items-center gap-2">
+              <h3 className="text-lg font-semibold">Frontier model comparison</h3>
+              <NewBadge kind="updated" />
+            </div>
             <ComparisonTable
-              title="Frontier LLM Comparison (2024-2025)"
-              description="Compare the latest large language models by pricing, capabilities, and performance. Costs shown per 1 million tokens."
+              title={`Frontier LLM Comparison (as of ${LANDSCAPE_AS_OF})`}
+              description="List prices per million tokens, input / output, standard tier, USD. Context shows input window / maximum synchronous output."
               columns={llmColumns}
               data={llmComparisonData}
               highlightColumn="model"
             />
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-openai">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Brain className="w-5 h-5 text-white" />
+            <div className="grid gap-6 md:grid-cols-2">
+              {labCards.map((c) => (
+                <Card key={c.lab} className={c.border} data-testid={`card-${c.lab.toLowerCase().split(",")[0]}`}>
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${c.gradient} flex items-center justify-center`}>
+                        <Brain className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-lg flex flex-wrap items-center gap-2">{c.lab} <NewBadge kind="updated" /></CardTitle>
+                        <CardDescription>{c.family}</CardDescription>
+                      </div>
                     </div>
-                    <div>
-                      <CardTitle className="text-lg">OpenAI</CardTitle>
-                      <CardDescription>GPT-5, o3/o4 Series</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">GPT-5.2</span>
-                    <Badge className="bg-green-500/20 text-green-300">Flagship</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">256K context, native multimodal, best general reasoning. $10/$30 per 1M tokens.</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">GPT-5.1 Codex / Codex-Max</span>
-                    <Badge className="bg-cyan-500/20 text-cyan-300">Agentic Coding</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Project-scale agentic coding model. Context compaction across millions of tokens. 30% fewer thinking tokens than base. Available via Codex CLI, GitHub Copilot, and API. $8/$24 per 1M.</p>
-                  <div className="mt-2 p-3 rounded-md bg-cyan-500/10 border border-cyan-500/20">
-                    <p className="text-xs font-medium text-cyan-300 mb-1">Key Capabilities:</p>
-                    <ul className="text-xs text-muted-foreground space-y-1">
-                      <li>Multi-hour agent loops for deep debugging and refactors</li>
-                      <li>PR creation, code review, frontend coding, Q&A</li>
-                      <li>Windows native support (first OpenAI model)</li>
-                      <li>SWE-Bench Verified: 80% (GPT-5.2 Codex)</li>
-                      <li>Install: npm i -g @openai/codex</li>
-                    </ul>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">o3 / o4-mini</span>
-                    <Badge className="bg-purple-500/20 text-purple-300">Reasoning</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Extended thinking for complex problems. o4-mini supports RFT fine-tuning. $3-15/$12-60 per 1M.</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-anthropic">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                      <Brain className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Anthropic</CardTitle>
-                      <CardDescription>Claude 4.5 Family</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Claude 4.5 Opus</span>
-                    <Badge className="bg-orange-500/20 text-orange-300">Flagship</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">200K context, best for nuanced analysis and creative writing. $15/$75 per 1M.</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Claude 4.5 Sonnet</span>
-                    <Badge className="bg-blue-500/20 text-blue-300">Balanced</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Best value for production workloads. Fast with strong capabilities. $3/$15 per 1M.</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Claude 4.5 Haiku</span>
-                    <Badge className="bg-cyan-500/20 text-cyan-300">Speed</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Ultra-fast for high-volume apps. Near-instant responses. $0.80/$4 per 1M.</p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-google">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                      <Brain className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Google</CardTitle>
-                      <CardDescription>Gemini 3 + Model Garden</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Gemini 3 Ultra</span>
-                    <Badge className="bg-blue-500/20 text-blue-300">Flagship</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">2M token context - largest in the industry. Native multimodal across all media.</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Gemini 3 Flash</span>
-                    <Badge className="bg-green-500/20 text-green-300">Cost Leader</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Best cost-efficiency. $0.35/$1.05 per 1M. Great for high-volume applications.</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">Model Garden</span>
-                    <Badge className="bg-purple-500/20 text-purple-300">200+ Models</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">Unified hub for Google, partner (Claude, Llama, Mistral), and open-source models.</p>
-                  <div className="mt-2 p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
-                    <p className="text-xs font-medium text-blue-300 mb-1">Model Garden Features:</p>
-                    <ul className="text-xs text-muted-foreground space-y-1">
-                      <li>20+ Google models (Gemini, Imagen 4, Veo 3, Codey)</li>
-                      <li>15+ partner models (Claude, Llama 4, DeepSeek, Kimi K2)</li>
-                      <li>50+ open-source (Gemma 3n, Qwen3, Stable Diffusion)</li>
-                      <li>1-click deploy to Vertex AI or GKE</li>
-                      <li>Hugging Face integration - deploy HF models directly</li>
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {c.rows.map((r) => (
+                      <div key={r.name}>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-medium">{r.name}</span>
+                          <Badge variant="outline" className="text-xs">{r.tag}</Badge>
+                        </div>
+                        <p className="text-sm text-muted-foreground">{r.text}</p>
+                      </div>
+                    ))}
+                    {c.note && <p className="text-xs text-muted-foreground border-t border-border/40 pt-2">{c.note}</p>}
+                  </CardContent>
+                </Card>
+              ))}
             </div>
+
+            <Card id="thinking" className="scroll-mt-24 border-orange-500/20 bg-orange-500/5" data-testid="card-thinking-controls">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <Gauge className="w-5 h-5 text-orange-400" />
+                  <CardTitle className="text-xl flex flex-wrap items-center gap-2">Thinking and effort controls <NewBadge /></CardTitle>
+                </div>
+                <CardDescription>Reasoning stopped being a separate model class in 2026.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4 md:grid-cols-3 text-sm text-muted-foreground">
+                <div className="p-3 rounded-lg border border-border/50 bg-background/50">
+                  <p className="font-semibold text-foreground mb-1">Anthropic</p>
+                  <p>Adaptive thinking plus <code>effort</code> (low to max). Default effort: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium. Fable 5.2 and Opus 5.5 cannot turn thinking off.</p>
+                </div>
+                <div className="p-3 rounded-lg border border-border/50 bg-background/50">
+                  <p className="font-semibold text-foreground mb-1">OpenAI</p>
+                  <p>Reasoning effort low to max on GPT-6.2 Astra and Sol; none to max on GPT-6.1 Terra and GPT-6 Luna. The separate o-series reasoning models are legacy.</p>
+                </div>
+                <div className="p-3 rounded-lg border border-border/50 bg-background/50">
+                  <p className="font-semibold text-foreground mb-1">API changes to tell the team</p>
+                  <ul className="list-disc list-inside space-y-1">
+                    <li>Legacy: manual thinking budgets are not accepted on Claude models after the 4.6 generation.</li>
+                    <li>temperature, top_p and top_k were removed from the Claude API in version 2026-10-21.</li>
+                    <li>Dateless Claude model IDs are pinned snapshots, not moving aliases.</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
 
             <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-opensource">
               <CardHeader>
@@ -569,751 +274,108 @@ export default function GenAIModels() {
                   <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
                     <Layers className="w-5 h-5 text-white" />
                   </div>
-                  <CardTitle className="text-xl">Open Source & New Entrants</CardTitle>
+                  <div>
+                    <CardTitle className="text-xl flex flex-wrap items-center gap-2">Open-weight models <NewBadge kind="updated" /></CardTitle>
+                    <CardDescription>Trillion-parameter MoE with 40B to 105B active parameters is the open-weight norm. Kimi K3.1 Pro scored 46 on AA Index v5 vs 58 for the top closed model (2026-10-27).</CardDescription>
+                  </div>
                 </div>
               </CardHeader>
-              <CardContent>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">Llama 4 Maverick</h4>
-                    <Badge className="mb-2">Meta</Badge>
-                    <p className="text-sm text-muted-foreground">17B 128E FP8-optimized. Fast, cost-efficient inference. Open weights.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">DeepSeek-V3.1</h4>
-                    <Badge className="mb-2 bg-green-500/20 text-green-300">Best Value</Badge>
-                    <p className="text-sm text-muted-foreground">Hybrid model with tool usage & thinking modes. Enhanced reasoning, function calling.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">DeepSeek-R1</h4>
-                    <Badge className="mb-2 bg-cyan-500/20 text-cyan-300">Reasoning</Badge>
-                    <p className="text-sm text-muted-foreground">Reasoning at fraction of o3 cost. Available on Azure. Open weights.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">xAI Grok 4</h4>
-                    <Badge className="mb-2 bg-blue-500/20 text-blue-300">NEW</Badge>
-                    <p className="text-sm text-muted-foreground">Advanced reasoning & tool-use. Available on Azure AI Foundry. Finance, healthcare, law focus.</p>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2">Mistral Large 3</h4>
-                    <Badge className="mb-2">Mistral AI</Badge>
-                    <p className="text-sm text-muted-foreground">Excellent performance-to-size ratio. Strong at code and European languages.</p>
-                  </div>
-                </div>
+              <CardContent className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Model</TableHead>
+                      <TableHead>Lab</TableHead>
+                      <TableHead>Released</TableHead>
+                      <TableHead>Size</TableHead>
+                      <TableHead>License</TableHead>
+                      <TableHead>Note</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {openWeightModels.map((m) => (
+                      <TableRow key={m.model}>
+                        <TableCell className="font-medium">{m.model}</TableCell>
+                        <TableCell>{m.lab}</TableCell>
+                        <TableCell className="text-xs">{m.date}</TableCell>
+                        <TableCell className="text-xs">{m.size}</TableCell>
+                        <TableCell className="text-xs">{m.license}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{m.note}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+
+            <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-embeddings">
+              <CardHeader>
+                <CardTitle className="text-lg flex flex-wrap items-center gap-2"><Layers className="w-5 h-5 text-cyan-400" /> Embeddings and rerankers <NewBadge /></CardTitle>
+                <CardDescription>The retrieval models behind RAG. Selection method and managed options: <Link href="/genai/rag" className="text-cyan-400 underline">RAG page</Link>.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-muted-foreground">
+                {embeddingNotes.map((e) => (
+                  <p key={e.name}><b className="text-foreground">{e.name}:</b> {e.text}</p>
+                ))}
+              </CardContent>
+            </Card>
+
+            <Card className="border-emerald-500/20 bg-emerald-500/5" data-testid="card-price-tiers">
+              <CardHeader>
+                <CardTitle className="text-lg flex flex-wrap items-center gap-2"><DollarSign className="w-5 h-5 text-emerald-400" /> Price tiers at a glance <NewBadge /></CardTitle>
+              </CardHeader>
+              <CardContent className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Tier</TableHead>
+                      <TableHead>Anthropic</TableHead>
+                      <TableHead>OpenAI</TableHead>
+                      <TableHead>Google</TableHead>
+                      <TableHead>Meta</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow><TableCell className="font-medium">Frontier / hardest</TableCell><TableCell>Fable 5.2 $8 / $40</TableCell><TableCell>GPT-6.2 Astra $8 / $40</TableCell><TableCell>Gemini 4 Carbon $4 / $20</TableCell><TableCell>Muse Wonder $4 / $20</TableCell></TableRow>
+                    <TableRow><TableCell className="font-medium">Default flagship</TableCell><TableCell>Opus 5.5 $4 / $20</TableCell><TableCell>n/a</TableCell><TableCell>Gemini 4 Neon $3 / $15</TableCell><TableCell>n/a</TableCell></TableRow>
+                    <TableRow><TableCell className="font-medium">Workhorse</TableCell><TableCell>Sonnet 5.5 $2 / $10</TableCell><TableCell>GPT-6.2 Sol $2 / $10</TableCell><TableCell>Gemini 4 Hydrogen $1.50 / $7.50</TableCell><TableCell>n/a</TableCell></TableRow>
+                    <TableRow><TableCell className="font-medium">Small / high volume</TableCell><TableCell>Haiku 5.5 from $0.10 / $0.50</TableCell><TableCell>GPT-6 Luna $0.10 / $0.50</TableCell><TableCell>Gemini 3.5 Flash-Lite $0.30 / $2.50</TableCell><TableCell>n/a</TableCell></TableRow>
+                  </TableBody>
+                </Table>
+                <p className="text-xs text-muted-foreground mt-2">Worked cost math, caching and batch: see the <Link href="/genai/economics" className="text-cyan-400 underline">Economics page</Link>.</p>
               </CardContent>
             </Card>
           </TabsContent>
 
           <TabsContent value="architectures" className="space-y-6">
-            <ComparisonTable
-              title="Model Architecture Comparison: Transformers vs State Space Models"
-              description="Compare Transformer architecture used by frontier models with emerging alternatives like Mamba, RWKV, Hyena, and Jamba. These new architectures offer linear complexity O(n) vs quadratic O(n²) for handling longer contexts more efficiently."
-              columns={architectureColumns}
-              data={architectureComparisonData}
-              highlightColumn="architecture"
-            />
-
-            <ComparisonTable
-              title="Efficient Attention Methods Comparison"
-              description="Compare attention optimization techniques used in modern LLMs. Frontier models combine multiple methods: Flash Attention for compute efficiency, GQA/MQA for KV cache reduction, and sliding window for long contexts."
-              columns={attentionMethodsColumns}
-              data={attentionMethodsData}
-              highlightColumn="method"
-            />
-
-            <div className="grid gap-6 md:grid-cols-2">
-              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-flash-attention">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Zap className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Flash Attention (v2/v3)</CardTitle>
-                      <CardDescription>IO-Aware Exact Attention</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Reorders attention computation to minimize GPU memory transfers. Mathematically exact - no approximation, no quality loss.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">How It Works</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Tiles attention into blocks that fit in SRAM (fast)</li>
-                      <li>Minimizes reads/writes to HBM (slow)</li>
-                      <li>Recomputes softmax on-the-fly vs storing</li>
-                      <li>FA-3: Async compute on H100 Hopper GPUs</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
-                    <p className="text-xs font-medium text-green-400 mb-1">Performance (A100)</p>
-                    <p className="text-xs text-muted-foreground">FA-2: 230 TFLOPs/s (vs 124 baseline). FA-3 on H100: additional 2-4x.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-gqa-mqa">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                      <Layers className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">GQA / MQA / MLA</CardTitle>
-                      <CardDescription>KV Cache Reduction Methods</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Reduce KV cache by sharing Key-Value heads across Query heads. Trade small quality loss for massive memory savings.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-blue-400">Method Comparison</h4>
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                      <div className="flex justify-between"><span>MHA: 32 Q, 32 KV</span><Badge className="bg-purple-500/20 text-purple-300">100% cache</Badge></div>
-                      <div className="flex justify-between"><span>GQA-8: 32 Q, 8 KV</span><Badge className="bg-blue-500/20 text-blue-300">25% cache</Badge></div>
-                      <div className="flex justify-between"><span>MQA: 32 Q, 1 KV</span><Badge className="bg-green-500/20 text-green-300">3% cache</Badge></div>
-                      <div className="flex justify-between"><span>MLA: Latent compress</span><Badge className="bg-cyan-500/20 text-cyan-300">5-10% cache</Badge></div>
-                    </div>
-                  </div>
-                  <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
-                    <p className="text-xs font-medium text-blue-400 mb-1">Industry Standard (2024)</p>
-                    <p className="text-xs text-muted-foreground">GQA-8 (32 Q heads, 8 KV heads): Llama 3, Mistral, Qwen. 2-4x faster with less than 2% quality loss.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-sliding-window">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                      <BarChart3 className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Sliding Window Attention</CardTitle>
-                      <CardDescription>Local Context Optimization</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Each token only attends to a fixed window of neighbors. O(n × w) instead of O(n²). Multi-layer stacking provides indirect global context.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-orange-400">Window Sizes</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Small models: 256-512 tokens</li>
-                      <li>Mistral 7B: 4,096 tokens</li>
-                      <li>Receptive field: window × num_layers</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
-                    <p className="text-xs font-medium text-orange-400 mb-1">Trade-off</p>
-                    <p className="text-xs text-muted-foreground">Linear memory scaling, but limited direct long-range attention. Works well when local context matters most.</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-linear-ring">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <Sparkles className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Linear & Ring Attention</CardTitle>
-                      <CardDescription>Next-Gen Research Methods</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Emerging techniques for extreme efficiency or scale. Linear approximates attention, Ring distributes across devices.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-purple-400">Linear Attention</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Kernel approximation: exp(QK) → φ(Q)φ(K)</li>
-                      <li>Constant memory, 2-24x throughput</li>
-                      <li>Weaker at associative recall</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-pink-400">Ring Attention</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Sequence split across GPU ring</li>
-                      <li>O(n/d) per device, enables 1M+ training</li>
-                      <li>Used for Gemini's long context</li>
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <ComparisonTable
-              title="Quantization Methods Comparison: GPTQ vs AWQ vs GGUF"
-              description="Compare weight quantization formats for running large models on limited hardware. Quantization reduces precision from 32/16 bits to 4-8 bits, cutting memory 2-8x with minimal quality loss."
-              columns={quantizationColumns}
-              data={quantizationMethodsData}
-              highlightColumn="method"
-            />
-
-            <div className="grid gap-6 md:grid-cols-3">
-              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-gptq">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <Cpu className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">GPTQ</CardTitle>
-                      <CardDescription>GPU Quantization Standard</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Post-training quantization using second-order optimization (Hessian-based). Requires calibration data but produces high-quality 4-bit models.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-purple-400">How It Works</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Analyzes weight importance via Hessian matrix</li>
-                      <li>Quantizes least important weights first</li>
-                      <li>Compensates errors layer-by-layer</li>
-                      <li>Requires 128-1024 calibration samples</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Pros</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Excellent GPU inference speed</li>
-                      <li>Wide ecosystem support (vLLM, TGI)</li>
-                      <li>Many pre-quantized models available</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>NVIDIA GPU required</li>
-                      <li>Slightly lower quality than AWQ</li>
-                      <li>Calibration can be slow</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-md bg-purple-500/10 border border-purple-500/20">
-                    <p className="text-xs font-medium text-purple-400 mb-1">Usage</p>
-                    <p className="text-xs text-muted-foreground font-mono">vllm serve model-GPTQ --quantization gptq</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-awq">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Zap className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">AWQ</CardTitle>
-                      <CardDescription>Activation-Aware Quantization</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Preserves weights that significantly impact activations. Generally produces better quality than GPTQ at same bit-width.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">How It Works</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Analyzes activation magnitudes, not just weights</li>
-                      <li>Protects weights with high activation impact</li>
-                      <li>Per-channel scaling for better precision</li>
-                      <li>Hardware-friendly 4-bit groups</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-cyan-400">Advantages over GPTQ</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>0.5-1% better accuracy at same bits</li>
-                      <li>Faster quantization process</li>
-                      <li>Better generalization to new tasks</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>NVIDIA GPU required</li>
-                      <li>Fewer pre-quantized models than GPTQ</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
-                    <p className="text-xs font-medium text-green-400 mb-1">Recommended for Production</p>
-                    <p className="text-xs text-muted-foreground font-mono">vllm serve model-AWQ --quantization awq</p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-gguf">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
-                      <Layers className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">GGUF / GGML</CardTitle>
-                      <CardDescription>CPU & Hybrid Inference</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Unified format for llama.cpp. Runs on CPU, Apple Silicon, or GPU. Perfect for local deployment without dedicated NVIDIA hardware.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-orange-400">Quantization Variants</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Q4_0: Basic 4-bit, fastest, lowest quality</li>
-                      <li>Q4_K_M: 4-bit K-quants, best balance</li>
-                      <li>Q5_K_M: 5-bit, higher quality</li>
-                      <li>Q8_0: 8-bit, near-FP16 quality</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Pros</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>No GPU required (CPU works!)</li>
-                      <li>Apple M1/M2/M3 optimized</li>
-                      <li>Huge model library on HuggingFace</li>
-                      <li>Easy local deployment</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-red-400">Cons</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Slower than GPTQ/AWQ on GPU</li>
-                      <li>Not ideal for production serving</li>
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
-                    <p className="text-xs font-medium text-orange-400 mb-1">Usage</p>
-                    <p className="text-xs text-muted-foreground font-mono">./llama-cli -m model-Q4_K_M.gguf</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-quantization-decision">
+            <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-architectures-summary">
               <CardHeader>
-                <CardTitle>Quantization Decision Guide</CardTitle>
-                <CardDescription>Choose the right quantization method based on your hardware and use case</CardDescription>
+                <CardTitle className="text-xl flex flex-wrap items-center gap-2">Architectures: what a buyer needs to know <NewBadge kind="updated" /></CardTitle>
+                <CardDescription>The deep dive on attention variants, state-space models and quantization formats lives on the NextGen Architectures page.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Memory Calculation</h4>
-                    <div className="space-y-2 text-sm">
-                      <div className="p-3 rounded-md bg-background/50 border border-border/50">
-                        <p className="font-medium mb-2">Formula: VRAM = (params × bits) / 8 + overhead</p>
-                        <div className="space-y-1 text-muted-foreground">
-                          <p>70B model at FP32: 70B × 32 / 8 = <span className="text-red-400">280GB</span></p>
-                          <p>70B model at FP16: 70B × 16 / 8 = <span className="text-orange-400">140GB</span></p>
-                          <p>70B model at INT8: 70B × 8 / 8 = <span className="text-yellow-400">70GB</span></p>
-                          <p>70B model at INT4: 70B × 4 / 8 = <span className="text-green-400">35GB</span></p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <h4 className="font-semibold">Quality vs Size Trade-off</h4>
-                      <div className="space-y-2 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                          <Badge className="bg-green-500/20 text-green-300">Best Quality</Badge>
-                          <span>FP16 → INT8 → AWQ-4 → GPTQ-4 → GGUF-Q4</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Badge className="bg-blue-500/20 text-blue-300">Best Size</Badge>
-                          <span>GGUF-Q2 → GPTQ-3 → AWQ-4 → INT8 → FP16</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Recommendation by Scenario</h4>
-                    <div className="space-y-2">
-                      <div className="p-3 rounded-md bg-purple-500/10 border border-purple-500/20">
-                        <p className="text-sm font-medium text-purple-400 mb-1">Production GPU Serving (A100/H100)</p>
-                        <p className="text-xs text-muted-foreground">Use AWQ with vLLM. Best quality-speed trade-off. Pre-quantized models available.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
-                        <p className="text-sm font-medium text-green-400 mb-1">Consumer GPU (RTX 3090/4090)</p>
-                        <p className="text-xs text-muted-foreground">Use EXL2 with ExLlamaV2, or AWQ/GPTQ with vLLM. 70B fits in 24GB at 4-bit.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-orange-500/10 border border-orange-500/20">
-                        <p className="text-sm font-medium text-orange-400 mb-1">Apple Silicon (M1/M2/M3)</p>
-                        <p className="text-xs text-muted-foreground">Use GGUF with llama.cpp or MLX. Q4_K_M for balance, Q5_K_M for quality.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20">
-                        <p className="text-sm font-medium text-blue-400 mb-1">CPU-Only / Edge Devices</p>
-                        <p className="text-xs text-muted-foreground">Use GGUF with llama.cpp. Consider smaller models (7-13B) for reasonable speed.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-cyan-500/10 border border-cyan-500/20">
-                        <p className="text-sm font-medium text-cyan-400 mb-1">Fine-Tuning (QLoRA)</p>
-                        <p className="text-xs text-muted-foreground">Use bitsandbytes 4-bit with HuggingFace. Dynamic quantization, no pre-processing.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-4 rounded-md bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20">
-                  <p className="text-sm font-medium mb-2">GPTQ vs AWQ vs GGUF: Quick Summary</p>
-                  <div className="grid gap-2 md:grid-cols-3 text-sm text-muted-foreground">
-                    <div><span className="text-purple-400 font-medium">GPTQ:</span> GPU inference, wide support, good quality. Use with vLLM/TGI.</div>
-                    <div><span className="text-green-400 font-medium">AWQ:</span> Better than GPTQ, production recommended. Use with vLLM.</div>
-                    <div><span className="text-orange-400 font-medium">GGUF:</span> CPU/Mac/edge, easiest setup. Use with llama.cpp/Ollama.</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-attention-stack">
-              <CardHeader>
-                <CardTitle>Production Attention Stack: What Frontier Models Use</CardTitle>
-                <CardDescription>Modern LLMs combine multiple attention optimizations for maximum efficiency</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-green-500/20 text-green-300">Llama 3</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>GQA: 32 Q heads, 8 KV heads</li>
-                      <li>Flash Attention 2</li>
-                      <li>RoPE positional encoding</li>
-                      <li>128K context with scaling</li>
-                    </ul>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-orange-500/20 text-orange-300">Mistral</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>GQA: 32 Q heads, 8 KV heads</li>
-                      <li>Sliding Window: 4K tokens</li>
-                      <li>Flash Attention 2</li>
-                      <li>128K effective context</li>
-                    </ul>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-blue-500/20 text-blue-300">DeepSeek-V3</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>MLA: Multi-Head Latent Attention</li>
-                      <li>5-10% KV cache of MHA</li>
-                      <li>Less than 1% quality loss</li>
-                      <li>3-5x faster inference</li>
-                    </ul>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-purple-500/20 text-purple-300">GPT-4</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>MHA (full attention)</li>
-                      <li>Flash Attention variants</li>
-                      <li>Proprietary optimizations</li>
-                      <li>128K-1M context</li>
-                    </ul>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-cyan-500/20 text-cyan-300">Gemini</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Ring Attention for training</li>
-                      <li>Flash Attention inference</li>
-                      <li>2M token context</li>
-                      <li>Multi-modal attention</li>
-                    </ul>
-                  </div>
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
-                      <Badge className="bg-pink-500/20 text-pink-300">Qwen 3</Badge>
-                    </h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>GQA-8 standard config</li>
-                      <li>YaRN context extension</li>
-                      <li>Flash Attention 2</li>
-                      <li>128K context</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="p-4 rounded-md bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
-                  <p className="text-sm font-medium mb-2">Key Insight: Stack Multiple Optimizations</p>
-                  <p className="text-sm text-muted-foreground">Flash Attention + GQA + RoPE is the current industry standard. Flash handles compute efficiency (2-4x), GQA handles memory (4-8x less KV cache), and RoPE enables context extension. Combined: 10x+ efficiency gains over naive MHA.</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              <Card className="border-purple-500/20 bg-purple-500/5" data-testid="card-transformer">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <Brain className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Transformer</CardTitle>
-                      <CardDescription>The Foundation (2017)</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Self-attention mechanism looks at every token pair. Powers GPT-4, Claude, Gemini, Llama - all frontier models.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Strengths</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Excellent at retrieval and in-context learning</li>
-                      <li>Battle-tested at trillion-token scale</li>
-                      <li>Rich ecosystem (vLLM, TensorRT-LLM)</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-red-400">Weaknesses</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>O(n²) complexity - 10x input = 100x compute</li>
-                      <li>KV cache grows with sequence length</li>
-                      <li>Memory-bound at inference time</li>
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-green-500/20 bg-green-500/5" data-testid="card-mamba">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Zap className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Mamba 1 & 2</CardTitle>
-                      <CardDescription>Selective State Space (2023-24)</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Selective SSM with data-dependent parameters. Linear O(n) complexity. Mamba 2 adds SSD framework for 2-8x faster training.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Key Innovations</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Selective mechanism filters irrelevant info</li>
-                      <li>Fixed-size state (no KV cache growth)</li>
-                      <li>Mamba 2: 16x larger state, tensor core matmuls</li>
-                      <li>5x faster inference than Transformers</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-yellow-400">Trade-offs</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Weaker at exact copying/retrieval tasks</li>
-                      <li>Less established ecosystem</li>
-                    </ul>
-                  </div>
-                  <Badge className="bg-green-500/20 text-green-300">github.com/state-spaces/mamba</Badge>
-                </CardContent>
-              </Card>
-
-              <Card className="border-cyan-500/20 bg-cyan-500/5" data-testid="card-rwkv">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
-                      <Cpu className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">RWKV</CardTitle>
-                      <CardDescription>RNN-Transformer Hybrid (2023-24)</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Trains like Transformer (parallel), runs like RNN (sequential). O(1) constant memory at inference. Up to RWKV-7 "Goose" with 14B params.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Key Features</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Unlimited theoretical context length</li>
-                      <li>10-100x less compute for long contexts</li>
-                      <li>Linux Foundation project - production ready</li>
-                      <li>Shipped to 1.5B Windows devices</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-cyan-400">RWKV-7 Improvements</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Meta-in-context learning</li>
-                      <li>Surpasses TC0 complexity limitation</li>
-                      <li>Comparable to Qwen2.5, Llama 3.2</li>
-                    </ul>
-                  </div>
-                  <Badge className="bg-cyan-500/20 text-cyan-300">github.com/BlinkDL/RWKV-LM</Badge>
-                </CardContent>
-              </Card>
-
-              <Card className="border-orange-500/20 bg-orange-500/5" data-testid="card-hyena">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                      <Layers className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Hyena</CardTitle>
-                      <CardDescription>Convolutional (2023)</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">No attention at all - uses implicit long convolutions + data-controlled gating. O(n log n) via FFT.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Performance</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>2x faster than optimized attention at 8K</li>
-                      <li>100x faster at 64K sequence length</li>
-                      <li>Matches Transformer with 20% less compute</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-yellow-400">StripedHyena-7B</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Hybrid: Hyena + some attention layers</li>
-                      <li>Handles 128K context</li>
-                      <li>50%+ reduced memory footprint</li>
-                    </ul>
-                  </div>
-                  <Badge className="bg-orange-500/20 text-orange-300">hazyresearch.stanford.edu</Badge>
-                </CardContent>
-              </Card>
-
-              <Card className="border-blue-500/20 bg-blue-500/5" data-testid="card-jamba">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                      <Sparkles className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">Jamba</CardTitle>
-                      <CardDescription>Hybrid SSM-Transformer (2024)</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">AI21 Labs hybrid combining Mamba SSM blocks + Transformer attention layers. Best of both worlds.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-green-400">Architecture</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>58 SSM layers + 6 attention layers</li>
-                      <li>SSM for efficiency, attention for retrieval</li>
-                      <li>8x faster generation than pure Transformer</li>
-                      <li>256K context window</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-blue-400">Available Models</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Jamba 1.5 Mini: Fast, efficient</li>
-                      <li>Jamba 1.5 Large: High quality</li>
-                      <li>Available via AI21 Studio API</li>
-                    </ul>
-                  </div>
-                  <Badge className="bg-blue-500/20 text-blue-300">ai21.com/jamba</Badge>
-                </CardContent>
-              </Card>
-
-              <Card className="border-pink-500/20 bg-pink-500/5" data-testid="card-future">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center">
-                      <BarChart3 className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-lg">The Future</CardTitle>
-                      <CardDescription>Hybrid Architectures</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-muted-foreground">Research converging on hybrids that mix SSM efficiency with Transformer expressiveness.</p>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-purple-400">Key Insight</h4>
-                    <p className="text-sm text-muted-foreground">Pure architectures are suboptimal. Best results come from mixing:</p>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>SSM layers for long-range dependencies</li>
-                      <li>Sparse attention for critical reasoning</li>
-                      <li>Convolutions for sequence mixing</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm text-pink-400">Decision Guide</h4>
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Short context + retrieval → Transformer</li>
-                      <li>Very long sequences → Mamba/RWKV</li>
-                      <li>Balance quality + efficiency → Jamba</li>
-                      <li>Edge deployment → RWKV (O(1) memory)</li>
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            <Card className="border-gradient-to-r from-purple-500/20 to-blue-500/20" data-testid="card-architecture-details">
-              <CardHeader>
-                <CardTitle>Technical Deep Dive: Why Architecture Matters</CardTitle>
-                <CardDescription>Understanding the complexity trade-offs for production deployment</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Complexity Explained</h4>
-                    <div className="space-y-3 text-sm text-muted-foreground">
-                      <div className="p-3 rounded-md bg-red-500/10 border border-red-500/20">
-                        <p className="font-medium text-red-400 mb-1">O(n²) Transformer</p>
-                        <p>10x longer input = 100x more compute. 100K tokens requires ~10 billion attention operations. This is why long-context inference is expensive.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-green-500/10 border border-green-500/20">
-                        <p className="font-medium text-green-400 mb-1">O(n) Mamba/RWKV</p>
-                        <p>10x longer input = 10x more compute. Linear scaling makes million-token contexts practical. Memory stays constant.</p>
-                      </div>
-                      <div className="p-3 rounded-md bg-yellow-500/10 border border-yellow-500/20">
-                        <p className="font-medium text-yellow-400 mb-1">O(n log n) Hyena</p>
-                        <p>Uses FFT for efficient convolutions. Middle ground between O(n) and O(n²). Excellent for very long sequences.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Production Considerations</h4>
-                    <div className="space-y-3 text-sm text-muted-foreground">
-                      <div className="p-3 rounded-md border border-border/50">
-                        <p className="font-medium mb-1">Maturity Levels</p>
-                        <ul className="list-disc list-inside space-y-1">
-                          <li><span className="text-green-400">Production:</span> Transformer, RWKV, Jamba</li>
-                          <li><span className="text-yellow-400">Research:</span> Mamba 1/2, Hyena</li>
-                        </ul>
-                      </div>
-                      <div className="p-3 rounded-md border border-border/50">
-                        <p className="font-medium mb-1">Inference Serving</p>
-                        <ul className="list-disc list-inside space-y-1">
-                          <li>Transformers: vLLM, TGI, TensorRT-LLM</li>
-                          <li>Mamba: mamba-ssm, limited vLLM support</li>
-                          <li>RWKV: RWKV.cpp, HuggingFace</li>
-                        </ul>
-                      </div>
-                      <div className="p-3 rounded-md border border-border/50">
-                        <p className="font-medium mb-1">Use Case Match</p>
-                        <ul className="list-disc list-inside space-y-1">
-                          <li>Chatbots, RAG: Transformer (best retrieval)</li>
-                          <li>Long documents: Mamba/RWKV</li>
-                          <li>Genomics, audio: Mamba (linear scaling)</li>
-                          <li>Edge devices: RWKV (constant memory)</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <ul className="list-disc list-inside space-y-2 text-sm text-muted-foreground">
+                  <li>Every frontier model is a Transformer.</li>
+                  <li>MoE with 40-105B active parameters is the open-weight norm; all weights still have to fit in memory.</li>
+                  <li>4-bit quantization cuts self-host memory about 4x vs FP16 (a 70B dense model drops from about 140GB to about 35GB), at some quality cost you must measure.</li>
+                  <li>Long-context cost grows with length, so prompt caching and RAG still matter at 1M tokens.</li>
+                  <li>State-space and hybrid architectures (for example Mamba-style models) remain research for enterprise buyers.</li>
+                </ul>
+                <Link href="/genai/nextgen" className="inline-flex items-center gap-1 text-sm text-cyan-400 underline">
+                  NextGen Architectures deep dive <ArrowRight className="h-4 w-4" />
+                </Link>
               </CardContent>
             </Card>
           </TabsContent>
 
           <TabsContent value="providers" className="space-y-6">
+            <div className="not-prose flex items-center gap-2">
+              <h3 className="text-lg font-semibold">Where the models run</h3>
+              <NewBadge kind="updated" />
+            </div>
             <ComparisonTable
-              title="Cloud AI Provider Comparison"
-              description="Compare major cloud providers for enterprise AI deployment with managed RAG, agents, and guardrails."
+              title="Cloud AI Platform Comparison"
+              description="Where the current frontier models are offered. Claude is on the Claude API, Amazon Bedrock, Google Cloud and Microsoft Foundry. GPT-6.2 on Microsoft Foundry and Databricks availability of all three vendors are unverified."
               columns={cloudColumns}
               data={cloudComparisonData}
               highlightColumn="provider"
@@ -1327,21 +389,21 @@ export default function GenAIModels() {
                       <Cloud className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">AWS Bedrock</CardTitle>
-                      <CardDescription>Enterprise AI Platform</CardDescription>
+                      <CardTitle className="text-lg flex flex-wrap items-center gap-2">Amazon Bedrock <NewBadge kind="updated" /></CardTitle>
+                      <CardDescription>AWS model platform</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm">Key Features</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Unified API for 15+ models</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Managed RAG with Knowledge Bases</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Bedrock Agents for automation</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-orange-400" /> Built-in Guardrails</li>
-                    </ul>
-                  </div>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> Claude 5.5 family and Fable 5.2</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> Amazon Ergo (open weights, 2026-12-01); Nova 2 Lite and Nova 2 Sonic</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> GPT-6 Sol (superseded on the OpenAI API by GPT-6.2 Sol), GPT-6 Luna and GPT-6 Cyber for eligible customers (announced 2026-12-01)</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> AgentCore Policy (Cedar) for agent guardrails, GA Mar 2026</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> Managed Knowledge Base (fully managed RAG, GA 2026-06-17); Claude on premises through AWS AI Factories (announced 2026-12-02, status not stated) <NewBadge /></li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-orange-400 shrink-0" /> On the AWS HIPAA Eligible Services list (updated 2026-11-16)</li>
+                  </ul>
+                  <p className="text-xs text-muted-foreground">Nova Canvas and Reel reached end of life on Bedrock on 2026-09-30 (retired); Nova Premier is reported wound down but is not on the AWS EOL table.</p>
                   <Badge className="bg-orange-500/20 text-orange-300">Best for: AWS enterprises</Badge>
                 </CardContent>
               </Card>
@@ -1353,26 +415,18 @@ export default function GenAIModels() {
                       <Building2 className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">Azure AI Foundry</CardTitle>
-                      <CardDescription>Microsoft's Unified AI Platform</CardDescription>
+                      <CardTitle className="text-lg flex flex-wrap items-center gap-2">Microsoft Foundry <NewBadge kind="updated" /></CardTitle>
+                      <CardDescription>Multi-vendor host (formerly Azure AI Foundry, renamed)</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm">2024-2025 Model Expansion</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> GPT-5.2, GPT-5.1 Codex, o3, o4-mini</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Claude 4.5 Opus/Sonnet/Haiku (only cloud with both!)</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> xAI Grok 4, Grok 3 (NEW)</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> DeepSeek-R1, DeepSeek-V3.1</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Llama 4 Maverick, Mistral Large 3</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Model Router (auto-selects best model)</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-blue-400" /> Sora video generation, GPT-image-1</li>
-                    </ul>
-                  </div>
-                  <p className="text-xs text-muted-foreground">50+ models available. Only cloud offering both OpenAI and Anthropic frontier models. Model Router auto-selects optimal model per prompt.</p>
-                  <Badge className="bg-blue-500/20 text-blue-300">Best for: Enterprise & Microsoft shops</Badge>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-blue-400 shrink-0" /> Hosts Claude, OpenAI models, Muse Spark Open and others</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-blue-400 shrink-0" /> Seven MAI models announced at Ignite (2026-11-17), incl. MAI Code 2</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-blue-400 shrink-0" /> GPT-6.2 and MAI Code 2 Foundry availability: unverified</li>
+                  </ul>
+                  <Badge className="bg-blue-500/20 text-blue-300">Best for: Microsoft shops</Badge>
                 </CardContent>
               </Card>
 
@@ -1383,23 +437,18 @@ export default function GenAIModels() {
                       <Globe className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">Google Vertex AI</CardTitle>
-                      <CardDescription>Google Cloud Platform</CardDescription>
+                      <CardTitle className="text-lg flex flex-wrap items-center gap-2">Gemini Enterprise Agent Platform <NewBadge kind="updated" /></CardTitle>
+                      <CardDescription>Google Cloud (Vertex AI was renamed and expanded on 2026-04-22)</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <h4 className="font-medium text-sm">Key Features</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Native Gemini 3 access (2M context)</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Model Garden: 100+ models (Llama, Mistral, Claude)</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> AutoML for custom training pipelines</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Search grounding for accuracy</li>
-                      <li className="flex items-center gap-2"><Zap className="w-3 h-3 text-green-400" /> Vertex AI Agent Builder</li>
-                    </ul>
-                  </div>
-                  <p className="text-xs text-muted-foreground">Model Garden provides one-click deployment for 100+ open-source models. AutoML handles training, tuning, and deployment pipelines automatically.</p>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-green-400 shrink-0" /> Gemini 4 Carbon, Neon, Hydrogen; Gemini 4 Live</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-green-400 shrink-0" /> Claude, Google-managed and Anthropic-managed</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-green-400 shrink-0" /> Model Garden, incl. Muse Spark Open (single source) and Gemma 4</li>
+                    <li className="flex items-start gap-2"><Zap className="w-3 h-3 mt-1 text-green-400 shrink-0" /> Nano Banana 2.1 (image), Gemini Omni Flash (video)</li>
+                  </ul>
                   <Badge className="bg-green-500/20 text-green-300">Best for: GCP users</Badge>
                 </CardContent>
               </Card>
@@ -1428,7 +477,7 @@ export default function GenAIModels() {
                       <li>Model router for intelligent selection</li>
                       <li>Cost tracking and budget enforcement</li>
                       <li>Fallback and retry logic</li>
-                      <li>Response caching layer</li>
+                      <li>Pinned model versions with an allowlist</li>
                     </ul>
                   </div>
                 </CardContent>
@@ -1436,17 +485,18 @@ export default function GenAIModels() {
 
               <Card className="border-blue-500/20 bg-blue-500/5">
                 <CardHeader>
-                  <CardTitle className="text-lg">Multi-Model Strategy</CardTitle>
+                  <CardTitle className="text-lg flex flex-wrap items-center gap-2">Model per step <NewBadge kind="updated" /></CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <p className="text-sm text-muted-foreground">Use different models for different tasks to optimize cost and performance.</p>
+                  <p className="text-sm text-muted-foreground">Route each pipeline step to the cheapest model and effort level that passes its eval.</p>
                   <div className="space-y-2">
-                    <h4 className="font-medium text-sm">Routing Strategy</h4>
+                    <h4 className="font-medium text-sm">Routing strategy (list prices per 1M, in / out)</h4>
                     <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      <li>Simple queries → Haiku/Flash ($0.35-0.80)</li>
-                      <li>Standard tasks → Sonnet/Pro ($3)</li>
-                      <li>Complex reasoning → Opus/Ultra ($7-15)</li>
-                      <li>Math/Code → o1/DeepSeek-R1 ($3-15)</li>
+                      <li>Classify, extract, route: Haiku 5.5 or GPT-6 Luna ($0.10 / $0.50)</li>
+                      <li>Standard drafting and tool use: Sonnet 5.5 or GPT-6.2 Sol ($2 / $10)</li>
+                      <li>Default for hard business tasks: Opus 5.5 ($4 / $20) or Gemini 4 Neon ($3 / $15)</li>
+                      <li>Hardest reasoning and long agent runs: Fable 5.2 or GPT-6.2 Astra ($8 / $40)</li>
+                      <li>Tune effort per step before moving up a tier</li>
                     </ul>
                   </div>
                 </CardContent>
@@ -1457,93 +507,54 @@ export default function GenAIModels() {
           <TabsContent value="selection" className="space-y-6">
             <Card className="border-green-500/20 bg-green-500/5" data-testid="card-selection-guide">
               <CardHeader>
-                <CardTitle className="text-xl">Model Selection Decision Tree</CardTitle>
-                <CardDescription>Choose the right model based on your requirements</CardDescription>
+                <CardTitle className="text-xl flex flex-wrap items-center gap-2">Model Selection Decision Tree <NewBadge kind="updated" /></CardTitle>
+                <CardDescription>The questions are evergreen; the example models are current as of {LANDSCAPE_AS_OF}.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4 text-green-400" />
-                      Cost-Sensitive High Volume
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">10M+ tokens/month, latency not critical</p>
-                    <Badge className="bg-green-500/20 text-green-300 mr-2">Gemini 3 Flash</Badge>
-                    <Badge className="bg-cyan-500/20 text-cyan-300">Claude 4.5 Haiku</Badge>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-yellow-400" />
-                      Balanced Production
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">Good quality, reasonable cost, fast</p>
-                    <Badge className="bg-orange-500/20 text-orange-300 mr-2">Claude 4.5 Sonnet</Badge>
-                    <Badge className="bg-blue-500/20 text-blue-300">GPT-4o</Badge>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <Brain className="w-4 h-4 text-purple-400" />
-                      Complex Reasoning
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">Math, code, multi-step analysis</p>
-                    <Badge className="bg-purple-500/20 text-purple-300 mr-2">o1</Badge>
-                    <Badge className="bg-green-500/20 text-green-300">DeepSeek-R1</Badge>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <BarChart3 className="w-4 h-4 text-blue-400" />
-                      Maximum Capability
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">Best quality regardless of cost</p>
-                    <Badge className="bg-green-500/20 text-green-300 mr-2">GPT-5.2</Badge>
-                    <Badge className="bg-orange-500/20 text-orange-300">Claude 4.5 Opus</Badge>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-cyan-400" />
-                      Long Context Processing
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">1M+ tokens, document analysis</p>
-                    <Badge className="bg-cyan-500/20 text-cyan-300 mr-2">Gemini 3 Pro</Badge>
-                    <Badge className="bg-purple-500/20 text-purple-300">Claude 4.5</Badge>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border/50 bg-background/50">
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-orange-400" />
-                      Multimodal Applications
-                    </h4>
-                    <p className="text-sm text-muted-foreground mb-2">Vision, audio, video processing</p>
-                    <Badge className="bg-blue-500/20 text-blue-300 mr-2">GPT-4o</Badge>
-                    <Badge className="bg-green-500/20 text-green-300">Gemini 3 Ultra</Badge>
-                  </div>
+                  {[
+                    { icon: DollarSign, color: "text-green-400", title: "Cost-Sensitive High Volume", need: "Millions of calls, simple tasks", picks: ["Claude Haiku 5.5", "GPT-6 Luna", "Gemini 3.8 Flash"] },
+                    { icon: Zap, color: "text-yellow-400", title: "Balanced Production", need: "Good quality, reasonable cost, fast", picks: ["Claude Sonnet 5.5", "GPT-6.2 Sol", "Gemini 4 Hydrogen"] },
+                    { icon: Brain, color: "text-purple-400", title: "Complex Reasoning", need: "Math, code, multi-step analysis", picks: ["Claude Opus 5.5 (raise effort)", "GPT-6.2 Sol (raise effort)"] },
+                    { icon: BarChart3, color: "text-blue-400", title: "Maximum Capability", need: "Best quality regardless of cost", picks: ["Claude Fable 5.2", "GPT-6.2 Astra", "Gemini 4 Carbon"] },
+                    { icon: Layers, color: "text-cyan-400", title: "Long Context Processing", need: "Large documents; 1M is now standard", picks: ["Any current flagship (1M)", "Still use RAG for large corpora"] },
+                    { icon: Globe, color: "text-orange-400", title: "Multimodal Applications", need: "Audio and video input", picks: ["Gemini 4 family (audio, video in)", "Gemini 4 Live, GPT-Realtime-2.1 (voice)"] },
+                    { icon: Lock, color: "text-pink-400", title: "Self-Host or Data Residency", need: "Weights on your own infrastructure; check license terms first", picks: ["Kimi K3.1 Pro", "Muse Spark Open", "Mistral Large 4", "Amazon Ergo"] },
+                    { icon: Lock, color: "text-red-400", title: "Regulated data (PHI)", need: "Use models only through a service covered by your BAA. Preview features are generally out of scope for PHI.", picks: ["Amazon Bedrock (AWS HIPAA list, updated 2026-11-16)", "Microsoft Foundry (BAA via Product Terms; confirm service scope)", "Gemini Enterprise Agent Platform (covered list updated 2026-11-11)"], isNew: true },
+                  ].map((b) => {
+                    const Icon = b.icon;
+                    return (
+                      <div key={b.title} className="p-4 rounded-lg border border-border/50 bg-background/50">
+                        <h4 className="font-semibold mb-3 flex items-center gap-2">
+                          <Icon className={`w-4 h-4 ${b.color}`} />
+                          {b.title}
+                          {"isNew" in b && b.isNew && <NewBadge />}
+                        </h4>
+                        <p className="text-sm text-muted-foreground mb-2">{b.need}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {b.picks.map((p) => (
+                            <Badge key={p} variant="outline" className="text-xs">{p}</Badge>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
 
             <Card className="border-amber-500/20 bg-amber-500/5">
               <CardHeader>
-                <CardTitle className="text-lg">Cost Optimization Tips</CardTitle>
+                <CardTitle className="text-lg flex flex-wrap items-center gap-2">How to choose: five questions <NewBadge kind="updated" /></CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="text-center p-4">
-                    <div className="text-3xl font-bold text-green-400 mb-2">70%</div>
-                    <p className="text-sm text-muted-foreground">Cost savings with model routing vs. single flagship model</p>
-                  </div>
-                  <div className="text-center p-4">
-                    <div className="text-3xl font-bold text-blue-400 mb-2">40%</div>
-                    <p className="text-sm text-muted-foreground">Cache hit rate reduces redundant API calls</p>
-                  </div>
-                  <div className="text-center p-4">
-                    <div className="text-3xl font-bold text-purple-400 mb-2">96%</div>
-                    <p className="text-sm text-muted-foreground">Savings with DeepSeek-R1 vs. o1 for reasoning</p>
-                  </div>
-                </div>
+                <ol className="list-decimal pl-5 space-y-2 text-sm text-muted-foreground">
+                  <li><b className="text-foreground">What does the step need to get right?</b> Build a small golden set first; pick the cheapest model and effort that passes it.</li>
+                  <li><b className="text-foreground">What is the cost per outcome?</b> Include retries and human review time, not just tokens. Cache reads on Claude are 2.5% to 10% of input price, so prompt structure can matter more than the model.</li>
+                  <li><b className="text-foreground">Where must it run?</b> Your cloud platform narrows the list (see Cloud Providers tab). Open weights cover self-host and residency needs. For PHI, only BAA-covered services qualify. Before proposing a self-hosted model, check the open-weight license terms (for example, Kimi K3.1 Pro's large-operator conditions) and the client's model-provenance policy.</li>
+                  <li><b className="text-foreground">How will you survive a model change?</b> Pin versions, track vendor retirement dates, re-run evals before every upgrade.</li>
+                  <li><b className="text-foreground">Is it a restricted domain?</b> Cyber and bio work may need restricted variants (Claude Mythos, GPT-6 Cyber, GPT-Rosalind) through vendor programs.</li>
+                </ol>
               </CardContent>
             </Card>
           </TabsContent>

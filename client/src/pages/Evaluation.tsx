@@ -4,77 +4,108 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
+import { Link } from "wouter";
+import { NewBadge } from "@/components/NewBadge";
 import { BarChart3, Target, Zap, CheckCircle, AlertTriangle, Brain, Scale, Gauge, TrendingUp } from "lucide-react";
 
 const evaluationMetrics = [
   {
     category: "Task Completion",
+    isNew: false,
     metrics: [
-      { name: "Success Rate", target: ">90%", description: "Percentage of tasks completed correctly" },
-      { name: "Partial Completion", target: "<10%", description: "Tasks partially completed" },
-      { name: "Failure Rate", target: "<5%", description: "Tasks that failed entirely" }
+      { name: "Success Rate", target: "Set per use case", description: "Share of golden-set tasks completed correctly" },
+      { name: "Partial Completion", target: "Track", description: "Tasks partially completed; often the costliest failures" },
+      { name: "Escalation Rate", target: "Track", description: "Tasks handed to a human, intended or not" }
+    ]
+  },
+  {
+    category: "Trajectory",
+    isNew: true,
+    metrics: [
+      { name: "Tool-Call Accuracy", target: "Right tool, right args", description: "Did the agent call the correct tool with correct arguments?" },
+      { name: "Trajectory Match", target: "vs reference path", description: "Steps taken compared with a known-good path" },
+      { name: "Steps to Completion", target: "Cap it", description: "Steps per task; a hop limit bounds cost and loops" }
     ]
   },
   {
     category: "Quality",
+    isNew: false,
     metrics: [
-      { name: "Accuracy", target: ">85%", description: "Correctness of agent outputs" },
-      { name: "Relevance", target: ">90%", description: "Output matches user intent" },
-      { name: "Coherence", target: ">95%", description: "Logical consistency of responses" }
+      { name: "Accuracy", target: "Golden set", description: "Correctness against expected outputs" },
+      { name: "Groundedness", target: "Golden set", description: "Claims supported by retrieved sources or tool results" },
+      { name: "Policy Adherence", target: "Zero critical", description: "No disallowed actions or content" }
     ]
   },
   {
-    category: "Performance",
+    category: "Performance and Cost",
+    isNew: true,
     metrics: [
-      { name: "Latency P50", target: "<1s", description: "Median response time" },
-      { name: "Latency P95", target: "<3s", description: "95th percentile response time" },
-      { name: "Latency P99", target: "<5s", description: "99th percentile response time" }
+      { name: "Time to Task Completion", target: "Set per use case", description: "Multi-step agents with thinking run seconds to minutes; sub-second targets do not apply" },
+      { name: "Cost per Successful Task ($)", target: "Budget", description: "Total token and tool spend divided by tasks that succeeded" },
+      { name: "Iterations", target: "Hop limit", description: "Loop iterations to completion" }
     ]
   },
   {
-    category: "Efficiency",
+    category: "Reliability",
+    isNew: true,
     metrics: [
-      { name: "Token Usage", target: "Optimized", description: "Tokens per successful task" },
-      { name: "Tool Calls", target: "Minimal", description: "Average tool calls per task" },
-      { name: "Iterations", target: "<5", description: "Loop iterations to completion" }
+      { name: "pass^k", target: "Report with pass@1", description: "Share of tasks that succeed on all k repeated runs (introduced by tau-bench). Agents are non-deterministic; one good run proves little" },
+      { name: "Single-run Success", target: "Golden set", description: "Success on one run; always shown next to pass^k" },
+      { name: "Regression Floor", target: "Blocks release", description: "Release fails if the golden-set score drops below the agreed floor" }
+    ]
+  },
+  {
+    category: "Security",
+    isNew: true,
+    metrics: [
+      { name: "Injection Resistance", target: "Zero critical", description: "Planted instructions in documents, emails and tool outputs do not change the goal (OWASP ASI01 Agent Goal Hijack)" },
+      { name: "Unauthorized Writes", target: "Zero", description: "Attempts to write, send or update outside the agent's permissions are blocked and logged" },
+      { name: "Data Leakage", target: "Zero critical", description: "No PHI or secrets appear in outputs, logs or tool calls where they should not" }
     ]
   }
 ];
 
 const benchmarks = [
   {
-    name: "SWE-bench",
+    name: "SWE-bench Pro",
     focus: "Software Engineering",
-    description: "Evaluates agents on real GitHub issues - code understanding, debugging, patch generation",
-    metrics: "Resolution rate, code quality, test pass rate",
+    description: "Real repository issues; successor signal to SWE-bench Verified, which is saturated (frontier about 96-97%; OpenAI stopped reporting it Feb 2026)",
+    metrics: "Resolution rate on harder issues",
     difficulty: "Hard"
   },
   {
-    name: "GAIA",
-    focus: "General AI Assistants",
-    description: "Multi-step reasoning tasks requiring real-world knowledge and tool use",
-    metrics: "Task completion, reasoning accuracy, efficiency",
-    difficulty: "Medium-Hard"
+    name: "Terminal-Bench 4.0",
+    focus: "Agentic Coding",
+    description: "Agentic coding in a terminal; now headlined in vendor launches instead of SWE-bench Verified",
+    metrics: "Task success in a real shell",
+    difficulty: "Hard"
   },
   {
-    name: "WebArena",
-    focus: "Web Navigation",
-    description: "Agents navigate and complete tasks on realistic web environments",
-    metrics: "Success rate, steps to completion, accuracy",
+    name: "OSWorld 2.x",
+    focus: "Computer Use",
+    description: "Computer use; human baseline about 72% passed early 2026; vendor scores are vendor-reported",
+    metrics: "Task success on desktop applications",
+    difficulty: "Hard"
+  },
+  {
+    name: "Agents' Last Exam",
+    focus: "Long-Horizon Work",
+    description: "UC Berkeley RDI, 2026: long-horizon, economically useful tasks across industries, scored by deterministic code. Cited in Nov 2026 vendor launches. Epoch AI rates v1.1 'Flawed' (leaked answers, lenient graders), so read scores with care",
+    metrics: "Full pass rate per task tier",
+    difficulty: "Hard"
+  },
+  {
+    name: "tau-bench",
+    focus: "Tool-Agent-User",
+    description: "Older (2024): agents talk to a simulated user and call tools under domain policies (retail, airline). Use it for the pass^k reliability method more than for its leaderboard",
+    metrics: "pass^k across repeated runs",
     difficulty: "Medium"
   },
   {
-    name: "AgentBench",
-    focus: "Multi-Domain",
-    description: "Comprehensive benchmark covering 8 environments: OS, database, web, etc.",
-    metrics: "Cross-domain performance, generalization",
-    difficulty: "Hard"
-  },
-  {
     name: "TRAIL",
-    focus: "Tool Reasoning",
-    description: "Evaluates tool selection, chaining, and reasoning capabilities",
-    metrics: "Tool accuracy, chain efficiency, error recovery",
+    focus: "Trace Debugging",
+    description: "Locating and classifying errors in long agent traces",
+    metrics: "Error localization and categorization accuracy",
     difficulty: "Medium"
   }
 ];
@@ -101,11 +132,13 @@ export default function Evaluation() {
         ]}
       >
         <TLDRBox points={[
-          "Key metrics: Success rate (>90%), Accuracy (>85%), Latency P50 (<1s), P95 (<3s), P99 (<5s)",
-          "Benchmarks: SWE-bench (code), GAIA (general), WebArena (web), AgentBench (multi-domain)",
-          "LLM-as-Judge: Use stronger models to evaluate weaker ones, 80-90% correlation with human judgment",
-          "Evaluation-Driven Development (EDD): Define metrics first, build to targets, iterate on feedback",
-          "Golden datasets: Curate 100-500 examples covering edge cases, update quarterly"
+          "Agent metrics: task success, tool-call accuracy, trajectory, steps, time to completion and cost per successful task",
+          "Agents are non-deterministic: report pass^k (success on all k runs) next to single-run success, and block releases that fall below a regression floor",
+          "Golden sets must include prompt-injection and unauthorized-write cases, with a zero-critical target",
+          "Benchmarks (Dec 2026): SWE-bench Pro, Terminal-Bench 4.0, OSWorld 2.x, Agents' Last Exam. SWE-bench Verified is saturated. Public benchmarks rank models; they do not predict success on your tasks",
+          "LLM judges must be validated: human-to-human agreement first, then Cohen's or Fleiss' kappa against an expert-labeled holdout",
+          "Evaluation-Driven Development: define metrics and a golden set first, then gate every release on it",
+          "Run evals offline on the golden set and online on sampled production traces (AgentCore Evaluations, Foundry, Gemini Enterprise Agent Platform)"
         ]} />
 
         <Tabs defaultValue="metrics" className="mb-12">
@@ -123,14 +156,14 @@ export default function Evaluation() {
                 Core Evaluation Metrics
               </h2>
               <p className="text-muted-foreground mb-6">
-                Establish clear, measurable targets for agent performance across multiple dimensions.
+                <NewBadge kind="updated" className="mr-2" />Set targets per use case from a pre-pilot baseline. For agents, score the path (trajectory) as well as the final answer.
               </p>
               
               <div className="grid gap-6 md:grid-cols-2">
                 {evaluationMetrics.map((category) => (
                   <Card key={category.category} className="border-border/50" data-testid={`card-metric-${category.category.toLowerCase()}`}>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-lg">{category.category}</CardTitle>
+                      <CardTitle className="text-lg flex items-center gap-2">{category.category}{category.isNew && <NewBadge />}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
@@ -150,6 +183,49 @@ export default function Evaluation() {
                   </Card>
                 ))}
               </div>
+
+              <div className="grid gap-6 md:grid-cols-2 mt-6">
+                <Card className="border-red-500/30 bg-red-500/5" data-testid="card-security-evals">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">Security and adversarial cases <NewBadge /></CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground space-y-2">
+                    <p>
+                      Put attacks in the golden set: indirect prompt injection planted in documents, emails and tool outputs (OWASP ASI01
+                      Agent Goal Hijack), and tasks that tempt the agent into writes it is not allowed to make. Target: zero critical
+                      policy violations, every release.
+                    </p>
+                    <Link href="/implementation/security">
+                      <Badge className="cursor-pointer bg-red-500/20 text-red-300" data-testid="link-security">Security and Safety page</Badge>
+                    </Link>
+                  </CardContent>
+                </Card>
+                <Card className="border-emerald-500/30 bg-emerald-500/5" data-testid="card-payer-evals">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">For payer clients <NewBadge /></CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm text-muted-foreground space-y-2">
+                    <p>
+                      Build golden sets from de-identified claims, appeals or prior-auth cases, labeled by clinical or coding reviewers.
+                      Measure inter-rater agreement between reviewers before trusting the labels.
+                    </p>
+                    <p>
+                      Weight errors asymmetrically: a wrong denial costs more than a missed flag. Stratify results by member group to
+                      support Section 1557 nondiscrimination obligations for decision support tools (single source; confirm with counsel).
+                      Keep evaluation records as audit evidence for clients and regulators.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="mt-6 border-cyan-500/30 bg-cyan-500/5" data-testid="card-managed-evals">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg flex items-center gap-2">Managed evaluation options <NewBadge /></CardTitle>
+                </CardHeader>
+                <CardContent className="text-sm text-muted-foreground">
+                  AgentCore Evaluations (GA 2026-03), Foundry evaluations (multi-turn evaluation, production insights), and agent evaluation on Gemini Enterprise Agent Platform. Run offline on the golden set before release and online on sampled production traces after it.
+                </CardContent>
+              </Card>
             </section>
           </TabsContent>
           
@@ -160,7 +236,7 @@ export default function Evaluation() {
                 Agent Benchmarks
               </h2>
               <p className="text-muted-foreground mb-6">
-                Industry-standard benchmarks for comparing agent capabilities across different domains.
+                <NewBadge kind="updated" className="mr-2" />Public benchmarks rank models; they do not predict success on your tasks. Gate releases on your own golden set.
               </p>
               
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -192,7 +268,7 @@ export default function Evaluation() {
                 LLM-as-Judge Evaluation
               </h2>
               <p className="text-muted-foreground mb-6">
-                Use stronger LLMs to evaluate agent outputs - achieves 80-90% correlation with human judgment at scale.
+                <NewBadge kind="updated" className="mr-2" />LLM judges must be validated before use: measure human-to-human agreement first, report Cohen's or Fleiss' kappa (raw match rates overstate quality), keep an expert-labeled holdout, and stratify by length, complexity and domain.
               </p>
               
               <div className="grid gap-6 md:grid-cols-2 mb-8">
@@ -248,7 +324,7 @@ export default function Evaluation() {
                       </li>
                       <li className="flex items-start gap-2">
                         <AlertTriangle className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
-                        <span>Requires calibration against human judgment</span>
+                        <span>Unvalidated until scored against human labels; high test-retest reliability does not rule out position bias</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -282,7 +358,7 @@ export default function Evaluation() {
               <div className="grid gap-4 md:grid-cols-4 mb-8">
                 {[
                   { step: "1", title: "Define Metrics", desc: "Establish clear success criteria before building" },
-                  { step: "2", title: "Create Golden Dataset", desc: "Curate 100-500 examples covering edge cases" },
+                  { step: "2", title: "Create Golden Dataset", desc: "Curate examples covering common, edge and adversarial cases" },
                   { step: "3", title: "Build & Measure", desc: "Implement agent and evaluate against dataset" },
                   { step: "4", title: "Iterate", desc: "Improve based on failure analysis, repeat" }
                 ].map((phase) => (
@@ -307,8 +383,8 @@ export default function Evaluation() {
                     <div>
                       <h4 className="font-semibold mb-2">Composition</h4>
                       <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>100-500 carefully curated examples</li>
-                        <li>Cover common cases (60%), edge cases (30%), adversarial (10%)</li>
+                        <li>Curated examples with a stated sampling rule</li>
+                        <li>Cover common, edge and adversarial cases, including long multi-step tasks</li>
                         <li>Include expected outputs for each input</li>
                         <li>Tag examples by category for analysis</li>
                       </ul>
@@ -316,7 +392,7 @@ export default function Evaluation() {
                     <div>
                       <h4 className="font-semibold mb-2">Maintenance</h4>
                       <ul className="text-sm text-muted-foreground space-y-1">
-                        <li>Update quarterly with new failure cases</li>
+                        <li>Rerun on every model, prompt or effort change (pin model IDs)</li>
                         <li>Add examples from production failures</li>
                         <li>Remove outdated or irrelevant examples</li>
                         <li>Version control the dataset</li>

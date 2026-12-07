@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,9 +42,12 @@ interface GenAIConfig {
   guardrails: {
     blockPII: boolean;
     blockHarmful: boolean;
-    factCheck: boolean;
   };
 }
+
+/** Mirrors server/routes.ts: current Claude models ignore temperature, so only show it for other models. */
+const usesTemperature = (modelId: string) =>
+  !!modelId && (!/anthropic\.claude/i.test(modelId) || /claude-3/i.test(modelId)); // claude-3 IDs are legacy (retired)
 
 interface Model {
   id: string;
@@ -85,13 +89,12 @@ Be practical and provide working code snippets when relevant.`
     name: "Model Analyst", 
     icon: FileText,
     prompt: `You are an LLM analyst helping evaluate and compare models. You provide:
-- Detailed model comparisons (GPT-5, Claude 4.5, Gemini 3)
-- Benchmark analysis and interpretation
-- Cost-benefit analysis for model selection
-- Performance metrics and trade-offs
+- A method for comparing models: golden sets built from the user's own cases, cost per outcome, latency, and data-handling terms
+- Interpretation of benchmark types and their limits (saturated suites such as MMLU, contamination, vendor-reported scores)
+- Cost-benefit reasoning for model selection and effort settings
 - Use case recommendations
 
-Be data-driven and cite specific benchmarks and pricing when possible.`
+Do not state model prices, release dates or benchmark scores from memory: your training data may predate current models. Point the user to the Academy pages /genai/models and /genai/economics for current figures.`
   },
   { 
     id: "custom", 
@@ -102,7 +105,8 @@ Be data-driven and cite specific benchmarks and pricing when possible.`
 ];
 
 const defaultConfig: GenAIConfig = {
-  model: "gpt-4o",
+  // Empty until /api/models answers; the first served model becomes the default.
+  model: "",
   systemPrompt: personas[0].prompt,
   temperature: 0.7,
   maxTokens: 2048,
@@ -110,18 +114,17 @@ const defaultConfig: GenAIConfig = {
   guardrails: {
     blockPII: true,
     blockHarmful: true,
-    factCheck: false,
   },
 };
 
 const curriculumSystemPrompt = `You are an expert AI educator specializing in Generative AI. You answer questions ONLY from the GenAI curriculum covered in this platform. Your knowledge includes:
 
 CORE TOPICS:
-- Foundation Models: Transformer architecture, attention mechanisms, GPT/BERT/T5
+- Foundation Models: Transformer architecture, attention, mixture of experts, reasoning models with effort control
 - Prompt Engineering: Zero-shot, few-shot, chain-of-thought, role prompting
 - Fine-Tuning: Full fine-tuning, LoRA, QLoRA, PEFT methods
 - RAG Systems: Vector databases, embeddings, retrieval strategies, chunking
-- LLM Evaluation: Benchmarks (MMLU, HellaSwag), human evaluation, automated metrics
+- LLM Evaluation: Golden sets, LLM-as-judge calibrated to human labels (Cohen's kappa), current suites such as Terminal-Bench, SWE-bench Pro, OSWorld 2.x and HLE-Diamond (MMLU is saturated)
 - Production Deployment: Model serving, scaling, latency optimization
 - Safety & Ethics: Bias mitigation, content filtering, responsible AI
 - AI Economics: Token pricing, cost optimization, ROI calculation
@@ -131,7 +134,7 @@ CORE TOPICS:
 When answering:
 1. Focus on concepts from the Generative AI curriculum
 2. Provide code examples when relevant (Python, JavaScript)
-3. Compare models objectively with benchmark data
+3. Do not quote model prices or benchmark scores from memory; refer to the Academy model and economics pages
 4. Reference specific chapters when relevant
 5. If asked about topics outside the curriculum, redirect to covered topics
 
@@ -149,6 +152,12 @@ export default function GenAIPlayground() {
   const { data: models = [] } = useQuery<Model[]>({
     queryKey: ["/api/models"],
   });
+
+  useEffect(() => {
+    if (models.length > 0 && !models.some((m) => m.id === config.model)) {
+      setConfig((prev) => ({ ...prev, model: models[0].id }));
+    }
+  }, [models, config.model]);
 
   const chatMutation = useMutation({
     mutationFn: async (userMessage: string) => {
@@ -273,7 +282,7 @@ export default function GenAIPlayground() {
                         {personas.find(p => p.id === config.persona)?.name || "AI Assistant"}
                       </CardTitle>
                       <p className="text-xs text-muted-foreground">
-                        Model: {config.model}
+                        Model: {models.find((m) => m.id === config.model)?.name || config.model || "not configured"}
                       </p>
                     </div>
                   </div>
@@ -287,28 +296,45 @@ export default function GenAIPlayground() {
               <ScrollArea className="flex-1 p-4">
                 {messages.length === 0 ? (
                   <div className="flex flex-col items-center justify-center h-full text-center p-8">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center mb-4">
-                      <Sparkles className="w-8 h-8 text-cyan-400" />
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center shrink-0">
+                        <Sparkles className="w-8 h-8 text-cyan-400" />
+                      </div>
+                      <h3 className="text-lg font-semibold">Welcome to GenAI Playground</h3>
                     </div>
-                    <h3 className="text-lg font-semibold mb-2">Welcome to GenAI Playground</h3>
                     <p className="text-muted-foreground text-sm max-w-md mb-4">
                       Test different AI models and personas. Ask about foundation models, 
                       prompt engineering, RAG systems, or any GenAI topic.
                     </p>
                     <div className="flex flex-wrap gap-2 justify-center">
-                      <Badge variant="outline" className="cursor-pointer hover-elevate" 
-                        onClick={() => setInput("Explain the transformer architecture")}>
-                        Transformer Architecture
-                      </Badge>
                       <Badge variant="outline" className="cursor-pointer hover-elevate"
-                        onClick={() => setInput("Compare GPT-4o vs Claude 3.5 Sonnet")}>
-                        Compare Models
-                      </Badge>
-                      <Badge variant="outline" className="cursor-pointer hover-elevate"
-                        onClick={() => setInput("How do I build a RAG system?")}>
+                        onClick={() => setInput("How do I build a RAG system over a health plan's medical policies?")}>
                         Build RAG
                       </Badge>
+                      <Badge variant="outline" className="cursor-pointer hover-elevate"
+                        onClick={() => setInput("Summarize this de-identified appeal letter and list the denial reasons:\n\n")}
+                        data-testid="chip-appeal-summary">
+                        Appeal Summary
+                      </Badge>
+                      <Badge variant="outline" className="cursor-pointer hover-elevate"
+                        onClick={() => setInput("Draft a medical-policy criteria checklist from this policy text:\n\n")}
+                        data-testid="chip-policy-checklist">
+                        Policy Checklist
+                      </Badge>
+                      <Badge variant="outline" className="cursor-pointer hover-elevate"
+                        onClick={() => setInput("Classify this claim denial reason into one of: medical necessity, coding, eligibility, timely filing, duplicate. Return JSON.\n\n")}
+                        data-testid="chip-denial-classify">
+                        Denial Reason
+                      </Badge>
                     </div>
+                    <p className="text-xs text-muted-foreground max-w-md mt-4" data-testid="text-model-note">
+                      <NewBadge className="mr-1" />
+                      This chat talks to the raw configured model, which may not know late-2026 models or prices.
+                      For model and price comparisons use{" "}
+                      <a href="/genai/models" className="underline">/genai/models</a> and{" "}
+                      <a href="/genai/economics" className="underline">/genai/economics</a>. Use only
+                      de-identified or synthetic text here: this page is not a PHI environment.
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -375,7 +401,7 @@ export default function GenAIPlayground() {
                   />
                   <Button
                     onClick={handleSend}
-                    disabled={!input.trim() || chatMutation.isPending}
+                    disabled={!input.trim() || chatMutation.isPending || !config.model}
                     className="bg-gradient-to-r from-cyan-500 to-blue-500"
                     data-testid="button-send"
                   >
@@ -395,7 +421,7 @@ export default function GenAIPlayground() {
                   <CardTitle className="text-base flex items-center gap-2">
                     <Settings className="w-4 h-4" />
                     Configuration
-                  </CardTitle>
+                   <NewBadge kind="updated" /></CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="flex items-center justify-between p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
@@ -455,36 +481,48 @@ export default function GenAIPlayground() {
 
                     <TabsContent value="model" className="space-y-4 mt-4">
                       <div className="space-y-2">
-                        <Label className="text-xs">Model</Label>
-                        <Select
-                          value={config.model}
-                          onValueChange={(value) => setConfig(prev => ({ ...prev, model: value }))}
-                        >
-                          <SelectTrigger data-testid="select-model">
-                            <SelectValue placeholder="Select model" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {models.length > 0 ? (
-                              models.map((model) => (
+                        <Label className="text-xs flex items-center gap-2">Model <NewBadge kind="updated" /></Label>
+                        {models.length === 0 ? (
+                          <p className="text-xs text-amber-400" data-testid="text-no-model">
+                            No model configured on the server. Set BEDROCK_MODEL_ID to a current Bedrock model ID.
+                          </p>
+                        ) : models.length === 1 ? (
+                          <div className="text-xs rounded-md border border-border/50 px-3 py-2" data-testid="text-model">
+                            {models[0].name} ({models[0].provider})
+                            <code className="block text-muted-foreground truncate">{models[0].id}</code>
+                          </div>
+                        ) : (
+                          <Select
+                            value={config.model}
+                            onValueChange={(value) => setConfig(prev => ({ ...prev, model: value }))}
+                          >
+                            <SelectTrigger data-testid="select-model">
+                              <SelectValue placeholder="Select model" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {models.map((model) => (
                                 <SelectItem key={model.id} value={model.id}>
                                   {model.name} ({model.provider})
                                 </SelectItem>
-                              ))
-                            ) : (
-                              <>
-                                <SelectItem value="gpt-4o">GPT-4o (OpenAI)</SelectItem>
-                                <SelectItem value="gpt-4o-mini">GPT-4o Mini (OpenAI)</SelectItem>
-                                <SelectItem value="gpt-4-turbo">GPT-4 Turbo (OpenAI)</SelectItem>
-                                <SelectItem value="gpt-3.5-turbo">GPT-3.5 Turbo (OpenAI)</SelectItem>
-                              </>
-                            )}
-                          </SelectContent>
-                        </Select>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                        <p className="text-xs text-muted-foreground">
+                          This playground calls Amazon Bedrock, so it serves only the Bedrock model the server is
+                          configured with. OpenAI API model IDs are not available here.
+                        </p>
+                        <p className="text-xs text-muted-foreground" data-testid="text-controls-not-sent">
+                          Effort and tools are not sent from this page. Production controls to know, not exposed
+                          here: effort level (thinking depth, billed as output tokens), structured outputs
+                          (schema-constrained JSON) and prompt caching (stable prefix first).
+                        </p>
                       </div>
 
+                      {usesTemperature(config.model) && (
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label className="text-xs">Temperature</Label>
+                          <Label className="text-xs">Temperature (legacy and open-weight models only)</Label>
                           <span className="text-xs text-muted-foreground">{config.temperature}</span>
                         </div>
                         <Slider
@@ -496,6 +534,7 @@ export default function GenAIPlayground() {
                           data-testid="slider-temperature"
                         />
                       </div>
+                      )}
 
                       <div className="space-y-2">
                         <div className="flex justify-between">
@@ -548,28 +587,18 @@ export default function GenAIPlayground() {
                         />
                       </div>
 
-                      <div className="flex items-center justify-between">
-                        <div className="space-y-0.5">
-                          <Label className="text-xs">Fact Checking</Label>
-                          <p className="text-xs text-muted-foreground">Verify claims</p>
-                        </div>
-                        <Switch
-                          checked={config.guardrails.factCheck}
-                          onCheckedChange={(checked) =>
-                            setConfig(prev => ({
-                              ...prev,
-                              guardrails: { ...prev.guardrails, factCheck: checked },
-                            }))
-                          }
-                          data-testid="switch-fact-check"
-                        />
-                      </div>
-
-                      <div className="pt-2 border-t border-border/30">
+                      <div className="pt-2 border-t border-border/30 space-y-2">
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Shield className="w-3 h-3 text-green-400" />
-                          Guardrails active: {Object.values(config.guardrails).filter(Boolean).length}/3
+                          Guardrails active: {Object.values(config.guardrails).filter(Boolean).length}/2
                         </div>
+                        <p className="text-xs text-amber-400" data-testid="text-guardrail-disclaimer">
+                          <NewBadge className="mr-1" />
+                          Demo filter only, not a PHI control. Block PII checks three patterns (SSN, 16-digit
+                          number, email) and misses Medicare MBIs, member IDs, phone numbers, dates of birth and
+                          names. Production uses Amazon Bedrock Guardrails or AgentCore Policy on a BAA-covered
+                          service.
+                        </p>
                       </div>
                     </TabsContent>
                   </Tabs>

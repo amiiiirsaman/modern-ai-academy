@@ -5,7 +5,7 @@ export default function CodeBlockExample() {
 from strands.models import BedrockModel
 
 # Configure the model to use
-model = BedrockModel(model_id="anthropic.claude-3-sonnet-20240229-v1:0")
+model = BedrockModel(model_id="<your-claude-sonnet-5-5-bedrock-model-id>")  # placeholder: copy from the Bedrock console
 
 # Create the agent
 agent = Agent(

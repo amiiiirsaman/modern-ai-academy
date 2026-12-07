@@ -16,6 +16,8 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
   name: varchar("name", { length: 255 }),
   role: userRoleEnum("role").default("user").notNull(),
+  // Sign-up approval: pending | approved | rejected (existing accounts default to approved)
+  approvalStatus: varchar("approval_status", { length: 20 }).default("approved").notNull(),
   
   // Profile fields
   profilePictureUrl: varchar("profile_picture_url", { length: 500 }),
@@ -114,6 +116,19 @@ export const certificates = pgTable("certificates", {
 });
 
 // Zod schemas for validation
+// Per-user page marks: reviewed and flagged (with a note) on learning pages
+export const pageMarks = pgTable("page_marks", {
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  route: varchar("route", { length: 200 }).notNull(),
+  reviewed: boolean("reviewed").default(false).notNull(),
+  reviewedAt: timestamp("reviewed_at"),
+  flagged: boolean("flagged").default(false).notNull(),
+  flagNote: text("flag_note"),
+  flaggedAt: timestamp("flagged_at"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+export type PageMark = typeof pageMarks.$inferSelect;
+
 export const insertUserSchema = createInsertSchema(users, {
   email: z.string().email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),

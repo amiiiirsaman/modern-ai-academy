@@ -4,140 +4,136 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import TLDRBox from "@/components/TLDRBox";
-import { 
-  Calculator, Brain, Bot, ArrowRight, Target, Zap, 
-  MessageSquare, Wrench, Building, TrendingUp, Users,
+import NewBadge from "@/components/NewBadge";
+import {
+  Calculator, Brain, Bot, ArrowRight, Target, Zap,
+  FileText, Building, TrendingUp, Users, Scale,
   CheckCircle, XCircle, Clock, DollarSign, Shield
 } from "lucide-react";
 
 const evolutionData = [
   {
     era: "Traditional ML",
-    years: "2000-2020",
+    years: "Mature and proven",
     icon: Calculator,
     color: "blue",
-    analogy: "A very smart calculator",
-    whatItDoes: "Analyzes data and finds patterns to make predictions",
+    analogy: "A very fast actuary that does one job",
+    whatItDoes: "Learns patterns from historical, structured data to score or predict one outcome",
     examples: [
-      "Predict if a customer will leave (churn prediction)",
-      "Detect fraudulent credit card transactions",
-      "Recommend products you might like",
-      "Sort emails as spam or not spam"
+      "Score claims for overpayment or fraud, waste and abuse (FWA) risk",
+      "Predict which claims will be denied or appealed",
+      "Flag outlier billing patterns in a provider network",
+      "Forecast member risk and utilization"
     ],
     strengths: [
-      "Very accurate for specific tasks",
-      "Fast and efficient",
-      "Explainable decisions",
-      "Works with structured data"
+      "Accurate and cheap on structured claims data",
+      "Millisecond scoring at full claim volume",
+      "Explainable and auditable for regulators"
     ],
     limitations: [
-      "Each task needs a separate model",
-      "Requires lots of labeled data",
-      "Can't handle new situations",
-      "Can't understand language"
+      "One model per task, trained on labeled history",
+      "Drifts as coding, policy and contracts change",
+      "Cannot read charts, contracts or policy text"
     ],
-    businessValue: "Automates repetitive analytical tasks with high accuracy"
+    businessValue: "Still the right tool for high-volume scoring; do not replace what works"
   },
   {
     era: "Generative AI",
-    years: "2020-2024",
+    years: "Mainstream",
     icon: Brain,
     color: "purple",
-    analogy: "A brilliant intern who has read everything",
-    whatItDoes: "Understands and generates human language, images, and code",
+    analogy: "A fast analyst who has read everything but needs a reviewer",
+    whatItDoes: "Reads and writes unstructured content: medical records, contracts, policies, letters, code",
     examples: [
-      "Write emails and reports",
-      "Summarize long documents",
-      "Answer questions about any topic",
-      "Generate images from descriptions"
+      "Summarize medical records for a clinical reviewer",
+      "Extract terms from provider contracts and payment policies",
+      "Draft appeal and correspondence letters for review",
+      "Answer staff questions over the policy library, with citations (RAG)"
     ],
     strengths: [
-      "Understands natural language",
-      "One model, many tasks",
-      "No labeled data needed",
-      "Creative and flexible"
+      "Unlocks the unstructured text payers hold",
+      "One model covers many tasks, no training to start",
+      "Prompt and retrieval fixes are cheaper than retraining"
     ],
     limitations: [
-      "Only responds when asked",
-      "Can make things up (hallucinations)",
-      "No memory between conversations",
-      "Can't take actions in the real world"
+      "Can state wrong facts confidently; needs citations and review",
+      "Needs evaluation sets to prove quality, case by case",
+      "Higher cost and latency per call than ML scoring"
     ],
-    businessValue: "Transforms how we interact with information and content creation"
+    businessValue: "Cuts reading and drafting time in review, appeals and policy work"
   },
   {
     era: "Agentic AI",
-    years: "2024+",
+    years: "Early production",
     icon: Bot,
     color: "green",
-    analogy: "An autonomous employee who can think and act",
-    whatItDoes: "Plans, reasons, and takes actions to complete complex tasks independently",
+    analogy: "A new hire who follows a playbook, uses your systems, and escalates",
+    whatItDoes: "Uses a model plus tools to plan and carry out multi-step work across systems, within set permissions",
     examples: [
-      "Research a topic and create a full report",
-      "Handle customer support tickets end-to-end",
-      "Monitor systems and fix problems automatically",
-      "Coordinate multiple tasks to achieve a goal"
+      "Assemble a prior authorization packet and match it to policy criteria for a nurse to decide",
+      "Investigate a flagged claim: pull history, contract and policy, write findings",
+      "Reconcile provider directory data against source records",
+      "Check a policy change against affected claims edits"
     ],
     strengths: [
-      "Works autonomously on complex tasks",
-      "Remembers context and learns",
-      "Uses tools and takes actions",
-      "Handles multi-step workflows"
+      "Handles cases where the path varies, not just fixed scripts",
+      "Connects to systems through tools (MCP is the standard)",
+      "Can run long tasks and hand off to a human at set points"
     ],
     limitations: [
-      "Needs careful guardrails",
-      "More complex to deploy",
-      "Requires monitoring",
-      "Higher compute costs"
+      "Errors compound across steps; needs step-level evals",
+      "Prompt injection through documents is the top risk",
+      "Needs agent identity, least-privilege access and audit logs"
     ],
-    businessValue: "Automates knowledge work and complex decision-making at scale"
+    businessValue: "Moves whole case workups, not just single steps, with a human making the call"
   }
 ];
 
 const comparisonMatrix = [
-  { dimension: "Task Complexity", ml: "Single prediction", genai: "Single interaction", agentic: "Multi-step workflows" },
-  { dimension: "Human Involvement", ml: "Train once, run forever", genai: "Prompt for each query", agentic: "Set goals, agent executes" },
-  { dimension: "Flexibility", ml: "Fixed to trained task", genai: "Any language task", agentic: "Any knowledge task" },
-  { dimension: "Memory", ml: "None", genai: "Within conversation", agentic: "Persistent long-term" },
-  { dimension: "Actions", ml: "Returns predictions", genai: "Returns text/content", agentic: "Interacts with systems" },
-  { dimension: "Learning", ml: "Needs retraining", genai: "Prompt engineering", agentic: "Continuous adaptation" },
+  { dimension: "Unit of work", ml: "One score or prediction", genai: "One response or document", agentic: "A multi-step case" },
+  { dimension: "Human role", ml: "Acts on scores", genai: "Reviews each output", agentic: "Sets limits, approves key actions" },
+  { dimension: "Data it uses", ml: "Structured history", genai: "Unstructured text and images", agentic: "Both, plus live systems" },
+  { dimension: "Memory", ml: "None", genai: "What is in the prompt (up to about 1M tokens)", agentic: "Managed memory you control and audit" },
+  { dimension: "Actions", ml: "Returns a score", genai: "Returns text", agentic: "Reads and writes to systems via tools" },
+  { dimension: "How it improves", ml: "Retrain on new labels", genai: "Better prompts, retrieval, evals", agentic: "Better tools, guardrails, evals; it does not learn on its own" },
+  { dimension: "Main failure mode", ml: "Drift and bias", genai: "Confident wrong answers", agentic: "Compounding errors and misuse of tools" },
 ];
 
 const businessCases = [
   {
-    scenario: "Predict which leads will convert",
+    scenario: "Rank claims for prepayment review",
     solution: "Traditional ML",
-    reason: "Clear prediction task with historical data",
+    reason: "High-volume scoring on structured claims history; cheap, fast, explainable",
     icon: Target
   },
   {
-    scenario: "Generate personalized marketing emails",
+    scenario: "Summarize records for a utilization review nurse",
     solution: "Generative AI",
-    reason: "Creative content generation from prompts",
-    icon: MessageSquare
+    reason: "Reading long unstructured charts; nurse verifies against cited pages",
+    icon: FileText
   },
   {
-    scenario: "Handle customer returns end-to-end",
+    scenario: "Prepare a prior authorization case for decision",
     solution: "Agentic AI",
-    reason: "Multi-step process requiring decisions and actions",
+    reason: "Gathers records, checks criteria across systems; a clinician makes the determination",
     icon: Bot
   },
   {
-    scenario: "Detect anomalies in sensor data",
+    scenario: "Detect billing outliers across a provider network",
     solution: "Traditional ML",
-    reason: "Pattern recognition in numerical data",
+    reason: "Anomaly detection on numerical data at scale",
     icon: Calculator
   },
   {
-    scenario: "Summarize quarterly earnings calls",
+    scenario: "Compare payment policies across health plans",
     solution: "Generative AI",
-    reason: "Text understanding and summarization",
+    reason: "Extracting and normalizing terms from policy documents",
     icon: Brain
   },
   {
-    scenario: "Research competitors and create strategy report",
+    scenario: "Work up a flagged payment integrity case",
     solution: "Agentic AI",
-    reason: "Complex research requiring multiple steps and synthesis",
+    reason: "Varying path across claims, contracts and policy; auditor signs off on findings",
     icon: Building
   }
 ];
@@ -147,7 +143,7 @@ export default function ELI5() {
     <PageLayout>
       <ContentPage
         title="Agentic AI for Executives"
-        subtitle="Understand the evolution of AI technologies and when to use each approach for maximum business impact."
+        subtitle="Traditional ML, generative AI and agents: what each does, what it costs in risk, and when a payer should use it."
         badge="Executive Summary"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -155,18 +151,19 @@ export default function ELI5() {
           { label: "Agentic AI for Executives", href: "/platform/eli5" },
         ]}
       >
+        <div className="mb-2"><NewBadge kind="updated" /></div>
         <TLDRBox points={[
-          "Traditional ML = Smart calculators for specific predictions (fraud, churn, recommendations)",
-          "Generative AI = Brilliant interns who can read, write, and answer questions",
-          "Agentic AI = Autonomous employees who plan, reason, and take actions independently",
-          "Most enterprises need all three - the key is knowing which to use when"
+          "Traditional ML scores structured data at volume: FWA risk, denial prediction, outlier billing",
+          "Generative AI reads and writes unstructured content: records, contracts, policies, letters",
+          "Agentic AI runs multi-step work across systems with tools, inside permissions you set",
+          "Payers need all three; in coverage and payment decisions, a qualified human makes the call"
         ]} />
 
         <Tabs defaultValue="evolution" className="mb-8">
           <TabsList className="mb-6">
             <TabsTrigger value="evolution" className="gap-2" data-testid="tab-evolution">
               <TrendingUp className="w-4 h-4" />
-              Evolution
+              Three Layers
             </TabsTrigger>
             <TabsTrigger value="comparison" className="gap-2" data-testid="tab-comparison">
               <Target className="w-4 h-4" />
@@ -180,7 +177,10 @@ export default function ELI5() {
 
           <TabsContent value="evolution">
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">The Three Eras of AI</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground flex flex-wrap items-center gap-2">Three Layers of AI <NewBadge kind="updated" /></h2>
+              <p className="text-muted-foreground mb-6">
+                These are layers, not eras. Each new layer adds to the ones before it; none replaces them.
+              </p>
               
               <div className="relative">
                 <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500 hidden md:block" />
@@ -277,7 +277,7 @@ export default function ELI5() {
 
           <TabsContent value="comparison">
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Side-by-Side Comparison</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground flex flex-wrap items-center gap-2">Side-by-Side Comparison <NewBadge kind="updated" /></h2>
               
               <Card className="border-border/50 overflow-x-auto">
                 <CardContent className="pt-6">
@@ -355,11 +355,11 @@ export default function ELI5() {
                     </p>
                     <div className="flex items-center gap-2 text-sm">
                       <Clock className="w-4 h-4 text-purple-400" />
-                      <span>1-10 second responses</span>
+                      <span>Seconds; longer at higher reasoning effort</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm mt-1">
                       <DollarSign className="w-4 h-4 text-purple-400" />
-                      <span>Moderate cost per query</span>
+                      <span>Priced per token; caching and smaller models cut it</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -373,15 +373,15 @@ export default function ELI5() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Best for: Complex workflows, research, and tasks requiring judgment and action
+                      Best for: Case workups where the steps vary and span several systems
                     </p>
                     <div className="flex items-center gap-2 text-sm">
                       <Clock className="w-4 h-4 text-green-400" />
-                      <span>Minutes to hours for complex tasks</span>
+                      <span>Minutes to hours per case</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm mt-1">
                       <DollarSign className="w-4 h-4 text-green-400" />
-                      <span>Higher cost, highest value</span>
+                      <span>Highest cost per task; justify it per case resolved</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -391,9 +391,9 @@ export default function ELI5() {
 
           <TabsContent value="when-to-use">
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Choosing the Right Approach</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground flex flex-wrap items-center gap-2">Choosing the Right Approach <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-6">
-                Match your business scenario to the right AI technology for maximum impact and ROI.
+                Payer examples. Pick the simplest layer that does the job; most real systems combine them.
               </p>
               
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -437,7 +437,7 @@ export default function ELI5() {
                 <CardContent className="pt-6">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5 text-cyan-400" />
-                    The Decision Framework
+                    The Decision Framework <NewBadge kind="updated" />
                   </h3>
                   
                   <div className="space-y-4">
@@ -448,7 +448,7 @@ export default function ELI5() {
                       <div>
                         <h4 className="font-medium leading-8">Is it a prediction task with historical data?</h4>
                         <p className="text-sm text-muted-foreground">
-                          If yes, consider Traditional ML. It's faster, cheaper, and more accurate for specific predictions.
+                          If yes, use Traditional ML. It is faster, cheaper and easier to audit for a single prediction.
                         </p>
                       </div>
                     </div>
@@ -458,9 +458,9 @@ export default function ELI5() {
                         <span className="text-purple-400 font-bold">2</span>
                       </div>
                       <div>
-                        <h4 className="font-medium leading-8">Does it require understanding or generating language/content?</h4>
+                        <h4 className="font-medium leading-8">Does it require reading or writing documents?</h4>
                         <p className="text-sm text-muted-foreground">
-                          If yes and it's a single-step task, Generative AI is the right choice.
+                          If yes and it is one step, use Generative AI with citations back to the source and a test set that proves accuracy.
                         </p>
                       </div>
                     </div>
@@ -470,9 +470,21 @@ export default function ELI5() {
                         <span className="text-green-400 font-bold">3</span>
                       </div>
                       <div>
-                        <h4 className="font-medium leading-8">Does it require multiple steps, decisions, or actions?</h4>
+                        <h4 className="font-medium leading-8">Does it require multiple steps across systems?</h4>
                         <p className="text-sm text-muted-foreground">
-                          If the task needs planning, tool usage, or autonomous execution, Agentic AI is the answer.
+                          If the steps are the same every time, build a fixed workflow that calls a model at set points. Use an agent only when the path varies case by case.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-amber-400 font-bold">4</span>
+                      </div>
+                      <div>
+                        <h4 className="font-medium leading-8">Could a wrong output affect a member's coverage or a provider's payment?</h4>
+                        <p className="text-sm text-muted-foreground">
+                          If yes, AI recommends and a qualified human decides. Log the inputs, the output and the reviewer for every case.
                         </p>
                       </div>
                     </div>
@@ -484,9 +496,9 @@ export default function ELI5() {
         </Tabs>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Key Takeaways for Executives</h2>
-          
-          <div className="grid gap-4 md:grid-cols-2">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Key Takeaways for Executives <NewBadge kind="updated" /></h2>
+
+          <div className="grid gap-4 md:grid-cols-3">
             <Card className="border-border/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -498,15 +510,15 @@ export default function ELI5() {
                 <ul className="text-sm space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    Don't replace working ML systems - they're still the best for specific predictions
+                    Keep working ML models; they remain the best tool for scoring claims at volume
                   </li>
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    Layer GenAI for new use cases involving language and content
+                    Add GenAI where staff spend time reading records, contracts and policies
                   </li>
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    Pilot Agentic AI for high-value, complex workflows
+                    Pilot agents on one well-bounded case type with a measured baseline
                   </li>
                 </ul>
               </CardContent>
@@ -523,15 +535,40 @@ export default function ELI5() {
                 <ul className="text-sm space-y-2 text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    82% of enterprises plan to deploy agents in the next 1-3 years
+                    Define success as cost and accuracy per case, measured against today's process
                   </li>
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    Start with well-defined use cases and clear success metrics
+                    Build evaluation sets before launch; rerun them on every model or prompt change
                   </li>
                   <li className="flex items-start gap-2">
                     <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
-                    AWS provides the complete platform from POC to production
+                    Run PHI only on HIPAA-eligible services covered by a BAA; all three major clouds offer them
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Scale className="w-5 h-5 text-amber-400" />
+                  Payer Rules to Plan Around <NewBadge />
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="text-sm space-y-2 text-muted-foreground">
+                  <li className="flex items-start gap-2">
+                    <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
+                    CMS-0057-F: MA, Medicaid, CHIP and QHP payers must have FHIR Prior Authorization, Provider Access and Payer-to-Payer APIs live by January 1, 2027
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
+                    CMS WISeR model tests technology-assisted prior authorization, including AI, in Original Medicare in six states, 2026 through 2031
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <ArrowRight className="w-3 h-3 mt-1.5 flex-shrink-0" />
+                    AI in coverage denials draws congressional and state scrutiny; design every adverse decision so a clinician owns it and can explain it
                   </li>
                 </ul>
               </CardContent>

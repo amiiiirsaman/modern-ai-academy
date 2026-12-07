@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export default function ExecutiveBook4() {
       <ContentPage
         badge="Book 4 of 5"
         title="Financial & Organizational Leadership"
-        description="Chapters 46-60: Master financial acumen, executive decision-making, negotiation, M&A, and organizational design for AI leaders."
+        description="Chapters 46-60: AI incident leadership, AI vendor terms, practice economics, business cases, M&A and operating model for an AI leader serving health plans."
         gradientColors="from-rose-500 to-pink-500"
       >
         <div className="mb-10">
@@ -46,10 +47,10 @@ export default function ExecutiveBook4() {
           <TimelineDiagram
             title="Financial & Org Leadership Journey"
             events={[
-              { year: "Phase 1", title: "Executive Skills (Ch 46-52)", description: "Crisis, communication, negotiation, resilience" },
-              { year: "Phase 2", title: "Financial (Ch 53-55)", description: "Statements, business cases, M&A" },
-              { year: "Phase 3", title: "Investment (Ch 56-57)", description: "Fundraising, P&L, budgets" },
-              { year: "Phase 4", title: "Operations (Ch 58)", description: "Process optimization, operational excellence" },
+              { year: "Phase 1", title: "Executive Skills (Ch 46-52)", description: "AI incidents, communication, AI vendor negotiation, politics" },
+              { year: "Phase 2", title: "Financial (Ch 53-55)", description: "AI practice P&L, business cases, M&A" },
+              { year: "Phase 3", title: "Run Cost (Ch 56)", description: "AI run cost and FinOps" },
+              { year: "Phase 4", title: "Operations (Ch 58)", description: "Process improvement in claims operations" },
               { year: "Phase 5", title: "Organization (Ch 59-60)", description: "Team building, org design" },
             ]}
           />
@@ -58,10 +59,10 @@ export default function ExecutiveBook4() {
             headers={["Industry Framework", "Our Coverage"]}
             headerColors={["text-rose-400", "text-pink-400"]}
             items={[
-              { label: "CFO Competencies", values: ["Financial Statements, M&A", "Ch 53, 55"] },
-              { label: "McKinsey Influence", values: ["Negotiation, Politics", "Ch 49, 51"] },
+              { label: "Practice Economics", values: ["AI Practice P&L, M&A", "Ch 53, 55"] },
+              { label: "Influence", values: ["Negotiation, Stakeholders", "Ch 49, 51"] },
               { label: "Harvard Negotiation", values: ["Getting to Yes", "Ch 49"] },
-              { label: "Lean Operations", values: ["Process Excellence", "Ch 58"] },
+              { label: "Lean Operations", values: ["Claims Process Improvement", "Ch 58"] },
               { label: "Org Design", values: ["Structure, Teams", "Ch 59, 60"] },
             ]}
           />
@@ -71,10 +72,10 @@ export default function ExecutiveBook4() {
           title="Book 4 Leadership Stack"
           layers={[
             { title: "Organizational Design", subtitle: "Chapters 59-60", color: "from-purple-500/20 to-purple-600/20", items: ["Team Building", "Org Structure", "Global Leadership"] },
-            { title: "Operations & Budget", subtitle: "Chapters 57-58", color: "from-blue-500/20 to-blue-600/20", items: ["P&L Management", "Process Optimization", "Operational Excellence"] },
-            { title: "Investment & Growth", subtitle: "Chapters 55-56", color: "from-green-500/20 to-green-600/20", items: ["M&A Strategy", "Fundraising", "Investor Relations"] },
-            { title: "Financial Acumen", subtitle: "Chapters 53-54", color: "from-amber-500/20 to-amber-600/20", items: ["Financial Statements", "Business Cases", "ROI Analysis"] },
-            { title: "Executive Competencies", subtitle: "Chapters 46-52", color: "from-rose-500/20 to-rose-600/20", items: ["Crisis", "Communication", "Negotiation", "Resilience"] },
+            { title: "Operations & Budget", subtitle: "Chapters 57-58", color: "from-blue-500/20 to-blue-600/20", items: ["AI Practice P&L", "Claims Process Improvement"] },
+            { title: "Investment & Growth", subtitle: "Chapters 55-56", color: "from-green-500/20 to-green-600/20", items: ["M&A Strategy", "AI run cost and FinOps"] },
+            { title: "Financial Acumen", subtitle: "Chapters 53-54", color: "from-amber-500/20 to-amber-600/20", items: ["AI Practice P&L", "Business Cases", "ROI Analysis"] },
+            { title: "Executive Competencies", subtitle: "Chapters 46-52", color: "from-rose-500/20 to-rose-600/20", items: ["AI Incidents", "Communication", "Negotiation", "Stakeholders"] },
           ]}
         />
 
@@ -84,7 +85,7 @@ export default function ExecutiveBook4() {
           </Badge>
           <h2 className="text-2xl font-bold mb-2">Advanced Executive Competencies</h2>
           <p className="text-muted-foreground">
-            Master crisis leadership, executive communication, negotiation, and personal resilience.
+            AI incident leadership, communication, AI vendor negotiation, decisions and stakeholders.
           </p>
         </div>
 
@@ -128,6 +129,17 @@ export default function ExecutiveBook4() {
                 </CardContent>
               </Card>
             </div>
+            <div className="p-4 rounded-lg border border-rose-500/20 bg-rose-500/5">
+              <h4 className="font-semibold text-rose-400 mb-2">GenAI incident playbook <NewBadge /></h4>
+              <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
+                <li>Contain: switch the step to human review or roll back to the last pinned model and prompt version.</li>
+                <li>Revoke or scope down agent credentials and tool permissions if an agent acted outside policy.</li>
+                <li>Pull traces (OTel GenAI spans, gateway logs) for the affected cases; size the blast radius.</li>
+                <li>Re-run the golden set; add the failing cases to it before restoring automation.</li>
+                <li>Notify: client, privacy officer (HIPAA breach assessment if PHI left the boundary), regulators where required.</li>
+              </ol>
+              <p className="text-xs text-muted-foreground mt-2">Worked cases: Book 1 and Book 2 case playbooks.</p>
+            </div>
           </CardContent>
         </Card>
 
@@ -137,59 +149,32 @@ export default function ExecutiveBook4() {
               <div className="flex items-center gap-3 mb-2">
                 <Briefcase className="w-5 h-5 text-blue-400" />
                 <Badge variant="outline" className="border-blue-500/30">Ch 47</Badge>
+                <NewBadge kind="updated" />
               </div>
-              <CardTitle className="text-lg">Consulting Interview Mastery</CardTitle>
+              <CardTitle className="text-lg">Hiring and Assessing AI Talent</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Excel in MBB-style interviews for consulting roles and AI leadership positions.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    <span><strong>Case prep:</strong> 50+ practice cases, use Victor Cheng's LOMS framework</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• LOMS = Locate, Organize, Measure, Summarize—structured problem-solving</p>
-                    <p>• Practice market sizing, profitability, M&A, and operations cases</p>
-                    <p>• Record yourself to identify verbal tics and improve delivery</p>
-                  </div>
+              <p className="text-xs text-muted-foreground">What an AI leader tests for when building a delivery team for health plan work.</p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                  <span><strong>Evaluation thinking:</strong> Ask how they would prove an extraction pipeline works. Strong answers start with a golden set and a baseline, not a model choice.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    <span><strong>Behavioral:</strong> STAR format with 10-12 polished stories</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Cover leadership, teamwork, failure, conflict, and influence themes</p>
-                    <p>• Quantify results: "increased efficiency by 35%", "saved $2M annually"</p>
-                    <p>• Practice 2-minute versions for rapid-fire rounds</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                  <span><strong>Cost reasoning:</strong> Can they estimate cost per outcome, and do they see that human review usually dominates it?</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    <span><strong>Partner fit:</strong> Show leadership presence and coachability</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Demonstrate curiosity—ask thoughtful questions about the firm</p>
-                    <p>• Accept feedback gracefully during case; show you can learn</p>
-                    <p>• Be personable—partners hire people they want to travel with</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                  <span><strong>PHI judgment:</strong> Do they know what a BAA covers, what minimum necessary means, and when not to send data to a model?</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                    <span><strong>Networking:</strong> 3-5 informational calls before each interview</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Target alumni, LinkedIn connections, and conference contacts</p>
-                    <p>• Ask about culture, case style, and what makes candidates stand out</p>
-                    <p>• Send thank-you notes within 24 hours</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                  <span><strong>Work sample over trivia:</strong> A two-hour exercise on a de-identified document set tells you more than a whiteboard round.</span>
                 </div>
               </div>
               <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Success rate:</strong> Top candidates do 100+ practice cases. Quality over quantity after first 30.</p>
+                <p className="text-xs text-muted-foreground"><strong>Mix:</strong> domain experts (claims, coding, clinical review) are as scarce as engineers; hire or borrow them on purpose.</p>
               </div>
             </CardContent>
           </Card>
@@ -199,59 +184,28 @@ export default function ExecutiveBook4() {
               <div className="flex items-center gap-3 mb-2">
                 <MessageSquare className="w-5 h-5 text-purple-400" />
                 <Badge variant="outline" className="border-purple-500/30">Ch 48</Badge>
+                <NewBadge kind="updated" />
               </div>
               <CardTitle className="text-lg">Executive Communication</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Communicate with boards, media, and stakeholders with clarity and impact.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                    <span><strong>Boards:</strong> 10-slide max, lead with recommendations, backup in appendix</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Pre-read sent 48 hours in advance with executive summary</p>
-                    <p>• First slide: "Here's what we're asking for and why"</p>
-                    <p>• Anticipate 3 tough questions and prepare answers</p>
-                  </div>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Lead with the ask:</strong> the first page states the decision you need, the cost and the risk; detail goes in the appendix.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                    <span><strong>Storytelling:</strong> Context → Conflict → Resolution → Call to action</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Open with a compelling hook or provocative question</p>
-                    <p>• Use concrete examples and data to build credibility</p>
-                    <p>• End with a clear, specific ask or next step</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Speak in the health plan's numbers:</strong> pend rate, turnaround time, cost per claim, appeal overturn rate, Star Ratings measures. Not model accuracy alone.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                    <span><strong>Media:</strong> 3 key messages, bridge technique, never say "no comment"</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Bridge phrases: "What's really important here is...", "Let me put that in context..."</p>
-                    <p>• Prepare for hostile questions—stay calm, don't get defensive</p>
-                    <p>• If you don't know, say "I'll get back to you" and follow through</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>State limits plainly:</strong> what the system does not do, where a human decides, and how errors are caught. Regulators and medical directors ask first.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                    <span><strong>Visuals:</strong> One idea per slide, 30pt minimum font, minimal text</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Use the "billboard test"—readable in 3 seconds from 10 feet</p>
-                    <p>• Charts: title should state the insight, not describe the chart</p>
-                    <p>• Consistent colors: green = good, red = bad, blue = neutral</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Exhibits:</strong> the title states the finding; do not rely on color alone (red and green fail for color-blind readers), so label status in text.</span>
                 </div>
-              </div>
-              <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
-                <p className="text-xs text-muted-foreground"><strong>McKinsey rule:</strong> If the headline doesn't tell the story, the slide fails.</p>
               </div>
             </CardContent>
           </Card>
@@ -274,14 +228,14 @@ export default function ExecutiveBook4() {
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• BATNA = Best Alternative To Negotiated Agreement</p>
-                    <p>• Improve your BATNA before negotiating—more options = more power</p>
+                    <p>• Improve your BATNA before negotiating; more options = more power</p>
                     <p>• Never reveal your BATNA unless it strengthens your position</p>
                   </div>
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span><strong>Interests:</strong> Focus on interests, not positions—expand the pie</span>
+                    <span><strong>Interests:</strong> Focus on interests, not positions; expand the pie</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• Ask "why" to uncover underlying interests behind stated positions</p>
@@ -295,20 +249,21 @@ export default function ExecutiveBook4() {
                     <span><strong>Vendors:</strong> Never single-source, always have 2-3 alternatives</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Run competitive RFPs even for renewals—15-30% savings typical</p>
+                    <p>• Run competitive RFPs even for renewals; a credible alternative is your best price lever</p>
                     <p>• Negotiate exit clauses, price caps, and SLAs with teeth</p>
-                    <p>• End of quarter = vendor desperation = better terms</p>
-                  </div>
+                                      </div>
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-green-400" />
-                    <span><strong>Comp:</strong> Research market rates, negotiate total package not just base</span>
+                    <span><strong>AI vendor terms <NewBadge />:</strong> The clauses an AI leader signs off</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Use Levels.fyi, Glassdoor, and network intel for benchmarks</p>
-                    <p>• Negotiate equity, signing bonus, title, scope, and start date</p>
-                    <p>• Get offers in writing before giving notice</p>
+                    <p>• No training on inputs or outputs, in the contract, not only the policy page</p>
+                    <p>• BAA scope by named service: check each model, tool and log store is HIPAA eligible</p>
+                    <p>• Model retirement notice period and access to a pinned version during re-qualification</p>
+                    <p>• Price protection on token rates and committed-use discounts</p>
+                    <p>• Exit and data return: prompts, logs, fine-tunes and embeddings, with deletion certified</p>
                   </div>
                 </div>
               </div>
@@ -325,59 +280,27 @@ export default function ExecutiveBook4() {
               <div className="flex items-center gap-3 mb-2">
                 <Brain className="w-5 h-5 text-amber-400" />
                 <Badge variant="outline" className="border-amber-500/30">Ch 50</Badge>
+                <NewBadge kind="updated" />
               </div>
               <CardTitle className="text-lg">Decision-Making Under Uncertainty</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Make high-stakes decisions with incomplete information using proven frameworks.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span><strong>Expected value:</strong> Probability × Outcome for each option</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Assign probabilities to success/failure scenarios (30%, 50%, 20%)</p>
-                    <p>• Calculate weighted outcomes: (0.3 × $5M) + (0.5 × $1M) + (0.2 × -$2M)</p>
-                    <p>• Compare expected values across options, not just best-case</p>
-                  </div>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                  <span><strong>Reversibility first:</strong> a prompt change or a pilot on one line of business is a two-way door; a platform commitment or a model touching member-facing decisions is a one-way door. Match the rigor to the door.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span><strong>Pre-mortem:</strong> Imagine failure, then work backward to prevent it</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• "It's 12 months from now and this failed—why did it fail?"</p>
-                    <p>• Surfaces risks that optimism bias hides</p>
-                    <p>• Create mitigations for top 3 failure modes</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                  <span><strong>Pre-mortem before go-live:</strong> "It is a year from now and this failed. Why?" Typical answers in payer work: no baseline, review rate never fell, a denial was overturned on appeal, the model was retired.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span><strong>Bias checks:</strong> Confirmation, anchoring, sunk cost, availability</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Confirmation: seek disconfirming evidence, appoint devil's advocate</p>
-                    <p>• Sunk cost: ignore past investments, only consider future value</p>
-                    <p>• Anchoring: generate your estimate before seeing others'</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span><strong>Reversibility:</strong> Two-way doors move fast, one-way doors go slow</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Two-way door: can undo easily (pricing test, A/B experiment)</p>
-                    <p>• One-way door: hard to reverse (M&A, major platform choice)</p>
-                    <p>• Match decision speed to reversibility—don't over-analyze two-way doors</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                  <span><strong>Decide on evidence you can rerun:</strong> a golden-set result beats a vendor demo; anchor on your own measurement before reading anyone else's.</span>
                 </div>
               </div>
               <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Bezos rule:</strong> Most decisions should be made with 70% of info. Waiting for 90% is too slow.</p>
+                <p className="text-xs text-muted-foreground"><strong>Bezos (2016 shareholder letter):</strong> most decisions should be made with about 70% of the information you wish you had; waiting for 90% is usually too slow.</p>
               </div>
             </CardContent>
           </Card>
@@ -387,59 +310,27 @@ export default function ExecutiveBook4() {
               <div className="flex items-center gap-3 mb-2">
                 <Users className="w-5 h-5 text-indigo-400" />
                 <Badge variant="outline" className="border-indigo-500/30">Ch 51</Badge>
+                <NewBadge kind="updated" />
               </div>
-              <CardTitle className="text-lg">Political Savvy</CardTitle>
+              <CardTitle className="text-lg">Stakeholders and Influence</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Navigate organizational dynamics ethically while building influence and coalitions.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Stakeholder map:</strong> Power vs. interest grid for every initiative</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• High power + high interest: manage closely, involve in decisions</p>
-                    <p>• High power + low interest: keep satisfied, don't overload</p>
-                    <p>• Low power + high interest: keep informed, leverage as advocates</p>
-                  </div>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                  <span><strong>Map who can stop it:</strong> at a health plan, the compliance officer, privacy officer, CMO or medical director and the CISO can each block an AI use case. Bring them in at design, not at sign-off.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Coalitions:</strong> Build alliances before you need them</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Coffee chats, lunch meetings, hallway conversations—relationship equity</p>
-                    <p>• Find common interests: "How can my work help your goals?"</p>
-                    <p>• Support others' initiatives first—reciprocity creates allies</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                  <span><strong>Inside the firm:</strong> practice leads own the client and the margin. Show how AI raises their revenue per FTE before asking them to change delivery.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Timing:</strong> Right idea, wrong time = failure. Patience matters</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Read organizational mood—post-layoff ≠ time for new initiatives</p>
-                    <p>• Budget cycles, board meetings, reorgs create windows of opportunity</p>
-                    <p>• Plant seeds early, let ideas "marinate" before formal proposals</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Credit sharing:</strong> Give credit publicly, take blame privately</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• "The team delivered this"—builds loyalty and trust</p>
-                    <p>• "I should have caught that"—protects your people</p>
-                    <p>• Strong leaders are remembered for who they elevated</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                  <span><strong>Credit and blame:</strong> give credit to the delivery team in public; own misses yourself.</span>
                 </div>
               </div>
               <div className="p-2 rounded bg-indigo-500/10 border border-indigo-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Golden rule:</strong> Never surprise your boss. Never surprise your boss's boss.</p>
+                <p className="text-xs text-muted-foreground"><strong>Rule:</strong> never surprise your boss, the client sponsor or the client's compliance officer.</p>
               </div>
             </CardContent>
           </Card>
@@ -450,59 +341,11 @@ export default function ExecutiveBook4() {
                 <Heart className="w-5 h-5 text-pink-400" />
                 <Badge variant="outline" className="border-pink-500/30">Ch 52</Badge>
               </div>
-              <CardTitle className="text-lg">Executive Resilience</CardTitle>
+              <CardTitle className="text-lg">Executive Resilience <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Sustain peak performance through stress management and energy optimization.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Sleep:</strong> 7-8 hours non-negotiable—cognitive decline at 6 hours</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• 6 hours for 2 weeks = legally drunk cognitive performance</p>
-                    <p>• Consistent wake time matters more than consistent bedtime</p>
-                    <p>• No screens 1 hour before bed; room temp 65-68°F optimal</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Recovery:</strong> Full disconnect for 1 day/week minimum</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• True recovery = no email, no Slack, no "quick check-ins"</p>
-                    <p>• Vacation deprivation compounds—take at least 2 weeks/year</p>
-                    <p>• Model recovery for your team—your behavior sets culture</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Energy:</strong> Match task difficulty to energy levels throughout day</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Strategic work in peak hours (usually 9-11am for most people)</p>
-                    <p>• Meetings in moderate energy periods (afternoon)</p>
-                    <p>• Admin/email in low energy periods (end of day)</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-pink-400" />
-                    <span><strong>Support:</strong> Executive coach, peer group, mentors—not optional</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Executive coach: $500-2,000/month, 2x monthly sessions typical</p>
-                    <p>• Peer group: 5-8 executives, monthly dinners, confidential sharing</p>
-                    <p>• Therapist: normalize mental health support at senior levels</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-2 rounded bg-pink-500/10 border border-pink-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Research:</strong> Burned-out executives make 40% more errors. Sustainability beats sprints.</p>
-              </div>
+              <p className="text-sm text-muted-foreground">Protect recovery time (sleep, real time off, no "quick check-ins") and model it for the team; your behavior sets the culture.</p>
+              <p className="text-sm text-muted-foreground">Use a coach or peer group as a sounding board for the decisions you cannot discuss inside the firm.</p>
             </CardContent>
           </Card>
         </div>
@@ -513,7 +356,7 @@ export default function ExecutiveBook4() {
           </Badge>
           <h2 className="text-2xl font-bold mb-2">Financial Acumen & Business Operations</h2>
           <p className="text-muted-foreground">
-            Master financial statements, business case development, M&A, and organizational leadership.
+            AI practice economics, business cases, run cost, claims process improvement and organization design.
           </p>
         </div>
 
@@ -523,93 +366,61 @@ export default function ExecutiveBook4() {
               <div className="p-2 rounded-lg bg-gradient-to-br from-amber-500/20 to-yellow-500/20">
                 <BarChart3 className="w-5 h-5 text-amber-400" />
               </div>
-              <Badge variant="outline" className="border-amber-500/30">Chapter 53</Badge>
+              <Badge variant="outline" className="border-amber-500/30">Chapters 53 and 57</Badge>
+              <NewBadge />
             </div>
-            <CardTitle className="text-xl">Financial Statements & Business Metrics for AI Leaders</CardTitle>
+            <CardTitle className="text-xl"><span id="chapter-57" />The AI Practice P&L</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-muted-foreground leading-relaxed">
-              AI executives must be fluent in financial statements to make informed decisions, 
-              communicate with CFOs and boards, and demonstrate business impact.
+              An AI leader in a consulting firm is judged on practice economics, not on financial statement literacy.
+              AI changes those economics: it moves delivery cost from labor to tokens, platform and human review,
+              and it breaks the link between hours worked and fees earned.
             </p>
 
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="section-53-1" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-53-1">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">53.1</Badge>
-                    <span>Understanding Financial Statements</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 space-y-4">
-                  <Tabs defaultValue="income" className="w-full">
-                    <TabsList className="grid w-full grid-cols-3 bg-background/50">
-                      <TabsTrigger value="income" data-testid="tab-income">Income (P&L)</TabsTrigger>
-                      <TabsTrigger value="balance" data-testid="tab-balance">Balance Sheet</TabsTrigger>
-                      <TabsTrigger value="cash" data-testid="tab-cash">Cash Flow</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="income" className="mt-4">
-                      <div className="grid gap-2">
-                        {[
-                          { term: "Revenue", desc: "Top line - total sales" },
-                          { term: "COGS", desc: "Cost of goods sold" },
-                          { term: "Gross Profit", desc: "Revenue minus COGS" },
-                          { term: "Operating Expenses", desc: "Sales, marketing, R&D, G&A" },
-                          { term: "Net Income", desc: "Bottom line profit" },
-                        ].map((item, i) => (
-                          <div key={i} className="flex items-center gap-3 p-2 rounded bg-card/30">
-                            <span className="font-medium text-amber-400 min-w-[140px]">{item.term}</span>
-                            <span className="text-sm text-muted-foreground">{item.desc}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </TabsContent>
-                    <TabsContent value="balance" className="mt-4">
-                      <div className="grid gap-4 md:grid-cols-3">
-                        <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20">
-                          <h5 className="font-semibold text-green-400 mb-2">Assets</h5>
-                          <ul className="text-sm text-muted-foreground space-y-1">
-                            <li>Current (cash, receivables)</li>
-                            <li>Fixed (equipment, tech)</li>
-                            <li>Intangible (IP, models)</li>
-                          </ul>
-                        </div>
-                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-                          <h5 className="font-semibold text-red-400 mb-2">Liabilities</h5>
-                          <ul className="text-sm text-muted-foreground space-y-1">
-                            <li>Current (payables)</li>
-                            <li>Long-term (debt)</li>
-                          </ul>
-                        </div>
-                        <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                          <h5 className="font-semibold text-blue-400 mb-2">Equity</h5>
-                          <ul className="text-sm text-muted-foreground space-y-1">
-                            <li>Paid-in capital</li>
-                            <li>Retained earnings</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </TabsContent>
-                    <TabsContent value="cash" className="mt-4">
-                      <div className="grid gap-3">
-                        <div className="p-3 rounded bg-card/50">
-                          <span className="font-medium">Operating:</span>
-                          <span className="text-sm text-muted-foreground ml-2">Cash from core business</span>
-                        </div>
-                        <div className="p-3 rounded bg-card/50">
-                          <span className="font-medium">Investing:</span>
-                          <span className="text-sm text-muted-foreground ml-2">CapEx, acquisitions</span>
-                        </div>
-                        <div className="p-3 rounded bg-card/50">
-                          <span className="font-medium">Financing:</span>
-                          <span className="text-sm text-muted-foreground ml-2">Debt, equity transactions</span>
-                        </div>
-                      </div>
-                    </TabsContent>
-                  </Tabs>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="p-4 rounded-lg border border-amber-500/20 bg-amber-500/5">
+                <h4 className="font-semibold text-amber-400 mb-2">The four numbers you are measured on</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li><strong>Utilization:</strong> billable hours over available hours for delivery staff. If AI cuts hours on hourly work, utilization and revenue fall together.</li>
+                  <li><strong>Realization:</strong> fees billed or collected against standard rate value. Fixed-fee and per-unit pricing protect it when AI shortens the work.</li>
+                  <li><strong>Contribution margin per engagement:</strong> fees minus delivery labor, model and platform cost, human review and pass-through costs.</li>
+                  <li><strong>Revenue per delivery FTE:</strong> the metric AI should move. If it does not rise, the tools are adding cost, not leverage.</li>
+                </ul>
+              </div>
+              <div className="p-4 rounded-lg border border-orange-500/20 bg-orange-500/5">
+                <h4 className="font-semibold text-orange-400 mb-2">Where the cost goes when AI does the work</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li>Labor shrinks; token, OCR and hosting cost appears and scales with volume.</li>
+                  <li>Human review becomes a line item and usually the largest variable cost (see Ch 54).</li>
+                  <li>New fixed costs: evaluation sets, monitoring, and re-qualification each time a pinned model is retired.</li>
+                  <li>Run cost needs its own owner and budget once use cases reach production (see Ch 56).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="p-4 rounded-lg border border-blue-500/20 bg-blue-500/5">
+                <h4 className="font-semibold text-blue-400 mb-2">Pricing model costs into managed services</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li><strong>Pass-through:</strong> model and cloud cost billed at cost or with a stated markup. Simple, but the client sees every price change.</li>
+                  <li><strong>Banded per-unit price:</strong> a price per claim, document or case within volume bands. The firm carries model cost risk and keeps the efficiency gains.</li>
+                  <li>Either way, write a re-price trigger for model retirement, a forced model change or a large volume shift, and state who pays for re-qualification.</li>
+                </ul>
+              </div>
+              <div className="p-4 rounded-lg border border-green-500/20 bg-green-500/5">
+                <h4 className="font-semibold text-green-400 mb-2">Why reuse drives margin</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li>The first deployment of an accelerator carries the build cost; later deployments are mostly configuration, data mapping and validation.</li>
+                  <li>Track reuse explicitly: deployments per accelerator, and delivery hours on the second client against the first.</li>
+                  <li>Price on value to the health plan, not on the lower delivery hours of a reused asset.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="p-3 rounded bg-card/50 border border-border/50 text-sm text-muted-foreground">
+              <strong>Forecast and variance:</strong> reforecast on a rolling basis, separate labor from run cost, and explain each variance as timing, volume, review rate or model price. Variance thresholds and pipeline coverage are the firm's own targets; set them with finance rather than borrowing generic rules of thumb.
+            </div>
           </CardContent>
         </Card>
 
@@ -641,22 +452,22 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Benefits:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Conservative, expected, optimistic scenarios</span>
+                    <span className="text-sm text-muted-foreground ml-2">P70 and P50 scenarios, from the measured baseline <NewBadge kind="updated" /></span>
                   </div>
                   <div className="ml-4 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Conservative (70% likely): use for primary business case</p>
-                    <p>• Expected (50%): show upside potential with caveats</p>
+                    <p>• P70 (a case you expect to meet or beat 70% of the time): use for the primary business case</p>
+                    <p>• P50 (the median outcome): show as upside, with the assumptions that drive it</p>
                     <p>• Hard benefits (cost savings) + soft benefits (employee satisfaction)</p>
                   </div>
                 </div>
                 <div className="space-y-1">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">ROI:</span>
-                    <span className="text-sm text-muted-foreground ml-2">NPV with 10-15% discount rate, 3-5 year horizon</span>
+                    <span className="text-sm text-muted-foreground ml-2">NPV at the client's or firm's hurdle rate or WACC, over the contract horizon</span>
                   </div>
                   <div className="ml-4 text-xs text-muted-foreground space-y-0.5">
-                    <p>• ROI = (Gain - Cost) / Cost × 100. Aim for 200%+ for AI projects</p>
-                    <p>• Payback period: time to recover investment. Target &lt;18 months</p>
+                    <p>• ROI = (Gain - Cost) / Cost × 100, judged against the client's own investment threshold</p>
+                    <p>• Payback period: time to recover investment, set against the client's own hurdle</p>
                     <p>• Include ongoing costs: maintenance, retraining, infrastructure</p>
                   </div>
                 </div>
@@ -671,9 +482,22 @@ export default function ExecutiveBook4() {
                     <p>• Show go/no-go decision points to limit downside exposure</p>
                   </div>
                 </div>
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-emerald-500/10 border border-emerald-500/20">
+                    <span className="text-sm font-medium">AI cost model <NewBadge /></span>
+                    <span className="text-sm text-muted-foreground ml-2">What a CFO will test</span>
+                  </div>
+                  <div className="ml-4 text-xs text-muted-foreground space-y-0.5">
+                    <p>• <strong>Cost per outcome</strong> = tokens + OCR and parsing + human review + platform and hosting + support, per completed claim, document or case.</p>
+                    <p>• <strong>Token prices (Dec 2026 list, per 1M input / output):</strong> small $0.10 / $0.50; workhorse $2 / $10; frontier $4 to $8 / $20 to $40. Prompt caching cuts repeated input cost sharply.</p>
+                    <p>• <strong>Human-review rate is the main lever.</strong> Review time usually costs more than the model; model the rate at go-live and the target rate separately.</p>
+                    <p>• <strong>Model deprecation:</strong> vendors retire model versions on their own schedules. Budget a golden-set re-qualification each time a pinned version is retired.</p>
+                    <p>• <strong>Baseline before go-live:</strong> cycle time, cost and accuracy of today's process, measured, not estimated. Without it, no benefit can be proven.</p>
+                  </div>
+                </div>
               </div>
               <div className="p-2 rounded bg-green-500/10 border border-green-500/20">
-                <p className="text-xs text-muted-foreground"><strong>CFO tip:</strong> Show payback period under 18 months for easier approval. Include sensitivity analysis.</p>
+                <p className="text-xs text-muted-foreground"><strong>CFO tip:</strong> Show sensitivity to the human-review rate and to volume; those two move the case more than model price.</p>
               </div>
             </CardContent>
           </Card>
@@ -708,19 +532,18 @@ export default function ExecutiveBook4() {
                     <span className="text-sm text-muted-foreground ml-2">Code quality, model performance, tech debt</span>
                   </div>
                   <div className="ml-4 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Code review by your senior engineers (2-4 week deep dive)</p>
-                    <p>• Model benchmarks on your data—don't trust their metrics</p>
-                    <p>• Architecture scalability: can it handle 10x your volume?</p>
+                    <p>• Code and architecture review by your own senior engineers, sized to the deal</p>
+                    <p>• Model benchmarks on your data; don't trust their metrics</p>
+                    <p>• Test against your measured peak volume and non-functional requirements, including PHI controls and BAA coverage</p>
                   </div>
                 </div>
                 <div className="space-y-1">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Talent:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Key person risk, retention packages, culture fit</span>
+                    <span className="text-sm text-muted-foreground ml-2">Key person risk, retention, culture fit</span>
                   </div>
                   <div className="ml-4 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Identify critical 5-10 people—entire value may depend on them</p>
-                    <p>• Retention packages: 2-4 year vesting, 25-100% of base as retention</p>
+                    <p>• Name the few people the value depends on, and structure retention with HR and counsel</p>
                     <p>• Culture fit interviews: will they thrive in your environment?</p>
                   </div>
                 </div>
@@ -737,133 +560,44 @@ export default function ExecutiveBook4() {
                 </div>
               </div>
               <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
-                <p className="text-xs text-muted-foreground"><strong>M&A reality:</strong> 70-90% of tech acquisitions fail to deliver expected value. Integration is everything.</p>
+                <p className="text-xs text-muted-foreground"><strong>M&A reality:</strong> Christensen and coauthors (Harvard Business Review, 2011) put the share of acquisitions that fail to deliver expected value at 70 to 90%. Integration is where value is won or lost.</p>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3 mb-8">
+        <div className="grid gap-4 md:grid-cols-2 mb-8">
           <Card className="border-purple-500/20" id="chapter-56" data-testid="chapter-56">
             <CardHeader>
               <div className="flex items-center gap-3 mb-2">
                 <DollarSign className="w-5 h-5 text-purple-400" />
                 <Badge variant="outline" className="border-purple-500/30">Ch 56</Badge>
+                <NewBadge kind="updated" />
               </div>
-              <CardTitle className="text-lg">Fundraising & IR</CardTitle>
+              <CardTitle className="text-lg">AI Run Cost and FinOps</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Raise capital and manage investor relationships effectively.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span><strong>Pitch:</strong> Problem → Solution → Market → Traction → Team → Ask</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• 10-15 slides max, each slide one key message</p>
-                    <p>• Demo if possible—show, don't tell</p>
-                    <p>• Clear ask: "$20M Series B at $100M pre"</p>
-                  </div>
+              <p className="text-xs text-muted-foreground">Keep AI run cost visible and controlled once use cases reach production.</p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Track cost per outcome,</strong> not total cloud spend, per use case and per client.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span><strong>Valuation:</strong> Revenue multiples, comps, DCF for later stages</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• AI companies: 10-30x ARR typical (2024), higher for growth</p>
-                    <p>• Find 5+ comparable recent rounds for benchmarks</p>
-                    <p>• Pre-money = Post-money - Investment raised</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Spend limits per team and agent:</strong> Amazon Bedrock Gateway (gated preview) and Microsoft Agent 365 cost management (preview) add per-team or per-agent budgets; agents loop, so cap steps and spend per task.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span><strong>IR:</strong> Quarterly updates, proactive communication</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Monthly investor update: metrics, wins, challenges, asks</p>
-                    <p>• Bad news early—never surprise investors negatively</p>
-                    <p>• Build relationships before you need the next round</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Cheap levers first:</strong> route easy cases to small models, cache stable prompt prefixes, use batch processing for work that is not time-critical.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span><strong>Terms:</strong> Understand liquidation preferences, anti-dilution</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• 1x non-participating preferred = standard, fair</p>
-                    <p>• 2x+ participating = investor-friendly, watch out</p>
-                    <p>• Broad-based weighted average anti-dilution = standard</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                  <span><strong>Provisioned capacity</strong> only when load is steady and measured; otherwise stay on-demand.</span>
                 </div>
               </div>
               <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
-                <p className="text-xs text-muted-foreground"><strong>VC tip:</strong> Target 100 meetings to get 10 term sheets to close 1-2 deals.</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-teal-500/20" id="chapter-57" data-testid="chapter-57">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <PieChart className="w-5 h-5 text-teal-400" />
-                <Badge variant="outline" className="border-teal-500/30">Ch 57</Badge>
-              </div>
-              <CardTitle className="text-lg">P&L Management</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Own your budget and drive profitable growth.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Revenue:</strong> Pipeline coverage 3-4x of target, track conversion</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Stage-weighted pipeline: 10% early, 50% late stage</p>
-                    <p>• Track win rates by segment, deal size, rep</p>
-                    <p>• Identify leading indicators: meetings → proposals → closed</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Costs:</strong> Fixed vs variable, unit economics at scale</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Fixed: salaries, office, subscriptions (hard to cut quickly)</p>
-                    <p>• Variable: cloud, contractors, marketing (scales with activity)</p>
-                    <p>• Know your fully-loaded cost per employee (~1.3-1.5x salary)</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Forecasting:</strong> Rolling 12-month, reforecast quarterly</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Bottom-up: build from detailed assumptions</p>
-                    <p>• Top-down: validate against market benchmarks</p>
-                    <p>• Scenario planning: best case, base case, worst case</p>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-teal-400" />
-                    <span><strong>Variance:</strong> Explain ±5% deviations, action plans for gaps</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Monthly variance reports: actual vs budget vs forecast</p>
-                    <p>• Root cause for misses: was it timing, execution, or assumption?</p>
-                    <p>• Action plans: what are you doing to close the gap?</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-2 rounded bg-teal-500/10 border border-teal-500/20">
-                <p className="text-xs text-muted-foreground"><strong>CFO expectation:</strong> Know your numbers cold. Surprises destroy credibility.</p>
+                <p className="text-xs text-muted-foreground"><strong>Watch:</strong> legacy model versions can move to higher extended-access pricing before end of life (Amazon Bedrock lifecycle policy).</p>
               </div>
             </CardContent>
           </Card>
@@ -873,59 +607,33 @@ export default function ExecutiveBook4() {
               <div className="flex items-center gap-3 mb-2">
                 <Rocket className="w-5 h-5 text-orange-400" />
                 <Badge variant="outline" className="border-orange-500/30">Ch 58</Badge>
+                <NewBadge kind="updated" />
               </div>
-              <CardTitle className="text-lg">Operational Excellence</CardTitle>
+              <CardTitle className="text-lg">Process Improvement in Claims Operations</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">Drive continuous improvement and operational efficiency.</p>
-              <div className="space-y-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Lean:</strong> Eliminate waste—waiting, defects, overprocessing</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• 8 wastes: Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion, Extra-processing</p>
-                    <p>• Value stream mapping: visualize end-to-end process</p>
-                    <p>• Pull systems: produce only what's needed, when needed</p>
-                  </div>
+              <p className="text-xs text-muted-foreground">Lean and DMAIC still apply; in a health plan the defects are pends, rework and avoidable appeals. Fix the process before automating it.</p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span><strong>Define the defect:</strong> a pended claim, a manual touch, a reprocessed claim, an overturned denial. Count each by root cause.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Six Sigma:</strong> DMAIC for process improvement</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Define: problem statement, scope, goals</p>
-                    <p>• Measure: current performance baseline</p>
-                    <p>• Analyze → Improve → Control: find root cause, implement, sustain</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span><strong>Measure before you build:</strong> pend rate, auto-adjudication rate, touches per claim, turnaround time and first-pass accuracy on today's process. The target comes from that baseline, not a generic benchmark.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>KPIs:</strong> Lead time, throughput, quality rate, utilization</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Lead time: time from request to delivery (lower = better)</p>
-                    <p>• Throughput: units/tasks completed per time period</p>
-                    <p>• Quality rate: % first-time-right (target 95%+)</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span><strong>Remove waste first:</strong> many pends trace to configuration, provider data or edit logic. A rule fix beats an AI model that learns to work around a bad rule.</span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Sparkles className="w-4 h-4 text-orange-400" />
-                    <span><strong>Kaizen:</strong> Small daily improvements compound to big gains</span>
-                  </div>
-                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Everyone's job: frontline workers identify improvement ideas</p>
-                    <p>• Rapid implementation: test in days, not months</p>
-                    <p>• Celebrate small wins—builds continuous improvement culture</p>
-                  </div>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span><strong>Then automate the residue:</strong> AI goes on the work that stays manual after the fix (attachments, correspondence, complex pends), with human review sized from the golden set.</span>
                 </div>
-              </div>
-              <div className="p-2 rounded bg-orange-500/10 border border-orange-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Toyota principle:</strong> 1% improvement daily = 37x improvement per year.</p>
+                <div className="flex items-start gap-2 text-sm">
+                  <Sparkles className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
+                  <span><strong>Control:</strong> keep the defect dashboard running after go-live; a rising pend or overturn rate is the earliest sign of model or rule drift.</span>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -948,23 +656,34 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Time zones:</strong> Overlap hours (4+ hours shared), async-first culture</span>
+                    <span><strong>Time zones:</strong> A protected overlap window, async-first culture</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
                     <p>• US/Europe overlap: 8am-12pm ET (2pm-6pm CET)</p>
-                    <p>• US/Asia overlap: 7pm-11pm PT (11am-3pm IST)</p>
+                    <p>• US/India overlap: 7:30am-9:30am ET is 6pm-8pm IST in US winter, 5pm-7pm IST during US daylight saving (IST is UTC+5:30)</p>
                     <p>• Async-first: decisions documented, not made in meetings</p>
                   </div>
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-indigo-400" />
-                    <span><strong>Culture:</strong> Hofstede dimensions—power distance, individualism, uncertainty</span>
+                    <span><strong>Working norms <NewBadge />:</strong> make challenge and decisions explicit</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• High power distance (Asia): may not challenge leaders directly</p>
-                    <p>• Low context (US/Germany): explicit, direct communication preferred</p>
-                    <p>• High context (Japan/India): read between the lines, indirect</p>
+                    <p>• Invite challenge by name: "What would make this fail?" Do not assume silence means agreement</p>
+                    <p>• Record every decision in writing, with owner and date, so every location works from the same record</p>
+                    <p>• Rotate who presents to the client, so offshore and onshore staff both build client trust</p>
+                  </div>
+                </div>
+                <div className="space-y-1 p-2 rounded bg-red-500/5 border border-red-500/20">
+                  <div className="flex items-center gap-2 text-sm">
+                    <AlertTriangle className="w-4 h-4 text-red-400" />
+                    <span><strong>Offshore PHI access <NewBadge />:</strong> the constraint that binds health plan staffing</span>
+                  </div>
+                  <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
+                    <p>• Client BAAs and contracts, and some state Medicaid contracts, restrict or forbid PHI access from outside the US</p>
+                    <p>• CMS has asked Medicare Advantage and Part D sponsors to report offshore subcontractors that handle beneficiary PHI, with an attestation, since a 2008 HPMS memo (to confirm the current CMS requirement and form)</p>
+                    <p>• Rule: before staffing, decide which roles may touch PHI from which countries, and design offshore work on de-identified or synthetic data where the contract requires it</p>
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -984,9 +703,9 @@ export default function ExecutiveBook4() {
                     <span><strong>Inclusion:</strong> Rotate meeting times, celebrate diverse holidays</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Rotate who takes early/late meetings—share the burden</p>
+                    <p>• Rotate who takes early/late meetings; share the burden</p>
                     <p>• Acknowledge Diwali, Lunar New Year, Eid alongside Western holidays</p>
-                    <p>• Annual in-person gathering: budget ~$3-5K per person</p>
+                    <p>• Annual in-person gathering: budget it explicitly per person (travel is the main cost)</p>
                   </div>
                 </div>
               </div>
@@ -1037,7 +756,7 @@ export default function ExecutiveBook4() {
                     <span><strong>CoE:</strong> Center of Excellence for standards, training, governance</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Small central team (5-15) sets standards, federated teams execute</p>
+                    <p>• Small central team sets standards, federated teams execute</p>
                     <p>• CoE owns: architecture, security, ethics, training, best practices</p>
                     <p>• Balance: central control + distributed execution</p>
                   </div>
@@ -1045,12 +764,11 @@ export default function ExecutiveBook4() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-pink-400" />
-                    <span><strong>Agile:</strong> Squads, tribes, chapters, guilds (Spotify model)</span>
+                    <span><strong>Product team:</strong> business and AI team in one room, iterating every sprint</span>
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground space-y-0.5">
-                    <p>• Squads: 6-10 people, cross-functional, own a product area</p>
-                    <p>• Tribes: collection of squads in related area (max 150 people)</p>
-                    <p>• Chapters/Guilds: cross-squad communities for skill development</p>
+                    <p>• Replaces the internal-vendor model ("build this, now build it again")</p>
+                    <p>• Copy principles, not org charts: the "Spotify model" was a 2012 snapshot; Spotify's own coaches later said it was never fully implemented and the company moved on from it</p>
                   </div>
                 </div>
               </div>
@@ -1060,6 +778,42 @@ export default function ExecutiveBook4() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className="mb-8 border-pink-500/30" id="chapter-60-operating-model" data-testid="chapter-60-operating-model">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <Building2 className="w-5 h-5 text-pink-400" />
+              <Badge variant="outline" className="border-pink-500/30">Ch 60 Extended</Badge>
+              <NewBadge />
+            </div>
+            <CardTitle className="text-lg">The AI Operating Model: Five Elements</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="p-3 rounded bg-card/50 border border-border/50 text-sm">
+                <strong>1. Portfolio classification.</strong> <span className="text-muted-foreground">Sort every idea before building: margin improvement in delivery (highest resistance, most communication), accelerators (reuse and discoverability), internal operations (fastest adoption, build credibility first), client advisory (codify each engagement), partner rather than build.</span>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50 text-sm">
+                <strong>2. One accountable owner per phase.</strong> <span className="text-muted-foreground">A responsibility matrix across discovery, design, build, adoption and run, so there is never a question of who makes the call.</span>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50 text-sm">
+                <strong>3. The business owns adoption.</strong> <span className="text-muted-foreground">The AI team facilitates. A dedicated adoption role is accountable across the lifecycle; otherwise adoption is everybody's job and nobody's.</span>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50 text-sm">
+                <strong>4. Intake and sign-off gates.</strong> <span className="text-muted-foreground">Named owners for intake and prioritization, who signs output quality, sprint cadence and demos, and how work enters the rate card.</span>
+              </div>
+              <div className="p-3 rounded bg-card/50 border border-border/50 text-sm md:col-span-2">
+                <strong>5. Reuse.</strong> <span className="text-muted-foreground">An engine built for one client is reconfigured for the next. The second deployment costs a fraction of the first: that is the difference between a products business and a projects business.</span>
+              </div>
+            </div>
+            <Link href="/executive/tech/operations">
+              <Button variant="outline" className="gap-2" data-testid="link-tech-operations">
+                Full operating model: Executive Tech, Operations
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
 
         <div className="mt-12 p-6 rounded-lg border border-rose-500/20 bg-gradient-to-r from-rose-500/5 to-pink-500/5">
           <div className="flex items-center justify-between flex-wrap gap-4">

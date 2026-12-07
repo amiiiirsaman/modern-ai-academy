@@ -3,84 +3,99 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Users, Shield, CheckCircle2, Lightbulb, AlertTriangle, Zap, Eye, UserCheck, RefreshCw, FileText, Workflow, Scale } from "lucide-react";
+import { NewBadge } from "@/components/NewBadge";
+import { Shield, CheckCircle2, Lightbulb, AlertTriangle, Zap, FileText, Workflow, Scale, Timer, HeartPulse } from "lucide-react";
 
-const tips = [
-  { icon: Lightbulb, title: "High-Stakes = HITL Required", desc: "Financial, medical, legal, and infrastructure tasks need human approval before execution.", color: "text-amber-400" },
-  { icon: AlertTriangle, title: "Confidence Thresholds", desc: "Escalate to humans when agent confidence < 80%. Low confidence = high risk of errors.", color: "text-red-400" },
-  { icon: Zap, title: "Active Learning Loop", desc: "Human corrections become training data. Each review improves the agent over time.", color: "text-green-400" },
-  { icon: Shield, title: "Audit Everything", desc: "Log all human decisions for compliance. Build audit trails from day one.", color: "text-blue-400" },
+type Mark = "new" | "updated" | undefined;
+
+const tips: { icon: typeof Lightbulb; title: string; desc: string; color: string; mark?: Mark }[] = [
+  { icon: Lightbulb, title: "High stakes means a human decides", desc: "Payment, coverage, clinical, legal and production-infrastructure actions need human approval before they execute.", color: "text-amber-400" },
+  { icon: AlertTriangle, title: "Calibrate, do not trust self-reported confidence", desc: "LLM confidence scores are poorly calibrated. Escalate on verifiable signals (failed rule checks, thin retrieval coverage, a second model disagreeing), and set any threshold against labeled outcomes.", color: "text-red-400", mark: "updated" },
+  { icon: Zap, title: "Corrections feed evals first", desc: "Human corrections go into the eval golden set and drive prompt and policy fixes. Fine-tuning comes last, only for stable, narrow tasks.", color: "text-green-400", mark: "updated" },
+  { icon: Shield, title: "Audit everything", desc: "Log every human decision and every agent action under its own identity, in write-once storage, from day one.", color: "text-blue-400" },
 ];
 
 const hitlPatterns = [
-  { pattern: "Review & Approve", trigger: "Before any agent action executes", human: "Explicit approval required", example: "AI drafts refund email → manager clicks 'Send'", risk: "High" },
-  { pattern: "Exception Handling", trigger: "Low confidence or edge cases", human: "Handle escalated cases", example: "Billing dispute → human agent takes over", risk: "Medium" },
-  { pattern: "Active Learning", trigger: "All corrections collected", human: "Correct agent outputs", example: "Code review agent learns from developer edits", risk: "Low" },
-  { pattern: "Spot Check", trigger: "Random sampling of outputs", human: "Audit random selections", example: "QA reviews 10% of agent responses daily", risk: "Medium" },
-  { pattern: "Threshold Gate", trigger: "Dollar amount or severity", human: "Approve above threshold", example: "Auto-approve < $500, human review > $500", risk: "Medium" },
+  { pattern: "Review & Approve", trigger: "Before any agent action executes", human: "Explicit approval required", example: "Agent drafts an appeal decision letter; a clinician reviews and signs", risk: "High" },
+  { pattern: "Exception Handling", trigger: "Failed rule check, missing evidence, model disagreement, or an unseen case type", human: "Handle escalated cases", example: "Provider billing dispute routed to a human analyst", risk: "Medium" },
+  { pattern: "Active Learning", trigger: "All corrections collected", human: "Correct agent outputs", example: "Reviewer edits to claim summaries become golden-set cases", risk: "Low" },
+  { pattern: "Spot Check", trigger: "Random sampling of outputs", human: "Audit random selections", example: "QA reviews a daily random sample, sized to detect the error rate you care about", risk: "Medium" },
+  { pattern: "Threshold Gate", trigger: "Dollar amount, action type or severity", human: "Approve above threshold", example: "Recoveries above a set dollar amount, and every denial, go to a human", risk: "Medium" },
 ];
 
-const useCases = [
+const useCases: { domain: string; useCase: string; risk: string; hitlType: string; automation: string; mark?: Mark }[] = [
+  {
+    domain: "Health plan UM",
+    useCase: "Utilization management / prior authorization",
+    risk: "Member harm, regulatory",
+    hitlType: "Review & Approve",
+    automation: "AI may approve or route; any denial, delay or modification for medical necessity is made by a licensed physician or qualified clinician (California SB 1120, effective 2025-01-01)",
+    mark: "new",
+  },
+  {
+    domain: "Payment integrity",
+    useCase: "Recovery or claim denial",
+    risk: "Provider abrasion, overpayment, appeals",
+    hitlType: "Threshold Gate",
+    automation: "Dollar-amount gate for human approval, plus a spot-check audit of auto-cleared items",
+    mark: "new",
+  },
   { domain: "Financial", useCase: "Wire transfer approval", risk: "Fraud, errors", hitlType: "Review & Approve", automation: "AI flags, human approves" },
-  { domain: "Medical", useCase: "AI-assisted diagnosis", risk: "Patient safety", hitlType: "Review & Approve", automation: "AI suggests, doctor decides" },
   { domain: "Legal", useCase: "Contract clause drafting", risk: "Liability", hitlType: "Review & Approve", automation: "AI drafts, lawyer reviews" },
   { domain: "Infrastructure", useCase: "Code deployments", risk: "Outages", hitlType: "Review & Approve", automation: "AI generates, engineer approves" },
-  { domain: "Customer Service", useCase: "Complex complaint handling", risk: "Customer churn", hitlType: "Exception Handling", automation: "Bot escalates edge cases" },
-  { domain: "Content Moderation", useCase: "Sensitive content review", risk: "Legal, reputation", hitlType: "Threshold Gate", automation: "AI flags, human reviews flagged" },
+  { domain: "Member and provider service", useCase: "Complex complaint handling", risk: "Grievances, churn", hitlType: "Exception Handling", automation: "Agent escalates edge cases" },
 ];
 
 const tools = [
-  { category: "Annotation Platforms", tools: "Labelbox, Scale AI, Prodigy, Snorkel", purpose: "Creating feedback datasets from human corrections", pricing: "$0.01-$1 per annotation" },
-  { category: "Review Queue UIs", tools: "Streamlit, Retool, Appsmith, Internal tools", purpose: "Building approval interfaces for human reviewers", pricing: "Free - $50/user/mo" },
-  { category: "Workflow Orchestration", tools: "Temporal, Prefect, Airflow, Step Functions", purpose: "Managing approval workflows and escalations", pricing: "Open source - cloud pricing" },
-  { category: "Audit & Compliance", tools: "Datadog, Splunk, custom logging", purpose: "Recording decisions for compliance/improvement", pricing: "Volume-based" },
+  { category: "Tool-call policy (outside the agent)", tools: "Amazon Bedrock AgentCore Policy (Cedar, GA 2026-03-03); Claude Agent SDK permission modes and hooks", purpose: "Allow or deny specific tool calls the agent cannot override" },
+  { category: "Durable approval waits", tools: "AWS Step Functions callbacks (task tokens), Temporal, LangGraph 1.2 checkpointers with strict resume", purpose: "Pause a run for hours or days and resume it exactly where it stopped" },
+  { category: "Review queue UIs", tools: "Streamlit, Retool, Appsmith, or the client's existing work queue (case management or claims system)", purpose: "Show the proposed action, its evidence and approve/reject with a reason" },
+  { category: "Labeling and golden sets", tools: "Labelbox, Scale AI, Prodigy, Snorkel", purpose: "Turn reviewer corrections into labeled eval cases" },
+  { category: "Audit logging", tools: "AWS CloudTrail, S3 Object Lock (WORM), Datadog, Splunk", purpose: "Immutable record of who approved what, when and why" },
 ];
 
-const sections = [
+const primitives2026 = [
+  { name: "LangGraph 1.2", detail: "Per-call approvals on tool calls and strict resume from a checkpoint after a human responds." },
+  { name: "Claude Agent SDK", detail: "Permission modes per tool plus hooks that run before a tool call, so code (not the prompt) decides what needs approval." },
+  { name: "Google ADK", detail: "Tool confirmation workflows that pause the agent until a person confirms." },
+  { name: "A2A 1.0", detail: "Task states input-required and auth-required, so a remote agent can stop and ask a human or request credentials." },
+];
+
+const sections: { title: string; icon: typeof Shield; mark?: Mark; items: { title: string; desc: string }[] }[] = [
   {
-    title: "Why HITL is Essential for Agents",
+    title: "Why HITL is essential for agents",
     icon: Shield,
+    mark: "updated",
     items: [
-      { title: "Full Autonomy is Risky", desc: "For high-stakes tasks, allowing agents to act without oversight creates unacceptable risk. A single automated error in finance, healthcare, or infrastructure can cause massive damage. McKinsey estimates 30% of AI project failures stem from over-automation without proper guardrails." },
-      { title: "Safety Net Function", desc: "HITL provides a critical safety net that catches agent errors before they cause harm. Think of it like a pilot and autopilot—automation handles routine work, humans handle exceptions and critical decisions. This hybrid approach combines AI efficiency with human judgment." },
-      { title: "Quality Assurance", desc: "Human review ensures output quality meets standards. Agents can hallucinate, miss context, or produce technically correct but inappropriate responses. HITL catches these issues. Studies show HITL systems achieve 95%+ accuracy vs 70-80% for fully automated systems on complex tasks." },
-      { title: "Trust Building", desc: "Users and stakeholders trust AI systems more when they know humans are involved. HITL builds confidence during the critical early deployment phase. As the system proves reliable, automation can gradually increase while maintaining oversight for high-risk decisions." },
-      { title: "Regulatory Compliance", desc: "Many industries legally require human oversight. GDPR Article 22: right to human review of automated decisions. FDA requires human oversight for medical AI. Financial regulations mandate human approval for large transactions. HITL isn't optional—it's often required." }
-    ]
+      { title: "Full autonomy is risky", desc: "An agent that acts without oversight on payments, coverage or infrastructure can do damage at machine speed. Prompt injection (OWASP ASI01 Agent Goal Hijack) means a document or ticket can redirect the agent, so high-risk actions need a human gate even when the model is accurate." },
+      { title: "Safety net and quality", desc: "Automation handles routine work; humans handle exceptions and decisions with legal or clinical weight. Measure the accuracy of both paths in your own pilot against labeled outcomes before widening autonomy." },
+      { title: "Trust building", desc: "Start with Review & Approve, move to threshold gates and spot checks as measured error rates allow, and keep human approval for irreversible actions." },
+      { title: "Regulatory requirements", desc: "GDPR Article 22: a right not to be subject to solely automated decisions with legal or similarly significant effects, with a right to human intervention. EU AI Act Article 14: high-risk systems must be designed for effective human oversight; Annex III obligations (including life and health insurance risk assessment and pricing) apply from 2027-12-02 under the Digital Omnibus. California SB 1120 (effective 2025-01-01): medical-necessity denials, delays or modifications must be made by a licensed physician or qualified clinician, including when a UM vendor uses AI." },
+    ],
   },
   {
-    title: "Common HITL Design Patterns",
-    icon: Workflow,
-    items: [
-      { title: "Pattern 1: Review & Approve", desc: "The agent proposes an action or generates a final output. A human must explicitly approve before execution. Nothing happens without human confirmation. Example: AI agent drafts a customer refund email, but a support manager must click 'Send'. Best for: high-stakes, irreversible actions." },
-      { title: "Pattern 2: Exception Handling", desc: "The agent operates autonomously for routine tasks but escalates to a human when: confidence score is below threshold (e.g., < 80%), an error occurs, or an edge case is detected that the agent wasn't trained for. Example: Customer service bot handles routine questions but escalates complex billing disputes to a human agent. Best for: high-volume, mostly routine tasks." },
-      { title: "Pattern 3: Active Learning", desc: "Human corrections and feedback are systematically collected. This feedback creates fine-tuning datasets. The agent improves over time based on human input. Example: A code review agent suggests changes, developers accept/reject/modify, agent learns from corrections. Creates a virtuous cycle of continuous improvement." },
-      { title: "Pattern 4: Spot Check Auditing", desc: "The agent operates autonomously, but humans randomly audit a percentage of outputs. This maintains quality without reviewing everything. Example: QA team reviews 10% of AI-generated support responses daily. Statistical sampling catches systematic issues. Balances efficiency with quality assurance." },
-      { title: "Pattern 5: Threshold-Based Gates", desc: "Define thresholds that determine automation vs. human review. Common thresholds: dollar amount (< $500 auto-approve), confidence score (> 90% auto-approve), customer tier (VIP always human), action type (delete always human). Enables intelligent automation that knows its limits." }
-    ]
-  },
-  {
-    title: "Implementing HITL in AgentCore",
+    title: "Implementing HITL on AWS",
     icon: Zap,
+    mark: "updated",
     items: [
-      { title: "Gateway Policy Controls", desc: "Use AgentCore's gateway to enforce HITL policies. Configure which agent actions require approval. Set confidence thresholds for escalation. Route different action types to different approval queues. Gateway logs all decisions for audit. Policy example: 'If action_type == FINANCIAL and amount > 1000, require_approval(level=MANAGER)'." },
-      { title: "Approval Workflow Setup", desc: "Define approval workflows with clear escalation paths. Level 1: Agent auto-approves low-risk. Level 2: Line reviewer approves medium-risk. Level 3: Manager approves high-risk. Level 4: Executive approves critical. Each level has SLAs and timeout handling. If approver unavailable, escalate up or queue for next available." },
-      { title: "Confidence Score Integration", desc: "Agents should output confidence scores with every action. Integrate confidence into routing logic: > 95% confidence → auto-approve. 80-95% → spot check queue. 60-80% → review queue. < 60% → mandatory human handling. Calibrate thresholds based on observed accuracy at each confidence level." },
-      { title: "Code Example: Approval Workflow", desc: "action = agent.propose_action(context). if action.requires_approval(): approval = await approval_queue.submit(action, reviewer='manager', timeout='4h'). if approval.status == 'approved': action.execute(). elif approval.status == 'rejected': handle_rejection(action, approval.feedback). else: escalate_timeout(action)." },
-      { title: "Feedback Loop Integration", desc: "When humans modify agent outputs, capture the delta. Store: original output, human corrections, correction reason. Use corrections as training data. Weekly: retrain or fine-tune on accumulated corrections. Monthly: review correction patterns to improve prompts/policies. This closes the active learning loop." }
-    ]
+      { title: "Enforce allowed tool calls outside the agent", desc: "AgentCore Gateway is the tool gateway (it exposes APIs and Lambda functions as MCP tools). AgentCore Policy (Cedar, GA 2026-03-03) permits or denies each tool call at the gateway, outside the agent's code and prompt. Policy decides allow or deny; it does not run approval queues." },
+      { title: "Build the approval wait as a durable workflow", desc: "Use a Step Functions callback with a task token, or Temporal, to park the run until a reviewer acts, with timeouts and escalation. Inside the agent, use a framework interrupt: LangGraph 1.2 per-call approvals, Claude Agent SDK permission modes and hooks, or the A2A input-required state." },
+      { title: "Approval levels", desc: "Define who approves what: auto for low risk, line reviewer for medium, manager or licensed clinician for high. Give each level an SLA, a timeout and an escalation path, and change thresholds through configuration, not a release." },
+      { title: "Escalation signals", desc: "Route to a human on verifiable signals: a failed business-rule check, retrieval that did not find supporting policy text, a second model disagreeing, or a case type absent from the golden set. If you use a score threshold, calibrate it against labeled outcomes." },
+      { title: "Avoid legacy services", desc: "SageMaker AI Augmented AI (A2I) and Ground Truth are reported in maintenance with no new customers after 2026-07-30 (secondary source). Do not start new review pipelines on them." },
+    ],
   },
   {
-    title: "Tools & Platforms for HITL",
+    title: "Feedback loop and audit",
     icon: FileText,
+    mark: "updated",
     items: [
-      { title: "Annotation Platforms", desc: "Labelbox: Enterprise-grade annotation with active learning. Scale AI: Managed annotation workforce + platform. Prodigy: Developer-focused annotation tool (local). Snorkel: Programmatic labeling + human annotation. Use these to create structured feedback datasets from human corrections. Cost: $0.01-$1 per annotation depending on complexity." },
-      { title: "Review Queue UIs", desc: "Build simple interfaces where humans review and approve agent outputs. Streamlit: Python-based, quick prototyping, free. Retool: Low-code, integrates with DBs/APIs, $50/user. Appsmith: Open-source alternative to Retool. Key features needed: action preview, approve/reject buttons, feedback text field, audit log display." },
-      { title: "Workflow Orchestration", desc: "Manage approval workflows and escalations programmatically. Temporal: Durable workflows, handles failures, open source. Prefect: Python-native, good for data pipelines. AWS Step Functions: Managed, integrates with AWS. Features: timeout handling, retry logic, parallel approvals, state persistence." },
-      { title: "Audit & Compliance Logging", desc: "Record every human decision for compliance and continuous improvement. Log: timestamp, reviewer ID, action, decision, reasoning. Store immutably—append-only logs or blockchain. Datadog, Splunk for searchable audit logs. Build dashboards: approval rates, time-to-decision, rejection reasons. Use for compliance audits and model improvement." },
-      { title: "Building a Complete HITL System", desc: "Combine these components: Agent generates action → Gateway evaluates policy → If HITL required: action → approval queue → Reviewer sees action in UI → Reviewer approves/rejects with feedback → Action executes or returns to agent → All decisions logged → Corrections fed back for training. Start simple, add sophistication as needed." }
-    ]
-  }
+      { title: "Capture the delta", desc: "Store the agent's original output, the human correction and the reason code for every reviewed item." },
+      { title: "Corrections improve evals first", desc: "Add corrected cases to the eval golden set, then fix prompts, retrieval and policies, and re-run the evals. Fine-tune only when a stable, narrow task still fails after that." },
+      { title: "Immutable audit trail", desc: "Log timestamp, reviewer identity, agent identity, action, decision and reason to write-once storage (for example S3 Object Lock) and CloudTrail. Report approval rates, time to decision and override reasons." },
+      { title: "End to end", desc: "Agent proposes an action, policy allows or blocks the tool call, the workflow parks it for review, the reviewer approves or rejects with a reason, the action executes or returns to the agent, and everything is logged." },
+    ],
+  },
 ];
 
 export default function HITLWorkflows() {
@@ -89,7 +104,7 @@ export default function HITLWorkflows() {
       <ContentPage
         badge="Production & Ops"
         title="Human-in-the-Loop (HITL) Workflows"
-        description="Design and implement human oversight patterns for AI agents. Learn when and how to require human approval, handle exceptions, and build continuous improvement loops."
+        description="Design and implement human oversight patterns for AI agents: when to require approval, how to enforce it outside the model, and how corrections improve the system."
         gradientColors="from-blue-500 to-indigo-500"
       >
         <div className="space-y-8">
@@ -105,6 +120,7 @@ export default function HITLWorkflows() {
                       </div>
                       <div>
                         <h4 className="font-medium text-sm text-foreground">{tip.title}</h4>
+                        {tip.mark ? <NewBadge kind={tip.mark} className="mt-1" /> : null}
                         <p className="text-xs text-muted-foreground mt-1">{tip.desc}</p>
                       </div>
                     </div>
@@ -116,9 +132,10 @@ export default function HITLWorkflows() {
 
           <Card className="border-blue-500/20" data-testid="table-patterns">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <Workflow className="w-5 h-5 text-blue-400" />
                 HITL Design Patterns
+                <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -153,9 +170,10 @@ export default function HITLWorkflows() {
 
           <Card className="border-blue-500/20" data-testid="table-use-cases">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <Scale className="w-5 h-5 text-blue-400" />
                 HITL Use Cases by Domain
+                <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -172,7 +190,9 @@ export default function HITLWorkflows() {
                 <TableBody>
                   {useCases.map((row, idx) => (
                     <TableRow key={idx} data-testid={`row-usecase-${idx}`}>
-                      <TableCell className="font-medium">{row.domain}</TableCell>
+                      <TableCell className="font-medium">
+                        {row.domain} {row.mark ? <NewBadge kind={row.mark} className="ml-1" /> : null}
+                      </TableCell>
                       <TableCell>{row.useCase}</TableCell>
                       <TableCell className="text-muted-foreground">{row.risk}</TableCell>
                       <TableCell><Badge variant="outline">{row.hitlType}</Badge></TableCell>
@@ -181,14 +201,42 @@ export default function HITLWorkflows() {
                   ))}
                 </TableBody>
               </Table>
+              <p className="text-xs text-muted-foreground mt-3 flex items-start gap-2">
+                <HeartPulse className="w-4 h-4 text-blue-400 shrink-0" />
+                SB 1120 source: California Senate District 13 press release (sd13.senate.ca.gov). It binds health care service plans, disability insurers and the UM vendors they contract with.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-blue-500/20" data-testid="card-hitl-primitives-2026">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
+                <Timer className="w-5 h-5 text-blue-400" />
+                HITL is now a framework primitive (2026)
+                <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="grid gap-3 md:grid-cols-2">
+                {primitives2026.map((p) => (
+                  <div key={p.name} className="rounded-lg border border-border/50 p-3">
+                    <p className="text-sm font-medium">{p.name}</p>
+                    <p className="text-sm text-muted-foreground">{p.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Ask any agent vendor: where is the approval enforced (prompt, code or policy engine), and does a pending approval survive a restart?
+              </p>
             </CardContent>
           </Card>
 
           <Card className="border-blue-500/20" data-testid="table-tools">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <FileText className="w-5 h-5 text-blue-400" />
                 Tools & Platforms for HITL
+                <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -198,7 +246,6 @@ export default function HITLWorkflows() {
                     <TableHead>Category</TableHead>
                     <TableHead>Tools</TableHead>
                     <TableHead>Purpose</TableHead>
-                    <TableHead>Pricing</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -206,8 +253,7 @@ export default function HITLWorkflows() {
                     <TableRow key={idx} data-testid={`row-tool-${idx}`}>
                       <TableCell className="font-medium">{row.category}</TableCell>
                       <TableCell>{row.tools}</TableCell>
-                      <TableCell>{row.purpose}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.pricing}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.purpose}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -220,11 +266,12 @@ export default function HITLWorkflows() {
             return (
               <Card key={sectionIdx} className="border-blue-500/20 bg-blue-500/5" data-testid={`card-section-${sectionIdx}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     <CardTitle className="text-xl leading-tight">{section.title}</CardTitle>
+                    {section.mark ? <NewBadge kind={section.mark} /> : null}
                   </div>
                 </CardHeader>
                 <CardContent>

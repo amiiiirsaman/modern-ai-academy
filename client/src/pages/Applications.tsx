@@ -1,26 +1,91 @@
 import PageLayout from "@/components/PageLayout";
+import { NewBadge } from "@/components/NewBadge";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
 import { Code, MessageSquare, Search, LineChart, Workflow, Headphones, Sparkles, Rocket, ExternalLink, Zap, RefreshCw } from "lucide-react";
-import { SiGithub, SiJira, SiSlack } from "react-icons/si";
 
 export default function Applications() {
   return (
     <PageLayout>
       <ContentPage
         title="AWS AI Applications"
-        subtitle="Production-ready AI applications and services built on AWS's agentic AI platform."
+        subtitle="Packaged AWS AI applications, their HIPAA status, and when to buy one instead of building on AgentCore."
         badge="Ready to Deploy"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Applications", href: "/applications" },
         ]}
       >
+        <section className="mb-12" data-testid="section-app-hipaa">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">At a Glance: HIPAA Status and Payer Use <NewBadge /></h2>
+          <p className="text-muted-foreground mb-6">
+            HIPAA status from the AWS HIPAA Eligible Services Reference (updated 2026-11-16). A service off the list must not touch PHI, whatever its features.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Application</th>
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">HIPAA eligible</th>
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Payer use</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Amazon Connect Customer", "Yes", "Member and provider contact center with self-service AI agents"],
+                  ["Amazon Connect Health", "Yes", "Healthcare contact center work (feature scope to confirm with AWS)"],
+                  ["AWS Quick (listed as Amazon Quick)", "Yes", "Analyst Q&A and research over medical policies, contracts and reports"],
+                  ["Kiro (IDE and CLI)", "Yes, except Kiro Web", "Engineering teams building claims and analytics software"],
+                  ["AWS Transform", "Check the list for each component", "Modernizing COBOL claims and enrollment systems"],
+                  ["Amazon Q Business", "Yes, but in maintenance (no new customers)", "Do not start new work on it; use Quick"],
+                  ["Claude Managed Agents for Amazon Bedrock", "No (preview)", "Pilot on non-PHI data only"],
+                  ["Bedrock Gateway, AWS Greenlight", "No (preview)", "Pilot on non-PHI data only"],
+                ].map(([a, h, u]) => (
+                  <tr key={a} className="border-b border-border/50 align-top">
+                    <td className="py-3 px-4 font-medium text-foreground">{a}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{h}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{u}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-buy-build">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Buy or Build: The Decision Rule <NewBadge /></h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Use a packaged application when</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "The workflow is generic (contact center, BI questions, coding help, operations triage)",
+                  "The service is on the HIPAA list if PHI is involved",
+                  "Differentiation comes from configuration and data, not custom logic",
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">Build on AgentCore when</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "The workflow carries client-specific rules: medical policy, payment integrity edits, contract terms",
+                  "The output is a decision about a member or claim that needs citations, policy checks and a human approver",
+                  "You must control the model, the tools, the audit trail and where PHI goes",
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Flagship Applications</h2>
-          
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Kiro <NewBadge kind="updated" /></h2>
           <Card className="border-purple-500/30 bg-purple-500/5 mb-6">
             <CardHeader>
               <div className="flex items-center gap-4">
@@ -29,50 +94,33 @@ export default function Applications() {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <CardTitle className="text-xl">Kiro IDE</CardTitle>
-                    <Badge className="bg-purple-500/20 text-purple-300">Autonomous Agent</Badge>
+                    <CardTitle className="text-xl">Kiro IDE and CLI</CardTitle>
+                    <Badge className="bg-purple-500/20 text-purple-300">Agentic IDE</Badge>
                     <Badge variant="outline" className="text-xs">kiro.dev</Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-1">The autonomous development agent that can work for days</p>
+                  <p className="text-sm text-muted-foreground mt-1">GA 2025-11-17; HIPAA eligible except Kiro Web</p>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Kiro is AWS's flagship autonomous coding agent that can tackle complex multi-day development tasks with minimal human intervention. Unlike traditional copilots, Kiro can plan, execute, and iterate on entire features.
+                Kiro is AWS's agentic IDE and command-line tool. Its distinguishing feature is spec-driven development: the agent turns a request into written requirements, a design and a task list that a developer reviews before code is written.
               </p>
-              
-              <div className="grid gap-4 md:grid-cols-2 mb-4">
+              <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <h4 className="font-medium mb-3">Key Capabilities</h4>
+                  <h4 className="font-medium mb-3">What it does</h4>
                   <FeatureList features={[
-                    "Autonomous multi-day task execution",
-                    "Full project understanding and navigation",
-                    "Automatic testing and debugging",
-                    "Code review and refactoring",
-                    "Documentation generation"
+                    "Spec-driven development (requirements, design, tasks)",
+                    "Agentic coding in the IDE and the CLI",
+                    "Enterprise subscriptions billed through AWS",
                   ]} />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-3">Integrations</h4>
-                  <div className="flex flex-wrap gap-3 mb-3">
-                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background/50 border border-border/50">
-                      <SiGithub className="w-4 h-4" />
-                      <span className="text-sm">GitHub</span>
-                    </div>
-                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background/50 border border-border/50">
-                      <SiJira className="w-4 h-4 text-blue-400" />
-                      <span className="text-sm">Jira</span>
-                    </div>
-                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background/50 border border-border/50">
-                      <SiSlack className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm">Slack</span>
-                    </div>
-                  </div>
+                  <h4 className="font-medium mb-3 flex flex-wrap items-center gap-2">Shared Kiro Crew <NewBadge /></h4>
                   <FeatureList features={[
-                    "Pull request automation",
-                    "Issue tracking sync",
-                    "Team notifications"
+                    "Announced at re:Invent 2026",
+                    "Team-shared agent workspace with shared memory, skills and schedules",
+                    "Moves Kiro from an individual tool to a team agent platform",
                   ]} />
                 </div>
               </div>
@@ -81,163 +129,59 @@ export default function Applications() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Amazon Quick Suite</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">AWS Quick (formerly Amazon Quick Suite) <NewBadge kind="updated" /></h2>
           <p className="text-muted-foreground mb-6">
-            A comprehensive suite of AI-powered productivity tools for enterprise users.
+            AWS's AI workspace for business users (renamed in Nov 2026; the HIPAA list still says Amazon Quick). re:Invent 2026 added Quick Docs, industry and legal solutions (preview) and Kiro integration under one license.
           </p>
-          
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <Card className="border-blue-500/30 bg-blue-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-blue-400" />
-                  Quick Chat
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Enterprise conversational AI assistant with deep business context.
-                </p>
-                <FeatureList features={[
-                  "Natural language Q&A",
-                  "Document understanding",
-                  "Multi-turn conversations"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-cyan-500/30 bg-cyan-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Search className="w-5 h-5 text-cyan-400" />
-                  Quick Research
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  AI-powered research assistant for deep analysis and insights.
-                </p>
-                <FeatureList features={[
-                  "Multi-source research",
-                  "Automated summarization",
-                  "Citation tracking"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-green-500/30 bg-green-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <LineChart className="w-5 h-5 text-green-400" />
-                  Quick Sight
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  AI-enhanced business intelligence and data visualization.
-                </p>
-                <FeatureList features={[
-                  "Natural language queries",
-                  "Auto-generated dashboards",
-                  "Insight recommendations"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-yellow-500/30 bg-yellow-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Workflow className="w-5 h-5 text-yellow-400" />
-                  Quick Flows
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Visual workflow builder for automated business processes.
-                </p>
-                <FeatureList features={[
-                  "No-code automation",
-                  "AI decision nodes",
-                  "Integration connectors"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-orange-500/30 bg-orange-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-orange-400" />
-                  Quick Automate
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Task automation with intelligent scheduling and execution.
-                </p>
-                <FeatureList features={[
-                  "Scheduled task runs",
-                  "Event-triggered actions",
-                  "Cross-app automation"
-                ]} />
-              </CardContent>
-            </Card>
+            {[
+              { icon: MessageSquare, name: "Quick Chat", desc: "Conversational assistant over company data" },
+              { icon: Search, name: "Quick Research", desc: "Multi-source research with citations" },
+              { icon: LineChart, name: "Quick Sight", desc: "BI dashboards with natural-language questions (formerly QuickSight)" },
+              { icon: Workflow, name: "Quick Flows", desc: "No-code workflows for routine tasks" },
+              { icon: Zap, name: "Quick Automate", desc: "Scheduled and event-triggered automation" },
+              { icon: Sparkles, name: "Quick Docs (preview)", desc: "Document productivity, added at re:Invent 2026" },
+            ].map((c) => (
+              <Card key={c.name} className="border-blue-500/30 bg-blue-500/5">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base flex items-center gap-2">
+                    <c.icon className="w-5 h-5 text-blue-400" />
+                    {c.name}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{c.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-reinvent-agents">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">re:Invent 2026 Agent Applications <NewBadge /></h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { name: "AWS Ops Agent", status: "Renamed from AWS DevOps Agent, 2026-12-02", desc: "Operations agent now covering networking (preview), FinOps, AI workload operations, code-change risk analysis and cross-team incident response." },
+              { name: "Shared Kiro Crew", status: "Announced re:Invent 2026", desc: "Team agent workspace in Kiro with shared memory, skills and schedules." },
+              { name: "AWS Continuum for agents", status: "Gated preview", desc: "Discovers and secures AI agents running in an AWS environment, including shadow agents nobody registered. Expect auditors to ask for this inventory." },
+              { name: "Claude Managed Agents for Amazon Bedrock", status: "Preview; not HIPAA eligible yet", desc: "AWS-operated Anthropic agent harness inside your AWS account: plans, runs code, calls tools, keeps memory stores; IAM access control; data not shared with Anthropic." },
+            ].map((a) => (
+              <Card key={a.name} className="border-emerald-500/30 bg-emerald-500/5">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base">{a.name}</CardTitle>
+                  <Badge variant="outline" className="w-fit text-xs">{a.status}</Badge>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">{a.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Enterprise Transformation Tools</h2>
-          
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Contact Center and Modernization <NewBadge kind="updated" /></h2>
           <div className="space-y-6">
-            <Card className="border-emerald-500/30 bg-emerald-500/5">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center">
-                    <RefreshCw className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl">AWS Transform Custom</CardTitle>
-                    <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">10-100x Faster Migration</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground">
-                  Any code-to-code migration powered by AI. Transform legacy codebases to modern stacks 10-100x faster than manual refactoring.
-                </p>
-                
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div>
-                    <h4 className="font-medium mb-3">Supported Migrations</h4>
-                    <FeatureList features={[
-                      "Angular to React",
-                      "VBA to Python",
-                      "Bash to Rust",
-                      "COBOL to Java",
-                      "Legacy to Modern"
-                    ]} />
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-3">Features</h4>
-                    <FeatureList features={[
-                      "Automated code analysis",
-                      "Semantic preservation",
-                      "Test generation",
-                      "Documentation sync"
-                    ]} />
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-3">Benefits</h4>
-                    <FeatureList features={[
-                      "Reduced migration risk",
-                      "Consistent code quality",
-                      "Faster time-to-value",
-                      "Lower total cost"
-                    ]} />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            
             <Card className="border-pink-500/30 bg-pink-500/5">
               <CardHeader>
                 <div className="flex items-center gap-4">
@@ -245,33 +189,47 @@ export default function Applications() {
                     <Headphones className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <CardTitle className="text-xl">Amazon Connect</CardTitle>
+                    <CardTitle className="text-xl">Amazon Connect Customer and Amazon Connect Health</CardTitle>
                     <Badge className="mt-1 bg-pink-500/20 text-pink-300">AI Contact Center</Badge>
                   </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground">
-                  AI-powered contact center with intelligent routing, real-time transcription, and agent assistance.
+                  Since 2026-04-28, "Amazon Connect" is the family name. The contact-center product is Amazon Connect Customer; Amazon Connect Health is also in the family. Both are on the AWS HIPAA eligible list.
                 </p>
-                
-                <div className="grid gap-4 md:grid-cols-2">
-                  <FeatureList features={[
-                    "Intelligent call routing",
-                    "Real-time sentiment analysis",
-                    "Automated call summaries",
-                    "Agent coaching suggestions"
-                  ]} />
-                  <FeatureList features={[
-                    "Multi-channel support",
-                    "CRM integration",
-                    "Quality monitoring",
-                    "Workforce optimization"
-                  ]} />
-                </div>
+                <FeatureList features={[
+                  "Agentic capabilities: predicts member needs and resolves across teams",
+                  "Flags when a conversation should hand off to a human",
+                  "Evaluation scores for self-service AI agents, so you can measure the bot, not just the human agents",
+                  "Payer use: member benefits and claim-status calls, provider eligibility and authorization inquiries",
+                ]} />
               </CardContent>
             </Card>
-            
+
+            <Card className="border-emerald-500/30 bg-emerald-500/5">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center">
+                    <RefreshCw className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl">AWS Transform</CardTitle>
+                    <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">Code and Mainframe Modernization</Badge>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  AI agents that analyze and convert legacy code, including mainframe COBOL, and migrate workloads (AWS Application Migration Service is now AWS Transform MGN). Speed and cost claims are vendor-reported: measure them on a pilot module before committing a client plan.
+                </p>
+                <FeatureList features={[
+                  "Payer use: COBOL claims adjudication and enrollment systems that block new payment rules",
+                  "Keep business rules traceable from old code to new, because payment integrity and audit depend on them",
+                ]} />
+              </CardContent>
+            </Card>
+
             <Card className="border-amber-500/30 bg-amber-500/5">
               <CardHeader>
                 <div className="flex items-center gap-4">
@@ -280,70 +238,17 @@ export default function Applications() {
                   </div>
                   <div>
                     <CardTitle className="text-xl">Nova Forge</CardTitle>
-                    <Badge className="mt-1 bg-amber-500/20 text-amber-300">Custom Frontier Models</Badge>
+                    <Badge className="mt-1 bg-amber-500/20 text-amber-300">Custom Model Training</Badge>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent>
                 <p className="text-muted-foreground">
-                  Build custom frontier models tailored to your enterprise needs. Starting at $100K/year for dedicated model training and hosting.
+                  Amazon's service for training custom models on Nova, one of the Nova products kept after the 2026 wind-down. Pricing is set per engagement with AWS. For most payer work, retrieval and prompt design on a current model come first; custom training is a later step with a clear eval-based business case.
                 </p>
-                
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div>
-                    <h4 className="font-medium mb-3">What You Get</h4>
-                    <FeatureList features={[
-                      "Custom model training on your data",
-                      "Dedicated inference infrastructure",
-                      "Enterprise SLA guarantees",
-                      "AWS engineering support"
-                    ]} />
-                  </div>
-                  <div>
-                    <h4 className="font-medium mb-3">Use Cases</h4>
-                    <FeatureList features={[
-                      "Domain-specific language models",
-                      "Proprietary knowledge encoding",
-                      "Specialized reasoning tasks",
-                      "Competitive differentiation"
-                    ]} />
-                  </div>
-                </div>
               </CardContent>
             </Card>
           </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Getting Started</h2>
-          
-          <Card className="border-border/50">
-            <CardContent className="pt-6">
-              <div className="grid gap-6 md:grid-cols-3">
-                <div className="text-center p-4">
-                  <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-purple-400 font-bold">1</span>
-                  </div>
-                  <h4 className="font-medium mb-2">Choose Your Tool</h4>
-                  <p className="text-sm text-muted-foreground">Select the application that matches your use case</p>
-                </div>
-                <div className="text-center p-4">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-blue-400 font-bold">2</span>
-                  </div>
-                  <h4 className="font-medium mb-2">Configure Access</h4>
-                  <p className="text-sm text-muted-foreground">Set up SSO and permissions for your team</p>
-                </div>
-                <div className="text-center p-4">
-                  <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-green-400 font-bold">3</span>
-                  </div>
-                  <h4 className="font-medium mb-2">Start Building</h4>
-                  <p className="text-sm text-muted-foreground">Deploy and scale with AWS infrastructure</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </section>
       </ContentPage>
     </PageLayout>

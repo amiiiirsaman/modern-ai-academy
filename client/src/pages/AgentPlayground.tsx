@@ -29,26 +29,21 @@ import { apiRequest } from "@/lib/queryClient";
 import { 
   Send, Bot, User, Settings, Shield, Loader2, Sparkles, RotateCcw, Cpu, AlertCircle,
   Wrench, MessageSquare, ChevronDown, ChevronRight, Database, Globe, Code, FileText,
-  Calculator, Search, Zap, Clock, Download, Copy, Eye, EyeOff, Terminal, Activity
+  Calculator, Search, Zap, Download, Copy, Terminal, Activity
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
-interface TraceStep {
-  id: string;
-  type: "thinking" | "tool_call" | "tool_result" | "response";
-  content: string;
-  timestamp: Date;
-  toolName?: string;
-  duration?: number;
-}
+import { NewBadge } from "@/components/NewBadge";
 
 interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
   blocked?: boolean;
-  trace?: TraceStep[];
 }
+
+/** Mirrors server/routes.ts: current Claude models ignore temperature, so only show it for other models. */
+const usesTemperature = (modelId: string) =>
+  !!modelId && (!/anthropic\.claude/i.test(modelId) || /claude-3/i.test(modelId)); // claude-3 IDs are legacy (retired)
 
 interface AgentTool {
   id: string;
@@ -64,7 +59,6 @@ interface AgentConfig {
   systemPrompt: string;
   temperature: number;
   maxTokens: number;
-  enableTracing: boolean;
   tools: AgentTool[];
   guardrails: {
     blockPII: boolean;
@@ -100,8 +94,8 @@ const examplePrompts = [
     category: "Implementation",
   },
   {
-    title: "Multi-Agent Design",
-    prompt: "Design a multi-agent system for an e-commerce customer service application.",
+    title: "Single Agent First",
+    prompt: "A health plan wants agents for claims intake. When is one agent with good tools enough, and what evidence would justify splitting it into multiple agents?",
     category: "Design",
   },
   {
@@ -119,12 +113,46 @@ const examplePrompts = [
     prompt: "How do I set up content filtering and safety guardrails for my agent?",
     category: "Security",
   },
+  {
+    title: "Prior Auth Agent (Payer)",
+    prompt: "Design an agent that checks a prior authorization request against a medical policy. Which tools does it need, which are read-only, and where must a human approve?",
+    category: "Health Plans",
+  },
+  {
+    title: "Payment Integrity Controls (Payer)",
+    prompt: "An agent flags claim lines for payment integrity review. List the controls needed for PHI, prompt injection from attached documents, and an audit trail for each finding.",
+    category: "Health Plans",
+  },
+];
+
+// Health plan identifiers the server's pattern checks do not cover. Checked in the browser
+// before sending when "Block PII" is on. Pattern checks only; not Bedrock Guardrails.
+const HEALTH_ID_PATTERNS: { label: string; pattern: RegExp }[] = [
+  // Medicare Beneficiary Identifier: 11 characters, letters exclude S, L, O, I, B, Z
+  { label: "Medicare MBI", pattern: /\b[1-9][AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d-?[AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d-?[AC-HJKMNP-RT-Y]{2}\d{2}\b/i },
+  { label: "member or subscriber ID", pattern: /\b(member|subscriber|policy)\s*(id|#|no\.?|number)\s*[:#]?\s*[A-Z0-9]{6,}\b/i },
+  { label: "date of birth", pattern: /\b(dob|date of birth|born)\b\s*[:\s]\s*\d{1,4}[/-]\d{1,2}[/-]\d{1,4}/i },
+];
+
+function findHealthIdentifier(text: string): string | null {
+  const hit = HEALTH_ID_PATTERNS.find((p) => p.pattern.test(text));
+  return hit ? hit.label : null;
+}
+
+// Static, labeled illustration of one Converse tool-use turn. Not produced by any call.
+const STATIC_TRACE: { label: string; detail: string; icon: typeof Database; color: string }[] = [
+  { label: "Request", detail: "messages plus toolConfig (tool names, descriptions, JSON input schemas) sent to Converse", icon: Send, color: "text-purple-400" },
+  { label: "toolUse", detail: "model replies with stopReason \"tool_use\" and a toolUse block: toolUseId, tool name, JSON input (for example calculator {\"expression\": \"1250 * 0.8\"})", icon: Wrench, color: "text-blue-400" },
+  { label: "Your code runs the tool", detail: "the application, not the model, executes it with least-privilege credentials and validates the input", icon: Terminal, color: "text-amber-400" },
+  { label: "toolResult", detail: "next request carries a toolResult block with the same toolUseId and the output (or an error status)", icon: Database, color: "text-green-400" },
+  { label: "Final answer", detail: "model replies with stopReason \"end_turn\" and text; usage reports input, output and cache tokens for each call", icon: MessageSquare, color: "text-cyan-400" },
 ];
 
 const defaultSystemPrompt = `You are a helpful AI assistant focused on Agentic AI technologies. You can help users learn about:
 
-- Amazon Bedrock and foundation models
-- AgentCore for production agent deployment
+- Amazon Bedrock and foundation models (current Claude lineup: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2)
+- AgentCore for production agent deployment (Runtime, Gateway, Identity, Policy, Evaluations)
+- MCP (spec 2026-07-28, governed by the Agentic AI Foundation) and A2A 1.0
 - Strands Agents framework for building agents
 - Multi-agent orchestration patterns
 - Memory systems and knowledge graphs
@@ -133,21 +161,12 @@ const defaultSystemPrompt = `You are a helpful AI assistant focused on Agentic A
 
 Provide accurate, educational responses with practical examples when appropriate.`;
 
-function generateMockTrace(): TraceStep[] {
-  return [
-    { id: "1", type: "thinking", content: "Analyzing user query and determining the best approach...", timestamp: new Date(), duration: 120 },
-    { id: "2", type: "tool_call", content: "Searching knowledge base for relevant information", timestamp: new Date(), toolName: "knowledge_base", duration: 450 },
-    { id: "3", type: "tool_result", content: "Found 3 relevant documents about AgentCore architecture", timestamp: new Date(), toolName: "knowledge_base", duration: 50 },
-    { id: "4", type: "thinking", content: "Synthesizing information from knowledge base results...", timestamp: new Date(), duration: 200 },
-    { id: "5", type: "response", content: "Generating comprehensive response based on analysis", timestamp: new Date(), duration: 180 },
-  ];
-}
-
 const curriculumSystemPrompt = `You are an expert AI assistant specializing in Agentic AI education. You answer questions ONLY from the Agentic AI curriculum covered in this platform. Your knowledge includes:
 
 CORE TOPICS:
-- Amazon Bedrock: Foundation models, Knowledge Bases, Agents, Guardrails
-- AgentCore: Production agent deployment, scaling, monitoring
+- Amazon Bedrock: Foundation models, Managed Knowledge Base, Guardrails (Bedrock Agents Classic is legacy, in maintenance)
+- AgentCore: Production agent deployment, scaling, monitoring, Policy, Evaluations, Identity
+- Protocols: MCP (spec 2026-07-28, stateless) and A2A 1.0, both under the Agentic AI Foundation
 - Strands Agents: Framework for building production agents
 - Multi-Agent Systems: Orchestration, supervisor patterns, collaboration
 - Memory Systems: Short-term, long-term, episodic memory for agents
@@ -169,15 +188,14 @@ export default function AgentPlayground() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [showConfig, setShowConfig] = useState(true);
-  const [selectedMessageTrace, setSelectedMessageTrace] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("chat");
   const [curriculumMode, setCurriculumMode] = useState(false);
   const [config, setConfig] = useState<AgentConfig>({
-    model: "gpt-4o",
+    // Empty until /api/models answers; the first served model becomes the default.
+    model: "",
     systemPrompt: defaultSystemPrompt,
     temperature: 0.7,
     maxTokens: 2048,
-    enableTracing: true,
     tools: defaultTools,
     guardrails: {
       blockPII: true,
@@ -191,6 +209,12 @@ export default function AgentPlayground() {
   const { data: models = [] } = useQuery<Model[]>({
     queryKey: ["/api/models"],
   });
+
+  useEffect(() => {
+    if (models.length > 0 && !models.some((m) => m.id === config.model)) {
+      setConfig((prev) => ({ ...prev, model: models[0].id }));
+    }
+  }, [models, config.model]);
 
   const chatMutation = useMutation({
     mutationFn: async (userMessage: string) => {
@@ -213,12 +237,8 @@ export default function AgentPlayground() {
         content: data.response,
         timestamp: new Date(),
         blocked: data.blocked,
-        trace: config.enableTracing ? generateMockTrace() : undefined,
       };
       setMessages((prev) => [...prev, assistantMessage]);
-      if (config.enableTracing) {
-        setSelectedMessageTrace(messages.length + 1);
-      }
     },
     onError: (error: any) => {
       toast({
@@ -231,6 +251,18 @@ export default function AgentPlayground() {
 
   const handleSend = () => {
     if (!input.trim() || chatMutation.isPending) return;
+
+    if (config.guardrails.blockPII) {
+      const found = findHealthIdentifier(input);
+      if (found) {
+        toast({
+          title: "Message not sent",
+          description: `It looks like it contains a ${found}. This sandbox must never receive real PHI; use synthetic data.`,
+          variant: "destructive",
+        });
+        return;
+      }
+    }
 
     const userMessage: ChatMessage = {
       role: "user",
@@ -255,7 +287,6 @@ export default function AgentPlayground() {
 
   const clearChat = () => {
     setMessages([]);
-    setSelectedMessageTrace(null);
   };
 
   const toggleTool = (toolId: string) => {
@@ -295,27 +326,79 @@ export default function AgentPlayground() {
 
   const enabledToolsCount = config.tools.filter((t) => t.enabled).length;
 
-  const TraceStepIcon = ({ type }: { type: TraceStep["type"] }) => {
-    switch (type) {
-      case "thinking": return <Activity className="w-3 h-3 text-purple-400" />;
-      case "tool_call": return <Wrench className="w-3 h-3 text-blue-400" />;
-      case "tool_result": return <Terminal className="w-3 h-3 text-green-400" />;
-      case "response": return <MessageSquare className="w-3 h-3 text-cyan-400" />;
-    }
-  };
-
   return (
     <PageLayout>
       <ContentPage
         title="Agent Playground"
         subtitle="Test and experiment with AI agents in a live sandbox environment"
-        badge="Interactive"
+        badge="Interactive · Updated Dec 2026"
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Development", href: "/agent-playground" },
-          { label: "Agent Playground", href: "/agent-playground" },
+          { label: "Development", href: "/development/playground" },
+          { label: "Agent Playground", href: "/development/playground" },
         ]}
       >
+        <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/5 p-4 text-sm" data-testid="playground-model-note">
+          <div className="mb-2">
+            <NewBadge kind="updated" />
+          </div>
+          <p className="text-muted-foreground">
+            The server offers one model: the Bedrock model ID set in <code>BEDROCK_MODEL_ID</code>. The current
+            Claude lineup is Claude Opus 5.5 (recommended default), Claude Sonnet 5.5, Claude Haiku 5.5 and Claude
+            Fable 5.2 for the hardest agentic work.
+          </p>
+          <p className="text-muted-foreground mt-2">
+            Temperature is a legacy control for current Claude models: API version 2026-10-21 removed
+            <code> temperature</code>, <code>top_p</code> and <code>top_k</code>, so the slider appears only for other
+            models. Current Claude is steered by <code>effort</code>; this playground does not send it yet, so the
+            model runs at its default effort.
+          </p>
+          <p className="text-muted-foreground mt-2" data-testid="playground-simulated-note">
+            <NewBadge className="mr-2" />
+            <span className="text-foreground font-medium">Sandbox limits.</span> Tool toggles are not executed in this
+            sandbox; responses come from the model alone. The diagram below shows what a real tool-use trace contains.
+            Guardrails here are simple pattern checks on your message, not Bedrock Guardrails.
+          </p>
+          <p className="text-muted-foreground mt-2" data-testid="playground-phi-note">
+            <NewBadge className="mr-2" />
+            <span className="text-foreground font-medium">No real PHI.</span> Use synthetic member and claim data only.
+            With Block PII on, messages that look like they contain a Medicare MBI, member ID or date of birth are
+            stopped in the browser before they are sent.
+          </p>
+        </div>
+
+        <Card className="mb-6 border-cyan-500/30 bg-cyan-500/5" data-testid="static-trace-diagram">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Activity className="w-5 h-5 text-cyan-400" />
+              What a real agent trace looks like <NewBadge />
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="text-sm">
+            <p className="text-muted-foreground mb-3">
+              Static diagram of one tool-use turn with the Bedrock Converse API. This sandbox does not run tools, so it
+              shows no trace for your messages; a production trace is built from these blocks, not narrated by the model.
+            </p>
+            <ol className="space-y-2">
+              {STATIC_TRACE.map((step, i) => (
+                <li key={step.label} className="flex items-start gap-2">
+                  <Badge variant="outline" className="text-[10px] shrink-0">{i + 1}</Badge>
+                  <step.icon className={`w-4 h-4 mt-0.5 shrink-0 ${step.color}`} />
+                  <div>
+                    <span className="font-medium text-foreground">{step.label}</span>
+                    <span className="text-muted-foreground">: {step.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs text-muted-foreground mt-3">
+              What to log for audit: every toolUse input, every toolResult, the stopReason and usage per call, and the
+              identity the tool ran as. In a payer setting, any write (a determination, a claim adjustment) waits for a
+              human approval step between 2 and 3.
+            </p>
+          </CardContent>
+        </Card>
+
         <div className="flex items-center gap-2 flex-wrap mb-6" data-testid="enabled-tools-display">
           {config.tools.filter(t => t.enabled).map(tool => (
             <Badge key={tool.id} variant="outline" className="text-xs gap-1">
@@ -336,9 +419,6 @@ export default function AgentPlayground() {
                       <Badge variant="outline" className="text-xs">
                         {models.find((m) => m.id === config.model)?.name || config.model}
                       </Badge>
-                    )}
-                    {config.enableTracing && (
-                      <Badge className="bg-cyan-500/20 text-cyan-300 text-xs">Tracing On</Badge>
                     )}
                   </div>
                   <div className="flex items-center gap-1">
@@ -381,10 +461,12 @@ export default function AgentPlayground() {
                   <div className="space-y-4">
                     {messages.length === 0 && (
                       <div className="text-center py-8">
-                        <Bot className="w-12 h-12 text-muted-foreground/50 mx-auto mb-4" />
-                        <p className="text-muted-foreground">
-                          Start a conversation with your AI agent
-                        </p>
+                        <div className="flex items-center justify-center gap-3">
+                          <Bot className="w-12 h-12 text-muted-foreground/50 shrink-0" />
+                          <p className="text-muted-foreground">
+                            Start a conversation with your AI agent
+                          </p>
+                        </div>
                         <p className="text-sm text-muted-foreground/70 mt-2 mb-6">
                           Configure the agent settings on the right, or try an example prompt below
                         </p>
@@ -439,24 +521,6 @@ export default function AgentPlayground() {
                               <p className="text-xs opacity-50">
                                 {message.timestamp.toLocaleTimeString()}
                               </p>
-                              {message.trace && (
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-auto py-0.5 px-1 text-xs"
-                                  onClick={() => setSelectedMessageTrace(
-                                    selectedMessageTrace === index ? null : index
-                                  )}
-                                  data-testid={`button-toggle-trace-${index}`}
-                                >
-                                  {selectedMessageTrace === index ? (
-                                    <EyeOff className="w-3 h-3 mr-1" />
-                                  ) : (
-                                    <Eye className="w-3 h-3 mr-1" />
-                                  )}
-                                  Trace
-                                </Button>
-                              )}
                             </div>
                           </div>
                           {message.role === "user" && (
@@ -465,40 +529,6 @@ export default function AgentPlayground() {
                             </div>
                           )}
                         </div>
-                        {message.trace && selectedMessageTrace === index && (
-                          <div className="ml-11 mt-2 mb-4 p-3 bg-muted/50 rounded-lg border border-border/50" data-testid={`trace-view-${index}`}>
-                            <div className="flex items-center gap-2 mb-2 text-xs text-muted-foreground">
-                              <Activity className="w-3 h-3" />
-                              Agent Execution Trace
-                            </div>
-                            <div className="space-y-2">
-                              {message.trace.map((step) => (
-                                <div key={step.id} className="flex items-start gap-2 text-xs">
-                                  <div className="mt-0.5">
-                                    <TraceStepIcon type={step.type} />
-                                  </div>
-                                  <div className="flex-1">
-                                    <div className="flex items-center gap-2 flex-wrap">
-                                      <span className="font-medium capitalize">{step.type.replace("_", " ")}</span>
-                                      {step.toolName && (
-                                        <Badge variant="outline" className="text-[10px] py-0">
-                                          {step.toolName}
-                                        </Badge>
-                                      )}
-                                      {step.duration && (
-                                        <span className="text-muted-foreground flex items-center gap-1">
-                                          <Clock className="w-3 h-3" />
-                                          {step.duration}ms
-                                        </span>
-                                      )}
-                                    </div>
-                                    <p className="text-muted-foreground mt-0.5">{step.content}</p>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
                       </div>
                     ))}
                     {chatMutation.isPending && (
@@ -531,7 +561,7 @@ export default function AgentPlayground() {
                     />
                     <Button
                       onClick={handleSend}
-                      disabled={!input.trim() || chatMutation.isPending}
+                      disabled={!input.trim() || chatMutation.isPending || !config.model}
                       className="bg-gradient-to-r from-purple-600 to-blue-600"
                       data-testid="button-send-message"
                     >
@@ -559,11 +589,11 @@ export default function AgentPlayground() {
                         key={idx}
                         variant="outline"
                         size="sm"
-                        className="text-left justify-start h-auto py-2"
+                        className="text-left justify-start h-auto py-2 whitespace-normal min-w-0"
                         onClick={() => handleExampleClick(example.prompt)}
                         data-testid={`button-example-${idx}`}
                       >
-                        <div>
+                        <div className="min-w-0 break-words">
                           <div className="font-medium text-xs">{example.title}</div>
                           <div className="text-[10px] text-muted-foreground">{example.category}</div>
                         </div>
@@ -613,26 +643,38 @@ export default function AgentPlayground() {
                       <CardContent className="space-y-4 flex-1 overflow-y-auto">
                         <div className="space-y-2">
                           <Label className="text-sm">Model</Label>
-                          <Select
-                            value={config.model}
-                            onValueChange={(value) =>
-                              setConfig((prev) => ({ ...prev, model: value }))
-                            }
-                          >
-                            <SelectTrigger data-testid="select-model">
-                              <SelectValue placeholder="Select a model" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {models.map((model) => (
-                                <SelectItem key={model.id} value={model.id}>
-                                  <div className="flex items-center gap-2">
-                                    <Cpu className="w-4 h-4 text-muted-foreground" />
-                                    {model.name}
-                                  </div>
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+                          {models.length === 0 ? (
+                            <p className="text-xs text-amber-400" data-testid="text-no-model">
+                              No model configured on the server. Set BEDROCK_MODEL_ID to a current Bedrock model ID.
+                            </p>
+                          ) : models.length === 1 ? (
+                            <div className="flex items-center gap-2 text-sm rounded-md border border-border/50 px-3 py-2" data-testid="text-model">
+                              <Cpu className="w-4 h-4 text-muted-foreground" />
+                              <span>{models[0].name}</span>
+                              <code className="text-xs text-muted-foreground truncate">{models[0].id}</code>
+                            </div>
+                          ) : (
+                            <Select
+                              value={config.model}
+                              onValueChange={(value) =>
+                                setConfig((prev) => ({ ...prev, model: value }))
+                              }
+                            >
+                              <SelectTrigger data-testid="select-model">
+                                <SelectValue placeholder="Select a model" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {models.map((model) => (
+                                  <SelectItem key={model.id} value={model.id}>
+                                    <div className="flex items-center gap-2">
+                                      <Cpu className="w-4 h-4 text-muted-foreground" />
+                                      {model.name}
+                                    </div>
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
                         </div>
 
                         <div className="space-y-2">
@@ -651,9 +693,10 @@ export default function AgentPlayground() {
                           />
                         </div>
 
+                        {usesTemperature(config.model) && (
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
-                            <Label className="text-sm">Temperature</Label>
+                            <Label className="text-sm">Temperature (legacy models only)</Label>
                             <span className="text-xs text-muted-foreground">
                               {config.temperature.toFixed(1)}
                             </span>
@@ -669,9 +712,10 @@ export default function AgentPlayground() {
                             data-testid="slider-temperature"
                           />
                           <p className="text-xs text-muted-foreground">
-                            0 = deterministic, 1 = maximum creativity
+                            0 = deterministic, 1 = maximum creativity. Not accepted by current Claude models.
                           </p>
                         </div>
+                        )}
 
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
@@ -689,22 +733,6 @@ export default function AgentPlayground() {
                             max={4096}
                             step={256}
                             data-testid="slider-max-tokens"
-                          />
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2 border-t border-border/50">
-                          <div>
-                            <Label className="text-sm">Enable Tracing</Label>
-                            <p className="text-xs text-muted-foreground">
-                              Show agent reasoning steps
-                            </p>
-                          </div>
-                          <Switch
-                            checked={config.enableTracing}
-                            onCheckedChange={(checked) =>
-                              setConfig((prev) => ({ ...prev, enableTracing: checked }))
-                            }
-                            data-testid="switch-enable-tracing"
                           />
                         </div>
 
@@ -737,7 +765,7 @@ export default function AgentPlayground() {
                         Available Tools
                       </CardTitle>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Select which tools the agent can use during conversations
+                        Shown for design practice only: toggles are not sent to the model in this sandbox
                       </p>
                     </CardHeader>
                     <CardContent className="space-y-3">
@@ -801,7 +829,7 @@ export default function AgentPlayground() {
                         <div>
                           <Label className="text-sm">Block PII</Label>
                           <p className="text-xs text-muted-foreground">
-                            Detect SSN, credit cards, emails
+                            SSN, card numbers, emails, plus Medicare MBI, member ID and DOB (pattern checks only; never paste real PHI)
                           </p>
                         </div>
                         <Switch
@@ -863,10 +891,10 @@ export default function AgentPlayground() {
                     <CardContent className="pt-4">
                       <h4 className="font-medium text-yellow-300 text-sm mb-2">Guardrails Tips</h4>
                       <ul className="text-xs text-muted-foreground space-y-1">
-                        <li>PII detection uses regex + ML for high accuracy</li>
-                        <li>Harmful content filter uses Bedrock Guardrails API</li>
-                        <li>Code execution blocks common injection patterns</li>
-                        <li>All violations are logged for audit purposes</li>
+                        <li>These toggles run simple regex checks on your latest message only</li>
+                        <li>They do not inspect model output or tool results</li>
+                        <li>In production use Bedrock Guardrails plus policy enforced outside the model</li>
+                        <li>Regex checks miss paraphrased or indirect prompt injection</li>
                       </ul>
                     </CardContent>
                   </Card>

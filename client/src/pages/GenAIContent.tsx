@@ -1,715 +1,315 @@
+import { Link } from "wouter";
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { 
-  Brain, Cpu, Wand2, Database, MessageSquare, Shield, 
-  TrendingUp, Zap, Code, Layers, Settings, BarChart3, 
-  Building2, Sparkles, BookOpen, CheckCircle2
+import {
+  Brain, Cpu, Database, MessageSquare, Shield,
+  Zap, Code, Layers, Settings, BarChart3, CheckCircle2, ArrowRight
 } from "lucide-react";
 
-const genaiContent = {
-  foundations: {
-    title: "Part I: Foundations of Generative AI",
+/*
+ * GenAI knowledge base index, rebuilt in the December 2026 refresh.
+ * Each chapter is two or three decision bullets plus a link to the canonical page,
+ * so facts live in one place. Sources: docs/investigations/industry-update-2026-12.md
+ * and docs/investigations/cloud-services-2026-12.md.
+ */
+
+type Chapter = {
+  title: string;
+  bullets: string[];
+  links: { label: string; href: string }[];
+  isNew?: boolean;
+};
+
+type Part = {
+  key: string;
+  title: string;
+  icon: typeof Brain;
+  color: string;
+  chapters: Chapter[];
+};
+
+const parts: Part[] = [
+  {
+    key: "foundations",
+    title: "Part I: Foundations",
     icon: Brain,
     color: "purple",
     chapters: [
       {
-        num: 1,
-        title: "Understanding Generative AI Fundamentals",
-        topics: [
-          {
-            name: "Core Definition",
-            items: [
-              "Generative AI creates new, original content (text, images, audio, code) by learning patterns from training data",
-              "Unlike traditional AI that classifies existing data, generative AI produces novel outputs that have never existed before",
-              "Generative models learn probability distributions over datasets to create similar data points"
-            ]
-          },
-          {
-            name: "Historical Context",
-            items: [
-              "Neural networks introduced the ability to learn complex, non-linear patterns in the 1990s-2000s",
-              "Deep Learning Breakthrough (2012): AlexNet's victory in ImageNet sparked the deep learning revolution",
-              "Transformer Architecture (2017): 'Attention is All You Need' enabled massive parallelization and scaling",
-              "GPT-1 and BERT (2018): Demonstrated pre-training paradigm for language models"
-            ]
-          },
-          {
-            name: "Key Applications",
-            items: [
-              "Text Generation: Content creation, code generation, translation, summarization",
-              "Image Generation: Art creation, product design, marketing materials",
-              "Audio/Video: Voice synthesis, music generation, video production",
-              "Code Generation: GitHub Copilot, Amazon CodeWhisperer, Cursor"
-            ]
-          }
-        ]
+        title: "What generative AI is, and where it pays",
+        bullets: [
+          "Models predict the next token; chat, code and agents are all built on that loop. Output is probabilistic, so every production use needs an evaluation and a human check where errors are costly.",
+          "Coding is the lead commercial use case in 2026. For health plans, the first wins are summarizing claims, appeals and prior-authorization packets, policy Q&A with citations, and correspondence drafts.",
+        ],
+        links: [{ label: "Foundations", href: "/genai/fundamentals" }],
       },
       {
-        num: 2,
-        title: "Transformer Architecture Deep Dive",
-        topics: [
-          {
-            name: "Self-Attention Mechanism",
-            items: [
-              "Self-attention computes relationships between all tokens in a sequence simultaneously",
-              "Query, Key, Value matrices enable parallel computation of attention weights",
-              "Multi-head attention allows capturing different types of relationships",
-              "Positional encodings add sequence order information to the model"
-            ]
-          },
-          {
-            name: "Architecture Components",
-            items: [
-              "Encoder: Processes input sequence into contextual representations",
-              "Decoder: Generates output sequence using encoder representations and self-attention",
-              "Feed-Forward Networks: Process attention outputs through dense layers",
-              "Layer Normalization: Stabilizes training and improves convergence"
-            ]
-          },
-          {
-            name: "Scaling Laws",
-            items: [
-              "Model performance improves predictably with scale (parameters, data, compute)",
-              "Chinchilla scaling: Optimal compute allocation between model size and data",
-              "Emergent abilities appear at specific scale thresholds",
-              "Power law relationships govern performance improvements"
-            ]
-          }
-        ]
+        title: "Transformers, scale and cost",
+        bullets: [
+          "Every frontier model is a Transformer. Open-weight leaders are mixture-of-experts: Muse Spark Open has 816B total parameters and runs 42B per token.",
+          "Compute tracks active parameters and context length; self-hosting memory tracks total parameters. Vendors do not disclose closed-model sizes, so compare on your own tasks.",
+        ],
+        links: [{ label: "Foundations", href: "/genai/fundamentals" }],
       },
-      {
-        num: 3,
-        title: "Large Language Models (LLMs)",
-        topics: [
-          {
-            name: "LLM Fundamentals",
-            items: [
-              "LLMs are neural networks trained on massive text corpora to predict next tokens",
-              "Parameters range from billions (7B) to trillions (GPT-4 estimated 1.7T)",
-              "Context windows: GPT-4 (128K), Claude (200K), Gemini (1M+ tokens)",
-              "Tokenization breaks text into subword units for processing"
-            ]
-          },
-          {
-            name: "Training Process",
-            items: [
-              "Pre-training: Unsupervised learning on large text corpora (books, web, code)",
-              "Fine-tuning: Task-specific training on curated datasets",
-              "RLHF: Reinforcement Learning from Human Feedback for alignment",
-              "Instruction tuning: Training to follow diverse instructions"
-            ]
-          },
-          {
-            name: "Emergent Abilities",
-            items: [
-              "In-context learning: Learning from examples in the prompt without weight updates",
-              "Chain-of-thought reasoning: Step-by-step problem solving",
-              "Code generation and debugging capabilities",
-              "Multilingual translation and understanding"
-            ]
-          }
-        ]
-      }
-    ]
+    ],
   },
-  models: {
-    title: "Part II: Foundation Models & Cloud Providers",
+  {
+    key: "models",
+    title: "Part II: Models and Platforms",
     icon: Layers,
     color: "blue",
     chapters: [
       {
-        num: 4,
-        title: "Foundation Models Landscape",
-        topics: [
-          {
-            name: "OpenAI Models",
-            items: [
-              "GPT-4o: Multimodal flagship, text/image/audio, $5/$15 per 1M tokens",
-              "GPT-4 Turbo: 128K context, optimized for speed, lower cost than GPT-4",
-              "o1 Series: Reasoning models with extended thinking, AIME 83% accuracy",
-              "GPT-3.5 Turbo: Cost-effective for simpler tasks, $0.50/$1.50 per 1M tokens"
-            ]
-          },
-          {
-            name: "Anthropic Claude",
-            items: [
-              "Claude 4 Opus: Most capable, complex reasoning, $15/$75 per 1M tokens",
-              "Claude 4 Sonnet: Balanced performance/cost, $3/$15 per 1M tokens",
-              "Claude 3.5 Haiku: Fast and affordable, $0.25/$1.25 per 1M tokens",
-              "Extended thinking mode for complex reasoning tasks"
-            ]
-          },
-          {
-            name: "Google Gemini",
-            items: [
-              "Gemini 2.5 Pro: 1M+ context, multimodal, competitive with GPT-4",
-              "Gemini Flash: Optimized for speed and cost efficiency",
-              "Native multimodal understanding (text, image, video, audio)",
-              "Deep Google Cloud and Workspace integration"
-            ]
-          },
-          {
-            name: "Open Source Models",
-            items: [
-              "Meta Llama 3.1: 8B/70B/405B parameters, permissive license",
-              "Mistral: 7B/8x7B MoE, excellent performance-to-size ratio",
-              "DeepSeek-R1: Reasoning model, 96-98% cheaper than o1",
-              "Qwen, Falcon, and other community models"
-            ]
-          }
-        ]
+        title: "The model landscape (Dec 2026)",
+        bullets: [
+          "Default pick: Claude Opus 5.5 ($4 / $20 per 1M tokens, Anthropic's recommendation). Hardest work: Claude Fable 5.2 or GPT-6.2 Astra ($8 / $40). High volume: Claude Haiku 5.5 or GPT-6 Luna (from $0.10 / $0.50).",
+          "Open weights: Kimi K3.1 Pro leads, followed by Muse Spark Open, Mistral Large 4 (about 1.05T MoE, about 52B active, open weights, Oct 2026), Mistral Small 4 (Apache 2.0), DeepSeek V4, Qwen4 and Amazon Ergo. Check license terms before self-hosting.",
+          "Route by step: use the cheapest model and effort that passes each step's eval.",
+        ],
+        links: [{ label: "Models and selection guide", href: "/genai/models" }],
       },
       {
-        num: 5,
-        title: "Cloud Providers and AI Services",
-        topics: [
-          {
-            name: "AWS Bedrock",
-            items: [
-              "Unified API for multiple foundation models (Claude, Llama, Titan, Mistral)",
-              "Knowledge Bases for RAG with managed vector storage",
-              "Agents for autonomous task completion",
-              "AgentCore for production deployment and governance"
-            ]
-          },
-          {
-            name: "Azure OpenAI",
-            items: [
-              "Enterprise-grade GPT-4 and GPT-4o access",
-              "Private endpoints and data residency options",
-              "Integration with Azure AI Studio and Copilot Studio",
-              "Responsible AI features and content filtering"
-            ]
-          },
-          {
-            name: "Google Vertex AI",
-            items: [
-              "Gemini models with multimodal capabilities",
-              "Model Garden with 100+ models",
-              "AutoML and custom training pipelines",
-              "Grounding with Google Search"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Where models run",
+        bullets: [
+          "Claude runs on the Claude API, Amazon Bedrock, Google Cloud and Microsoft Foundry. Choose the platform the client already governs.",
+          "For PHI, use only services covered by the BAA. Amazon Bedrock is on the AWS HIPAA Eligible Services list (updated 2026-11-16); preview features are generally out of scope.",
+        ],
+        links: [
+          { label: "Cloud providers", href: "/genai/models" },
+          { label: "Cloud services guide", href: "/executive/tech/cloud" },
+        ],
+      },
+    ],
   },
-  working: {
+  {
+    key: "working",
     title: "Part III: Working with LLMs",
     icon: Settings,
     color: "cyan",
     chapters: [
       {
-        num: 6,
-        title: "LLM Parameters and Configuration",
-        topics: [
-          {
-            name: "Temperature",
-            items: [
-              "Controls randomness: 0.0 = deterministic, 1.0 = creative, 2.0 = chaotic",
-              "Low (0.0-0.3): Factual tasks, code generation, data extraction",
-              "Medium (0.4-0.7): Balanced creativity, general conversation",
-              "High (0.8-1.0): Creative writing, brainstorming, exploration"
-            ]
-          },
-          {
-            name: "Top-P (Nucleus Sampling)",
-            items: [
-              "Limits token selection to cumulative probability threshold",
-              "0.1: Very focused, top 10% probability mass",
-              "0.9: More diverse, includes long-tail tokens",
-              "Combine with temperature for fine-grained control"
-            ]
-          },
-          {
-            name: "Max Tokens",
-            items: [
-              "Limits output length to control cost and response time",
-              "Consider input + output for total context usage",
-              "Reasoning models need higher limits (8K-16K) for thinking",
-              "Balance between completeness and efficiency"
-            ]
-          }
-        ]
+        title: "Effort and sampling knobs (open-weight and legacy models only)",
+        bullets: [
+          "Effort is the main dial: low to max on Claude and GPT-6.x. Opus 5.5 defaults to medium, Fable 5.2 to high.",
+          "Current Claude rejects temperature, top_p and top_k (API 2026-10-21), and other vendors' reasoning models may ignore them. Use sampling knobs only on models you host.",
+          "Thinking tokens count toward output; leave headroom (up to 128K on current Claude and GPT-6.x).",
+        ],
+        links: [{ label: "Working with LLMs", href: "/genai/working-with-llms" }],
       },
       {
-        num: 7,
-        title: "Advanced Prompt Engineering",
-        topics: [
-          {
-            name: "Chain of Thought",
-            items: [
-              "Explicit reasoning steps improve accuracy on complex tasks",
-              "'Let's think step by step' can improve math accuracy by 20-40%",
-              "Show your work prompting for transparent reasoning",
-              "Structured output with reasoning sections"
-            ]
-          },
-          {
-            name: "Few-Shot Learning",
-            items: [
-              "Provide 2-5 examples to demonstrate desired format and behavior",
-              "Examples should cover edge cases and variations",
-              "Order matters: place most relevant examples last",
-              "Balance diversity with relevance"
-            ]
-          },
-          {
-            name: "Role Prompting",
-            items: [
-              "Assign specific personas for consistent behavior",
-              "'You are an expert Python developer' improves code quality",
-              "Define expertise level, communication style, constraints",
-              "System prompts for persistent context across turns"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Prompts, structured outputs and injection",
+        bullets: [
+          "Raise effort before adding reasoning scaffolding; clear system prompts and a few good examples still matter. Measure each change on your golden set.",
+          "Use schema-constrained structured outputs for anything a system consumes (GA on Claude; JSON Schema with strict mode on OpenAI and Gemini). Validate anyway.",
+          "Treat document and tool content as data, not instructions. Indirect prompt injection is ranked first (ASI01) in the OWASP Top 10 for Agentic Applications 2026.",
+        ],
+        links: [{ label: "Working with LLMs", href: "/genai/working-with-llms" }],
+      },
+    ],
   },
-  finetuning: {
-    title: "Part IV: Fine-Tuning & Model Training",
+  {
+    key: "adaptation",
+    title: "Part IV: Adapting Models",
     icon: Cpu,
     color: "orange",
     chapters: [
       {
-        num: 8,
-        title: "Extended Thinking and Reasoning Models",
-        topics: [
-          {
-            name: "OpenAI o1 Series",
-            items: [
-              "o1: 83% AIME accuracy, $15/$60 per 1M tokens, 10-120s latency",
-              "o1-mini: 70% AIME, $3/$12 per 1M, faster for simpler reasoning",
-              "Uses internal chain-of-thought with reasoning tokens",
-              "Best for math, science, coding, complex analysis"
-            ]
-          },
-          {
-            name: "Claude Extended Thinking",
-            items: [
-              "Claude 3.7 with extended thinking mode",
-              "Transparent reasoning process visible to users",
-              "Configurable thinking budget for cost control",
-              "Hybrid routing for simple vs complex queries"
-            ]
-          },
-          {
-            name: "DeepSeek-R1",
-            items: [
-              "60-70% AIME accuracy, $0.14-$0.55 per 1M tokens",
-              "96-98% cheaper than o1 with competitive quality",
-              "Best for high-volume reasoning at scale",
-              "Open weights available for self-hosting"
-            ]
-          }
-        ]
+        title: "When to fine-tune",
+        bullets: [
+          "Order of operations: context engineering (prompts, retrieval, tools, caching), then distillation for cost at scale, then supervised fine-tuning, then reinforcement fine-tuning. This is practitioner consensus, not a cited standard.",
+          "The Claude API offers no fine-tuning. Amazon Bedrock, Microsoft Foundry (preview) and open-weight models do.",
+          "Payer training data with PHI stays on BAA-covered services and must be de-identified or covered by the data use agreement.",
+        ],
+        links: [
+          { label: "Fine-tuning", href: "/genai/fine-tuning" },
+          { label: "Reinforcement fine-tuning", href: "/genai/rft" },
+        ],
       },
       {
-        num: 9,
-        title: "Fine-Tuning Large Language Models",
-        topics: [
-          {
-            name: "Fine-Tuning Methods",
-            items: [
-              "Full fine-tuning: Update all parameters, highest quality, highest cost",
-              "LoRA: Low-Rank Adaptation, 90% parameter reduction, minimal quality loss",
-              "QLoRA: Quantized LoRA, even more efficient for consumer hardware",
-              "Prefix tuning: Add learnable tokens, preserve base model"
-            ]
-          },
-          {
-            name: "Dataset Preparation",
-            items: [
-              "Minimum 100-1000 high-quality examples for most tasks",
-              "Format: instruction-response pairs with consistent structure",
-              "Quality > quantity: Curated data beats large noisy datasets",
-              "Include edge cases and failure modes"
-            ]
-          },
-          {
-            name: "Training Best Practices",
-            items: [
-              "Start with small learning rate (1e-5 to 5e-5)",
-              "Use gradient accumulation for larger effective batch sizes",
-              "Monitor validation loss to prevent overfitting",
-              "Save checkpoints for evaluation and rollback"
-            ]
-          }
-        ]
+        title: "Post-training methods",
+        bullets: [
+          "DPO remains a cheap default for preference tuning; reasoning-focused post-training now relies on RL with verifiable rewards (GRPO-style).",
+          "Constitutional AI (Anthropic, 2022) uses a written set of principles and AI feedback (RLAIF) in place of most human preference labels.",
+        ],
+        links: [{ label: "Fine-tuning", href: "/genai/fine-tuning" }],
       },
-      {
-        num: 10,
-        title: "Post-Training and Alignment",
-        topics: [
-          {
-            name: "RLHF",
-            items: [
-              "Reinforcement Learning from Human Feedback for alignment",
-              "Train reward model on human preferences (1K-10K comparisons)",
-              "Use PPO or DPO to optimize policy against reward model",
-              "Reduces harmful outputs by 70-90%"
-            ]
-          },
-          {
-            name: "DPO (Direct Preference Optimization)",
-            items: [
-              "Simpler alternative to RLHF without separate reward model",
-              "Directly optimizes policy on preference pairs",
-              "40-60% lower cost than traditional RLHF",
-              "Faster training with comparable quality"
-            ]
-          }
-        ]
-      }
-    ]
+    ],
   },
-  rag: {
-    title: "Part V: Retrieval Augmented Generation (RAG)",
+  {
+    key: "rag",
+    title: "Part V: Retrieval-Augmented Generation",
     icon: Database,
     color: "green",
     chapters: [
       {
-        num: 11,
-        title: "RAG Fundamentals",
-        topics: [
-          {
-            name: "RAG Pipeline",
-            items: [
-              "Index: Chunk documents, generate embeddings, store in vector database",
-              "Retrieve: Query vector database for relevant chunks (top-k)",
-              "Generate: Augment prompt with retrieved context, generate response",
-              "Reduces hallucinations by 40-60% with grounded responses"
-            ]
-          },
-          {
-            name: "Embeddings",
-            items: [
-              "OpenAI ada-002: 1536 dimensions, $0.10 per 1M tokens",
-              "Cohere Embed v3: 1024 dimensions, multilingual support",
-              "Open source: BGE, E5, GTE models for self-hosting",
-              "Semantic similarity enables meaning-based retrieval"
-            ]
-          },
-          {
-            name: "Vector Databases",
-            items: [
-              "Pinecone: Managed, serverless, easy to scale",
-              "Weaviate: Open source, hybrid search, GraphQL API",
-              "Chroma: Lightweight, embedded, great for prototyping",
-              "pgvector: PostgreSQL extension for existing infrastructure"
-            ]
-          }
-        ]
+        title: "RAG decisions",
+        bullets: [
+          "Baseline: hybrid retrieval (dense plus BM25) with a reranker. 1M-token context did not replace RAG for large, changing or permissioned corpora.",
+          "Pick embeddings on your own Recall@k. Similarity scores are model-specific, so set any cutoff from your golden set.",
+          "Treat retrieved text as untrusted: delimit it, never let it trigger tools, and log retrieved chunks for audit.",
+        ],
+        links: [{ label: "RAG", href: "/genai/rag" }],
       },
       {
-        num: 12,
-        title: "Advanced RAG Techniques",
-        topics: [
-          {
-            name: "Hybrid Search",
-            items: [
-              "Combine dense (vector) and sparse (BM25) retrieval",
-              "10-20% improvement over pure vector search",
-              "Reciprocal Rank Fusion for score combination",
-              "Best of both: semantic understanding + keyword matching"
-            ]
-          },
-          {
-            name: "Re-Ranking",
-            items: [
-              "Cross-encoder models score query-document pairs",
-              "More accurate than bi-encoder similarity scores",
-              "Cohere Rerank, BGE-Reranker, ColBERT",
-              "5-15% accuracy improvement on retrieved results"
-            ]
-          },
-          {
-            name: "Query Transformation",
-            items: [
-              "HyDE: Generate hypothetical answer, retrieve with that",
-              "Multi-query: Generate multiple query variants",
-              "Step-back prompting: Abstract query for broader retrieval",
-              "Improves recall for complex or ambiguous queries"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Health plan example: medical policy and provider manual assistant",
+        bullets: [
+          "RAG over medical policies, clinical criteria and provider manuals, with every answer citing the policy in force on the date of service.",
+          "Enforce role-based access before ranking, and keep PHI indexes on BAA-covered services.",
+          "The assistant drafts and cites; a licensed clinician or human reviewer makes any adverse determination.",
+        ],
+        links: [
+          { label: "Health plan RAG", href: "/genai/rag" },
+          { label: "GenAI in healthcare", href: "/genai/healthcare" },
+        ],
+        isNew: true,
+      },
+    ],
   },
-  chatbots: {
-    title: "Part VI: Chatbots & Conversational AI",
+  {
+    key: "chatbots",
+    title: "Part VI: Assistants and Chatbots",
     icon: MessageSquare,
     color: "teal",
     chapters: [
       {
-        num: 14,
-        title: "Building Chatbot Assistants",
-        topics: [
-          {
-            name: "Architecture",
-            items: [
-              "Conversation management: Track context, history, state",
-              "Intent recognition: Classify user goals and routing",
-              "Entity extraction: Identify key information from input",
-              "Response generation: Context-aware, persona-consistent"
-            ]
-          },
-          {
-            name: "Memory Systems",
-            items: [
-              "Short-term: Conversation history within session",
-              "Long-term: User preferences, facts across sessions",
-              "Semantic memory: Vector-based retrieval of relevant history",
-              "Procedural memory: Learned workflows and skills"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Building assistants",
+        bullets: [
+          "Decide memory scope (session or long-term), the handoff to a human, and what gets logged before you build.",
+          "Member-facing assistants route clinical, appeal and grievance questions to staff, and check state AI disclosure rules.",
+        ],
+        links: [
+          { label: "Chatbots", href: "/genai/chatbots" },
+          { label: "Legal and compliance", href: "/operations/legal" },
+        ],
+      },
+    ],
   },
-  evaluation: {
-    title: "Part VII: Evaluation & Benchmarking",
+  {
+    key: "evaluation",
+    title: "Part VII: Evaluation and Benchmarks",
     icon: BarChart3,
     color: "violet",
     chapters: [
       {
-        num: 16,
-        title: "LLM Evaluation Metrics",
-        topics: [
-          {
-            name: "Traditional Metrics",
-            items: [
-              "BLEU: N-gram overlap for translation quality",
-              "ROUGE: Recall-based summarization metrics",
-              "Perplexity: How well model predicts test data",
-              "F1 Score: Balance precision and recall"
-            ]
-          },
-          {
-            name: "LLM-Specific Metrics",
-            items: [
-              "Factual accuracy: Ground truth verification",
-              "Hallucination rate: False information detection",
-              "Coherence: Logical flow and consistency",
-              "Instruction following: Task completion accuracy"
-            ]
-          },
-          {
-            name: "LLM-as-Judge",
-            items: [
-              "Use capable LLM (GPT-4, Claude) to evaluate outputs",
-              "Rubric-based scoring for consistent evaluation",
-              "Pairwise comparison for relative quality",
-              "Correlates 85-95% with human judgments"
-            ]
-          }
-        ]
+        title: "Evaluating your system",
+        bullets: [
+          "Build a golden set from real cases before choosing a model, and gate every model, prompt or effort change on it.",
+          "Calibrate the judge against expert human labels with chance-corrected agreement (Cohen's or Fleiss' kappa) before trusting it.",
+        ],
+        links: [{ label: "Evaluation", href: "/genai/evaluation" }],
       },
       {
-        num: 17,
-        title: "LLM Benchmarks and Leaderboards",
-        topics: [
-          {
-            name: "Key Benchmarks",
-            items: [
-              "MMLU: 57 subjects, knowledge breadth (GPT-4: 86%)",
-              "HumanEval: Code generation (GPT-4: 67%)",
-              "GSM8K: Grade school math (o1: 95%)",
-              "AIME: Competition math (o1: 83%)"
-            ]
-          },
-          {
-            name: "Benchmark Limitations",
-            items: [
-              "Data contamination: Training data may include test sets",
-              "Narrow scope: May not reflect real-world performance",
-              "Gaming: Models optimized for benchmarks, not utility",
-              "Use multiple benchmarks + real-world evaluation"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Reading benchmarks",
+        bullets: [
+          "Historical benchmarks (saturated): MMLU, HumanEval, GSM8K, AIME, GPQA Diamond and SWE-bench Verified no longer separate frontier models.",
+          "Still informative (Dec 2026): Terminal-Bench 4.0, SWE-bench Pro, FrontierCode 2.0, OSWorld 2.x, HLE-Diamond and ARC-AGI-3 (scores disputed).",
+          "Leaderboards are moving to private test sets to resist contamination. Your own eval decides.",
+        ],
+        links: [{ label: "Evaluation", href: "/genai/evaluation" }],
+      },
+    ],
   },
-  advanced: {
+  {
+    key: "advanced",
     title: "Part VIII: Advanced Topics",
     icon: Zap,
     color: "amber",
     chapters: [
       {
-        num: 18,
-        title: "Mixture of Experts (MoE)",
-        topics: [
-          {
-            name: "MoE Architecture",
-            items: [
-              "Multiple expert networks with sparse activation",
-              "Router selects top-k experts per token (typically k=2)",
-              "10x more parameters with similar inference cost",
-              "Examples: GPT-4 (rumored 8 experts), Mixtral 8x7B"
-            ]
-          },
-          {
-            name: "Benefits & Trade-offs",
-            items: [
-              "Higher capacity without proportional compute increase",
-              "Specialization: Different experts for different domains",
-              "Memory requirements higher (all experts in memory)",
-              "Load balancing challenges during training"
-            ]
-          }
-        ]
+        title: "Mixture of experts and hallucination",
+        bullets: [
+          "A router sends each token to a few experts: Muse Spark Open runs 42B of its 816B parameters per token. Compute follows active parameters; memory follows total.",
+          "Reduce hallucination with retrieval, quote-before-answering and required citations, plus human review where errors are costly. Measure the rate on your golden set.",
+        ],
+        links: [{ label: "Advanced topics", href: "/genai/advanced" }],
       },
-      {
-        num: 19,
-        title: "Hallucination Detection and Mitigation",
-        topics: [
-          {
-            name: "Detection Methods",
-            items: [
-              "Self-consistency: Generate multiple responses, check agreement",
-              "Retrieval verification: Cross-reference with knowledge base",
-              "Uncertainty quantification: Token-level confidence scores",
-              "Entailment checking: Verify claims against sources"
-            ]
-          },
-          {
-            name: "Mitigation Strategies",
-            items: [
-              "RAG: Ground responses in retrieved documents",
-              "Chain-of-verification: Ask model to verify own claims",
-              "Constrained decoding: Limit outputs to verified facts",
-              "Human-in-the-loop: Flag uncertain responses for review"
-            ]
-          }
-        ]
-      }
-    ]
+    ],
   },
-  safety: {
-    title: "Part IX: Safety, Ethics & Responsible AI",
+  {
+    key: "safety",
+    title: "Part IX: Safety and Governance",
     icon: Shield,
     color: "red",
     chapters: [
       {
-        num: 21,
-        title: "Prompt Guardrails and Content Filtering",
-        topics: [
-          {
-            name: "Input Guardrails",
-            items: [
-              "Prompt injection detection: Identify manipulation attempts",
-              "PII detection and masking: Protect sensitive data",
-              "Topic filtering: Block prohibited content categories",
-              "Rate limiting: Prevent abuse and resource exhaustion"
-            ]
-          },
-          {
-            name: "Output Guardrails",
-            items: [
-              "Toxicity filtering: Block harmful or offensive content",
-              "Factuality checking: Flag potentially false claims",
-              "Format validation: Ensure structured outputs match schema",
-              "AWS Bedrock Guardrails, NeMo Guardrails, Guardrails AI"
-            ]
-          }
-        ]
-      }
-    ]
+        title: "Guardrails and governance",
+        bullets: [
+          "Model hardening alone does not stop prompt injection. Use least-privilege tools, policy outside the model, and human approval for high-risk actions.",
+          "Guardrails on input and output: PII and PHI detection, topic filters and schema validation (for example Amazon Bedrock Guardrails or NeMo Guardrails).",
+          "Governance per use case: inventory, pinned model versions, eval evidence and audit logs.",
+        ],
+        links: [
+          { label: "Safety", href: "/genai/safety" },
+          { label: "Legal and compliance", href: "/operations/legal" },
+        ],
+      },
+    ],
   },
-  production: {
-    title: "Part X: Production & Operations",
+  {
+    key: "production",
+    title: "Part X: Production and Economics",
     icon: Code,
     color: "indigo",
     chapters: [
       {
-        num: 24,
-        title: "LLMOps - Operations for LLMs",
-        topics: [
-          {
-            name: "Deployment Patterns",
-            items: [
-              "API-based: Use managed services (OpenAI, Bedrock, Vertex)",
-              "Self-hosted: Deploy models on own infrastructure",
-              "Hybrid: Route between API and self-hosted based on load/cost",
-              "Edge deployment: Run smaller models on device"
-            ]
-          },
-          {
-            name: "Monitoring",
-            items: [
-              "Latency: p50, p95, p99 response times",
-              "Cost: Token usage, API costs per request",
-              "Quality: Accuracy, hallucination rate, user satisfaction",
-              "Drift: Model performance degradation over time"
-            ]
-          }
-        ]
+        title: "Running and paying for it",
+        bullets: [
+          "Put the stable prefix first so it can be cached. Claude cache reads cost 0.1x input on most models, 0.05x on Opus 5.5 and Sonnet 5.5, and 0.025x on Fable 5.2, a 90% to 97.5% discount.",
+          "Move non-interactive work to batch APIs for a discount (confirm the current rate with each vendor), and route simple steps to small models.",
+          "Monitor latency, cost per outcome, quality and drift. Pin model IDs, track retirement dates and re-run evals before every upgrade.",
+        ],
+        links: [
+          { label: "Production", href: "/genai/production" },
+          { label: "Economics", href: "/genai/economics" },
+        ],
       },
-      {
-        num: 25,
-        title: "Scaling and Performance Optimization",
-        topics: [
-          {
-            name: "Inference Optimization",
-            items: [
-              "Batching: Process multiple requests together",
-              "Caching: Store common prompts and responses",
-              "Quantization: Reduce model precision (INT8, INT4)",
-              "Speculative decoding: Use small model to propose tokens"
-            ]
-          },
-          {
-            name: "Cost Optimization",
-            items: [
-              "Prompt caching: 50% discount on repeated prefixes",
-              "Batch API: 50% discount for async processing",
-              "Model routing: Use cheaper models for simpler tasks",
-              "Token optimization: Reduce prompt length, use compression"
-            ]
-          }
-        ]
-      }
-    ]
-  }
+    ],
+  },
+];
+
+const colorClasses: Record<string, { border: string; bg: string }> = {
+  purple: { border: "border-purple-500/30", bg: "bg-purple-500/10" },
+  blue: { border: "border-blue-500/30", bg: "bg-blue-500/10" },
+  cyan: { border: "border-cyan-500/30", bg: "bg-cyan-500/10" },
+  orange: { border: "border-orange-500/30", bg: "bg-orange-500/10" },
+  green: { border: "border-green-500/30", bg: "bg-green-500/10" },
+  teal: { border: "border-teal-500/30", bg: "bg-teal-500/10" },
+  violet: { border: "border-violet-500/30", bg: "bg-violet-500/10" },
+  amber: { border: "border-amber-500/30", bg: "bg-amber-500/10" },
+  red: { border: "border-red-500/30", bg: "bg-red-500/10" },
+  indigo: { border: "border-indigo-500/30", bg: "bg-indigo-500/10" },
 };
 
-const colorClasses: Record<string, { border: string; bg: string; icon: string; badge: string }> = {
-  purple: { border: "border-purple-500/30", bg: "bg-purple-500/10", icon: "text-purple-400", badge: "bg-purple-500/20 text-purple-300" },
-  blue: { border: "border-blue-500/30", bg: "bg-blue-500/10", icon: "text-blue-400", badge: "bg-blue-500/20 text-blue-300" },
-  cyan: { border: "border-cyan-500/30", bg: "bg-cyan-500/10", icon: "text-cyan-400", badge: "bg-cyan-500/20 text-cyan-300" },
-  orange: { border: "border-orange-500/30", bg: "bg-orange-500/10", icon: "text-orange-400", badge: "bg-orange-500/20 text-orange-300" },
-  green: { border: "border-green-500/30", bg: "bg-green-500/10", icon: "text-green-400", badge: "bg-green-500/20 text-green-300" },
-  teal: { border: "border-teal-500/30", bg: "bg-teal-500/10", icon: "text-teal-400", badge: "bg-teal-500/20 text-teal-300" },
-  violet: { border: "border-violet-500/30", bg: "bg-violet-500/10", icon: "text-violet-400", badge: "bg-violet-500/20 text-violet-300" },
-  amber: { border: "border-amber-500/30", bg: "bg-amber-500/10", icon: "text-amber-400", badge: "bg-amber-500/20 text-amber-300" },
-  red: { border: "border-red-500/30", bg: "bg-red-500/10", icon: "text-red-400", badge: "bg-red-500/20 text-red-300" },
-  indigo: { border: "border-indigo-500/30", bg: "bg-indigo-500/10", icon: "text-indigo-400", badge: "bg-indigo-500/20 text-indigo-300" }
-};
+const chapterCount = parts.reduce((n, p) => n + p.chapters.length, 0);
 
 export default function GenAIContent() {
+  let chapterNum = 0;
   return (
     <PageLayout>
       <ContentPage
         title="Generative AI Knowledge Base"
-        subtitle="Comprehensive coverage of Generative AI fundamentals, techniques, and best practices across 35 chapters and 2,000+ learning items."
-        badge="35 Chapters"
+        subtitle={`The decisions that matter, in ${chapterCount} short chapters. Each links to the page that holds the detail.`}
+        badge={`${chapterCount} Chapters`}
         breadcrumbs={[
           { label: "GenAI Home", href: "/genai" },
           { label: "Content", href: "/genai/content" }
         ]}
       >
+        <div className="not-prose mb-8 flex flex-wrap items-center gap-3" data-testid="content-refresh-strip">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Rebuilt as a decision index in Dec 2026. Facts live on the linked pages.</span>
+        </div>
+
         <div className="space-y-12">
-          {Object.entries(genaiContent).map(([key, section]) => {
+          {parts.map((section) => {
             const colors = colorClasses[section.color];
             const Icon = section.icon;
-            
+
             return (
-              <section key={key} className="mb-12" data-testid={`section-${key}`}>
+              <section key={section.key} className="mb-12" data-testid={`section-${section.key}`}>
                 <div className="flex items-center gap-3 mb-6">
                   <div className={`w-10 h-10 rounded-lg bg-gradient-to-br from-${section.color}-500 to-${section.color}-600 flex items-center justify-center`}>
                     <Icon className="w-5 h-5 text-white" />
@@ -718,47 +318,45 @@ export default function GenAIContent() {
                 </div>
 
                 <Accordion type="multiple" className="space-y-4">
-                  {section.chapters.map((chapter) => (
-                    <AccordionItem 
-                      key={chapter.num} 
-                      value={`ch-${chapter.num}`}
-                      className={`${colors.border} ${colors.bg} rounded-lg overflow-hidden`}
-                    >
-                      <AccordionTrigger 
-                        className="px-6 py-4 hover:no-underline"
-                        data-testid={`accordion-ch-${chapter.num}`}
+                  {section.chapters.map((chapter) => {
+                    chapterNum += 1;
+                    const num = chapterNum;
+                    return (
+                      <AccordionItem
+                        key={num}
+                        value={`ch-${num}`}
+                        className={`${colors.border} ${colors.bg} rounded-lg overflow-hidden`}
                       >
-                        <div className="flex items-center gap-3">
-                          <Badge variant="outline" className="shrink-0">Ch {chapter.num}</Badge>
-                          <span className="text-lg font-semibold text-left">{chapter.title}</span>
-                        </div>
-                      </AccordionTrigger>
-                      <AccordionContent className="px-6 pb-6">
-                        <div className="space-y-6">
-                          {chapter.topics.map((topic, tidx) => (
-                            <Card key={tidx} className="border-border/50">
-                              <CardHeader className="pb-2">
-                                <CardTitle className="text-base flex items-center gap-2">
-                                  <BookOpen className="w-4 h-4 text-muted-foreground" />
-                                  {topic.name}
-                                </CardTitle>
-                              </CardHeader>
-                              <CardContent>
-                                <ul className="space-y-2">
-                                  {topic.items.map((item, iidx) => (
-                                    <li key={iidx} className="flex flex-row items-start gap-2 text-sm text-muted-foreground">
-                                      <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
-                                      <span>{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </CardContent>
-                            </Card>
-                          ))}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
+                        <AccordionTrigger
+                          className="px-6 py-4 hover:no-underline"
+                          data-testid={`accordion-ch-${num}`}
+                        >
+                          <div className="flex flex-wrap items-center gap-3">
+                            <Badge variant="outline" className="shrink-0">Ch {num}</Badge>
+                            <span className="text-lg font-semibold text-left">{chapter.title}</span>
+                            {chapter.isNew && <NewBadge />}
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-6 pb-6">
+                          <ul className="space-y-2 mb-4">
+                            {chapter.bullets.map((item, iidx) => (
+                              <li key={iidx} className="flex flex-row items-start gap-2 text-sm text-muted-foreground">
+                                <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="flex flex-wrap gap-4">
+                            {chapter.links.map((l) => (
+                              <Link key={l.label} href={l.href} className="inline-flex items-center gap-1 text-sm text-cyan-400 underline">
+                                {l.label} <ArrowRight className="h-4 w-4" />
+                              </Link>
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    );
+                  })}
                 </Accordion>
               </section>
             );

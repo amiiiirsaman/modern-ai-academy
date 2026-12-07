@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,9 +13,10 @@ import {
 } from "lucide-react";
 
 const routingGuide = [
-  { useCase: "Simple, linear task or MVP", recommended: "Single-agent (basic or tool-using)" },
+  { useCase: "Steps are known in advance (intake, extract, check, route)", recommended: "Deterministic workflow with model calls inside (Step Functions, LangGraph graph)" },
+  { useCase: "Path must be chosen at run time, one domain", recommended: "Single-agent (tool-calling loop)" },
   { useCase: "Needs short-term context or conversation history", recommended: "Single-agent with memory" },
-  { useCase: "Needs planning/sequencing, still one domain", recommended: "Single-agent with ReAct / planning pattern" },
+  { useCase: "Needs planning/sequencing, still one domain", recommended: "Single-agent with a written plan and native tool calls" },
   { useCase: "Needs self-correction or review", recommended: "Single-agent with reflection pattern" },
   { useCase: "Multiple domains, many tools, complex workflows", recommended: "Consider multi-agent (coordinator / workers)" }
 ];
@@ -39,16 +41,17 @@ const architectureComponents = [
 
 const corePatterns = [
   {
-    name: "ReAct Pattern",
-    subtitle: "Reason + Act",
+    name: "Tool-Calling Loop (ReAct, 2026 form)",
+    subtitle: "Reason + Act with native tools",
     icon: Brain,
-    description: "The agent verbalizes its reasoning before actions for transparency and reliability.",
-    benefits: ["Transparent decision-making", "Easier debugging and incident review", "Builds trust through visible reasoning", "Makes error logic visible for ops teams"],
+    description: "The model reasons natively, calls structured tools, reads results and repeats until done. Reasoning is built into current flagships and steered by an effort setting.",
+    benefits: ["Structured, schema-checked tool calls", "Tool-call log is a reliable audit trail", "Effort can be set per task to trade cost for depth", "Easier debugging and incident review"],
     implementation: [
-      "Structure prompts to require explicit thought output before action generation (e.g., \"Thought: ..., Action: ...\")",
-      "Log reasoning steps as part of observability and audits"
+      "Use native tool calling; set effort per task",
+      "Log every tool call, its arguments and its result, plus policy decisions, as the audit trail. Thinking summaries are not a faithful audit record.",
+      "Use text-parsed ReAct (Thought/Action prompts) only for models without native tools"
     ],
-    bestFor: "Complex tasks requiring auditable reasoning chains. Workflows where regulators or stakeholders want to see why an action was taken."
+    bestFor: "Tasks where the next step depends on what the last tool returned. Regulated workflows where you must show which data the agent read and what it did."
   },
   {
     name: "Reflection Pattern",
@@ -92,16 +95,16 @@ const corePatterns = [
 
 const mcpDetails = {
   title: "Model Context Protocol (MCP) for Tool Use",
-  description: "MCP is an emerging standard for structured and scalable tool use, ideal for flexible, context-aware applications.",
+  description: "MCP is the de facto standard for connecting agents to tools and data. Anthropic donated it to the Linux Foundation's Agentic AI Foundation (AAIF) on 2025-12-09; the current spec is 2026-07-28.",
   benefits: [
-    "Single protocol for multiple tools and services",
-    "Dynamic tool discovery without hard-coded tool knowledge",
-    "Two-way real-time communication (e.g., WebSocket-like flows)",
-    "Standardized interfaces for easier integration and reuse"
+    "One protocol for many tools and services",
+    "Discovery through the mandatory server/discover call, so agents need no hard-coded tool knowledge",
+    "Stateless requests (no initialize handshake or session header; protocol version sent per request in _meta), so servers scale behind ordinary load balancers",
+    "Standard interfaces that move between frameworks, clouds and clients"
   ],
   components: [
     { name: "MCP Hosts", desc: "Applications needing access to external data or tools (e.g., AI desktops, IDEs, custom UIs)" },
-    { name: "MCP Clients", desc: "Components maintaining dedicated, one-to-one connections with MCP servers" },
+    { name: "MCP Clients", desc: "Components inside the host that send requests to one MCP server each" },
     { name: "MCP Servers", desc: "Lightweight servers exposing specific functionalities (tools, data sources) via MCP" }
   ],
   comparison: {
@@ -112,8 +115,8 @@ const mcpDetails = {
     ],
     mcp: [
       "Single protocol, many tools behind it",
-      "Dynamic tool discovery and registration",
-      "Persistent, two-way communication channels for richer interactions"
+      "Discovery via server/discover",
+      "Stateless requests that scale horizontally"
     ]
   }
 };
@@ -123,13 +126,13 @@ const useCases = [
     name: "Code Generation",
     pattern: "ReAct + Code Execution",
     description: "Agent reasons about requirements, writes code, executes tests, and iterates.",
-    metrics: "Often reaches 70-90% accuracy on first attempt when combined with self-correction, depending on domain and evaluation method."
+    metrics: "Measure against a pre-pilot baseline on a golden set (tests passed, reviewer rework)."
   },
   {
     name: "Data Analysis",
     pattern: "Tool Use + Reflection",
     description: "Agent accesses data sources, performs analysis, and reflects on findings.",
-    metrics: "Can reduce manual analysis time significantly (e.g., 60-80%) in structured reporting scenarios."
+    metrics: "Measure against a pre-pilot baseline on a golden set (analyst hours, error rate)."
   },
   {
     name: "Document Writing",
@@ -160,7 +163,7 @@ const bestPractices = [
     category: "Loop Management",
     icon: RefreshCw,
     practices: [
-      "Implement clear termination conditions (goal reached, max steps, confidence threshold)",
+      "Implement clear termination conditions (goal reached, max steps, a required check passes or fails)",
       "Set maximum iteration limits to prevent infinite loops",
       "Monitor for stuck states and repetitive behavior",
       "Add timeouts and fallbacks for safety"
@@ -173,7 +176,17 @@ const bestPractices = [
       "Design clear tool interfaces with input/output schemas",
       "Validate inputs before tool execution and sanitize responses",
       "Handle tool failures gracefully with retries and backoff",
-      "Differentiate read-only vs write-capable tools for safety"
+      "Write gate: read-only tools run freely; every write needs a policy check outside the model and, for consequential writes, human approval"
+    ]
+  },
+  {
+    category: "Context, Budget and Identity",
+    icon: Zap,
+    practices: [
+      "Context engineering: give the agent only the instructions, documents and tools the task needs",
+      "Compact or summarize history on long tasks, and checkpoint state so a run can resume",
+      "Set a budget per task (tokens, tool calls, hop limit) and track cost per successful task",
+      "Give each agent its own identity and least-privilege credentials (AgentCore Identity, Entra Agent ID), never a shared service account"
     ]
   },
   {
@@ -211,8 +224,10 @@ export default function SingleAgentPatterns() {
         <TLDRBox points={[
           "A single agent is usually the best starting point: one LLM-driven reasoning engine + system prompt + tools",
           "Single-agent is ideal when one agent can handle understanding, planning, acting, and reflecting without overwhelming complexity",
-          "Key patterns: ReAct (transparent reasoning), Reflection (self-improvement), Tool Use, Code Execution",
-          "Model Context Protocol (MCP) is the emerging standard for scalable tool integration",
+          "Decide first: if the steps are known, build a workflow with model calls inside it. Use an agent only when the path must be chosen at run time",
+          "Key patterns: native tool-calling loop, Reflection, Tool Use, Code Execution",
+          "MCP is the de facto tool-integration standard (Linux Foundation AAIF; spec 2026-07-28, stateless)",
+          "Read-only tools run freely; writes need policy checks outside the model and human approval",
           "Switch to multi-agent only when you need specialized roles, strict separation of duties, or large-scale orchestration"
         ]} />
 
@@ -257,6 +272,61 @@ export default function SingleAgentPatterns() {
               <p className="text-muted-foreground">
                 <strong className="text-foreground">Single-agent is ideal</strong> when one agent can realistically handle understanding, planning, acting, and reflecting without overwhelming complexity or governance requirements. Switch to multi-agent when you need specialized roles, strict separation of duties, or large-scale orchestration.
               </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">
+            <GitBranch className="w-6 h-6 text-purple-400" />
+            First Decision: Workflow or Agent? <NewBadge />
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-border/50">
+              <CardHeader className="pb-2"><CardTitle className="text-lg">Workflow (default)</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                The steps are known: intake, extract, check against rules, route. Build a deterministic workflow
+                (Step Functions, a LangGraph graph) and put model calls inside individual steps. Cheaper, testable and
+                easier to audit. Most production value in 2026 still comes from workflows.
+              </CardContent>
+            </Card>
+            <Card className="border-border/50">
+              <CardHeader className="pb-2"><CardTitle className="text-lg">Agent</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                The path must be chosen at run time: which records to pull, which policy applies, what to ask next.
+                Use a single agent with a bounded tool set, a budget and a write gate. Move to multi-agent only when
+                one agent cannot hold the tools or the separation of duties.
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">
+            <Shield className="w-6 h-6 text-emerald-400" />
+            The Write Gate, with a Payer Example <NewBadge />
+          </h2>
+          <Card className="border-emerald-500/30 bg-emerald-500/5">
+            <CardContent className="pt-6 space-y-3 text-sm text-muted-foreground">
+              <p>
+                <strong className="text-foreground">Rule:</strong> read-only tools (policy lookup, claims history, document search) run freely.
+                Any write (claim adjustment, letter to a member or provider, case update) passes a policy check outside the model
+                (for example AgentCore Policy in Cedar) and then human approval.
+              </p>
+              <p>
+                <strong className="text-foreground">Example:</strong> a single agent assembles a prior-auth or appeal packet. It reads the
+                medical policy, the claims history and the clinical notes, maps evidence to each policy criterion, and drafts a summary
+                with citations. A nurse reviewer approves or edits it; the agent cannot issue a determination. The tool-call log shows
+                exactly which records it read.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Link href="/implementation/security">
+                  <Badge className="cursor-pointer bg-purple-500/20 text-purple-300 flex items-center gap-1" data-testid="link-security">Security and Safety <ArrowRight className="w-3 h-3" /></Badge>
+                </Link>
+                <Link href="/operations/hitl">
+                  <Badge className="cursor-pointer bg-purple-500/20 text-purple-300 flex items-center gap-1" data-testid="link-hitl">Human-in-the-Loop <ArrowRight className="w-3 h-3" /></Badge>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         </section>
@@ -316,7 +386,7 @@ export default function SingleAgentPatterns() {
 
           <TabsContent value="patterns">
             <section className="mb-12">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Core Single-Agent Patterns</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Core Single-Agent Patterns <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-6">
                 These foundational patterns can be combined to create sophisticated agent behaviors. Each pattern addresses specific challenges in autonomous task completion.
               </p>
@@ -377,7 +447,7 @@ export default function SingleAgentPatterns() {
 
           <TabsContent value="mcp">
             <section className="mb-12">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">{mcpDetails.title}</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">{mcpDetails.title} <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-6">{mcpDetails.description}</p>
 
               <div className="grid gap-6 md:grid-cols-2 mb-8">
@@ -448,7 +518,9 @@ export default function SingleAgentPatterns() {
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground mt-4 pt-4 border-t border-border/50">
-                    For single-agent systems expected to scale to many tools and data sources, MCP-style integration simplifies operations and evolution.
+                    For single-agent systems expected to scale to many tools and data sources, MCP simplifies operations and evolution.
+                    Security caveat: MCP tool annotations (such as read-only or destructive) are hints from the server, not enforcement.
+                    Enforce permissions in your own gateway or policy layer, and allow only vetted, pinned MCP servers.
                   </p>
                 </CardContent>
               </Card>
@@ -496,7 +568,7 @@ export default function SingleAgentPatterns() {
 
           <TabsContent value="practices">
             <section className="mb-12">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Single-Agent Best Practices</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Single-Agent Best Practices <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-6">
                 Follow these guidelines to build reliable, efficient, and secure single-agent systems.
               </p>

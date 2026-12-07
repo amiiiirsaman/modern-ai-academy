@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect, useLocation } from "wouter";
+import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -84,6 +85,14 @@ import Kiro from "@/pages/Kiro";
 import ExecutiveHome from "@/pages/ExecutiveHome";
 import ExecutiveBook1 from "@/pages/ExecutiveBook1";
 import ExecutiveTechnicalLiteracy from "@/pages/ExecutiveTechnicalLiteracy";
+import ExecutiveTechHub from "@/pages/ExecutiveTechHub";
+import ExecutiveTechArchitecture from "@/pages/ExecutiveTechArchitecture";
+import ExecutiveTechSecurity from "@/pages/ExecutiveTechSecurity";
+import ExecutiveTechOperations from "@/pages/ExecutiveTechOperations";
+import ExecutiveHealthPlanPlaybook from "@/pages/ExecutiveHealthPlanPlaybook";
+import CloudServicesGuide from "@/pages/CloudServicesGuide";
+import GenAIWhatsNew from "@/pages/GenAIWhatsNew";
+import AgenticWhatsNew from "@/pages/AgenticWhatsNew";
 import ExecutiveAgenticAI from "@/pages/ExecutiveAgenticAI";
 import ExecutiveDataStrategy from "@/pages/ExecutiveDataStrategy";
 import ExecutiveAIProduct from "@/pages/ExecutiveAIProduct";
@@ -137,6 +146,9 @@ import RoleManagement from "@/pages/admin/RoleManagement";
 import FinanceManagement from "@/pages/admin/FinanceManagement";
 import ContentManagement from "@/pages/admin/ContentManagement";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import PageReviewBar from "@/components/PageReviewBar";
+import PageReviewDashboard from "@/pages/PageReviewDashboard";
+import MyFlags from "@/pages/MyFlags";
 import AIFloatingButton from "@/components/AIFloatingButton";
 import AIChatSidebar from "@/components/AIChatSidebar";
 import { useState } from "react";
@@ -172,6 +184,9 @@ function Router() {
       </Route>
       <Route path="/admin/content">
         {() => <ProtectedRoute allowedRoles={["super_admin", "content_manager"]}><ContentManagement /></ProtectedRoute>}
+      </Route>
+      <Route path="/admin/page-review">
+        {() => <ProtectedRoute allowedRoles={["super_admin", "admin"]}><PageReviewDashboard /></ProtectedRoute>}
       </Route>
       <Route path="/admin">
         {() => <ProtectedRoute allowedRoles={["super_admin"]}><AdminDashboard /></ProtectedRoute>}
@@ -216,6 +231,8 @@ function Router() {
       <Route path="/implementation/platforms" component={EnterprisePlatforms} />
       <Route path="/advanced/trends" component={EmergingTrends} />
       <Route path="/genai" component={GenAIHome} />
+      <Route path="/genai/whats-new" component={GenAIWhatsNew} />
+      <Route path="/agentic/whats-new" component={AgenticWhatsNew} />
       <Route path="/genai/content" component={GenAIContent} />
       <Route path="/genai/fundamentals" component={GenAIFundamentals} />
       <Route path="/genai/models" component={GenAIModels} />
@@ -242,6 +259,16 @@ function Router() {
       <Route path="/advanced/protocols" component={CommunicationProtocols} />
       <Route path="/executive" component={ExecutiveHome} />
       <Route path="/executive/frameworks" component={ExecutiveFrameworks} />
+      <Route path="/executive/tech" component={ExecutiveTechHub} />
+      <Route path="/executive/tech/architecture" component={ExecutiveTechArchitecture} />
+      <Route path="/executive/tech/security" component={ExecutiveTechSecurity} />
+      <Route path="/executive/tech/operations" component={ExecutiveTechOperations} />
+      <Route path="/executive/tech/cloud" component={CloudServicesGuide} />
+      <Route path="/executive/ai-playbook-health-plans" component={ExecutiveHealthPlanPlaybook} />
+      <Route path="/executive/vp-ai-health-plans">{() => <Redirect to="/executive/ai-playbook-health-plans" />}</Route>
+      <Route path="/my-flags">
+        {() => <ProtectedRoute><MyFlags /></ProtectedRoute>}
+      </Route>
       <Route path="/executive/book1" component={ExecutiveBook1} />
       <Route path="/executive/book2" component={ExecutiveBook2} />
       <Route path="/executive/book3" component={ExecutiveBook3} />
@@ -298,6 +325,15 @@ function Router() {
   );
 }
 
+/** New pages open at the top; links with a #anchor are left to the page's own anchor scroll. */
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [location]);
+  return null;
+}
+
 function App() {
   const [isChatSidebarOpen, setIsChatSidebarOpen] = useState(false);
   
@@ -308,7 +344,9 @@ function App() {
           <TooltipProvider>
             <SidebarProvider>
               <Toaster />
+              <ScrollToTop />
               <Router />
+              <PageReviewBar />
               <AIFloatingButton onOpenSidebar={() => setIsChatSidebarOpen(true)} />
               <AIChatSidebar 
                 isOpen={isChatSidebarOpen} 

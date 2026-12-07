@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { NewBadge } from "@/components/NewBadge";
+import { useEffect, useState } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +23,18 @@ import {
 import { Link } from "wouter";
 import { ComparisonDiagram, TimelineDiagram, LayeredDiagram } from "@/components/FlowDiagram";
 
+/** Sections rewritten in the December 2026 refresh. */
+const UPDATED_SECTIONS = new Set(["1.1", "7.5.1", "7.5.2", "7.5.3", "7.5.4", "14.1", "14.2"]);
+/** Sections added in the December 2026 refresh (payer chapters, governance standards). */
+const NEW_SECTIONS = new Set(["4.1", "4.2", "4.3", "6.1", "6.2", "6.3", "13.4"]);
+
+/** Reads #chapter-N from the URL so links from the Executive home open the right chapter. */
+function chapterFromHash(): number | null {
+  if (typeof window === "undefined") return null;
+  const m = window.location.hash.match(/^#chapter-([\d.]+)$/);
+  return m ? Number(m[1]) : null;
+}
+
 const chapters = [
   {
     num: 1,
@@ -32,9 +45,9 @@ const chapters = [
       {
         id: "1.1",
         title: "The Three Pillars of Executive Presence",
-        content: "Research consistently identifies three core components of executive presence: gravitas, communication, and appearance.",
+        content: "Sylvia Ann Hewlett's Executive Presence (2014), based on Center for Talent Innovation research, names three components: gravitas, communication, and appearance.",
         points: [
-          { title: "Gravitas", desc: "The substance of your leadership—confidence, decisiveness, and emotional intelligence. Leaders with gravitas remain calm under pressure." },
+          { title: "Gravitas", desc: "The substance of your leadership: confidence, decisiveness, and emotional intelligence. Leaders with gravitas remain calm under pressure." },
           { title: "Communication", desc: "Ability to articulate ideas clearly, listen actively, and adapt your message to different audiences." },
           { title: "Appearance", desc: "Professional presentation that reinforces your message. Encompasses dress, grooming, body language, and demeanor." }
         ]
@@ -53,7 +66,7 @@ const chapters = [
       {
         id: "1.3",
         title: "Managing Up, Down, and Across",
-        content: "Effective executives manage relationships in all directions—with superiors, direct reports, and peers.",
+        content: "Effective executives manage relationships in all directions: with superiors, direct reports, and peers.",
         points: [
           { title: "Managing Up", desc: "Understanding their priorities, communicating proactively, bringing solutions not problems." },
           { title: "Managing Down", desc: "Setting clear expectations, providing feedback and coaching, removing obstacles for your team." },
@@ -129,7 +142,7 @@ const chapters = [
         title: "Systems Thinking for AI Leaders",
         content: "Understanding how AI systems interact with broader organizational and market systems.",
         points: [
-          { title: "Interconnections", desc: "How AI impacts different parts of the organization—processes, people, culture, technology." },
+          { title: "Interconnections", desc: "How AI impacts different parts of the organization: processes, people, culture, technology." },
           { title: "Feedback Loops", desc: "Understanding reinforcing and balancing loops in AI adoption and impact." },
           { title: "Emergent Properties", desc: "Anticipating unexpected outcomes from complex AI system interactions." }
         ]
@@ -159,45 +172,46 @@ const chapters = [
   },
   {
     num: 4,
-    title: "AI in Financial Services",
+    title: "Health Plans I: Claims, Payment Integrity & Provider Networks",
     icon: Building2,
-    description: "Financial services is one of the most AI-intensive industries, with applications spanning trading, risk management, customer service, and compliance.",
+    description: "Where AI earns its place in a health plan's core operations. The pattern is the same throughout: models read and flag, code computes, a person decides anything that changes a payment or a member's care.",
     sections: [
       {
         id: "4.1",
-        title: "Trading and Investment Applications",
-        content: "AI is transforming how financial markets operate and how investment decisions are made.",
+        title: "Claims Adjudication and Payment Integrity",
+        content: "Claims arrive as X12 837 transactions and are paid by rules in the claims system. AI works around the rules engine, not in place of it.",
         points: [
-          { title: "Algorithmic Trading", desc: "High-frequency trading, market making, statistical arbitrage powered by ML." },
-          { title: "Portfolio Management", desc: "Robo-advisors, factor investing, alternative data analysis for alpha generation." },
-          { title: "Risk Modeling", desc: "Market risk, credit risk, and liquidity risk modeling using advanced ML techniques." }
+          { title: "Pre-pay review", desc: "Models score claims for likely overpayment, coding errors or missing documentation before payment. Flagged claims go to a reviewer; the claims system still applies the rules." },
+          { title: "Post-pay recovery", desc: "Models read medical records and itemized bills against policy and contract terms, and draft findings with citations for an auditor to confirm." },
+          { title: "Fraud, waste and abuse", desc: "Anomaly detection and graph analysis find unusual billing patterns and linked providers. Output is a lead for an investigator, never an automatic denial." },
+          { title: "What to measure", desc: "Precision of flags (reviewer time is the cost), dollars confirmed per reviewer hour, and provider abrasion from false positives." }
         ]
       },
       {
         id: "4.2",
-        title: "Fraud Detection and Compliance",
-        content: "AI provides powerful tools for detecting fraud and ensuring regulatory compliance.",
+        title: "Provider Contracts and Network Data",
+        content: "Contract rates and provider directory data are mostly locked in documents and inconsistent files.",
         points: [
-          { title: "Transaction Monitoring", desc: "Real-time fraud detection using pattern recognition and anomaly detection." },
-          { title: "AML/KYC", desc: "Automating anti-money laundering and know-your-customer processes." },
-          { title: "RegTech", desc: "Using AI to monitor regulatory changes and ensure ongoing compliance." }
+          { title: "Contract extraction", desc: "Read reimbursement terms from provider contracts into structured, cited rates that configuration analysts approve before loading. This is the running example on the Architecture page." },
+          { title: "Network and directory accuracy", desc: "Reconcile roster files, credentialing data and directory entries; flag mismatches for outreach." },
+          { title: "Network analytics", desc: "Graph and rate benchmarking to support adequacy, contracting strategy and steerage." }
         ]
       },
       {
         id: "4.3",
-        title: "Customer Experience",
-        content: "AI is reshaping how financial institutions interact with customers.",
+        title: "Member Services and Operations",
+        content: "High-volume service work where GenAI drafts and a person sends.",
         points: [
-          { title: "Personalization", desc: "Tailored product recommendations, personalized pricing, targeted offers." },
-          { title: "Conversational AI", desc: "Chatbots and virtual assistants for customer service and account management." },
-          { title: "Claims Processing", desc: "Automated claims assessment and processing in insurance." }
+          { title: "Contact center assist", desc: "Summarize the member's history, retrieve the right benefit language with citations, draft the after-call note." },
+          { title: "Correspondence and appeals", desc: "Draft letters and appeal summaries from the case file; a reviewer approves. Required notice language stays templated." },
+          { title: "Where it goes wrong first", desc: "Answers from outdated benefit documents. Retrieval must be filtered by plan, product and plan year." }
         ]
       }
     ]
   },
   {
     num: 5,
-    title: "AI in Healthcare & Life Sciences",
+    title: "AI in Healthcare Delivery & Life Sciences",
     icon: Heart,
     description: "Healthcare AI promises to improve patient outcomes, reduce costs, and accelerate drug discovery while navigating unique regulatory and ethical challenges.",
     sections: [
@@ -235,38 +249,40 @@ const chapters = [
   },
   {
     num: 6,
-    title: "AI in Manufacturing & Supply Chain",
-    icon: Bot,
-    description: "Manufacturing and supply chain applications of AI range from predictive maintenance to autonomous logistics, delivering significant operational improvements.",
+    title: "Health Plans II: Medical Policy, Prior Authorization & Compliance",
+    icon: Shield,
+    description: "Utilization management is where payer AI meets the most regulation. Know the dates and the one line every rule draws: AI may assist, a qualified person decides.",
     sections: [
       {
         id: "6.1",
-        title: "Smart Manufacturing",
-        content: "AI enables the transition from reactive to predictive and autonomous manufacturing.",
+        title: "Medical Policy and Prior Authorization",
+        content: "Prior authorization is moving to electronic, API-based exchange on a fixed federal date.",
         points: [
-          { title: "Predictive Maintenance", desc: "Equipment failure prediction, condition-based maintenance, downtime reduction." },
-          { title: "Quality Control", desc: "Computer vision for defect detection, statistical process control, root cause analysis." },
-          { title: "Process Optimization", desc: "Real-time process parameter optimization, energy efficiency, yield improvement." }
+          { title: "CMS-0057-F", desc: "MA, Medicaid, CHIP and QHP payers must run FHIR Prior Authorization, Provider Access and Payer-to-Payer APIs by 2027-01-01. It sets every payer client's integration roadmap for 2026 and 2027." },
+          { title: "Where AI helps", desc: "Match the request and clinical documentation to the medical policy criteria, draft the summary with citations, route clear approvals fast and send everything else to a clinician." },
+          { title: "Medical policy upkeep", desc: "Compare policies against new evidence and coding changes, and draft redlines for the policy committee." }
         ]
       },
       {
         id: "6.2",
-        title: "Supply Chain Intelligence",
-        content: "AI transforms supply chain management from reactive to predictive.",
+        title: "AI in Utilization Management: the Rules",
+        content: "The rules a payer's compliance lead will raise first.",
         points: [
-          { title: "Demand Forecasting", desc: "ML-based demand prediction incorporating external signals and market dynamics." },
-          { title: "Inventory Optimization", desc: "Multi-echelon inventory management, safety stock optimization, obsolescence prediction." },
-          { title: "Logistics Optimization", desc: "Route optimization, warehouse automation, last-mile delivery efficiency." }
+          { title: "CMS, Medicare Advantage", desc: "42 CFR 422.101(c) (CMS-4201-F) and the CMS FAQ of February 2024: an algorithm may assist, but a medical necessity decision rests on the individual's circumstances, not on the algorithm alone." },
+          { title: "State UM laws", desc: "California SB 1120 (effective 2025-01-01): a licensed physician or qualified health professional makes medical necessity decisions when AI is used. Texas and Arizona have similar laws; check each client's states." },
+          { title: "NAIC Model Bulletin", desc: "Adopted 2023-12-04 and by many states: a written AI program, governance and risk controls, and oversight of third-party AI vendors, which includes us." },
+          { title: "Watch list", desc: "CMS WISeR model (AI-assisted prior authorization in Original Medicare, 2026 to 2031). A CMS rule specific to AI in MA prior authorization is not confirmed; do not cite one." }
         ]
       },
       {
         id: "6.3",
-        title: "Digital Twin Applications",
-        content: "Creating virtual representations of physical systems for simulation and optimization.",
+        title: "Evidence a Payer Will Ask For",
+        content: "What lets a payer's compliance team, and a state regulator, say yes.",
         points: [
-          { title: "Product Twins", desc: "Virtual product models for design optimization and performance simulation." },
-          { title: "Process Twins", desc: "Manufacturing process simulation for optimization and what-if analysis." },
-          { title: "Supply Chain Twins", desc: "End-to-end supply chain modeling for resilience and scenario planning." }
+          { title: "AI inventory and risk tier", desc: "Every model and use case, with a higher tier for anything that touches a member or provider decision." },
+          { title: "Decision audit trail", desc: "For each case: the inputs, the model and prompt version, the citations, and the named clinician who decided." },
+          { title: "HIPAA and BAA scope", desc: "PHI only on services covered by the BAA; prompts, logs and vector indexes are in the HIPAA risk analysis." },
+          { title: "Bias and accuracy evidence", desc: "Golden-set accuracy and outcome checks across member groups, rerun on every model change." }
         ]
       }
     ]
@@ -318,12 +334,12 @@ const chapters = [
       {
         id: "7.5.1",
         title: "The AI Stack Demystified",
-        content: "Understanding the technology layers that power modern AI systems—from hardware to applications.",
+        content: "Understanding the technology layers that power modern AI systems: from hardware to applications.",
         points: [
-          { title: "Hardware Layer", desc: "GPUs (NVIDIA H100, A100) provide parallel processing for AI. TPUs (Google's custom chips) optimize for TensorFlow. Cost: $10K-$40K per GPU, or $2-4/hour cloud rental. Data centers consume 1-2MW of power for large AI clusters." },
-          { title: "Cloud Platforms", desc: "AWS (SageMaker, Bedrock), Azure (OpenAI Service, ML Studio), GCP (Vertex AI, TPU pods). Each offers managed AI services. Typical enterprise spend: $500K-$5M/year. Lock-in risk is real—plan for multi-cloud from day one." },
-          { title: "Frameworks & Libraries", desc: "PyTorch (Meta, preferred by researchers, 70% of new papers) vs. TensorFlow (Google, production-focused). Hugging Face provides 500K+ pre-trained models. LangChain orchestrates LLM applications. Choose based on team skills, not hype." },
-          { title: "Model Types", desc: "LLMs (GPT-4, Claude, Llama) for text. Diffusion models (DALL-E, Midjourney, Stable Diffusion) for images. Whisper for speech. Each has different cost/quality/speed tradeoffs. GPT-4: $0.03/1K tokens. Llama: free but requires infrastructure." }
+          { title: "Hardware Layer", desc: "Current accelerators: NVIDIA Blackwell and Vera Rubin GPUs (AWS EC2 P7-VeraRubin and P7-Rubin instances launching December 2026), AWS Trainium3 (Trn3 UltraServers GA December 2025), and Google TPUs (Ironwood, seventh generation, GA; eighth-generation availability to confirm). A consulting firm rents this capacity through managed services; the practical constraints are model quota, region availability and price per token, not chips." },
+          { title: "Cloud Platforms", desc: "AWS (Bedrock, Bedrock AgentCore, SageMaker AI), Azure (Microsoft Foundry, Foundry Agent Service), Google Cloud (Gemini Enterprise Agent Platform). Go where the client's data, identity provider and security approvals already are, and keep pipeline logic in portable containers so a second cloud is possible without a rebuild." },
+          { title: "Frameworks & Libraries", desc: "PyTorch is the default for training and fine-tuning. Most enterprise GenAI work calls models through an API and builds on an agent SDK (Claude Agent SDK, OpenAI Agents SDK, Google ADK, AWS Strands, LangGraph). Hugging Face hosts open-weight models and datasets. Choose by team skills and the client's cloud, not by hype." },
+          { title: "Model Types", desc: "LLMs (GPT-6.2, Claude, Gemini 4, open-weight models such as Muse Spark Open) for text. Image models (GPT-Image-2.6, Nano Banana 2.1, Midjourney, Stable Diffusion) for images. Real-time voice models (GPT-Realtime-2.1, Gemini 4 Live) for speech. Each has different cost/quality/speed tradeoffs. A workhorse model such as Claude Sonnet 5.5 or GPT-6.2 Sol lists at about $2 input / $10 output per 1M tokens. Open-weight models: free to download but require infrastructure." }
         ]
       },
       {
@@ -331,21 +347,21 @@ const chapters = [
         title: "How LLMs Actually Work: The 5-Minute MBA",
         content: "A non-technical explanation of the core concepts powering modern AI language models.",
         points: [
-          { title: "Tokens: The Words", desc: "LLMs don't read words—they read 'tokens' (word pieces). 'Understanding' = 'Under' + 'stand' + 'ing' = 3 tokens. GPT-4 handles 128K tokens (~100 pages). You pay per token: 1M tokens ≈ $30 input, $60 output. Average email = 200 tokens." },
-          { title: "Embeddings: The Meanings", desc: "Each token becomes a list of 1,536+ numbers representing its meaning. Similar concepts have similar numbers. 'King' - 'Man' + 'Woman' ≈ 'Queen' mathematically. This is how AI understands relationships without being explicitly taught." },
-          { title: "Attention: The Focus", desc: "The 'Transformer' architecture uses 'attention' to determine which words relate to which. When processing 'The bank by the river,' attention helps distinguish financial bank from riverbank. More attention heads = better understanding = more compute cost." },
-          { title: "Training: The Learning", desc: "Models learn by predicting the next word in billions of sentences. GPT-4 trained on ~13 trillion tokens. Training cost: $50M-$100M. Fine-tuning your data: $10K-$100K. Inference (running): $0.001-$0.10 per query." }
+          { title: "Tokens: The Words", desc: "LLMs don't read words: they read 'tokens' (word pieces). 'Understanding' = 'Under' + 'stand' + 'ing' = 3 tokens. Current flagships (Claude Opus 5.5, GPT-6.2, Gemini 4) handle about 1M tokens per request. You pay per token: a workhorse model lists at about $2 per 1M input tokens and $10 per 1M output tokens. Average email = 200 tokens." },
+          { title: "Embeddings: The Meanings", desc: "Each token becomes a list of hundreds to thousands of numbers (the dimension depends on the model) representing its meaning. Similar concepts have similar numbers. 'King' - 'Man' + 'Woman' ≈ 'Queen' mathematically. This is how AI understands relationships without being explicitly taught." },
+          { title: "Attention: The Focus", desc: "The 'Transformer' architecture uses 'attention' to determine which words relate to which. When processing 'The bank by the river,' attention helps distinguish financial bank from riverbank. Attention cost grows with context length, which is why very long prompts cost more and run slower; prompt caching reduces the cost of repeated context." },
+          { title: "Training: The Learning", desc: "Models learn by predicting the next token across trillions of tokens of text, then are tuned with human and AI feedback to follow instructions. Only a few labs train frontier models. Your costs are inference (price per token times volume) and the engineering around it: retrieval, evaluation, review and monitoring." }
         ]
       },
       {
         id: "7.5.3",
         title: "Key Terminology & Buzzword Buster",
-        content: "A practical glossary of AI terms every executive needs to know—and the hype to ignore.",
+        content: "A practical glossary of AI terms every executive needs to know, and the hype to ignore.",
         points: [
-          { title: "Fine-Tuning vs. RAG", desc: "Fine-tuning: Retrain the model on your data ($10K-$100K, takes weeks, bakes knowledge in). RAG (Retrieval-Augmented Generation): Keep model as-is, search your documents at query time ($1K-$10K, deploys in days, always current). Start with RAG; fine-tune only if RAG fails." },
-          { title: "Hallucination", desc: "When AI generates plausible-sounding but false information. Happens 3-15% of the time depending on task. Not a bug—it's how generative models work. Mitigation: RAG, fact-checking layers, human review for high-stakes. Never deploy unvalidated AI for medical, legal, or financial advice." },
-          { title: "Emergent Properties & Scaling Laws", desc: "Larger models develop unexpected capabilities (emergence). GPT-4 can pass the bar exam; GPT-3 couldn't. Scaling laws predict: 10x more compute = predictable improvement. But diminishing returns are real—GPT-5 won't be 10x better than GPT-4." },
-          { title: "Prompt Engineering vs. Agents", desc: "Prompt engineering: Crafting inputs to get better outputs (free, immediate, 50% of value). Agents: AI that takes actions, uses tools, and chains reasoning (complex, expensive, 2024+ trend). Start with prompting; graduate to agents for automation." }
+          { title: "Fine-Tuning vs. RAG", desc: "Fine-tuning further trains a model on your examples; it suits a stable format or behavior that prompting cannot reach, and needs labeled data. RAG (retrieval-augmented generation) keeps the model as is and retrieves your documents at query time, so answers stay current and can cite sources. In document work RAG is almost always the first choice; fine-tune rarely." },
+          { title: "Hallucination", desc: "Plausible but false output. The rate depends on the model, the task and whether the answer is grounded in retrieved sources, so measure it on your own golden set rather than quoting a general figure. Controls: retrieval with citations, validation in code, a confidence threshold that routes doubt to a person." },
+          { title: "Scaling and Reasoning Models", desc: "Capability still improves with more training compute and with more compute at answer time (reasoning or effort settings), but each generation's gain is smaller and costs vary widely. For a buyer the question is the cheapest model that passes your evaluation set, chosen per step." },
+          { title: "Workflows vs. Agents", desc: "Agents are in production in December 2026 on managed runtimes (Amazon Bedrock AgentCore, Microsoft Foundry Agent Service, Gemini Enterprise Agent Platform), with MCP for tools (governed by the Agentic AI Foundation) and A2A 1.0 for agent-to-agent calls. The design decision is a fixed workflow when steps are known and must be auditable, an agent when the path depends on the question, and human approval at every step that writes. See Architecture, step 6." }
         ]
       },
       {
@@ -353,7 +369,7 @@ const chapters = [
         title: "Reading a Technical Paper (for Non-Techies)",
         content: "How to extract value from AI research without getting lost in the mathematics.",
         points: [
-          { title: "The Abstract & Introduction", desc: "Read the first 2 paragraphs: What problem do they solve? What's the claimed improvement? Look for specific numbers: '23% better than GPT-4' means something. 'State-of-the-art performance' without numbers means nothing." },
+          { title: "The Abstract & Introduction", desc: "Read the first 2 paragraphs: What problem do they solve? What's the claimed improvement? Look for specific numbers: '23% better than the previous model on a named benchmark' means something. 'State-of-the-art performance' without numbers means nothing." },
           { title: "The Diagrams & Tables", desc: "Skip to figures. The architecture diagram shows how it works. The benchmark tables show if it works. Find your use case in the benchmarks. If they only test on academic datasets, real-world performance is unknown." },
           { title: "Limitations Section", desc: "Always read this. Honest researchers disclose: What doesn't work? What wasn't tested? What resources are required? If there's no limitations section, be skeptical. Every system has limitations." },
           { title: "The Business Translation", desc: "For each paper, answer: (1) Does this solve a problem we have? (2) Is it ready for production or just research? (3) What would it cost to implement? (4) Who else is using it? If answers are unclear, the paper isn't relevant yet." }
@@ -393,8 +409,8 @@ const chapters = [
         title: "Success Metrics and Governance",
         content: "Measuring progress and maintaining accountability.",
         points: [
-          { title: "Leading Indicators", desc: "Early signals of progress—talent acquisition, data quality improvements, pilot results." },
-          { title: "Lagging Indicators", desc: "Business outcomes—revenue impact, cost reduction, customer satisfaction." },
+          { title: "Leading Indicators", desc: "Early signals of progress: talent acquisition, data quality improvements, pilot results." },
+          { title: "Lagging Indicators", desc: "Business outcomes: revenue impact, cost reduction, customer satisfaction." },
           { title: "Governance Structure", desc: "Review cadence, decision rights, escalation paths, and course correction." }
         ]
       }
@@ -538,7 +554,7 @@ const chapters = [
         points: [
           { title: "Speaking Opportunities", desc: "Conferences, webinars, panels, podcasts. Building a speaking portfolio." },
           { title: "Written Content", desc: "LinkedIn articles, blog posts, whitepapers, industry publications." },
-          { title: "Social Media", desc: "Strategic use of LinkedIn, Twitter, and other platforms for visibility." }
+          { title: "Social Media", desc: "Strategic use of LinkedIn, X, and other platforms for visibility." }
         ]
       },
       {
@@ -566,7 +582,7 @@ const chapters = [
         points: [
           { title: "AI Ethics Board", desc: "Cross-functional body for reviewing high-risk AI applications and setting policy." },
           { title: "Decision Rights", desc: "Clear accountability for AI development, deployment, and monitoring decisions." },
-          { title: "Policy Framework", desc: "Comprehensive policies covering data use, model development, and deployment standards." }
+          { title: "Policy Framework", desc: "Policies covering data use, model development, and deployment standards." }
         ]
       },
       {
@@ -574,7 +590,7 @@ const chapters = [
         title: "Model Risk Management",
         content: "Managing risks throughout the AI model lifecycle.",
         points: [
-          { title: "Model Inventory", desc: "Comprehensive catalog of AI models with risk classifications and ownership." },
+          { title: "Model Inventory", desc: "A catalog of AI models with risk classifications and ownership." },
           { title: "Validation Standards", desc: "Independent validation of model performance, fairness, and robustness." },
           { title: "Ongoing Monitoring", desc: "Performance drift detection, periodic revalidation, and deprecation policies." }
         ]
@@ -587,6 +603,16 @@ const chapters = [
           { title: "Model Cards", desc: "Standardized documentation of model purpose, training data, and limitations." },
           { title: "Data Lineage", desc: "Tracking data sources, transformations, and quality throughout the pipeline." },
           { title: "Audit Trails", desc: "Logging decisions, changes, and access for compliance and debugging." }
+        ]
+      },
+      {
+        id: "13.4",
+        title: "Standards to Build On",
+        content: "Two standards give a governance program a recognizable structure.",
+        points: [
+          { title: "NIST AI RMF 1.0 and NIST AI 600-1", desc: "Voluntary US framework (Govern, Map, Measure, Manage), January 2023, with the Generative AI Profile of July 2024. A revision has been announced; no draft was out as of 2026-10. Use it to structure the risk register." },
+          { title: "ISO/IEC 42001:2023", desc: "The certifiable AI management system standard. Use it when a client's third-party risk review asks for certification; it pairs with ISO 27001." },
+          { title: "For health plans", desc: "Map both to the NAIC Model Bulletin's expectations: written AI program, risk controls, vendor oversight. See Chapter 6." }
         ]
       }
     ]
@@ -602,9 +628,9 @@ const chapters = [
         title: "Current Regulatory Landscape",
         content: "Understanding existing and emerging AI regulations.",
         points: [
-          { title: "EU AI Act", desc: "Risk-based framework with requirements for high-risk AI. Effective 2024-2026." },
-          { title: "US Approach", desc: "Sector-specific regulations, NIST framework, state-level legislation." },
-          { title: "Global Variation", desc: "Different approaches in China, UK, Canada, and other jurisdictions." }
+          { title: "EU AI Act", desc: "Risk-based framework with requirements for high-risk AI. In force Aug 2024; GPAI enforcement and Article 50 transparency Aug 2, 2026; high-risk Annex III Dec 2, 2027; Annex I Aug 2, 2028 (Digital Omnibus)." },
+          { title: "US Approach", desc: "No federal statute preempts state AI law; EO 14365 drives DOJ challenges to state laws but cannot override them. State law binds first: Colorado SB 26-189 (replaces the Colorado AI Act, effective 2027-01-01, gives the insurance commissioner AI rulemaking authority) and California SB 53 (in force 2026-01-01). NIST AI RMF remains the voluntary federal reference." },
+          { title: "Which Rules Bind First", desc: "For a US payer book, state law and CMS bind first; the EU AI Act applies only where outputs are used in the EU (Annex III covers health and life insurance risk assessment and pricing from 2027-12-02)." }
         ]
       },
       {
@@ -613,8 +639,8 @@ const chapters = [
         content: "Regulatory considerations for specific sectors.",
         points: [
           { title: "Financial Services", desc: "Model risk management (SR 11-7), fair lending, algorithmic trading rules." },
-          { title: "Healthcare", desc: "FDA software as medical device, HIPAA, clinical decision support regulations." },
-          { title: "Employment", desc: "EEOC guidance on AI hiring, NYC automated decision law, emerging state laws." }
+          { title: "Healthcare (payers)", desc: "HIPAA and the BAA (PHI only on covered services; Security Rule update proposed January 2025, not final). CMS-0057-F FHIR prior authorization APIs due 2027-01-01. CMS and state rules on AI in utilization management, and the NAIC AI Model Bulletin (Chapter 6). FDA software-as-a-medical-device rules apply to clinical tools, rarely to payer operations." },
+          { title: "Employment", desc: "Federal anti-discrimination law (Title VII, ADA) still applies to AI hiring tools, though the EEOC withdrew its AI guidance in January 2025; NYC Local Law 144 bias audits; state laws such as the Illinois Human Rights Act amendment (effective 2026-01-01) and Colorado SB 26-189 (2027-01-01)." }
         ]
       },
       {
@@ -671,7 +697,18 @@ const chapters = [
 ];
 
 export default function ExecutiveBook1() {
-  const [selectedChapter, setSelectedChapter] = useState(1);
+  const [selectedChapter, setSelectedChapter] = useState(() => {
+    const n = chapterFromHash();
+    return n !== null && chapters.some(c => c.num === n) ? n : 1;
+  });
+  useEffect(() => {
+    const onHash = () => {
+      const n = chapterFromHash();
+      if (n !== null && chapters.some(c => c.num === n)) setSelectedChapter(n);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const chapter = chapters.find(c => c.num === selectedChapter)!;
   const Icon = chapter.icon;
 
@@ -695,6 +732,13 @@ export default function ExecutiveBook1() {
               <ArrowRight className="w-5 h-5" />
             </Button>
           </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground" data-testid="book1-deeper-links">
+            <NewBadge />
+            <span>Go deeper:</span>
+            <Link href="/executive/tech/architecture#step-6" className="text-amber-400 underline">Architecture, step 6: the AI layer, workflows vs agents</Link>
+            <Link href="/executive/ai-playbook-health-plans" className="text-amber-400 underline">AI Playbook for Health Plans</Link>
+            <Link href="/executive/tech/security#payer-ai" className="text-amber-400 underline">Payer AI rules</Link>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2 mb-10">
@@ -702,22 +746,22 @@ export default function ExecutiveBook1() {
             title="Executive AI Leadership Journey"
             events={[
               { year: "Phase 1", title: "Foundation (Ch 1-3)", description: "Executive presence, business acumen, strategic thinking" },
-              { year: "Phase 2", title: "Specialization (Ch 4-6)", description: "Industry expertise: Finance, Healthcare, Manufacturing" },
+              { year: "Phase 2", title: "Specialization (Ch 4-6)", description: "Health plans: claims, networks, prior authorization, compliance; healthcare delivery" },
               { year: "Phase 3", title: "Integration (Ch 7-9)", description: "Human-AI collaboration, maturity assessment, crisis prep" },
               { year: "Phase 4", title: "Influence (Ch 10-12)", description: "Team leadership, stakeholder management, personal brand" },
               { year: "Phase 5", title: "Governance (Ch 13-15)", description: "AI governance, regulatory compliance, ethical AI" },
             ]}
           />
           <ComparisonDiagram
-            title="Framework Alignment: Book 1"
-            headers={["Industry Framework", "Our Coverage"]}
+            title="Where Book 1 covers each framework"
+            headers={["What it governs", "Chapters"]}
             headerColors={["text-amber-400", "text-orange-400"]}
             items={[
-              { label: "OPM Competencies", values: ["Ethics, Leadership, Communication", "Ch 1, 12, 15"] },
-              { label: "CAIO Requirements", values: ["Strategic Vision, Change Mgmt", "Ch 2, 3, 7"] },
-              { label: "McKinsey 70%", values: ["People & Change Focus", "Ch 10, 11, 12"] },
-              { label: "UNESCO Ethics", values: ["Human-Centered AI", "Ch 15, 7"] },
-              { label: "BCG Deploy-Reshape", values: ["Industry Applications", "Ch 4, 5, 6"] },
+              { label: "NIST AI RMF and AI 600-1", values: ["AI risk register and controls", "Ch 13"] },
+              { label: "ISO/IEC 42001", values: ["Certifiable AI management system", "Ch 13"] },
+              { label: "EU AI Act and US state law", values: ["Binding obligations by jurisdiction", "Ch 14"] },
+              { label: "NAIC bulletin, CMS and state UM rules", values: ["Payer AI programs and medical necessity decisions", "Ch 6, 14"] },
+              { label: "HIPAA and BAA", values: ["Where PHI may go", "Ch 6, 14"] },
             ]}
           />
         </div>
@@ -794,6 +838,8 @@ export default function ExecutiveBook1() {
                         <div className="flex items-center gap-3">
                           <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 shrink-0">{section.id}</Badge>
                           <span className="text-left font-medium">{section.title}</span>
+                          {UPDATED_SECTIONS.has(section.id) && <NewBadge kind="updated" />}
+                          {NEW_SECTIONS.has(section.id) && <NewBadge kind="new" />}
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="pb-4">

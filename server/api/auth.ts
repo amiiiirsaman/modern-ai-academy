@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import { db } from "../db";
 import { users, insertUserSchema, loginSchema, type User } from "@shared/schema";
 import { eq } from "drizzle-orm";
+import { notifyAdmin } from "../notify";
 import 'dotenv/config';
 
 const router = Router();
@@ -54,6 +55,10 @@ export async function authMiddleware(req: Request, res: Response, next: NextFunc
     
     if (!user) {
       return res.status(401).json({ error: "User not found" });
+    }
+
+    if (user.approvalStatus !== "approved") {
+      return res.status(403).json({ error: "Your account is not approved yet", approvalStatus: user.approvalStatus });
     }
     
     req.user = user;
@@ -130,20 +135,22 @@ router.post("/register", async (req: Request, res: Response) => {
       name: name || null,
       username: username || null,
       role: "user",
+      approvalStatus: "pending",
       subscriptionStatus: "free",
       selectedTracks: [],
     }).returning();
-    
-    // Generate token
-    const token = generateToken(newUser.id);
-    
-    // Return user without password
-    const { password: _, ...userWithoutPassword } = newUser;
-    
-    res.status(201).json({
-      message: "Registration successful",
-      token,
-      user: userWithoutPassword,
+
+    // New accounts wait for an admin to approve them: no token until then.
+    void notifyAdmin(
+      `AI Academy: ${newUser.email} is waiting for approval`,
+      `${newUser.name || "A new user"} (${newUser.email}) registered on ${new Date().toISOString()}.
+
+Approve or reject in the admin area: Admin > Users > Pending approvals.`,
+    );
+
+    res.status(202).json({
+      message: "Thanks. Your account is waiting for approval.",
+      pending: true,
     });
   } catch (error: any) {
     console.error("Registration error:", error);
@@ -178,6 +185,13 @@ router.post("/login", async (req: Request, res: Response) => {
     
     if (!isPasswordValid) {
       return res.status(401).json({ error: "Invalid email or password" });
+    }
+
+    if (user.approvalStatus === "pending") {
+      return res.status(403).json({ error: "Your account is waiting for approval. You will be able to log in once it is approved.", approvalStatus: "pending" });
+    }
+    if (user.approvalStatus !== "approved") {
+      return res.status(403).json({ error: "This account has not been approved.", approvalStatus: user.approvalStatus });
     }
     
     // Update last login

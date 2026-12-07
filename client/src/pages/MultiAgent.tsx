@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +15,7 @@ import {
 const routingGuide = [
   { situation: "Single domain, few tools, simple flows", recommended: "Single agent (tool-using, maybe reflection)" },
   { situation: "One domain but complex reasoning", recommended: "Single agent with ReAct / planning" },
-  { situation: "Multiple distinct domains (e.g., news, quant, legal)", recommended: "Multi-agent with coordinator + specialists" },
+  { situation: "Multiple distinct domains (e.g., medical policy, clinical criteria, member letters)", recommended: "Multi-agent with coordinator + specialists" },
   { situation: "Need clear separation of duties (maker/checker, risk)", recommended: "Multi-agent with evaluator / overseer" },
   { situation: "Many tools, different owners, complex workflows", recommended: "Multi-agent with orchestrator and router" },
   { situation: "Need per-role governance and independent releases", recommended: "Multi-agent with separately deployed agents" }
@@ -25,7 +26,7 @@ const corePatterns = [
     name: "Orchestrator / Supervisor",
     icon: Network,
     description: "One agent plans and delegates to specialists.",
-    bestFor: "Complex workflows decomposable into steps. Problems that require distinct domain experts (e.g., news, quant, reporting).",
+    bestFor: "Complex workflows decomposable into steps. Problems that need distinct specialists with different tools and permissions (e.g., policy retrieval, clinical criteria, letter drafting).",
     antiPattern: "Very simple flows that could be solved by a single tool-using agent."
   },
   {
@@ -75,28 +76,27 @@ const bestPracticesChecklist = [
   "One orchestrator with a well-specified system prompt for planning and delegation",
   "Clear, structured message formats (including correlation IDs)",
   "Parallel execution for independent tasks; sequential for dependent ones",
-  "Per-agent and per-conversation logging, tracing, and metrics",
+  "One trace ID per task across every agent, with per-agent spans and metrics",
   "Role-based access to tools (who can read vs write; who can approve)",
   "Explicit criteria for when to fall back (e.g., escalate to human, retry, or change strategy)"
 ];
 
 const useCaseArchitecture = [
-  { name: "Front-End Application", desc: "User interface for analyst queries", icon: Users },
-  { name: "Gateway", desc: "Authenticates and routes requests", icon: Shield },
-  { name: "Orchestrator Agent", desc: "Coordinates specialized agents and overall workflow", icon: Network },
-  { name: "News Agent", desc: "Gathers real-time news and sentiment", icon: FileText },
-  { name: "Financial KB / RAG", desc: "Retrieves SEC filings and financial reports", icon: Database },
-  { name: "Quant Analysis Agent", desc: "Performs financial calculations and modeling", icon: BarChart3 },
-  { name: "Report Writer Agent", desc: "Generates the final research report", icon: FileText }
+  { name: "Intake and Classification", desc: "Reads the appeal or prior-auth request, extracts member, codes and dates; read-only tools", icon: FileText },
+  { name: "Medical Policy Retrieval", desc: "Finds the plan's applicable medical policy and version, with citations; read-only", icon: Database },
+  { name: "Clinical Criteria Check", desc: "Compares submitted clinical facts to each policy criterion; no write tools", icon: Brain },
+  { name: "Letter Drafter", desc: "Drafts the determination letter from approved findings; can create drafts only", icon: FileText },
+  { name: "Maker-Checker Reviewer", desc: "Independent agent that checks citations, criteria mapping and letter against policy", icon: Scale },
+  { name: "Human Approver (mandatory)", desc: "Clinician reviews and signs any adverse determination; the system cannot issue one alone", icon: Users },
 ];
 
 const workflowSteps = [
-  { step: "Query", desc: "Analyst asks: \"Generate a report on the financial health and market outlook for Company X.\"" },
-  { step: "Orchestration", desc: "Orchestrator creates a plan: Get news (News Agent), Analyze earnings (Quant Agent), Synthesize report (Report Writer)." },
-  { step: "Parallel Execution", desc: "News Agent searches for articles and computes sentiment. Quant Agent retrieves financials and calculates P/E, debt-to-equity, etc." },
-  { step: "Synthesis", desc: "Orchestrator collects structured outputs from both agents." },
-  { step: "Generation", desc: "Report Writer Agent generates a coherent, human-readable research report." },
-  { step: "Delivery", desc: "Final report is delivered to the analyst through the front-end application." }
+  { step: "Intake", desc: "A provider appeal arrives (fax or portal). The intake agent extracts member, procedure codes, dates and attached clinical notes, and classifies the case type." },
+  { step: "Policy retrieval", desc: "The policy agent retrieves the plan's medical policy in force on the date of service and returns the exact criteria with citations." },
+  { step: "Criteria check", desc: "The clinical criteria agent maps each criterion to evidence in the notes: met, not met, or missing, with page references." },
+  { step: "Draft", desc: "If every criterion is met, the letter drafter prepares an approval. Otherwise it drafts a request for information or a proposed denial, as a draft only." },
+  { step: "Check", desc: "The reviewer agent independently verifies citations and criteria mapping and flags disagreements." },
+  { step: "Human decision", desc: "A clinician approves, edits or overturns. No adverse determination leaves the system without a named human approver, and the full trace is kept for audit." },
 ];
 
 export default function MultiAgent() {
@@ -120,7 +120,9 @@ export default function MultiAgent() {
           "Multi-agent systems use specialized agents that collaborate on complex problems",
           "Start with 2-3 agents with clear, single responsibilities before adding complexity",
           "The orchestrator's system prompt is critical; invest time crafting coordination instructions",
-          "Use parallel workflows for independent tasks, sequential for dependent tasks or approvals"
+          "Use parallel workflows for independent tasks, sequential for dependent tasks or approvals",
+          "Multi-agent runs multiply tokens: set a per-task budget and hop limit, and give each agent its own identity",
+          "Use A2A 1.0 only across team or vendor boundaries; inside one codebase use subagents"
         ]} />
 
         <section className="mb-12">
@@ -219,9 +221,9 @@ export default function MultiAgent() {
 
           <TabsContent value="usecase">
             <section className="mb-8">
-              <h3 className="text-xl font-semibold mb-4 text-foreground">Use Case: Investment Research Agent (ABC Bank)</h3>
+              <h3 className="text-xl font-semibold mb-4 text-foreground flex flex-wrap items-center gap-2">Use Case: Health Plan Appeal Review <NewBadge kind="updated" /></h3>
               <p className="text-muted-foreground mb-6">
-                A multi-agent system for investment research at a fictional "ABC Bank."
+                A multi-agent design for provider appeals (the same shape fits prior authorization review). Each specialist has its own tools and permissions; only the human approver can issue an adverse determination.
               </p>
 
               <h4 className="font-medium mb-4">Architecture Components</h4>
@@ -258,9 +260,9 @@ export default function MultiAgent() {
 
           <TabsContent value="implementation">
             <section className="mb-8">
-              <h3 className="text-xl font-semibold mb-4 text-foreground">Specialist Agents (Implementation)</h3>
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Specialist Agents (Implementation) <NewBadge kind="updated" /></h3>
               <p className="text-muted-foreground mb-6">
-                Define specialized agents with focused capabilities and custom tools.
+                Each specialist gets only the tools its role needs. That separation, not "more intelligence", is the reason to use multiple agents.
               </p>
 
               <Card className="border-border/50 mb-6">
@@ -269,41 +271,32 @@ export default function MultiAgent() {
 {`from strands import Agent, tool
 from strands.models import BedrockModel
 
-# News Agent - Gathers market news and sentiment
-@tool
-def search_news(company: str, days: int = 7) -> dict:
-    """Search recent news articles for a company."""
-    return {
-        "articles": [...],
-        "sentiment_score": 0.72,
-        "key_events": ["earnings_beat", "new_product_launch"]
-    }
+MODEL = BedrockModel(model_id="<your-claude-sonnet-5-5-bedrock-model-id>")  # placeholder
 
-news_agent = Agent(
-    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
-    system_prompt="""You are a financial news analyst.
-    Gather and summarize relevant news for investment research.
-    Focus on market-moving events and sentiment analysis.""",
-    tools=[search_news]
+# Policy agent: read-only access to the plan's medical policy library
+@tool
+def retrieve_medical_policy(procedure_code: str, plan_id: str, date_of_service: str) -> dict:
+    """Return the medical policy in force on the date of service, with criteria and citation."""
+    return policy_library.lookup(procedure_code, plan_id, date_of_service)
+
+policy_agent = Agent(
+    model=MODEL,
+    system_prompt="""Find the medical policy that applies to this request.
+    Return each coverage criterion verbatim with its policy ID, version and section.""",
+    tools=[retrieve_medical_policy],
 )
 
-# Quant Analysis Agent - Financial calculations
+# Clinical criteria agent: compares evidence to criteria; it has NO write tools
 @tool
-def get_financials(ticker: str) -> dict:
-    """Retrieve financial data from SEC filings."""
-    return {
-        "pe_ratio": 25.4,
-        "debt_to_equity": 0.45,
-        "revenue_growth": 0.18,
-        "eps": 4.52
-    }
+def read_clinical_notes(case_id: str) -> list:
+    """Return OCR text of the clinical notes attached to the case, with page numbers."""
+    return case_store.notes(case_id)
 
-quant_agent = Agent(
-    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
-    system_prompt="""You are a quantitative financial analyst.
-    Analyze financial data and calculate valuation metrics.
-    Provide data-driven investment recommendations.""",
-    tools=[get_financials]
+criteria_agent = Agent(
+    model=MODEL,
+    system_prompt="""For each criterion, answer met, not met, or missing,
+    and cite the page of the clinical notes that supports your answer.""",
+    tools=[read_clinical_notes],
 )`}
                   </pre>
                 </CardContent>
@@ -314,49 +307,47 @@ quant_agent = Agent(
                   <div className="flex items-start gap-3">
                     <Lightbulb className="w-5 h-5 text-yellow-400 mt-1" />
                     <p className="text-sm text-muted-foreground">
-                      <strong className="text-foreground">Implementation tip:</strong> Start with 2-3 specialized agents before adding more; each should have a clear, single responsibility.
+                      <strong className="text-foreground">Implementation tip:</strong> Start with 2-3 specialized agents before adding more; each should have a clear, single responsibility and its own permissions.
                     </p>
                   </div>
                 </CardContent>
               </Card>
 
-              <h3 className="text-xl font-semibold mb-4 text-foreground">Orchestrator Agent as Coordinator</h3>
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Coordinator: Workflow First <NewBadge kind="updated" /></h3>
               <p className="text-muted-foreground mb-6">
-                Wrap specialist agents as tools that the orchestrator can call.
+                The appeal steps are fixed, so the recommended default is a workflow in code that calls each agent in order and stops for a human. Use a model-driven orchestrator (specialists wrapped as tools) only when the path truly varies per case.
               </p>
 
               <Card className="border-border/50 mb-6">
                 <CardContent className="pt-6">
                   <pre className="text-xs overflow-x-auto bg-muted/50 p-4 rounded-lg">
-{`@tool
-def delegate_to_news_agent(company: str, query: str) -> str:
-    """Delegate news gathering to the News Agent."""
-    result = news_agent(f"Research news for {company}: {query}")
-    return result.message
+{`drafter = Agent(
+    model=MODEL,
+    system_prompt="Draft a determination letter from the approved findings. Cite the policy section for every reason.",
+    tools=[create_letter_draft],  # writes a DRAFT only; it cannot send
+)
+reviewer = Agent(
+    model=MODEL,
+    system_prompt="Check every citation and criterion mapping against the policy text. List each disagreement.",
+)
 
-@tool
-def delegate_to_quant_agent(ticker: str, analysis_type: str) -> str:
-    """Delegate financial analysis to the Quant Agent."""
-    result = quant_agent(f"Analyze {ticker}: {analysis_type}")
-    return result.message
+def review_appeal(case_id: str, trace_id: str) -> dict:
+    # Fixed sequence = a workflow. Code, not the model, decides the order.
+    # intake_agent is defined like policy_agent above, with read-only tools.
+    case = intake_agent(f"Extract and classify case {case_id}")
+    policy = policy_agent(f"Find the policy for: {case}")
+    findings = criteria_agent(f"Case {case_id}. Criteria: {policy}")
+    draft = drafter(f"Findings: {findings}")
+    check = reviewer(f"Policy: {policy} | Findings: {findings} | Draft: {draft}")
 
-# Orchestrator Agent
-orchestrator = Agent(
-    model=BedrockModel("anthropic.claude-sonnet-4-20250514"),
-    system_prompt="""You are an investment research orchestrator.
-    
-    When asked to research a company:
-    1. First delegate to the news agent for market sentiment.
-    2. Then delegate to the quant agent for financial analysis.
-    3. Finally delegate to the report agent to synthesize findings.
-    
-    Coordinate the workflow efficiently and ensure quality output.""",
-    tools=[
-        delegate_to_news_agent,
-        delegate_to_quant_agent,
-        delegate_to_report_agent
-    ]
-)`}
+    # Mandatory human step: nothing adverse is issued without a clinician.
+    return human_review_queue.submit(
+        case_id=case_id,
+        trace_id=trace_id,  # one trace across every agent for audit
+        draft=str(draft),
+        reviewer_notes=str(check),
+        requires_clinician=True,
+    )`}
                   </pre>
                 </CardContent>
               </Card>
@@ -367,10 +358,10 @@ orchestrator = Agent(
                     <Lightbulb className="w-5 h-5 text-yellow-400 mt-1" />
                     <div className="space-y-2">
                       <p className="text-sm text-muted-foreground">
-                        <strong className="text-foreground">Implementation tip:</strong> Treat specialists as tools from the orchestrator's perspective.
+                        <strong className="text-foreground">Implementation tip:</strong> Keep the coordinator boring: code for the order, agents for the judgment inside each step.
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Invest heavily in the orchestrator system prompt; this is where complex reasoning and coordination instructions live.
+                        If you do let a model orchestrate, wrap each specialist as a tool that returns str(result), cap hops and spend per task, and keep the human approval step in code.
                       </p>
                     </div>
                   </div>
@@ -411,9 +402,9 @@ orchestrator = Agent(
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2">
-                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentMessage</strong> - Structured requests between agents</li>
-                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentResponse</strong> - Standardized responses</li>
-                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentMessageBus</strong> - Central coordinator for messages and responses</li>
+                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentMessage</strong>: Structured requests between agents</li>
+                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentResponse</strong>: Standardized responses</li>
+                      <li className="text-sm text-muted-foreground"><strong className="text-foreground">AgentMessageBus</strong>: Central coordinator for messages and responses</li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -431,50 +422,36 @@ orchestrator = Agent(
 
           <TabsContent value="other">
             <section className="mb-8">
-              <h3 className="text-xl font-semibold mb-4 text-foreground">Other Multi-Agent Patterns (Conceptual)</h3>
+              <h3 className="text-xl font-semibold mb-4 text-foreground">Other Multi-Agent Patterns</h3>
               <p className="text-muted-foreground mb-6">
-                Additional patterns for specific use cases:
+                Router and maker-checker are covered in Core Patterns above.
               </p>
 
               <div className="space-y-4">
                 <Card className="border-border/50">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-lg flex items-center gap-2">
-                      <Route className="w-5 h-5 text-blue-400" />
-                      Router Pattern
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      A router agent chooses which specialist to call based on intent/domain (e.g., billing vs tech support). Useful when many independent specialists exist and you want a single entry point.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-border/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Scale className="w-5 h-5 text-green-400" />
-                      Maker-Checker / Evaluator Pattern
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Maker agent produces output; checker agent validates against policy or quality criteria before finalization. Common in legal, compliance, finance, and safety-critical domains.
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-border/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
                       <Users className="w-5 h-5 text-purple-400" />
-                      Debate / Swarm Pattern
+                      Debate / Judge Pattern <NewBadge kind="updated" />
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      Multiple agents propose answers or plans; a judge agent selects or synthesizes the final result. Suitable for complex, ambiguous reasoning tasks where diverse perspectives are helpful.
+                      Several agents propose answers; a judge agent selects or synthesizes the final result. Useful for ambiguous reasoning where diverse proposals help. It multiplies cost, so reserve it for high-value decisions.
+                    </p>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-border/50">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <GitBranch className="w-5 h-5 text-blue-400" />
+                      Swarm (Handoffs) <NewBadge />
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      A different idea from debate: in Strands and other SDKs, a Swarm is a set of agents that hand control to each other, with the model choosing who goes next. See <Link href="/services/strands" className="text-purple-400 underline">Strands Agents</Link>.
                     </p>
                   </CardContent>
                 </Card>
@@ -507,6 +484,67 @@ orchestrator = Agent(
               </Card>
             ))}
           </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-cost-control">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Shield className="w-6 h-6 text-cyan-400" />
+            Cost and Control <NewBadge />
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardContent className="pt-6 text-sm text-muted-foreground">
+                <h4 className="font-medium text-foreground mb-2">Tokens multiply</h4>
+                Each agent re-reads its own context, so multi-agent runs multiply tokens. Set a per-task budget and a hop limit, and report cost per successful task.
+              </CardContent>
+            </Card>
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardContent className="pt-6 text-sm text-muted-foreground">
+                <h4 className="font-medium text-foreground mb-2">Subagents vs A2A</h4>
+                Use A2A 1.0 only across team or vendor boundaries. Inside one codebase use subagents: Claude Agent SDK, ADK 2.0 graphs, LangGraph, Microsoft Agent Framework workflows.
+              </CardContent>
+            </Card>
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardContent className="pt-6 text-sm text-muted-foreground">
+                <h4 className="font-medium text-foreground mb-2">Identity and approval</h4>
+                Give each agent its own identity and require human approval for writes. HITL is now a framework primitive: permission modes and hooks (Claude Agent SDK), per-call approvals (LangGraph 1.2), A2A input-required and auth-required task states.
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-evaluate-multi-agent">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">
+            <BarChart3 className="w-6 h-6 text-purple-400" />
+            How to Evaluate a Multi-Agent System <NewBadge />
+          </h2>
+          <Card className="border-purple-500/30 bg-purple-500/5">
+            <CardContent className="pt-6 space-y-4">
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Why use multiple agents at all:</strong> context isolation (each agent sees only what its step needs) and per-role permissions. Not "more intelligence". If neither benefit applies, one agent or a workflow is cheaper and easier to audit.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Errors compound across hops.</strong> A small error rate per agent becomes a large one end to end, so measure the whole system, not each agent alone:
+              </p>
+              <ul className="space-y-2">
+                {[
+                  "End-to-end task success on a labeled golden set (for appeals: correct determination and correct citations)",
+                  "Trajectory and handoff correctness: right agent, right order, right information passed",
+                  "Tool-call accuracy: right tool, valid arguments, no forbidden calls",
+                  "Cost and latency per successful task, not per call",
+                  "Human override rate at the approval step, tracked over time",
+                ].map((m) => (
+                  <li key={m} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Tracing:</strong> record each agent as an OpenTelemetry GenAI invoke_agent span and each tool call as execute_tool, all under one trace ID per case. The GenAI conventions are still Development status, not Stable, so pin the version you emit.
+              </p>
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-12">

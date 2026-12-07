@@ -1,0 +1,1162 @@
+{
+  "/advanced/customization": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/knowledge-graphs": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/memory": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/planning": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/rag": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/specialized-agents": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/advanced/trends": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/agentic/whats-new": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/applications": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/architecture/foundation": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/architecture/gateways": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/architecture/multi-agent": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/architecture/single-agent": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/development/builder": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/development/kiro": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/development/playground": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/ai-playbook-health-plans": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book1": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book1/cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book1/technical-literacy": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book2": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book2/ai-product": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book2/cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book2/data-strategy": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book3": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book3/cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book4": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book4/cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book4/network": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book5": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book5/agentic-ai": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/book5/cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/frameworks": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/tech": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/tech/architecture": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/tech/cloud": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/tech/operations": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 4,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/executive/tech/security": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/advanced": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/applications": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/chatbots": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/content": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/economics": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/emerging": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/enterprise": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/evaluation": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/executives": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/fine-tuning": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/fundamentals": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/healthcare": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate (round 4, sme-genai)",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/implementation": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/models": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/nextgen": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/playground": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/production": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/protocols": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/rag": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/rft": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/safety": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/whats-new": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/genai/working-with-llms": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/best-practices": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/evaluation": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/getting-started": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/platforms": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/security": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/implementation/use-cases": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/operations/hitl": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/operations/legal": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/operations/observability": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/platform/eli5": {
+    "completed": false,
+    "lastRun": {
+      "jobId": "mxcf7j8h-41mcz",
+      "status": "done",
+      "startedAt": "2026-12-06T22:36:07.095Z",
+      "startedBy": "review-test@example.com",
+      "finishedAt": "2026-12-06T22:38:37.510Z",
+      "changed": true,
+      "summary": "VERDICT: UPDATED\n\nThe page had no stale model names, but it had other problems. It used generic retail examples and quoted an unsourced figure (\"82% of enterprises...\"). It ended with an AWS sales line. It also made claims that no longer hold, such as \"GenAI has no memory and can't take actions\" and \"agents learn continuously.\"\n\nWhat I changed, all in client/src/pages/ELI5.tsx:\n- **The three types of AI:** reframed as layers that stack. Rewrote examples, strengths and limits for payer work, including the main agent risks.\n- **Comparison table:** fixed rows and added \"Data it uses\" and \"Main failure mode\". Removed the unsourced cost and value lines.\n- **Payer scenarios:** six new ones.\n- **Decision steps:** added \"use a fixed workflow when the steps are known\" and a fourth step: a human decides on coverage or payment.\n- **Takeaways:** new payer rules card (CMS-0057-F, WISeR); added evals and PHI/BAA points.\n- Marked changed sections with NewBadge.\n\nBash is disabled here, so I couldn't compile. Run `npx tsc --noEmit`.\n\nTo confirm: the claim about scrutiny of AI in denials stays general because the dossier backs it with single sources only."
+    }
+  },
+  "/services/agentcore": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/bedrock": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/bi-tools": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 5,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/buy-vs-make": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/catalog": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 4,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/frameworks": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/services/nova": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 4,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/services/strands": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  },
+  "/services/tools": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 5
+      },
+      "mustFix": []
+    }
+  },
+  "/tools-comparison": {
+    "sme": {
+      "verdict": "PASS",
+      "reviewedAt": "2026-12-06",
+      "panel": "academy-vp-sme-gate",
+      "scores": {
+        "completeness": 5,
+        "recency": 5,
+        "sharpness": 4,
+        "relevance": 4
+      },
+      "mustFix": []
+    }
+  }
+}

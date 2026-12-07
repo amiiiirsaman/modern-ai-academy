@@ -13,6 +13,41 @@ const router = Router();
 router.use(authMiddleware);
 router.use(requireAdmin);
 
+/** GET /api/admin/users/pending - accounts waiting for approval (newest first) */
+router.get("/pending", async (_req: Request, res: Response) => {
+  try {
+    const rows = await db
+      .select({ id: users.id, email: users.email, name: users.name, createdAt: users.createdAt })
+      .from(users)
+      .where(eq(users.approvalStatus, "pending"))
+      .orderBy(desc(users.createdAt));
+    res.json({ users: rows, count: rows.length });
+  } catch (error: any) {
+    console.error("Pending users error:", error);
+    res.status(500).json({ error: "Failed to load pending users" });
+  }
+});
+
+/** POST /api/admin/users/:id/approval { decision: "approved" | "rejected" } */
+router.post("/:id/approval", async (req: Request, res: Response) => {
+  const decision = req.body?.decision;
+  if (decision !== "approved" && decision !== "rejected") {
+    return res.status(400).json({ error: "decision must be approved or rejected" });
+  }
+  try {
+    const [updated] = await db
+      .update(users)
+      .set({ approvalStatus: decision, updatedAt: new Date() })
+      .where(eq(users.id, req.params.id))
+      .returning({ id: users.id, email: users.email, approvalStatus: users.approvalStatus });
+    if (!updated) return res.status(404).json({ error: "User not found" });
+    res.json({ user: updated });
+  } catch (error: any) {
+    console.error("Approval error:", error);
+    res.status(500).json({ error: "Failed to update approval" });
+  }
+});
+
 /**
  * GET /api/admin/users
  * List all users with pagination, search, and filtering

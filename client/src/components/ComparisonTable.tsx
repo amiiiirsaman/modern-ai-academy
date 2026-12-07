@@ -17,7 +17,7 @@ export interface TableRow {
 }
 
 interface ComparisonTableProps {
-  title: string;
+  title: React.ReactNode;
   description?: string;
   columns: TableColumn[];
   data: TableRow[];

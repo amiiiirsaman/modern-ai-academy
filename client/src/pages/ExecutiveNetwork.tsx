@@ -5,19 +5,18 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { 
-  Users, CheckCircle2, ArrowLeft, Lightbulb, 
+import { NewBadge } from "@/components/NewBadge";
+import {
+  Users, CheckCircle2, ArrowLeft, Lightbulb,
   Globe, Mic, FileText, Linkedin, Calendar,
-  Building2, Target, Star, MessageSquare, Award
+  Building2, Target, Star, MessageSquare, Award, ShieldAlert
 } from "lucide-react";
 
 const peerNetworkBenefits = [
-  { benefit: "Pattern Recognition", description: "Learn from others' AI successes and failures without repeating mistakes", example: "A peer shares that their AI chatbot deployment failed due to lack of escalation paths—you add that feature before launch" },
-  { benefit: "Vendor Intelligence", description: "Get honest assessments of AI vendors and platforms beyond marketing claims", example: "Network member reveals that Vendor X's support is poor post-sale—you negotiate better SLAs" },
-  { benefit: "Talent Insights", description: "Understand what AI talent looks like and where to find it", example: "Learn that the best ML engineers come from specific programs or companies" },
-  { benefit: "Regulatory Foresight", description: "Early warning on AI regulations and compliance trends", example: "Peer in EU shares how they're preparing for AI Act—you get 12-month head start" },
-  { benefit: "Benchmark Data", description: "Compare your AI maturity, spending, and outcomes against peers", example: "Discover your AI team size is 50% below industry average for your revenue" },
-  { benefit: "Career Advancement", description: "Access to board positions, advisory roles, and leadership opportunities", example: "Peer recommends you for CAIO role at growing company" }
+  { benefit: "Pattern Recognition", description: "Learn from others' AI successes and failures without repeating mistakes", example: "A payer CIO shares that their member chatbot failed without a clear escalation path; you design the handoff before launch" },
+  { benefit: "Vendor Intelligence", description: "Honest assessments of AI vendors and platforms beyond marketing claims", example: "A peer reports that a vendor's agent product had no per-agent identity or audit trail; you add it to your diligence list" },
+  { benefit: "Regulatory Foresight", description: "Early read on how regulators and plans interpret new rules", example: "Peers compare how they are preparing for the CMS-0057-F Prior Authorization API deadline of 2027-01-01" },
+  { benefit: "Client Pipeline", description: "Relationships with payer leaders who later buy advisory and delivery work", example: "A roundtable on AI in utilization management leads to a scoping conversation with a plan's COO" },
 ];
 
 const aiNetworks = [
@@ -25,19 +24,9 @@ const aiNetworks = [
     name: "Partnership on AI (PAI)",
     type: "Multi-Stakeholder Consortium",
     focus: "Responsible AI development and deployment",
-    members: "Amazon, Google, Microsoft, IBM, academic institutions, civil society",
-    benefits: "Research access, working groups, policy influence, responsible AI frameworks",
+    members: "Technology companies, academic institutions, civil society",
+    benefits: "Research access, working groups, responsible AI frameworks",
     cost: "Membership tiers (corporate, nonprofit, academic)",
-    website: "partnershiponai.org"
-  },
-  {
-    name: "AI Infrastructure Alliance",
-    type: "Industry Consortium",
-    focus: "AI/ML infrastructure and tooling ecosystem",
-    members: "MLOps vendors, cloud providers, enterprises",
-    benefits: "Technical standards, interoperability, vendor relationships",
-    cost: "Membership-based",
-    website: "ai-infrastructure.org"
   },
   {
     name: "World Economic Forum AI Governance Alliance",
@@ -46,124 +35,82 @@ const aiNetworks = [
     members: "Global corporations, governments, international organizations",
     benefits: "Policy influence, global visibility, executive networking",
     cost: "WEF membership required",
-    website: "weforum.org"
   },
   {
     name: "Chief AI Officer Network (informal)",
     type: "Peer Network",
     focus: "CAIO-to-CAIO knowledge sharing",
-    members: "Chief AI Officers from Fortune 500 and growth companies",
-    benefits: "Candid peer discussions, job referrals, vendor insights",
+    members: "Chief AI Officers and AI leaders, including at health plans",
+    benefits: "Candid peer discussions, vendor insights",
     cost: "Invite-only, typically free",
-    website: "Various (LinkedIn groups, Slack communities)"
   },
-  {
-    name: "Industry-Specific AI Councils",
-    type: "Vertical Networks",
-    focus: "AI applications in specific industries",
-    members: "AI leaders in healthcare, finance, retail, manufacturing",
-    benefits: "Domain-specific insights, regulatory knowledge, use case sharing",
-    cost: "Varies by organization",
-    website: "Various industry associations"
-  }
 ];
 
-const industryCouncils = [
-  { industry: "Healthcare", organization: "HIMSS AI Forum", focus: "Clinical AI, regulatory compliance, interoperability" },
-  { industry: "Financial Services", organization: "IIF AI Working Group", focus: "Risk management, regulatory, fraud detection" },
-  { industry: "Retail", organization: "NRF AI Council", focus: "Customer experience, supply chain, personalization" },
-  { industry: "Manufacturing", organization: "MLC AI Committee", focus: "Predictive maintenance, quality, automation" },
-  { industry: "Legal", organization: "ILTA AI Group", focus: "Legal research, contract analysis, e-discovery" }
+const healthcareBodies = [
+  { organization: "Coalition for Health AI (CHAI)", why: "Health AI assurance guidance and model reporting practices; where plans, providers and vendors align on responsible health AI" },
+  { organization: "AHIP", why: "The health plan trade association; conferences and working groups where payer executives meet" },
+  { organization: "NAIC", why: "Insurance regulators' association; its Model Bulletin on the Use of AI Systems by Insurers (adopted December 2023, state adoption count to confirm) and its AI working group shape state expectations" },
+  { organization: "HL7 Da Vinci Project", why: "FHIR implementation guides for coverage requirements and prior authorization that sit behind the CMS-0057-F APIs due 2027-01-01" },
+  { organization: "CAQH", why: "Administrative simplification and operating rules for payer and provider transactions" },
+];
+
+const standardsBodies = [
+  { organization: "Agentic AI Foundation (Linux Foundation)", why: "Governs MCP and A2A, the protocols agents use to reach tools and other agents" },
+  { organization: "OWASP GenAI Security Project", why: "Publishes the Top 10 for LLM Applications and the Top 10 for Agentic Applications (2026), led by ASI01 Agent Goal Hijack" },
+  { organization: "NIST AI Risk Management Framework", why: "AI RMF 1.0 and the Generative AI Profile (NIST AI 600-1); the US reference for AI risk programs" },
+  { organization: "ISO/IEC 42001", why: "The certifiable AI management system standard clients increasingly ask about" },
 ];
 
 const thoughtLeadershipChannels = [
   {
+    channel: "Payer Roundtables",
+    purpose: "Small, closed-door sessions with payer CIOs, COOs and heads of payment integrity",
+    strategies: [
+      "Pick one sharp question per session (for example, who decides when an agent drafts a denial)",
+      "Invite peers from non-competing plans; keep it under Chatham House rule",
+      "Follow up with a short written summary that contains no client data",
+    ],
+  },
+  {
     channel: "Conference Speaking",
-    effort: "High",
-    reach: "500-5,000 per event",
-    credibility: "Very High",
+    purpose: "Visibility with buyers at AHIP and payer-focused events",
     strategies: [
-      "Start with panels before solo keynotes",
-      "Target industry conferences first, then broader AI events",
-      "Propose specific, actionable topics (not generic AI overviews)",
-      "Build relationships with conference organizers",
-      "Create a speaker one-pager with topics and credentials"
+      "Propose specific, decision-useful topics, not generic AI overviews",
+      "Co-present with a client only with their written consent",
+      "Bring a framework the audience can apply the next day",
     ],
-    topConferences: "AI Summit, Gartner Data & Analytics, O'Reilly AI, industry-specific events"
   },
   {
-    channel: "Publishing & Writing",
-    effort: "Medium-High",
-    reach: "1,000-100,000+ per article",
-    credibility: "High",
+    channel: "Points of View",
+    purpose: "Short written positions that start client conversations",
     strategies: [
-      "Start with LinkedIn articles to build a track record",
-      "Pitch to Harvard Business Review, MIT Sloan Management Review",
-      "Write for industry publications (healthcare, finance, etc.)",
-      "Co-author with academics for research credibility",
-      "Turn internal learnings into publishable case studies"
+      "Write on what payers face now: CMS-0057-F, AI in utilization management, agent governance",
+      "State a position and the evidence behind it; label anything unverified",
+      "Publish through the firm's channels and LinkedIn",
     ],
-    topOutlets: "HBR, MIT SMR, Forbes Tech Council, industry journals"
   },
   {
-    channel: "LinkedIn Presence",
-    effort: "Medium",
-    reach: "100-50,000+ per post",
-    credibility: "Medium-High",
+    channel: "Board and Advisory Roles",
+    purpose: "Deep relationships and a view of how boards think about AI",
     strategies: [
-      "Post 2-3 times per week consistently",
-      "Share original insights, not just retweets",
-      "Comment thoughtfully on others' posts",
-      "Use storytelling—lessons learned, mistakes made",
-      "Engage with comments within first hour"
+      "Start with advisory roles at health tech startups or nonprofits",
+      "Clear every role with the firm for conflicts with clients",
+      "Be selective: quality over quantity",
     ],
-    topOutlets: "Personal profile, LinkedIn newsletters, LinkedIn Live"
   },
-  {
-    channel: "Podcasts & Media",
-    effort: "Low-Medium",
-    reach: "1,000-500,000 per appearance",
-    credibility: "Medium-High",
-    strategies: [
-      "Start with niche AI podcasts, build to mainstream business",
-      "Prepare 3-5 key messages and pivot to them",
-      "Have a compelling personal story ready",
-      "Follow up with hosts to build relationships",
-      "Create a media kit with bio, headshot, topics"
-    ],
-    topOutlets: "AI-focused podcasts, business podcasts, industry media"
-  },
-  {
-    channel: "Board & Advisory Roles",
-    effort: "Low (ongoing)",
-    reach: "Targeted, high-value",
-    credibility: "Very High",
-    strategies: [
-      "Start with advisory roles at startups",
-      "Join nonprofit boards with AI focus",
-      "Leverage network for introductions",
-      "Be selective—quality over quantity",
-      "Ensure no conflicts with primary role"
-    ],
-    topOutlets: "AI startups, AI-focused nonprofits, university advisory boards"
-  }
 ];
 
-const linkedInBestPractices = [
-  { practice: "Profile Optimization", tip: "Headline should say what you do for AI, not just title. 'Driving AI Transformation at Fortune 500 | Former McKinsey' > 'Chief AI Officer'" },
-  { practice: "Content Mix", tip: "40% original insights, 30% industry commentary, 20% company wins, 10% personal/career" },
-  { practice: "Posting Cadence", tip: "2-3 posts per week, ideally Tuesday-Thursday mornings. Consistency beats frequency." },
-  { practice: "Engagement", tip: "Spend 15 min/day commenting on others' posts. Comments often get more visibility than posts." },
-  { practice: "Storytelling", tip: "Share failures and learnings, not just successes. Vulnerability builds connection." },
-  { practice: "Call to Action", tip: "End posts with questions to drive comments. Algorithm rewards engagement." }
+const linkedInPrinciples = [
+  { practice: "Say what you do", tip: "A headline that names the problem you solve for payers is stronger than a title." },
+  { practice: "Original insight", tip: "Share your own analysis and lessons learned, not reposts." },
+  { practice: "No client details", tip: "Nothing that identifies a client, their data or their results without written consent." },
 ];
 
-const networkingROI = [
-  { activity: "Industry Conference", timeInvest: "2-3 days", expectedReturn: "3-5 meaningful connections, 1-2 actionable insights", frequency: "2-4 per year" },
-  { activity: "Peer Dinner/Roundtable", timeInvest: "3-4 hours", expectedReturn: "Deep relationship with 5-10 peers", frequency: "Quarterly" },
-  { activity: "LinkedIn Engagement", timeInvest: "15-30 min/day", expectedReturn: "Brand building, inbound opportunities", frequency: "Daily" },
-  { activity: "Advisory Board Role", timeInvest: "2-4 hours/month", expectedReturn: "Learning, network expansion, compensation", frequency: "Ongoing" },
-  { activity: "Consortium Membership", timeInvest: "4-8 hours/month", expectedReturn: "Industry influence, early insights, vendor access", frequency: "Ongoing" }
+const networkingActivities = [
+  { activity: "Payer conference (AHIP and similar)", purpose: "Meet buyers, hear what plans are prioritizing", frequency: "1-3 per year" },
+  { activity: "Payer roundtable", purpose: "Deep relationships with a small peer group", frequency: "Quarterly" },
+  { activity: "Standards and industry working group", purpose: "Early view of rules and standards clients will need", frequency: "Ongoing" },
+  { activity: "Point of view", purpose: "Start client conversations on a current issue", frequency: "When there is something new to say" },
 ];
 
 export default function ExecutiveNetwork() {
@@ -172,7 +119,7 @@ export default function ExecutiveNetwork() {
       <ContentPage
         badge="Book 4 - Chapter 47.5"
         title="Building Your Executive Network & Industry Influence"
-        description="Leverage peer networks, join AI consortiums, and build thought leadership to accelerate your career and organizational impact."
+        description="For a consulting AI leader, networks and thought leadership exist to stay current and to build the payer client pipeline."
         gradientColors="from-amber-500 to-orange-500"
       >
         <div className="space-y-8">
@@ -189,9 +136,9 @@ export default function ExecutiveNetwork() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-amber-400" />
-                Section 1: The Power of Peer Networks in AI
+                Section 1: Why Peer Networks Matter <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Why executive learning is social and peer-driven</CardDescription>
+              <CardDescription>Staying current and building relationships with payer leaders</CardDescription>
             </CardHeader>
           </Card>
 
@@ -199,25 +146,22 @@ export default function ExecutiveNetwork() {
             <CardContent className="pt-6 space-y-6">
               <div className="p-6 rounded-lg bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20">
                 <h3 className="text-lg font-semibold text-foreground mb-3">Executive Learning is Social</h3>
-                <p className="text-muted-foreground mb-4">
-                  AI moves too fast for traditional learning. By the time a book is published, the technology has evolved. 
-                  By the time a course is developed, best practices have changed. The most effective AI executives learn 
-                  from peers who are solving similar problems in real-time.
+                <p className="text-muted-foreground">
+                  Models, protocols and rules changed several times in 2026. Peers who are solving the same problems hear about
+                  what works and what fails before it is written down. For a consulting AI leader, the same relationships are where
+                  client work starts.
                 </p>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  <div className="p-3 rounded-lg bg-background/50">
-                    <div className="text-2xl font-bold text-amber-400">73%</div>
-                    <div className="text-sm text-muted-foreground">of executives say peer networks are their primary AI learning source</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-background/50">
-                    <div className="text-2xl font-bold text-amber-400">2.4x</div>
-                    <div className="text-sm text-muted-foreground">faster AI adoption at companies with strong executive networks</div>
-                  </div>
-                  <div className="p-3 rounded-lg bg-background/50">
-                    <div className="text-2xl font-bold text-amber-400">$1.2M</div>
-                    <div className="text-sm text-muted-foreground">average savings from avoiding peers' documented AI mistakes</div>
-                  </div>
-                </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20" data-testid="card-confidentiality">
+                <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 text-red-400" />
+                  The confidentiality rule <NewBadge />
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  No client data and no client names in any peer network, roundtable, talk or post without the client's written
+                  consent. Describe patterns, not engagements. This applies to anonymized details that could still identify a plan.
+                </p>
               </div>
 
               <div>
@@ -242,10 +186,64 @@ export default function ExecutiveNetwork() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Globe className="w-5 h-5 text-blue-400" />
-                Section 2: Key AI Executive Networks & Consortiums
+                Section 2: Networks, Industry Bodies and Standards <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Major organizations and communities for AI leaders</CardDescription>
+              <CardDescription>Where payer AI rules and standards are set, and where payer leaders meet</CardDescription>
             </CardHeader>
+          </Card>
+
+          <Card className="border-blue-500/20" data-testid="table-industry-councils">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Target className="w-5 h-5 text-blue-400" />
+                Health Plan Industry Bodies <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Organization</TableHead>
+                    <TableHead>Why a payer AI leader tracks it</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {healthcareBodies.map((row) => (
+                    <TableRow key={row.organization}>
+                      <TableCell className="font-medium">{row.organization}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.why}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-blue-500/20" data-testid="table-standards-bodies">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-blue-400" />
+                Technical Standards to Track <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Body or standard</TableHead>
+                    <TableHead>Why it matters</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {standardsBodies.map((row) => (
+                    <TableRow key={row.organization}>
+                      <TableCell className="font-medium">{row.organization}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.why}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
           </Card>
 
           <div className="grid gap-4">
@@ -285,42 +283,13 @@ export default function ExecutiveNetwork() {
             ))}
           </div>
 
-          <Card className="border-blue-500/20" data-testid="table-industry-councils">
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Target className="w-5 h-5 text-blue-400" />
-                Industry-Specific AI Councils
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Industry</TableHead>
-                    <TableHead>Organization</TableHead>
-                    <TableHead>Focus Areas</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {industryCouncils.map((row, idx) => (
-                    <TableRow key={idx}>
-                      <TableCell className="font-medium">{row.industry}</TableCell>
-                      <TableCell>{row.organization}</TableCell>
-                      <TableCell className="text-muted-foreground text-sm">{row.focus}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-
           <Card className="border-purple-500/20 bg-gradient-to-r from-purple-500/10 to-indigo-500/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Mic className="w-5 h-5 text-purple-400" />
-                Section 3: Building Your Thought Leadership Platform
+                Section 3: Thought Leadership That Builds the Pipeline <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Strategies for speaking, publishing, and building influence</CardDescription>
+              <CardDescription>Speak and write where payer buyers are, on the issues they face now</CardDescription>
             </CardHeader>
           </Card>
 
@@ -328,40 +297,28 @@ export default function ExecutiveNetwork() {
             {thoughtLeadershipChannels.map((channel, idx) => (
               <Card key={idx} className="border-purple-500/20" data-testid={`channel-card-${idx}`}>
                 <CardHeader>
-                  <div className="flex items-start justify-between gap-3 flex-wrap">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center">
-                        {idx === 0 && <Mic className="w-5 h-5 text-white" />}
-                        {idx === 1 && <FileText className="w-5 h-5 text-white" />}
-                        {idx === 2 && <Linkedin className="w-5 h-5 text-white" />}
-                        {idx === 3 && <MessageSquare className="w-5 h-5 text-white" />}
-                        {idx === 4 && <Award className="w-5 h-5 text-white" />}
-                      </div>
-                      <CardTitle className="text-lg">{channel.channel}</CardTitle>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center">
+                      {idx === 0 && <MessageSquare className="w-5 h-5 text-white" />}
+                      {idx === 1 && <Mic className="w-5 h-5 text-white" />}
+                      {idx === 2 && <FileText className="w-5 h-5 text-white" />}
+                      {idx === 3 && <Award className="w-5 h-5 text-white" />}
                     </div>
-                    <div className="flex gap-2 flex-wrap">
-                      <Badge variant="outline">Effort: {channel.effort}</Badge>
-                      <Badge variant="outline">Reach: {channel.reach}</Badge>
-                      <Badge className="bg-purple-500/20 text-purple-300">Credibility: {channel.credibility}</Badge>
+                    <div>
+                      <CardTitle className="text-lg">{channel.channel}</CardTitle>
+                      <CardDescription>{channel.purpose}</CardDescription>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="p-4 rounded-lg bg-background/50 border border-border">
-                    <h4 className="font-medium text-foreground mb-2 text-sm">Strategies</h4>
-                    <ul className="space-y-1">
-                      {channel.strategies.map((strategy, sIdx) => (
-                        <li key={sIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" />
-                          {strategy}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="p-3 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                    <span className="text-xs text-purple-400">Top Outlets:</span>
-                    <p className="text-sm text-muted-foreground">{channel.topOutlets}</p>
-                  </div>
+                <CardContent>
+                  <ul className="space-y-1">
+                    {channel.strategies.map((strategy, sIdx) => (
+                      <li key={sIdx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" />
+                        {strategy}
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}
@@ -371,12 +328,12 @@ export default function ExecutiveNetwork() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Linkedin className="w-5 h-5 text-purple-400" />
-                LinkedIn Best Practices for AI Executives
+                LinkedIn: Three Principles <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-4 md:grid-cols-2">
-                {linkedInBestPractices.map((item, idx) => (
+              <div className="grid gap-4 md:grid-cols-3">
+                {linkedInPrinciples.map((item, idx) => (
                   <div key={idx} className="p-4 rounded-lg bg-background/50 border border-border">
                     <h4 className="font-medium text-foreground mb-2">{item.practice}</h4>
                     <p className="text-sm text-muted-foreground">{item.tip}</p>
@@ -390,26 +347,23 @@ export default function ExecutiveNetwork() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-purple-400" />
-                Networking Activities ROI
+                Where to Spend Limited Time <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Where to invest your limited time</CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Activity</TableHead>
-                    <TableHead>Time Investment</TableHead>
-                    <TableHead>Expected Return</TableHead>
+                    <TableHead>Purpose</TableHead>
                     <TableHead>Frequency</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {networkingROI.map((row, idx) => (
+                  {networkingActivities.map((row, idx) => (
                     <TableRow key={idx}>
                       <TableCell className="font-medium">{row.activity}</TableCell>
-                      <TableCell>{row.timeInvest}</TableCell>
-                      <TableCell className="text-muted-foreground text-sm">{row.expectedReturn}</TableCell>
+                      <TableCell className="text-muted-foreground text-sm">{row.purpose}</TableCell>
                       <TableCell><Badge variant="outline">{row.frequency}</Badge></TableCell>
                     </TableRow>
                   ))}
@@ -423,14 +377,12 @@ export default function ExecutiveNetwork() {
               <div className="flex items-start gap-4">
                 <Lightbulb className="w-6 h-6 text-yellow-400 shrink-0" />
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">Executive Takeaway</h4>
+                  <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">Executive Takeaway <NewBadge kind="updated" /></h4>
                   <p className="text-sm text-muted-foreground">
-                    Your network is your net worth in AI leadership. The field moves too fast for solo learning—peer networks 
-                    provide real-time intelligence on what's working, what's failing, and where the market is heading. Join 
-                    at least one AI consortium for industry credibility and one informal peer group for candid conversations. 
-                    Build your thought leadership platform systematically: start with LinkedIn, add speaking, then publishing. 
-                    Invest 10-15% of your professional development time in networking activities. The relationships you build 
-                    today become the opportunities, insights, and influence you'll leverage tomorrow.
+                    Track the bodies that set payer AI rules and standards (NAIC, HL7 Da Vinci, CHAI, AHIP, CAQH) and the technical
+                    ones (the Agentic AI Foundation, OWASP, NIST, ISO/IEC 42001). Spend networking time where payer buyers are:
+                    roundtables, AHIP and points of view on CMS-0057-F and AI in utilization management. Never use client data or
+                    client names without written consent.
                   </p>
                 </div>
               </div>

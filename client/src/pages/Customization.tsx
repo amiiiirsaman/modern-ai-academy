@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,66 +22,59 @@ import {
 } from "@/components/ui/table";
 
 export default function Customization() {
-  const rftDataFormat = `# RFT Training Data Format (JSONL)
-# Each line contains a conversation with quality ratings
+  // Shape follows the Bedrock RFT reward-function contract (docs, accessed 2026-12-06).
+  // Synthetic payer example. Check the exact dataset schema for your base model in the
+  // Bedrock user guide before running a job.
+  const rftDataFormat = `# What the grader receives for each sampled response (JSON array)
+# Bedrock samples several responses per prompt; your grader scores each one.
+[{
+  "id": "denial-0001",
+  "messages": [
+    {"role": "user", "content": "Map this denial note to a CARC code and one RARC code: 'Service not covered when billed without prior authorization on file.'"},
+    {"role": "assistant", "content": "{\\"carc\\": \\"197\\", \\"rarc\\": \\"M62\\"}"}
+  ],
+  "metadata": {
+    "reference_answer": {"carc": "197", "rarc_allowed": ["M62"]}
+  }
+}]`;
 
-{"messages": [
-  {"role": "user", "content": "Analyze this contract for potential risks"},
-  {"role": "assistant", "content": "I'll analyze the key risk areas..."}
-], "rating": 5, "feedback": "Thorough analysis, identified all key risks"}
+  const rftApiCode = `# Lambda reward function (RLVR): deterministic grader for the CARC/RARC task
+import json
 
-{"messages": [
-  {"role": "user", "content": "Summarize the quarterly earnings"},
-  {"role": "assistant", "content": "Q3 showed strong growth..."}
-], "rating": 4, "feedback": "Good summary, could include more metrics"}
+def lambda_handler(event, context):
+    results = []
+    for item in event:  # list of sampled responses
+        ref = item["metadata"]["reference_answer"]
+        try:
+            out = json.loads(item["messages"][-1]["content"])
+        except (ValueError, KeyError):
+            out = {}
+        carc_ok = 1.0 if out.get("carc") == ref["carc"] else 0.0
+        rarc_ok = 1.0 if out.get("rarc") in ref["rarc_allowed"] else 0.0
+        format_ok = 1.0 if out else 0.0
+        results.append({
+            "id": item["id"],
+            "aggregate_reward_score": 0.6 * carc_ok + 0.3 * rarc_ok + 0.1 * format_ok,
+            "metrics_list": [
+                {"name": "carc_exact", "value": carc_ok, "type": "Reward"},
+                {"name": "rarc_valid", "value": rarc_ok, "type": "Metric"},
+            ],
+        })
+    return results
 
-{"messages": [
-  {"role": "user", "content": "Draft a response to this customer complaint"},
-  {"role": "assistant", "content": "Dear valued customer..."}
-], "rating": 2, "feedback": "Too generic, didn't address specific issues"}`;
+# Create the job in the Bedrock console (Custom models > Reinforcement fine-tuning)
+# or via CreateModelCustomizationJob; see
+# docs.aws.amazon.com/bedrock/latest/userguide/reinforcement-fine-tuning.html`;
 
-  const rftApiCode = `import boto3
+  const sftDataFormat = `# Supervised fine-tuning data (JSONL), synthetic payer example
+# The exact schema varies by base model (prompt/completion or messages);
+# check the Bedrock user guide for the model you tune.
 
-bedrock = boto3.client('bedrock')
+{"prompt": "Extract the medical-necessity criteria from this policy section as JSON: <policy text: lumbar fusion, section 3>",
+ "completion": "{\\"procedure\\": \\"lumbar spinal fusion\\", \\"criteria\\": [\\"6 months failed conservative therapy\\", \\"imaging confirms instability\\"], \\"exclusions\\": [\\"active infection\\"]}"}
 
-# Create RFT training job
-response = bedrock.create_model_customization_job(
-    jobName="my-rft-job-2025",
-    baseModelIdentifier="amazon.nova-2-pro-v1",
-    customizationType="REINFORCEMENT_FINETUNING",
-    trainingDataConfig={
-        "s3Uri": "s3://my-bucket/rft-training-data/"
-    },
-    outputDataConfig={
-        "s3Uri": "s3://my-bucket/custom-models/"
-    },
-    hyperParameters={
-        "epochCount": "3",
-        "batchSize": "4",
-        "learningRate": "0.0001",
-        "rewardModelType": "PREFERENCE",  # or "REWARD_SCORE"
-        "ppoClipRange": "0.2",
-        "valueCoefficient": "0.5"
-    },
-    validationDataConfig={
-        "s3Uri": "s3://my-bucket/rft-validation-data/",
-        "validationFraction": 0.1
-    }
-)
-
-print(f"Job ARN: {response['jobArn']}")`;
-
-  const sftDataFormat = `# Supervised Fine-tuning Data Format (JSONL)
-# Standard prompt-completion pairs for knowledge and format training
-
-{"prompt": "Summarize the Q3 financial results for ACME Corp", 
- "completion": "ACME Corp reported Q3 revenue of $2.4B, up 15% YoY. Key highlights include: Operating margin expanded to 28%, driven by cost optimization initiatives. Cloud services revenue grew 42% to $890M. The company raised full-year guidance to $9.8B in revenue."}
-
-{"prompt": "What are the key risk factors for this investment?",
- "completion": "Based on the prospectus, the primary risk factors include: 1) Market volatility exposure with 40% international revenue, 2) Regulatory uncertainty in key markets, 3) Customer concentration with top 10 clients representing 35% of revenue, 4) Technology obsolescence risk in a rapidly evolving sector."}
-
-{"prompt": "Extract entities from: 'John Smith, CEO of Acme Inc, announced a $50M investment'",
- "completion": "PERSON: John Smith\\nORGANIZATION: Acme Inc\\nROLE: CEO\\nMONEY: $50M\\nEVENT: investment announcement"}`;
+{"prompt": "Extract the medical-necessity criteria from this policy section as JSON: <policy text: sleep study, section 2>",
+ "completion": "{\\"procedure\\": \\"attended polysomnography\\", \\"criteria\\": [\\"home study inconclusive or contraindicated\\"], \\"exclusions\\": []}"}`;
 
   const continuedPretrainingCode = `import boto3
 
@@ -88,12 +82,12 @@ bedrock = boto3.client('bedrock')
 
 # Create Continued Pre-training job
 response = bedrock.create_model_customization_job(
-    jobName="domain-pretraining-legal-2025",
-    baseModelIdentifier="amazon.nova-2-pro-v1",
+    jobName="domain-pretraining-payer-policy",
+    baseModelIdentifier="<supported-base-model-id>",  # check Bedrock console; Legacy-state models cannot start new jobs
     customizationType="CONTINUED_PRE_TRAINING",
     trainingDataConfig={
-        "s3Uri": "s3://my-bucket/legal-corpus/",
-        # Unlabeled domain text - contracts, case law, regulations
+        "s3Uri": "s3://my-bucket/payer-policy-corpus/",
+        # Unlabeled, de-identified domain text: medical policies, provider manuals
     },
     outputDataConfig={
         "s3Uri": "s3://my-bucket/custom-models/"
@@ -108,11 +102,11 @@ response = bedrock.create_model_customization_job(
 
   const customizationMethods = [
     {
-      method: "Prompt Engineering",
-      dataRequired: "None",
+      method: "Prompt / context engineering",
+      dataRequired: "None (an eval set)",
       trainingTime: "None",
-      cost: "Free",
-      useCase: "Most tasks - start here",
+      cost: "Lowest",
+      useCase: "Start here: prompts, retrieval, tools, caching",
       accuracy: "Good",
     },
     {
@@ -124,8 +118,16 @@ response = bedrock.create_model_customization_job(
       accuracy: "Good+",
     },
     {
+      method: "Distillation",
+      dataRequired: "Prompts; teacher model labels them",
+      trainingTime: "Hours",
+      cost: "Medium",
+      useCase: "Same quality from a smaller, cheaper model at scale",
+      accuracy: "Near teacher on the task",
+    },
+    {
       method: "Supervised Fine-tuning",
-      dataRequired: "1K-100K examples",
+      dataRequired: "A few hundred expert-validated examples to start; grow until held-out eval stops improving",
       trainingTime: "Hours",
       cost: "Medium",
       useCase: "Format, style, domain",
@@ -133,19 +135,27 @@ response = bedrock.create_model_customization_job(
     },
     {
       method: "Continued Pre-training",
-      dataRequired: "1M+ tokens",
+      dataRequired: "Large domain corpus; check the model-specific minimum",
       trainingTime: "Days",
       cost: "High",
       useCase: "New domain knowledge",
       accuracy: "Better",
     },
     {
-      method: "RFT (RLHF)",
-      dataRequired: "Preference data",
+      method: "RFT (reward-graded RL)",
+      dataRequired: "Prompts + grader (Lambda or model judge)",
       trainingTime: "Hours-Days",
       cost: "Medium-High",
-      useCase: "Behavior, reasoning",
-      accuracy: "Best",
+      useCase: "Tasks with checkable answers; rule following",
+      accuracy: "Task-dependent",
+    },
+    {
+      method: "RLHF / DPO",
+      dataRequired: "Human preference pairs",
+      trainingTime: "Days",
+      cost: "High",
+      useCase: "Style and preference alignment; mostly provider-side or open-weight",
+      accuracy: "Task-dependent",
     },
   ];
 
@@ -162,10 +172,10 @@ response = bedrock.create_model_customization_job(
         ]}
       >
         <TLDRBox points={[
-          "Exhaust prompt engineering and RAG before investing in fine-tuning",
-          "RFT delivers 66% average accuracy improvement over base models",
-          "Use RFT when you need better reasoning/decision-making, not just knowledge",
-          "Reserve fine-tuning for complex, proprietary workflows where base models fall short"
+          "Default order: context engineering first, distillation for cost at scale, fine-tuning last",
+          "RFT optimizes against a grader you write (Lambda or model judge); RLHF learns a reward model from human preferences. They are different tools",
+          "On Bedrock, RFT supports a short list of base models (Nova 2 Lite, gpt-oss-20B and Qwen3 32B, a superseded Qwen generation, as of Dec 2026); Claude 5.5 fine-tuning on Bedrock is to confirm",
+          "Gate every customization with a before and after eval on a held-out set; train on PHI only in HIPAA-eligible services, de-identified where possible"
         ]} />
 
         {/* Pre-training vs Post-training */}
@@ -232,7 +242,7 @@ response = bedrock.create_model_customization_job(
                   <TableRow>
                     <TableHead className="w-[140px]">Aspect</TableHead>
                     <TableHead>SFT (Supervised Fine-tuning)</TableHead>
-                    <TableHead>RFT / RLHF-style Methods</TableHead>
+                    <TableHead>RFT (reward-graded RL) <NewBadge kind="updated" /></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -266,7 +276,7 @@ response = bedrock.create_model_customization_job(
                   <TableRow>
                     <TableCell className="font-medium">Limitations</TableCell>
                     <TableCell>Only indirectly affects reasoning; doesn't optimize multi-step decision-making</TableCell>
-                    <TableCell>Operationally heavy; needs reward models, rollouts, careful engineering</TableCell>
+                    <TableCell>Only as good as the grader: a weak grader gets gamed (reward hacking). Needs checkable success criteria</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell className="font-medium">Who Runs It</TableCell>
@@ -274,7 +284,7 @@ response = bedrock.create_model_customization_job(
                       <Badge className="bg-green-500/20 text-green-300">You (API user)</Badge>
                     </TableCell>
                     <TableCell>
-                      <Badge className="bg-yellow-500/20 text-yellow-300">Typically provider-side</Badge>
+                      <Badge className="bg-yellow-500/20 text-yellow-300">You, via managed RFT (Bedrock, OpenAI), or provider-side</Badge>
                     </TableCell>
                   </TableRow>
                 </TableBody>
@@ -338,8 +348,8 @@ response = bedrock.create_model_customization_job(
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-model-options">
             <Code className="w-6 h-6 text-cyan-400" />
-            SFT Options by Model Family (Late 2025)
-          </h2>
+            Fine-tuning Options by Model Family (Dec 2026)
+           <NewBadge kind="updated" /></h2>
           
           <Card className="border-border/50 overflow-hidden">
             <div className="overflow-x-auto">
@@ -356,8 +366,8 @@ response = bedrock.create_model_customization_job(
                     <TableCell className="font-medium">Anthropic Claude</TableCell>
                     <TableCell>
                       <p className="text-sm text-muted-foreground">
-                        <strong>Haiku:</strong> Fine-tuning on major clouds<br/>
-                        <strong>Sonnet/Opus:</strong> Limited or private programs only
+                        <strong>Bedrock fine-tuning</strong> was offered for Claude 3 Haiku, now retired. Fine-tuning for the 5.5 generation: <strong>to confirm</strong> with AWS or Anthropic.<br/>
+                        Plan on prompts, retrieval, caching and distillation for Claude.
                       </p>
                     </TableCell>
                     <TableCell>
@@ -368,7 +378,7 @@ response = bedrock.create_model_customization_job(
                     <TableCell className="font-medium">OpenAI GPT</TableCell>
                     <TableCell>
                       <p className="text-sm text-muted-foreground">
-                        GA for GPT-4-class and smaller models (varies by tier)
+                        Available for selected current models (varies by model and tier)
                       </p>
                     </TableCell>
                     <TableCell>
@@ -376,11 +386,11 @@ response = bedrock.create_model_customization_job(
                     </TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium">Meta Llama / Mistral</TableCell>
+                    <TableCell className="font-medium">Open weights (Amazon Ergo, Muse Spark Open, Mistral Large 4, Qwen4, Gemma 4)</TableCell>
                     <TableCell>
                       <p className="text-sm text-muted-foreground">
-                        Full landscape: run Full-SFT, LoRA, QLoRA yourself via HuggingFace, Axolotl, etc.<br/>
-                        Managed options on Databricks, Together, etc.
+                        Full SFT, LoRA, QLoRA and RL yourself (Hugging Face, Axolotl), or managed on Databricks AI Runtime and Foundry Managed/Programmed Training (preview). Llama is legacy.<br/>
+                        Bedrock RFT supports gpt-oss-20B and Qwen3 32B (per Bedrock docs, accessed 2026-12-06).
                       </p>
                     </TableCell>
                     <TableCell>
@@ -402,17 +412,101 @@ response = bedrock.create_model_customization_job(
                     <TableCell className="font-medium">AWS Nova</TableCell>
                     <TableCell>
                       <p className="text-sm text-muted-foreground">
-                        Standard customization + <strong>Nova Forge</strong>: hook into earlier checkpoints, multi-phase post-training (continued pre-training + SFT + RL)
+                        Nova 2 Lite supports Bedrock RFT and SFT. <strong>Nova Forge</strong> (kept through the Nova wind-down): earlier checkpoints, multi-phase post-training (continued pre-training + SFT + RL)
                       </p>
                     </TableCell>
                     <TableCell>
                       <Badge className="bg-purple-500/20 text-purple-300">Advanced</Badge>
                     </TableCell>
                   </TableRow>
+                  <TableRow>
+                    <TableCell className="font-medium">Microsoft Foundry / Databricks <NewBadge /></TableCell>
+                    <TableCell>
+                      <p className="text-sm text-muted-foreground">
+                        Foundry Managed Training and Programmed Training: SFT and RL on supported open-weight models (preview, Ignite 2026). Databricks AI Runtime: fine-tuning and RL of custom models on serverless GPUs.
+                      </p>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className="bg-green-500/20 text-green-300">Managed, open-weight</Badge>
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
             </div>
           </Card>
+        </section>
+
+        {/* Default order, distillation, eval and PHI */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" data-testid="heading-order">
+            <TrendingUp className="w-6 h-6 text-green-400" />
+            Default Order of Operations <NewBadge />
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3 mb-6">
+            <Card className="border-green-500/30 bg-green-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">1. Context engineering</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Prompts, retrieval, tools and memory. Cheaper than ever: 1M context, cache reads at 2.5 to 5% of base input on top Claude models, structured outputs for format.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">2. Distillation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  A large teacher model labels your prompts; a smaller student is trained on its outputs to cut cost per call at volume. Bedrock offers model distillation (confirm current teacher and student support per model); open weights (Ergo, Qwen4, Gemma 4) can be distilled and self-hosted.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">3. Fine-tuning last</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  SFT for format, style or narrow domains; RFT when success can be checked by a grader. Expect to redo it when the base model is retired.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-cyan-500/30 bg-cyan-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <CheckCircle className="w-5 h-5 text-cyan-400" />
+                  Eval gate before and after
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Baseline the best prompt-only setup on a held-out, expert-labeled set first",
+                  "Ship the tuned model only if it beats that baseline on the same set, at acceptable cost",
+                  "Re-run the set when the base model, data or grader changes"
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-rose-500/30 bg-rose-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-rose-400" />
+                  PHI in training data
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Train only in services covered by the BAA (Amazon Bedrock and SageMaker AI are HIPAA eligible); preview services are out of scope",
+                  "De-identify where the task allows (HIPAA Safe Harbor or Expert Determination)",
+                  "A tuned model can memorize training text: restrict who can invoke it and log access",
+                  "Client data trains only that client's model unless the contract says otherwise"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
         </section>
 
         {/* Managed Fine-tuning Pricing */}
@@ -477,12 +571,12 @@ response = bedrock.create_model_customization_job(
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  Use SFT When You Have...
+                  Use SFT When You Have... <NewBadge kind="updated" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "High-quality labeled data (100s-1000s of examples)",
+                  "A few hundred high-quality, expert-validated examples to start, and a held-out eval set",
                   "Need for better consistency than prompting alone",
                   "Domain adaptation requirements",
                   "Provider that exposes fine-tuning for your model"
@@ -512,12 +606,12 @@ response = bedrock.create_model_customization_job(
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-red-400" />
-                SFT Will NOT Fix...
+                SFT Will NOT Fix... <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                Deep reasoning gaps, multi-tool planning, or long-horizon decision-making. These come from:
+                SFT teaches the model what to output, not how to reason. It will not fix deep reasoning gaps, multi-tool planning, or long-horizon decision-making. For tasks with checkable answers, consider RFT. Otherwise these come from:
               </p>
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
@@ -541,7 +635,7 @@ response = bedrock.create_model_customization_job(
 
         {/* Customization Decision Framework */}
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6" data-testid="heading-decision">Customization Decision Framework</h2>
+          <h2 className="text-2xl font-bold mb-6" data-testid="heading-decision">Customization Decision Framework <NewBadge kind="updated" /></h2>
           
           <Card className="border-border/50 mb-6 overflow-hidden" data-testid="table-methods">
             <div className="overflow-x-auto">
@@ -564,7 +658,7 @@ response = bedrock.create_model_customization_job(
                       <TableCell className="text-sm">{m.trainingTime}</TableCell>
                       <TableCell>
                         <Badge className={`text-xs ${
-                          m.cost === 'Free' ? 'bg-green-500/20 text-green-300' :
+                          m.cost === 'Lowest' ? 'bg-green-500/20 text-green-300' :
                           m.cost === 'Low' ? 'bg-blue-500/20 text-blue-300' :
                           m.cost === 'Medium' ? 'bg-yellow-500/20 text-yellow-300' :
                           'bg-red-500/20 text-red-300'
@@ -593,10 +687,10 @@ response = bedrock.create_model_customization_job(
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Start here. 80% of use cases can be solved with good prompts.
+                  Start here. Lowest cost and no training; the cost is tokens and engineering time.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline">Zero cost</Badge>
+                  <Badge variant="outline">No training</Badge>
                   <Badge variant="outline">Instant iteration</Badge>
                 </div>
               </CardContent>
@@ -632,7 +726,7 @@ response = bedrock.create_model_customization_job(
                   When you need to change how the model reasons or responds.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="outline">66% accuracy gain</Badge>
+                  <Badge variant="outline">Eval-gated</Badge>
                   <Badge variant="outline">Custom workflows</Badge>
                 </div>
               </CardContent>
@@ -651,7 +745,7 @@ response = bedrock.create_model_customization_job(
             <TabsList className="grid w-full grid-cols-3" data-testid="tabs-finetune">
               <TabsTrigger value="rft" data-testid="tab-rft">
                 <Zap className="w-4 h-4 mr-2" />
-                RFT (RLHF)
+                RFT
               </TabsTrigger>
               <TabsTrigger value="sft" data-testid="tab-sft">
                 <FileText className="w-4 h-4 mr-2" />
@@ -671,14 +765,14 @@ response = bedrock.create_model_customization_job(
                       <Zap className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-xl">Reinforcement Fine-tuning (RFT)</CardTitle>
-                      <p className="text-sm text-muted-foreground">RLHF/RLAIF for behavioral improvement</p>
+                      <CardTitle className="text-xl flex items-center gap-2">Reinforcement Fine-tuning (RFT) <NewBadge kind="updated" /></CardTitle>
+                      <p className="text-sm text-muted-foreground">Reward functions grade sampled responses</p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-6">
-                    Reinforcement Fine-tuning is an automated feature in Amazon Bedrock that uses Reinforcement Learning from Human (or AI) Feedback (RLHF/RLAIF) to improve model accuracy. Announced as Generally Available at re:Invent 2025, it delivers an average of 66% accuracy gains over base models.
+                    Bedrock samples several responses per training prompt, scores each with your reward function, and updates the model with Group Relative Policy Optimization (GRPO). Reward functions are Lambda graders for checkable answers (RLVR) or a Bedrock-hosted model as judge for subjective criteria (RLAIF); a Lambda can combine several checks. AWS reports accuracy gains of up to 66% on average over base models (AWS-reported, task-dependent).
                   </p>
 
                   <div className="grid gap-4 md:grid-cols-3 mb-6">
@@ -686,30 +780,30 @@ response = bedrock.create_model_customization_job(
                       <CardContent className="pt-4">
                         <div className="flex items-center gap-2 mb-2">
                           <TrendingUp className="w-4 h-4 text-green-400" />
-                          <span className="text-sm font-medium">Accuracy Gain</span>
+                          <span className="text-sm font-medium">Reward</span>
                         </div>
-                        <p className="text-3xl font-bold text-green-400" data-testid="stat-accuracy">66%</p>
-                        <p className="text-xs text-muted-foreground">average improvement</p>
+                        <p className="text-2xl font-bold text-green-400" data-testid="stat-accuracy">Grader</p>
+                        <p className="text-xs text-muted-foreground">Lambda code or model judge</p>
                       </CardContent>
                     </Card>
                     <Card className="border-border/50">
                       <CardContent className="pt-4">
                         <div className="flex items-center gap-2 mb-2">
                           <Clock className="w-4 h-4 text-blue-400" />
-                          <span className="text-sm font-medium">Training Time</span>
+                          <span className="text-sm font-medium">Start size</span>
                         </div>
-                        <p className="text-3xl font-bold text-blue-400">Hours</p>
-                        <p className="text-xs text-muted-foreground">not days/weeks</p>
+                        <p className="text-2xl font-bold text-blue-400">100-200</p>
+                        <p className="text-xs text-muted-foreground">examples (AWS guidance), then scale</p>
                       </CardContent>
                     </Card>
                     <Card className="border-border/50">
                       <CardContent className="pt-4">
                         <div className="flex items-center gap-2 mb-2">
                           <Users className="w-4 h-4 text-purple-400" />
-                          <span className="text-sm font-medium">ML Expertise</span>
+                          <span className="text-sm font-medium">Base models</span>
                         </div>
-                        <p className="text-3xl font-bold text-purple-400">None</p>
-                        <p className="text-xs text-muted-foreground">fully automated</p>
+                        <p className="text-2xl font-bold text-purple-400">3</p>
+                        <p className="text-xs text-muted-foreground">Nova 2 Lite, gpt-oss-20B, Qwen3 32B (superseded generation, still the Bedrock option; Dec 2026)</p>
                       </CardContent>
                     </Card>
                   </div>
@@ -724,11 +818,10 @@ response = bedrock.create_model_customization_job(
                       </CardHeader>
                       <CardContent>
                         <FeatureList features={[
-                          "Improve decision-making and reasoning",
-                          "Leverage user interaction/feedback data",
-                          "Supervised FT isn't delivering accuracy",
-                          "Complex, multi-step workflows",
-                          "Nuanced judgment calls needed"
+                          "Success can be checked: a code, a value, a format, a rule",
+                          "Many valid answers, some clearly better",
+                          "Adherence to complex business rules (for example payer policy criteria)",
+                          "Baseline reward is above zero (if near 0%, do SFT first; if above 95%, RFT may be unnecessary)"
                         ]} />
                       </CardContent>
                     </Card>
@@ -737,16 +830,15 @@ response = bedrock.create_model_customization_job(
                       <CardHeader>
                         <CardTitle className="text-lg flex items-center gap-2">
                           <Brain className="w-5 h-5 text-purple-400" />
-                          Key Benefits
+                          Watch For
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
                         <FeatureList features={[
-                          "66% average accuracy improvement",
-                          "Automated RLHF - no ML expertise",
-                          "Behavioral tuning for nuanced responses",
-                          "Works with existing Bedrock models",
-                          "Smaller models can match larger ones"
+                          "Reward hacking: the model learns the grader's blind spots",
+                          "Overfitting: training reward rises while validation reward falls",
+                          "Slow graders: keep each Lambda call to seconds",
+                          "Model-judge graders need validation against human labels"
                         ]} />
                       </CardContent>
                     </Card>
@@ -763,31 +855,31 @@ response = bedrock.create_model_customization_job(
                       <ol className="space-y-3 text-muted-foreground">
                         <li className="flex gap-3">
                           <Badge variant="outline" className="shrink-0">1</Badge>
-                          <span>Navigate to Amazon Bedrock &gt; Custom models in the AWS Console</span>
+                          <span>Baseline the base model on a held-out set with the same grader</span>
                         </li>
                         <li className="flex gap-3">
                           <Badge variant="outline" className="shrink-0">2</Badge>
-                          <span>Click Create and select Reinforcement fine-tuning</span>
+                          <span>Write the reward function (start from a console template or your own Lambda) and test it on known good and bad answers</span>
                         </li>
                         <li className="flex gap-3">
                           <Badge variant="outline" className="shrink-0">3</Badge>
-                          <span>Prepare your feedback data: prompts, model responses, and quality ratings (1-5 scale)</span>
+                          <span>Prepare prompts with reference answers in metadata, de-identified, in S3 (or use existing invocation logs)</span>
                         </li>
                         <li className="flex gap-3">
                           <Badge variant="outline" className="shrink-0">4</Badge>
-                          <span>Upload JSONL data to S3 with at least 500 examples (1000+ recommended)</span>
+                          <span>Create the RFT job in Bedrock (Custom models), starting with 100-200 examples</span>
                         </li>
                         <li className="flex gap-3">
                           <Badge variant="outline" className="shrink-0">5</Badge>
-                          <span>Configure training parameters and let Bedrock automate the RLHF process</span>
+                          <span>Monitor average reward and validation reward; promote only if the tuned model beats the baseline</span>
                         </li>
                       </ol>
                     </CardContent>
                   </Card>
 
                   <div className="space-y-4">
-                    <CodeBlock code={rftDataFormat} language="python" title="RFT Training Data Format" />
-                    <CodeBlock code={rftApiCode} language="python" title="RFT API Example" />
+                    <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={rftDataFormat} language="json" title="Reward function input (payer example)" /></div>
+                    <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={rftApiCode} language="python" title="Lambda grader" /></div>
                   </div>
                 </CardContent>
               </Card>
@@ -823,9 +915,9 @@ response = bedrock.create_model_customization_job(
                       ]} />
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-3 text-foreground">Requirements</h4>
+                      <h4 className="font-semibold mb-3 text-foreground">Requirements <NewBadge kind="updated" /></h4>
                       <FeatureList features={[
-                        "Minimum 1,000 examples (10K+ ideal)",
+                        "Start with a few hundred high-quality, expert-validated examples, grow the set until the held-out eval stops improving, and check the model-specific minimum in the Bedrock user guide",
                         "High-quality prompt-completion pairs",
                         "Representative of production use cases",
                         "Balanced across categories",
@@ -834,23 +926,7 @@ response = bedrock.create_model_customization_job(
                     </div>
                   </div>
 
-                  <Card className="border-yellow-500/30 bg-yellow-500/5 mb-6">
-                    <CardContent className="pt-4">
-                      <div className="flex items-start gap-3">
-                        <AlertTriangle className="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="font-semibold mb-1">When SFT Falls Short</h4>
-                          <p className="text-sm text-muted-foreground">
-                            SFT teaches the model what to output, not how to reason. If your task requires complex decision-making, 
-                            multi-step reasoning, or nuanced judgment, consider RFT instead. SFT is great for format and style; 
-                            RFT is better for behavior and reasoning.
-                          </p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  <CodeBlock code={sftDataFormat} language="python" title="SFT Training Data Format" />
+                  <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={sftDataFormat} language="python" title="SFT Training Data Format" /></div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -885,11 +961,11 @@ response = bedrock.create_model_customization_job(
                       ]} />
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-3 text-foreground">Requirements</h4>
+                      <h4 className="font-semibold mb-3 text-foreground">Requirements <NewBadge kind="updated" /></h4>
                       <FeatureList features={[
-                        "1M+ tokens of domain text minimum",
-                        "Clean, representative corpus",
-                        "No labels needed - raw text works",
+                        "Large domain corpus; check the model-specific minimum in the Bedrock user guide",
+                        "Clean, representative, de-identified corpus",
+                        "No labels needed: raw text works",
                         "Higher compute cost than SFT",
                         "Often followed by SFT or RFT"
                       ]} />
@@ -903,8 +979,8 @@ response = bedrock.create_model_customization_job(
                           <Database className="w-4 h-4 text-muted-foreground" />
                           <span className="text-sm font-medium">Data Volume</span>
                         </div>
-                        <p className="text-2xl font-bold text-green-400">1M+</p>
-                        <p className="text-xs text-muted-foreground">tokens minimum</p>
+                        <p className="text-2xl font-bold text-green-400">Large</p>
+                        <p className="text-xs text-muted-foreground">check the model-specific minimum</p>
                       </CardContent>
                     </Card>
                     <Card className="border-border/50">
@@ -929,37 +1005,11 @@ response = bedrock.create_model_customization_job(
                     </Card>
                   </div>
 
-                  <CodeBlock code={continuedPretrainingCode} language="python" title="Continued Pre-training Example" />
+                  <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={continuedPretrainingCode} language="python" title="Continued Pre-training Example" /></div>
                 </CardContent>
               </Card>
             </TabsContent>
           </Tabs>
-        </section>
-
-        {/* Reinforcement Fine-tuning (RFT) */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <TrendingUp className="w-6 h-6 text-green-400" />
-            Reinforcement Fine-tuning (RFT)
-          </h2>
-          
-          <Card className="border-green-500/30 bg-green-500/5">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="text-4xl font-bold text-green-400" data-testid="stat-rft">66%</div>
-                <p className="text-muted-foreground">average accuracy gains over base models</p>
-              </div>
-              <p className="text-muted-foreground mb-4">
-                Reinforcement Fine-tuning uses RLHF/RLAIF to improve model accuracy and behavior. It's ideal for teaching models complex behaviors and decision-making processes.
-              </p>
-              <FeatureList features={[
-                "Automated and accessible - no deep ML expertise required",
-                "Improves decision-making and reasoning capabilities",
-                "Requires interaction data, not just labeled examples",
-                "Can tune smaller models to perform like larger ones"
-              ]} />
-            </CardContent>
-          </Card>
         </section>
 
         {/* Best Practices */}
@@ -979,12 +1029,13 @@ response = bedrock.create_model_customization_job(
               </CardHeader>
               <CardContent>
                 <FeatureList features={[
-                  "Start with prompt engineering - iterate before training",
+                  "Start with prompt and context engineering; iterate before training",
                   "Collect diverse, representative training data",
                   "Include edge cases and failure modes in training",
                   "Hold out 10-20% of data for validation",
                   "Monitor model drift after deployment",
-                  "Version your training data and models"
+                  "Version your training data and models",
+                  "Keep training data in HIPAA-eligible services, de-identified where possible"
                 ]} />
               </CardContent>
             </Card>
@@ -999,7 +1050,7 @@ response = bedrock.create_model_customization_job(
               <CardContent>
                 <FeatureList features={[
                   "Skip to fine-tuning without trying prompts first",
-                  "Train on synthetic or low-quality data",
+                  "Train on unvalidated synthetic or low-quality data",
                   "Ignore evaluation metrics during training",
                   "Deploy without testing on held-out data",
                   "Forget to document training decisions",

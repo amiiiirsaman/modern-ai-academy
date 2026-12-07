@@ -17,3 +17,7 @@ vite.config.ts.*
 .env
 .env.local
 .env.production
+# Page review agent runs (logs, backups)
+.page-review/
+
+specs/test-context.local.md

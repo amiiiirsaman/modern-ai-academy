@@ -2,287 +2,251 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Crown, Scale, Globe, Building2, GraduationCap, 
-  CheckCircle2, ExternalLink, Target, Users, Shield
+import { Link } from "wouter";
+import { NewBadge } from "@/components/NewBadge";
+import {
+  Crown, Scale, Globe, Building2, HeartPulse,
+  ExternalLink, Target, Users, Shield, FileCheck2, Landmark
 } from "lucide-react";
-import { ComparisonDiagram, LayeredDiagram } from "@/components/FlowDiagram";
+import { ComparisonDiagram } from "@/components/FlowDiagram";
 
-const frameworks = [
+type Framework = {
+  name: string;
+  source: string;
+  url?: string;
+  internal?: { href: string; label: string };
+  focus: string;
+  icon: typeof Crown;
+  whenToUse: string;
+  keyPoints: string[];
+};
+
+/** Governance and regulatory frameworks an AI leader is asked about first. Checked against the Dec 2026 dossier. */
+const governanceFrameworks: Framework[] = [
   {
-    name: "OPM AI Competency Model",
-    source: "U.S. Office of Personnel Management (April 2024)",
-    url: "https://www.opm.gov/chcoc/transmittals/2024/",
-    focus: "Government AI workforce development",
-    icon: Building2,
-    whenToUse: "Federal agencies, government contractors, public sector AI roles. Best for structured competency-based hiring and training.",
-    strengths: ["Skills-based hiring guidance", "Clear competency definitions", "Workforce planning framework", "Training development support"],
-    competencies: ["AI System Design", "ML & Data Science", "Performance Analysis", "AI Governance", "Ethical Behavior", "Critical Thinking"]
+    name: "NIST AI RMF 1.0 and the GenAI Profile (NIST AI 600-1)",
+    source: "NIST. AI RMF 1.0, January 2023; AI 600-1, July 2024. A revision has been announced; no draft was out as of 2026-10.",
+    url: "https://www.nist.gov/itl/ai-risk-management-framework",
+    focus: "Voluntary US risk framework: Govern, Map, Measure, Manage",
+    icon: Shield,
+    whenToUse: "Structuring an AI risk register and control set for a US client. The GenAI Profile adds risks specific to generative models, such as confabulation, data leakage and harmful content.",
+    keyPoints: ["Four functions: Govern, Map, Measure, Manage", "Voluntary, widely referenced by US regulators and clients", "AI 600-1 maps GenAI risks to suggested actions", "No certification: you align to it, you are not audited against it"],
   },
   {
-    name: "UNESCO AI Competency Framework",
-    source: "UNESCO (2024)",
-    url: "https://www.unesco.org/en/articles/ai-competency-framework-students",
-    focus: "Educational AI literacy across all levels",
-    icon: GraduationCap,
-    whenToUse: "Educational institutions, curriculum development, student assessment. Ideal for building foundational AI literacy programs.",
-    strengths: ["Age-appropriate progression", "Human-centered focus", "Ethics-first approach", "Interdisciplinary integration"],
-    competencies: ["Human-Centered AI", "Ethics of AI", "AI Techniques & Apps", "AI System Design"]
+    name: "ISO/IEC 42001:2023",
+    source: "ISO/IEC, December 2023. No 2026 revision found.",
+    url: "https://www.iso.org/standard/81230.html",
+    focus: "Certifiable AI management system",
+    icon: FileCheck2,
+    whenToUse: "A client's third-party risk review asks whether your AI practice is certified, or you need a management system an auditor can test. It is to AI what ISO 27001 is to security.",
+    keyPoints: ["Certifiable by an accredited auditor", "Policies, roles, AI risk and impact assessment, supplier controls", "Pairs with ISO 27001 if you already hold it", "Increasingly named in enterprise questionnaires"],
   },
   {
-    name: "McKinsey AI Framework",
-    source: "McKinsey & Company",
-    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/an-executives-guide-to-ai",
-    focus: "Enterprise AI transformation and business value",
-    icon: Target,
-    whenToUse: "Large enterprises, strategic AI initiatives, C-suite decisions. Best for ROI-focused AI implementations.",
-    strengths: ["70% people focus", "AI Playbooks", "Executive immersions", "Change management"],
-    competencies: ["AI Strategy", "Business Value", "Organizational Change", "Tech Savviness", "Agile Teams"]
+    name: "EU AI Act, as amended by the Digital Omnibus",
+    source: "Regulation (EU) 2024/1689, amended by Regulation (EU) 2026/1744 (in force 2026-07-27)",
+    url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    focus: "Binding, risk-based EU law",
+    icon: Globe,
+    whenToUse: "Any output used in the EU. For a US payer book of business it rarely applies; check before assuming it does not.",
+    keyPoints: ["GPAI enforcement and Article 50 transparency from 2026-08-02", "New prohibition and Art. 50(2) marking deadline 2026-12-02", "Annex III high-risk from 2027-12-02 (health and life insurance pricing and risk assessment is Annex III)", "Annex I (regulated products) from 2028-08-02"],
   },
   {
-    name: "BCG 10-20-70 Framework",
-    source: "Boston Consulting Group",
-    url: "https://www.bcg.com/capabilities/people-strategy/talent-development/organizational-development-training",
-    focus: "AI implementation success factors",
-    icon: Users,
-    whenToUse: "AI project planning, resource allocation, transformation initiatives. Best for understanding where to invest efforts.",
-    strengths: ["Deploy-Reshape-Invent model", "Clear resource allocation", "Harvard partnership", "Function-specific playbooks"],
-    competencies: ["10% Algorithms", "20% Tech & Data", "70% People & Processes"]
+    name: "NAIC Model Bulletin on the Use of AI Systems by Insurers",
+    source: "National Association of Insurance Commissioners, adopted 2023-12-04; adopted by many states (check the NAIC adoption map per client state)",
+    url: "https://content.naic.org/insurance-topics/artificial-intelligence",
+    focus: "What state insurance regulators expect of an insurer's AI program",
+    icon: Landmark,
+    whenToUse: "Any health plan client in an adopting state. It is the governance bar a payer's compliance team will hold your work to.",
+    keyPoints: ["Written AI program with board or senior management accountability", "Risk management and internal controls across the AI lifecycle", "Third-party vendor oversight, including audit rights", "Regulator may request the inventory and documentation"],
   },
   {
-    name: "Chief AI Officer (CAIO) Model",
-    source: "Industry Standards (IDC, Gartner, CIO.com)",
-    url: "https://www.cio.com/article/2097676/essential-skills-and-traits-of-chief-ai-officers.html",
-    focus: "Executive AI leadership role definition",
-    icon: Crown,
-    whenToUse: "Hiring CAIOs, executive development, career planning for AI leaders. Best for defining senior AI leadership requirements.",
-    strengths: ["Comprehensive skill mapping", "Career path guidance", "Salary benchmarks", "Role clarity"],
-    competencies: ["Technical Leadership", "Strategic Vision", "Change Management", "Ethics & Governance", "Talent Development"]
-  }
+    name: "HIPAA, BAA scope and payer AI rules",
+    source: "HHS (HIPAA Privacy and Security Rules); CMS (42 CFR 422.101(c), Feb 2024 FAQ); state UM laws such as California SB 1120",
+    internal: { href: "/executive/tech/security#payer-ai", label: "Security page" },
+    focus: "PHI handling and who may decide medical necessity",
+    icon: HeartPulse,
+    whenToUse: "Any design that touches PHI or supports a coverage decision. HIPAA and the BAA decide where data may go; CMS and state law decide that a clinician, not an algorithm, makes the medical necessity call.",
+    keyPoints: ["No BAA, no PHI; the BAA covers only listed services", "AI may assist; decisions rest on the individual's circumstances", "California SB 1120: licensed clinician decides when AI is used", "HITRUST and SOC 2 are how you prove your controls"],
+  },
 ];
+
+/** Leadership and operating-model frameworks. Unsourced ratios and benchmarks removed in the Dec 2026 refresh. */
+const leadershipFrameworks: Framework[] = [
+  {
+    name: "Chief AI Officer role (US federal basis)",
+    source: "OMB Memorandum M-25-21, April 3, 2025. Replaced M-24-10 and keeps the CAIO role, governance boards and use case inventories.",
+    url: "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf",
+    focus: "What a senior AI leader is accountable for",
+    icon: Crown,
+    whenToUse: "Defining a CAIO or head of AI mandate. The federal memo is written for agencies, but its duties (inventory, risk practices for high-impact AI, removing barriers to adoption) are a clean template for a private-sector charter.",
+    keyPoints: ["Named accountable AI leader", "AI use case inventory", "Minimum risk practices for high-impact AI", "Governance board across functions"],
+  },
+  {
+    name: "BCG 10-20-70 rule of thumb",
+    source: "Boston Consulting Group, AI at Scale approach (bcg.com). A BCG heuristic, not a measured result.",
+    url: "https://www.bcg.com/capabilities/digital-technology-data/data-analytics",
+    focus: "Where AI investment effort goes",
+    icon: Users,
+    whenToUse: "Pushing back on a budget that is all models and platform. BCG's heuristic: about 10% of effort on algorithms, 20% on technology and data, 70% on changing business processes and ways of working.",
+    keyPoints: ["Use as a framing device, not a benchmark", "Most of the work is process and adoption", "Budget change management explicitly"],
+  },
+  {
+    name: "AI operating model",
+    source: "Academy Executive Tech section",
+    internal: { href: "/executive/tech/operations#operating-model", label: "Operations page" },
+    focus: "Who owns platform, use cases, risk and value",
+    icon: Building2,
+    whenToUse: "Deciding central vs federated AI teams, intake and prioritization, and how value is measured and reported.",
+    keyPoints: ["Central platform, federated use cases", "One intake and risk tiering", "Value against a measured baseline"],
+  },
+];
+
+const DECISION_GUIDE = [
+  { label: "Build the AI risk register", values: ["NIST AI RMF 1.0 plus AI 600-1", "Common US reference; structures risks and controls"] },
+  { label: "Client TPRM asks for certification", values: ["ISO/IEC 42001", "The certifiable AI management system"] },
+  { label: "Outputs used in the EU", values: ["EU AI Act (Digital Omnibus dates)", "Binding law; obligations by role and risk class"] },
+  { label: "Health plan client's AI governance", values: ["NAIC Model Bulletin plus state law", "What the state insurance regulator expects"] },
+  { label: "PHI or a coverage decision is involved", values: ["HIPAA, BAA, CMS and state UM rules", "Where data may go; who may decide"] },
+  { label: "Define the AI leader's mandate", values: ["OMB M-25-21 duties as template", "Inventory, risk practices, governance board"] },
+  { label: "Design the operating model", values: ["Operations page, operating model", "Ownership, intake, value measurement"] },
+];
+
+function FrameworkCard({ framework, idx }: { framework: Framework; idx: string }) {
+  const Icon = framework.icon;
+  return (
+    <Card className="border-amber-500/20 bg-amber-500/5" data-testid={`card-framework-${idx}`}>
+      <CardHeader>
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shrink-0">
+              <Icon className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <CardTitle className="text-lg">{framework.name}</CardTitle>
+              <p className="text-sm text-muted-foreground">{framework.source}</p>
+            </div>
+          </div>
+          {framework.url && (
+            <a
+              href={framework.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-sm text-amber-400 hover:underline"
+              data-testid={`link-framework-${idx}`}
+            >
+              <ExternalLink className="w-4 h-4" />
+              Source
+            </a>
+          )}
+          {framework.internal && (
+            <Link href={framework.internal.href} className="flex items-center gap-1 text-sm text-amber-400 hover:underline" data-testid={`link-framework-${idx}`}>
+              {framework.internal.label}
+            </Link>
+          )}
+        </div>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground mb-3">
+          <span className="font-medium text-foreground">Focus: </span>
+          {framework.focus}
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+              <Target className="w-4 h-4 text-amber-400" />
+              When to use
+            </h4>
+            <p className="text-sm text-muted-foreground">{framework.whenToUse}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+              <Shield className="w-4 h-4 text-amber-400" />
+              Key points
+            </h4>
+            <div className="flex flex-wrap gap-1">
+              {framework.keyPoints.map((point, pIdx) => (
+                <Badge key={pIdx} variant="secondary" className="text-xs">
+                  {point}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function ExecutiveFrameworks() {
   return (
     <PageLayout>
       <ContentPage
         badge="Framework Analysis"
-        title="AI Executive Leadership Frameworks"
-        description="Comprehensive comparison of industry-leading AI competency frameworks. Understand when to use each framework and how they complement each other."
+        title="AI Governance and Leadership Frameworks"
+        description="The frameworks an AI leader at a health plan consulting firm is asked about, which question each one answers, and where the source is."
         gradientColors="from-amber-500 to-orange-500"
       >
         <div className="mb-10">
           <Card className="border-amber-500/30 bg-amber-500/5">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+              <CardTitle className="flex flex-wrap items-center gap-2">
                 <Scale className="w-5 h-5 text-amber-400" />
-                Framework Selection Guide
+                Which framework for which question
+                <NewBadge />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-4">
-                No single framework covers all aspects of AI executive leadership. Our curriculum synthesizes the best elements from each, providing comprehensive coverage that exceeds any individual framework.
+                Risk register: NIST AI RMF. Certification ask in TPRM: ISO/IEC 42001. EU exposure: the AI Act. Health plan client: NAIC
+                bulletin, HIPAA and state utilization management law. Operating model: the{" "}
+                <Link href="/executive/tech/operations#operating-model" className="text-amber-400 underline">
+                  operating model frame
+                </Link>
+                .
               </p>
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Government/Public Sector</span>
-                    <p className="text-xs text-muted-foreground">Use OPM Model</p>
-                  </div>
-                </div>
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Education/Training</span>
-                    <p className="text-xs text-muted-foreground">Use UNESCO Framework</p>
-                  </div>
-                </div>
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Enterprise Strategy</span>
-                    <p className="text-xs text-muted-foreground">Use McKinsey Framework</p>
-                  </div>
-                </div>
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Implementation Focus</span>
-                    <p className="text-xs text-muted-foreground">Use BCG 10-20-70</p>
-                  </div>
-                </div>
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Executive Hiring</span>
-                    <p className="text-xs text-muted-foreground">Use CAIO Model</p>
-                  </div>
-                </div>
-                <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                  <div>
-                    <span className="font-medium text-sm">Comprehensive Development</span>
-                    <p className="text-xs text-muted-foreground">Use Our 75-Chapter Curriculum</p>
-                  </div>
-                </div>
-              </div>
+              <ComparisonDiagram
+                title="Decision guide"
+                headers={["Framework", "Why"]}
+                headerColors={["text-amber-400", "text-orange-400"]}
+                items={DECISION_GUIDE}
+              />
             </CardContent>
           </Card>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2 mb-10">
-          <ComparisonDiagram
-            title="Framework Focus Areas"
-            headers={["Framework", "Primary Focus"]}
-            headerColors={["text-amber-400", "text-orange-400"]}
-            items={[
-              { label: "OPM Model", values: ["Government AI workforce", "Competency-based hiring"] },
-              { label: "UNESCO", values: ["Educational AI literacy", "Human-centered ethics"] },
-              { label: "McKinsey", values: ["Enterprise transformation", "ROI & business value"] },
-              { label: "BCG 10-20-70", values: ["Implementation success", "Resource allocation"] },
-              { label: "CAIO Model", values: ["Executive leadership", "Role definition"] },
-            ]}
-          />
-          <ComparisonDiagram
-            title="When to Use Each Framework"
-            headers={["Scenario", "Framework", "Why This Framework"]}
-            headerColors={["text-amber-400", "text-orange-400", "text-yellow-400"]}
-            items={[
-              { label: "Federal AI hiring", values: ["OPM Competency Model", "Official govt competency standards, required for federal roles"] },
-              { label: "Curriculum design", values: ["UNESCO Framework", "Global education standards, human-centered AI ethics focus"] },
-              { label: "Board presentations", values: ["McKinsey AI Playbook", "Business-focused ROI metrics, executive-friendly language"] },
-              { label: "Budget planning", values: ["BCG 10-20-70", "Clear resource allocation ratios, proven implementation model"] },
-              { label: "CAIO job description", values: ["CAIO Industry Model", "Role-specific competencies, industry-validated requirements"] },
-              { label: "Career development", values: ["All frameworks combined", "Comprehensive skill coverage, multi-perspective growth"] },
-            ]}
-          />
+        <div className="space-y-6 mb-10">
+          <h2 className="text-2xl font-bold flex flex-wrap items-center gap-2">
+            <Shield className="w-6 h-6 text-amber-400" />
+            Governance and regulatory frameworks
+            <NewBadge />
+          </h2>
+          {governanceFrameworks.map((f, idx) => (
+            <FrameworkCard key={f.name} framework={f} idx={`gov-${idx}`} />
+          ))}
         </div>
 
-        <LayeredDiagram
-          title="Our Curriculum Coverage vs. Industry Frameworks"
-          className="mb-10"
-          layers={[
-            { 
-              name: "Executive Mastery (Books 4-5)", 
-              components: ["Financial Leadership", "M&A Strategy", "Global Teams", "Future Tech", "Legacy Planning"], 
-              color: "bg-amber-500/20",
-              description: "Why: Goes beyond standard frameworks with consulting excellence, financial acumen, and future-focused leadership." 
-            },
-            { 
-              name: "Strategic Implementation (Books 2-3)", 
-              components: ["AI Governance", "Risk Management", "Change Management", "Consulting Skills"], 
-              color: "bg-orange-500/20",
-              description: "Covers: McKinsey transformation, BCG implementation, CAIO governance requirements." 
-            },
-            { 
-              name: "Leadership Foundation (Book 1)", 
-              components: ["Executive Presence", "Industry Specialization", "Stakeholder Management", "Ethics"], 
-              color: "bg-yellow-500/20",
-              description: "Covers: OPM competencies, UNESCO ethics, CAIO leadership fundamentals." 
-            },
-          ]}
-        />
-
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Globe className="w-6 h-6 text-amber-400" />
-            Detailed Framework Analysis
+          <h2 className="text-2xl font-bold flex flex-wrap items-center gap-2">
+            <Crown className="w-6 h-6 text-amber-400" />
+            Leadership and operating model
+            <NewBadge kind="updated" />
           </h2>
-          
-          {frameworks.map((framework, idx) => {
-            const Icon = framework.icon;
-            return (
-              <Card key={idx} className="border-amber-500/20 bg-amber-500/5" data-testid={`card-framework-${idx}`}>
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-lg">{framework.name}</CardTitle>
-                        <p className="text-sm text-muted-foreground">{framework.source}</p>
-                      </div>
-                    </div>
-                    <a 
-                      href={framework.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-sm text-amber-400 hover:underline"
-                      data-testid={`link-framework-${idx}`}
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Source
-                    </a>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div>
-                      <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                        <Target className="w-4 h-4 text-amber-400" />
-                        When to Use
-                      </h4>
-                      <p className="text-sm text-muted-foreground">{framework.whenToUse}</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-amber-400" />
-                        Key Strengths
-                      </h4>
-                      <div className="flex flex-wrap gap-1">
-                        {framework.strengths.map((strength, sIdx) => (
-                          <Badge key={sIdx} variant="secondary" className="text-xs">
-                            {strength}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-4">
-                    <h4 className="font-semibold text-sm mb-2">Core Competencies</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {framework.competencies.map((comp, cIdx) => (
-                        <Badge key={cIdx} className="bg-amber-500/20 text-amber-300 border-amber-500/30">
-                          {comp}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+          {leadershipFrameworks.map((f, idx) => (
+            <FrameworkCard key={f.name} framework={f} idx={`lead-${idx}`} />
+          ))}
         </div>
 
         <Card className="mt-10 border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-500/10">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Crown className="w-5 h-5 text-amber-400" />
-              Our Curriculum Advantage
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid gap-4 md:grid-cols-3">
-              <div>
-                <h4 className="font-semibold mb-2">Depth</h4>
-                <p className="text-sm text-muted-foreground">
-                  75 chapters vs. typical 5-day executive programs. Comprehensive coverage of all competency areas.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Breadth</h4>
-                <p className="text-sm text-muted-foreground">
-                  Synthesizes OPM, UNESCO, McKinsey, BCG, and CAIO frameworks into one coherent curriculum.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Unique Content</h4>
-                <p className="text-sm text-muted-foreground">
-                  Consulting excellence, industry specialization, executive brand building, and future technologies not found elsewhere.
-                </p>
-              </div>
-            </div>
+          <CardContent className="pt-6 text-sm text-muted-foreground">
+            Deeper treatment: AI governance standards and payer AI rules on the{" "}
+            <Link href="/executive/tech/security#governance" className="text-amber-400 underline">
+              Security page
+            </Link>
+            ; the payer regulatory map on the{" "}
+            <Link href="/executive/ai-playbook-health-plans#regulation" className="text-amber-400 underline">
+              health plan playbook
+            </Link>
+            . Regulatory summaries are orientation, not legal advice.
           </CardContent>
         </Card>
       </ContentPage>

@@ -7,32 +7,33 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "wouter";
+import { NewBadge } from "@/components/NewBadge";
 import { BookOpen, Target, Users, FileText, CheckCircle2, ArrowLeft, Lightbulb, Star, Award, Rocket, Globe, ChevronDown, ChevronUp } from "lucide-react";
 
 const caseStudies = [
   {
-    title: "AGI Preparedness at GlobalBank",
-    situation: "GlobalBank's board asked management to present a perspective on AGI (Artificial General Intelligence) and its potential impact on the financial services industry. The CTO believed AGI was 'science fiction,' while the Chief Strategy Officer argued it could be 5-10 years away and would fundamentally disrupt banking.",
-    task: "As the CEO, develop a balanced perspective on AGI that prepares the organization for multiple scenarios without distracting from near-term AI priorities.",
-    action: "1) Commissioned a cross-functional 'Futures' team to study AGI scenarios. 2) Engaged external AI researchers from Stanford and MIT for independent perspectives. 3) Developed a 'pre-mortem' analysis: 'If AGI arrives in 2030, how would we wish we had prepared?' 4) Created a tiered preparedness framework: investments that pay off regardless of AGI timeline. 5) Established an 'AGI Watch' function to monitor developments and trigger responses. 6) Integrated AGI scenarios into strategic planning without making AGI-dependent bets.",
-    result: "Board praised the balanced approach. The 'no-regret' investments (data infrastructure, AI talent, governance) proceeded with renewed urgency. The AGI Watch function identified an emerging capability 6 months before competitors, enabling early positioning. The CEO was invited to speak at World Economic Forum on responsible AGI preparation.",
-    lessons: ["Acknowledge uncertainty while still preparing", "Focus on 'no-regret' investments that pay off across scenarios", "External expertise adds credibility to internal analysis", "Monitoring function enables adaptive response"]
+    title: "An AI-Native Competitor in Payment Integrity",
+    situation: "A well-funded startup offers health plans agent-based claim review: agents gather the claim, contract and policy evidence and draft overpayment findings around the clock, priced per claim. Several of the incumbent firm's payment integrity clients have taken demos, and partners ask whether the firm's reviewer-led model is obsolete.",
+    task: "As the AI leader, recommend a response that protects client relationships and positions the firm for the next three years.",
+    action: "1) Red-teamed the competitor's product: where findings are well cited, where they fail (complex contracts, clinical judgment), and how clients would audit them. 2) Identified the incumbent's advantages: payer domain depth, client data access under existing BAAs, reviewer credibility in disputes and appeals. 3) Built an AI-enabled review workflow: agents gather evidence and draft findings with citations; experienced reviewers decide and defend. 4) Measured cost per completed finding and reviewer acceptance rate against a measured baseline. 5) Moved suitable clients from hourly work to per-claim or contingency pricing with an agreed baseline. 6) Kept a provider exit plan: version pinning and a step-level abstraction so no single model vendor holds the product.",
+    result: "Illustrative outcome: clients stayed for the combination of AI throughput and defensible human findings. The firm's pricing moved toward per-claim and shared-savings models.",
+    lessons: ["Understand the competitor's failure modes before responding", "Domain depth, data access and defensibility are advantages an agent does not copy quickly", "Hybrid human-AI review is a product, not a compromise", "AI speed breaks hourly pricing; change the commercial model deliberately"]
   },
   {
-    title: "AI-Native Competitor Disruption Response",
-    situation: "A well-funded AI-native startup entered TradeCo's market with a product that automated 80% of what TradeCo's 5,000 employees did manually. The startup was growing 300% year-over-year and had just raised $500M at a $5B valuation. TradeCo's stock dropped 25% on the news.",
-    task: "As the CEO, develop and execute a response strategy that addresses the immediate competitive threat while positioning TradeCo for long-term survival and success.",
-    action: "1) Launched a 'Red Team' to deeply understand the competitor's capabilities and limitations. 2) Identified 3 areas where TradeCo's human expertise remained superior. 3) Announced 'TradeCo 2.0' transformation with $300M investment. 4) Acquired a smaller AI company to accelerate capability building. 5) Redeployed 2,000 employees from automated tasks to high-value advisory roles. 6) Created customer retention program emphasizing relationship and trust advantages.",
-    result: "Stock recovered 15% within 6 months as investors saw credible response. Customer retention exceeded 90% due to relationship advantage. The acquisition brought critical AI talent and technology. By Year 3, TradeCo's hybrid human-AI model was outperforming the pure AI competitor on customer satisfaction. The startup's growth slowed to 50% as limitations of pure automation became apparent.",
-    lessons: ["Understand competitors deeply before responding", "Leverage existing advantages rather than only playing catch-up", "Speed of response signals to market and employees", "Hybrid human-AI models can outperform pure automation"]
+    title: "Board Response to an Agent Incident from Hidden Instructions",
+    situation: "A health plan's claims correspondence agent read an inbound provider letter that contained hidden text instructing it to mark the claim for expedited payment and to email claim details to an outside address. The agent had write access to a work queue and an email tool. The attempt was caught by a reviewer, but the board wants to know how it happened and whether it can happen again.",
+    task: "As the executive accountable for AI, brief the board on the incident, the root cause and the controls, within a week.",
+    action: "1) Named the risk: OWASP Top 10 for Agentic Applications (2026), ASI01 Agent Goal Hijack (indirect prompt injection through documents) and ASI02 tool misuse. 2) Root cause: retrieved content was treated as trusted, and the agent held more tool permissions than its task needed. 3) Controls: treat all documents as untrusted input; least-privilege, read-only tools by default; human approval for any payment, external message or other irreversible action; policy enforced outside the model. 4) Gave each agent its own identity and logged every tool call, its inputs and outputs, the policy decision, the model version and the approver. 5) Ran a discovery sweep for shadow agents and added all agents to the model inventory. 6) Added the scenario to the pre-release evaluation suite.",
+    result: "Illustrative outcome: the board accepted the remediation plan, asked for agent incidents to be a standing item in the quarterly AI report, and required pre-release red-team tests for any agent with write access.",
+    lessons: ["Documents are untrusted input to any agent", "Prompt instructions are not a control; policy outside the model is", "Every agent needs its own identity and an audit trail of tool calls", "Report agent incidents to the board like any other operational risk"]
   },
   {
-    title: "Quantum-AI Convergence Strategic Planning",
-    situation: "TechVentures, a technology company, learned that quantum computing was approaching practical utility for certain AI applications. Early movers were already exploring quantum machine learning. The board asked whether TechVentures should invest in quantum-AI capabilities.",
-    task: "As the Chief Technology Officer, evaluate the quantum-AI opportunity and develop a recommendation that balances near-term focus with emerging technology optionality.",
-    action: "1) Assessed current quantum computing state: 5+ years from production viability for most applications. 2) Identified 3 specific use cases where quantum-AI could transform TechVentures' products. 3) Developed a 'real options' investment framework for emerging technologies. 4) Recommended limited investment: $5M for research partnership with university quantum lab. 5) Hired 2 quantum computing experts to build internal knowledge. 6) Established quarterly review to decide on scaling based on technology maturation.",
-    result: "The research partnership yielded 3 patents with potential quantum-AI applications. Internal quantum expertise enabled TechVentures to evaluate acquisition targets intelligently. When a quantum breakthrough occurred 18 months later, TechVentures was positioned to move quickly while competitors scrambled. The 'real options' approach was adopted for all emerging technology investments.",
-    lessons: ["Early, measured investment creates optionality", "Research partnerships are cost-effective learning vehicles", "Internal expertise enables intelligent decision-making", "Structured monitoring triggers scaling decisions"]
+    title: "A Model Provider Retires the Pinned Model Mid-Engagement",
+    situation: "Halfway through a multi-year engagement, the model version a client's appeals letter drafting tool was validated on receives a retirement date from the provider. The client's compliance team approved that specific version. On Amazon Bedrock, models in Legacy status can also move to higher 'public extended access' pricing before end of life.",
+    task: "As the engagement's AI lead, move the client to a current model without breaking compliance approval, the budget or the timeline.",
+    action: "1) Confirmed the retirement date and any Legacy pricing change in the provider's lifecycle documentation. 2) Shortlisted current models and ran each through the golden evaluation set used for the original approval. 3) Compared quality, cost per outcome and latency; checked that the new model is covered by the client's BAA and HIPAA eligible service list. 4) Brought compliance the side-by-side evaluation results and the change record, not a vendor claim. 5) Rolled out as a canary on one team before full cutover, with rollback to the old version available until retirement. 6) Added a re-validation clause and budget for future provider changes to the contract.",
+    result: "Illustrative outcome: the client moved to a current model with compliance sign-off before the retirement date. The contract now prices re-validation per provider change.",
+    lessons: ["Provider retirement is a scheduled event; plan for it at contract signature", "Approval binds to a model version; re-validate on the same golden set", "Staying on an old model can cost more, not less", "Write re-validation into the commercial terms"]
   }
 ];
 
@@ -41,7 +42,7 @@ const simulations = [
     title: "World Economic Forum AI Panel",
     scenario: "You've been invited to speak on a WEF panel about 'AI and the Future of Work.' The panel includes an AI researcher predicting mass unemployment, a labor union leader, and a venture capitalist bullish on AI. You represent corporate leadership.",
     decisionPoints: [
-      { question: "The researcher says: 'AI will eliminate 40% of jobs in 10 years.' How do you respond?", options: ["Challenge the specific number while acknowledging disruption", "Agree and emphasize need for preparation", "Dismiss as alarmist based on past technology transitions"] },
+      { question: "The researcher says: 'AI will eliminate most claims processing jobs within a decade.' How do you respond?", options: ["Ask for the evidence while acknowledging real task-level change", "Agree and emphasize need for preparation", "Dismiss as alarmist based on past technology transitions"] },
       { question: "The union leader asks: 'What is corporate commitment to workers displaced by AI?'", options: ["Describe reskilling investments and transition support", "Defer to government responsibility for safety net", "Argue that new jobs will be created"] },
       { question: "The VC says: 'Companies that don't go all-in on AI will be extinct.' Your view?", options: ["Agree on AI importance but emphasize responsible deployment", "Fully agree and commit to aggressive AI adoption", "Argue that human touch will remain valuable"] }
     ],
@@ -49,22 +50,22 @@ const simulations = [
   },
   {
     title: "Congressional Testimony on AI Regulation",
-    scenario: "You've been called to testify before Congress on AI regulation. One faction wants strict regulation to prevent harm. Another faction worries regulation will cede leadership to China. Your company is a major AI deployer.",
+    scenario: "You have been called to testify on AI in health coverage decisions. As of Dec 2026, no federal statute preempts state AI laws; Executive Order 14365 created a DOJ AI Litigation Task Force; a federal preemption bill has stalled since June 2026; Colorado replaced its AI Act with a new law effective 2027-01-01; California SB 53 is in force. H.R. 6361, the 'Ban AI Denials in Medicare Act', was introduced 2025-12-02. You represent a firm that builds AI for health plans.",
     decisionPoints: [
-      { question: "A Senator asks: 'Should AI be regulated like pharmaceuticals?'", options: ["Support risk-based regulation matching EU AI Act approach", "Oppose regulation as premature", "Support industry self-regulation only"] },
-      { question: "Another asks: 'Why shouldn't we break up Big Tech AI companies?'", options: ["Argue scale enables safety investments and competition exists", "Agree that antitrust action may be appropriate", "Dismiss concerns as uninformed"] },
-      { question: "A Representative asks: 'What should be banned?'", options: ["Support bans on specific high-risk applications like social scoring", "Oppose all bans in favor of transparency", "Provide no specific recommendations"] }
+      { question: "A Senator asks: 'Should AI be allowed to deny Medicare coverage?'", options: ["Support a rule that a qualified human makes every adverse coverage determination, with AI limited to assembling evidence", "Argue AI denials are more consistent than human ones", "Decline to take a position"] },
+      { question: "Another asks: 'Should federal law preempt state AI laws?'", options: ["Support a clear federal floor and explain the cost of 50 different state rules, without asking to remove protections", "Support preemption with no federal standard", "Say states should regulate everything"] },
+      { question: "A Representative asks: 'Should we copy the EU AI Act?'", options: ["Explain the EU approach as amended by the Digital Omnibus: GPAI and Article 50 transparency obligations live since 2026-08-02, Annex III high-risk obligations moved to 2027-12-02, and what transfers to US health coverage", "Dismiss the EU approach entirely", "Endorse adopting it wholesale"] }
     ],
-    bestPractice: "Support reasonable, risk-based regulation while advocating for innovation-friendly implementation. Provide specific, actionable recommendations. Avoid extreme positions that undermine credibility."
+    bestPractice: "Take a specific, defensible position: a human decision-maker on adverse coverage determinations, transparency to members, and risk-based rules. Know the current federal, state and EU picture precisely; vague answers undermine credibility."
   }
 ];
 
 const templates = [
   { 
     name: "AI Futures Scenario Planning Framework", 
-    description: "Template for developing and analyzing multiple AI future scenarios including AGI, quantum-AI, and regulatory futures.",
+    description: "Template for developing and analyzing multiple AI future scenarios, including agent capability, model pricing and regulatory futures.",
     items: [
-      "Identify 3-4 key uncertainties that will shape AI future (e.g., AGI timeline, regulation)",
+      "Identify 3-4 key uncertainties that will shape your AI plans (for example agent reliability, model pricing, state and federal regulation)",
       "Develop 4 distinct scenarios using 2x2 matrix of uncertainties",
       "Name each scenario with memorable, descriptive title",
       "Write detailed narrative for each scenario (2-3 pages)",
@@ -81,7 +82,7 @@ const templates = [
     items: [
       "Create emerging technology radar with maturity assessment",
       "Categorize technologies: Watch, Explore, Pilot, Scale",
-      "Define investment levels for each category (e.g., Watch = $0, Explore = $500K)",
+      "Define investment levels for each category from your own budget",
       "Establish clear criteria for moving between categories",
       "Identify trigger events that would accelerate investment",
       "Calculate option value of early investment",
@@ -105,29 +106,29 @@ const templates = [
       "Schedule quarterly competitive landscape reviews"
     ]
   },
-  { 
-    name: "Executive Thought Leadership Toolkit", 
-    description: "Templates and guides for developing AI thought leadership including speaking, writing, and media engagement.",
+  {
+    name: "Agent Incident Response Playbook",
+    description: "Steps for detecting, containing and reporting an agent incident such as goal hijack through a document or tool misuse.",
     items: [
-      "Define your unique thought leadership position and expertise",
-      "Identify 3-5 core themes for your AI thought leadership",
-      "Create content calendar: speaking, writing, social media",
-      "Develop speaker bio and headshot for conference submissions",
-      "Prepare 3 'signature' presentations on your core themes",
-      "Write 2-3 bylined articles for industry publications",
-      "Build media relationship list for your industry",
-      "Create social media content strategy (LinkedIn, Twitter)",
-      "Track thought leadership metrics: speaking invites, media mentions"
+      "Keep an inventory of every agent, its identity, tools and owner (include shadow agents found by discovery)",
+      "Log every tool call with inputs, outputs, policy decision, model version and approver",
+      "Define a kill switch per agent and test it",
+      "Classify incidents using the OWASP Top 10 for Agentic Applications (2026)",
+      "Contain: revoke the agent's credentials, pause its queue, preserve logs",
+      "Assess PHI exposure and breach notification duties with privacy counsel",
+      "Fix the control, not just the prompt: permissions, policy outside the model, approval steps",
+      "Add the scenario to the pre-release evaluation suite",
+      "Report to the board in the quarterly AI risk update"
     ]
   }
 ];
 
 const rubric = [
-  { competency: "Future Visioning", novice: "Focuses on current state", intermediate: "Considers near-term trends", advanced: "Develops multiple scenarios", expert: "Shapes industry future" },
+  { competency: "Future Visioning", novice: "Focuses on current state", intermediate: "Considers near-term trends", advanced: "Develops multiple scenarios", expert: "Plans hold up when the scenario changes" },
   { competency: "Technology Intuition", novice: "Relies on others' expertise", intermediate: "Understands key technologies", advanced: "Anticipates convergences", expert: "Influences technology direction" },
-  { competency: "Thought Leadership", novice: "Internal focus only", intermediate: "Occasional external presence", advanced: "Recognized industry voice", expert: "Global influence on AI discourse" },
+  { competency: "Thought Leadership", novice: "Internal focus only", intermediate: "Occasional external presence", advanced: "Recognized industry voice", expert: "Buyers seek out your view on payer AI" },
   { competency: "Adaptive Strategy", novice: "Rigid long-term plans", intermediate: "Periodic plan updates", advanced: "Continuous strategy refresh", expert: "Shapes competitive dynamics" },
-  { competency: "Global Perspective", novice: "Domestic focus", intermediate: "Aware of global dynamics", advanced: "Integrates global factors", expert: "Influences global AI governance" }
+  { competency: "Global Perspective", novice: "Domestic focus", intermediate: "Aware of global dynamics", advanced: "Integrates global factors", expert: "Translates EU, federal and state rules into client action" }
 ];
 
 export default function ExecutiveBook5CaseStudies() {
@@ -154,7 +155,7 @@ export default function ExecutiveBook5CaseStudies() {
       <ContentPage
         badge="Book 5"
         title="Case Studies & Exercises"
-        description="Develop future-ready leadership through case studies on AGI preparedness, competitive disruption, and emerging technology strategy."
+        description="Practice future-ready leadership on 2026 scenarios: an AI-native competitor, an agent incident and a model retirement mid-engagement."
         gradientColors="from-rose-500 to-pink-500"
       >
         <div className="space-y-8">
@@ -171,9 +172,9 @@ export default function ExecutiveBook5CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Rocket className="w-5 h-5 text-rose-400" />
-                Real-World Case Studies (STAR Method)
+                Illustrative Scenarios (STAR Method) <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Learn from future-focused leadership challenges using Situation, Task, Action, Result framework</CardDescription>
+              <CardDescription>Composite 2026 scenarios an AI leader at a payer consultancy will face. Not real companies; outcomes are illustrative and carry no figures.</CardDescription>
             </CardHeader>
           </Card>
 
@@ -225,7 +226,7 @@ export default function ExecutiveBook5CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Globe className="w-5 h-5 text-amber-400" />
-                Executive Simulations
+                Executive Simulations <NewBadge kind="updated" />
               </CardTitle>
               <CardDescription>Practice high-stakes public leadership and policy engagement</CardDescription>
             </CardHeader>
@@ -262,9 +263,9 @@ export default function ExecutiveBook5CaseStudies() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-blue-400" />
-                Interactive Checklists & Frameworks
+                Interactive Checklists & Frameworks <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Track your progress with future-ready strategic planning checklists</CardDescription>
+              <CardDescription>Track your progress with future-ready planning checklists. For thought leadership and networks, see <Link href="/executive/book4/network" className="text-rose-400 underline">Building Your Executive Network</Link>.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">

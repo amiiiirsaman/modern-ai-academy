@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,6 +7,24 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Beaker, RefreshCw, Cpu, Type, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap, ChevronRight, Sparkles } from "lucide-react";
 
+// Sources: docs/investigations/industry-update-2026-12.md sections 1.3 to 1.10, 2, 3.2;
+// docs/investigations/cloud-services-2026-12.md section 1 (Trainium3, Trainium4, P7 Vera Rubin);
+// Google Cloud blog, Ironwood TPU announcement (2025-11-06); Dettmers et al., QLoRA (2023).
+
+/** Rewritten in the December 2026 refresh. */
+const UPDATED_TOPICS = new Set([
+  "Synthetic Data for Health Plans",
+  "Privacy Is Not Automatic",
+  "Methods and Their Limits",
+  "Keeping Models Current",
+  "Self-Improvement",
+  "The 2026 Efficiency Story",
+  "Accelerators: the Leader's View",
+  "Running Open Weights Yourself",
+  "Edge Deployment Strategies",
+  "Why Tokens Still Matter",
+]);
+
 const chapters = [
   {
     num: 31,
@@ -13,33 +32,31 @@ const chapters = [
     icon: Beaker,
     topics: [
       {
-        name: "Why Synthetic Data",
+        name: "Synthetic Data for Health Plans",
         items: [
-          { title: "Data Scarcity", desc: "Not enough real data for training. Rare events, edge cases, new domains. Synthetic data fills gaps." },
-          { title: "Privacy Preservation", desc: "Generate data without privacy concerns. No PII in synthetic datasets. Enable sharing and collaboration." },
-          { title: "Cost Reduction", desc: "Real data collection is expensive. Labeling costs, acquisition fees. Synthetic generation at scale is cheaper." },
-          { title: "Bias Control", desc: "Deliberately balance synthetic datasets. Reduce bias from historical data. Create fair training sets." }
-        ]
+          { title: "Test environments", desc: "Realistic synthetic claims, members, providers and authorizations let teams build and test without PHI in lower environments. This is the most common payer need and the easiest to justify." },
+          { title: "Model development", desc: "Generate rare cases (unusual coding patterns, edge-case policies, fraud scenarios) to round out training and evaluation sets. Always evaluate on real, labeled cases before go-live." },
+          { title: "Vendor and partner sharing", desc: "Synthetic data can let a vendor demo or tune against the plan's data shape before a BAA and data agreement are in place. It does not replace those agreements for real data." },
+        ],
       },
       {
-        name: "Generation Methods",
+        name: "Privacy Is Not Automatic",
         items: [
-          { title: "LLM-Based Generation", desc: "Use LLMs to generate training data. Self-instruct, Evol-Instruct. Scale training data with AI." },
-          { title: "Data Augmentation", desc: "Transform existing data: paraphrase, translate, noise injection. Expand dataset with variations." },
-          { title: "Simulation", desc: "Generate data from simulated environments. Robotics, autonomous driving, gaming. Physics-based realism." },
-          { title: "Distillation Datasets", desc: "Use large model to generate training data for smaller model. Alpaca, Vicuna trained on GPT outputs." }
-        ]
+          { title: "Generators can leak", desc: "A model trained on PHI can memorize and reproduce real records. Synthetic output derived from PHI is not de-identified just because it was generated." },
+          { title: "Test before release", desc: "Run a privacy evaluation (membership-inference tests and nearest-record distance checks) and get a HIPAA de-identification determination (Safe Harbor or Expert Determination) before treating the data as de-identified." },
+          { title: "Rule-based generators are safer", desc: "Generators driven by published statistics and rules (for example the open-source Synthea patient simulator) carry far less leakage risk than models trained on the plan's records, at the cost of realism." },
+        ],
       },
       {
-        name: "Quality Considerations",
+        name: "Methods and Their Limits",
         items: [
-          { title: "Reality Gap", desc: "Synthetic data may not match real-world distribution. Models overfit to synthetic patterns. Validate on real data." },
-          { title: "Quality Filtering", desc: "Not all generated data is useful. Filter by quality metrics. Human review for critical applications." },
-          { title: "Diversity", desc: "Ensure synthetic data covers the distribution. Avoid mode collapse. Measure and enforce diversity." },
-          { title: "Validation", desc: "Always validate on real data. Synthetic training → real evaluation. Don't fool yourself with synthetic metrics." }
-        ]
-      }
-    ]
+          { title: "LLM-generated data", desc: "Fast for text: synthetic appeal letters, call transcripts, policy variants. Watch for repetitive phrasing and missing real-world messiness." },
+          { title: "Tabular generators", desc: "Statistical and deep generative models for claims and member tables. Check that joint distributions (diagnosis by age, procedure by provider type) survive, not just column averages." },
+          { title: "Distillation datasets", desc: "Using a frontier model's outputs to train a smaller model. Read the vendor's terms first: major providers restrict using outputs to build competing models. Distilling into the plan's own task model is usually allowed; check the contract." },
+          { title: "Validation", desc: "Judge synthetic data on three axes: fidelity (looks like real data), utility (models trained on it work on real data) and privacy (no record can be traced back)." },
+        ],
+      },
+    ],
   },
   {
     num: 32,
@@ -47,101 +64,66 @@ const chapters = [
     icon: RefreshCw,
     topics: [
       {
-        name: "Continual Learning",
+        name: "Keeping Models Current",
         items: [
-          { title: "The Problem", desc: "Models are static after training. World changes, knowledge becomes stale. Retraining from scratch costs $1-10M+ for large models. Need ways to update knowledge incrementally without full retraining." },
-          { title: "Catastrophic Forgetting", desc: "Training on new data overwrites old knowledge. The neural network adjusts weights to fit new data, 'forgetting' previous training. Fine-tuned models often lose base capabilities. This is the central challenge of continual learning." },
-          { title: "Elastic Weight Consolidation (EWC)", desc: "Identifies which weights are important for previous tasks using Fisher information. Adds a penalty to prevent changing those critical weights during new learning. Allows learning new tasks while preserving old knowledge." },
-          { title: "Progressive Networks", desc: "Freeze old network and add new capacity for new tasks. Lateral connections allow new modules to access old knowledge. Never overwrites—only adds. Downside: model grows with each new task." },
-          { title: "Memory Replay", desc: "Store representative samples from old training data. Mix old samples with new data during training. Reminds the model of previous knowledge. Variants: exact replay, generative replay (generate fake old data), gradient episodic memory." },
-          { title: "RAG Alternative", desc: "Instead of updating model weights, update the knowledge base. RAG enables dynamic knowledge without retraining. Often the most practical solution for knowledge freshness in production systems." }
-        ]
+          { title: "The problem", desc: "Model weights are frozen at training time, while policies, codes and regulations change every quarter. Retraining a frontier model is out of reach for any enterprise." },
+          { title: "Retrieval and memory first", desc: "Update the knowledge base, not the weights. RAG over current policies plus managed agent memory (for example AgentCore Memory) is the practical answer for freshness." },
+          { title: "Catastrophic forgetting", desc: "Fine-tuning on new data can erase what the model knew. Research mitigations exist (replay, weight-importance penalties), but the enterprise answer is to fine-tune narrowly and re-run the full eval suite after every training run." },
+          { title: "Model upgrades are the real update cycle", desc: "Vendors ship new model versions every few months. Pin model versions, keep a golden set, and re-test before switching. Plan for retirements on the vendor's published schedule." },
+        ],
       },
       {
         name: "Self-Improvement",
         items: [
-          { title: "Self-Play", desc: "Model improves by playing against itself. AlphaGo used self-play to surpass all human players. Coding agents generate code, test it, and iterate. Generate and critique own outputs in feedback loops." },
-          { title: "Reinforcement from AI Feedback (RLAIF)", desc: "Use AI instead of humans for feedback, enabling scalable alignment. RLAIF is essentially the technique behind Constitutional AI: the model critiques its own outputs against a set of principles, then uses that AI-generated feedback for training. Removes human labeling bottleneck while maintaining alignment quality." },
-          { title: "Constitutional AI", desc: "Anthropic's approach where models follow explicit principles (a 'constitution') like 'be helpful, be honest, avoid harm'. The model generates responses, critiques them against the constitution using RLAIF, then revises. Self-improving alignment without extensive human annotation per example." },
-          { title: "Automated Curriculum", desc: "AI selects its own training examples, focusing on areas of weakness. Identifies gaps in knowledge or capability, then generates or retrieves examples to fill those gaps. More efficient than uniform sampling." },
-          { title: "Meta-Learning", desc: "Learn to learn—models trained on many tasks develop the ability to quickly adapt to new tasks. Few-shot adaptation becomes a learned skill. MAML (Model-Agnostic Meta-Learning) finds initialization points that adapt rapidly. Enables transfer learning across diverse tasks with minimal examples." }
-        ]
+          { title: "AI feedback (RLAIF, Constitutional AI)", desc: "Models critique outputs against written principles and the critiques become training signal. This is how labs reduce human labeling for alignment." },
+          { title: "Verifier-driven RL", desc: "Models improve on tasks where answers can be checked automatically (code that passes tests, math, extractions scored against labels). Enterprises access this through reinforcement fine-tuning services; see the RFT page." },
+          { title: "Self-correcting agents", desc: "Coding agents write code, run tests and fix failures in a loop. The same pattern (draft, check against a rule or tool, revise) applies to claim and policy work." },
+        ],
       },
-      {
-        name: "Online Learning",
-        items: [
-          { title: "Real-Time Adaptation", desc: "Update model based on live feedback. User corrections, new information. Challenging for large models." },
-          { title: "Context-Based Adaptation", desc: "Use in-context learning for task adaptation. No weight updates needed. Prompt-based personalization." },
-          { title: "Retrieval Augmentation", desc: "Add new knowledge to retrieval index. Model accesses updated information. Practical approach." },
-          { title: "Hybrid Systems", desc: "Combine static model with dynamic knowledge. Periodic fine-tuning + real-time RAG. Best of both worlds." }
-        ]
-      }
-    ]
+    ],
   },
   {
     num: 33,
-    title: "Model Optimization, Efficiency, and Green AI",
+    title: "Model Efficiency and Infrastructure",
     icon: Cpu,
     topics: [
       {
-        name: "AI Hardware",
+        name: "The 2026 Efficiency Story",
         items: [
-          { title: "NVIDIA GPUs", desc: "Dominant in AI training and inference. H100: 3,958 TFLOPS FP8, 80GB HBM3. H200: 141GB HBM3e memory. Blackwell (B200): 20 petaFLOPS FP4. Command 70-90% market share due to CUDA ecosystem." },
-          { title: "CUDA Ecosystem", desc: "NVIDIA's comprehensive platform for GPU computing. Includes hardware, software (CUDA Toolkit, cuDNN for deep learning, TensorRT for inference), tools (Nsight profiler), and programming models (C++, Python, Fortran). The ecosystem lock-in makes switching costly—virtually all AI frameworks are CUDA-optimized first." },
-          { title: "Google TPUs", desc: "Tensor Processing Units purpose-built for Transformers. TPU v5p: 459 TFLOPS BF16. Systolic array architecture optimized for matrix multiply. Available via Google Cloud. Gemini and PaLM trained on TPUs." },
-          { title: "Custom Silicon", desc: "AWS Trainium 2: 40% better price-performance than GPUs for training. AWS Inferentia 2: optimized for inference. Microsoft Maia: Azure-specific AI accelerator. Purpose-built for cloud providers' workloads." },
-          { title: "Edge AI", desc: "Run models on devices for privacy and latency. Apple Neural Engine: 15.8 TOPS in M3. Qualcomm Hexagon NPU: 45 TOPS in Snapdragon 8 Gen 3. Google Edge TPU: 4 TOPS for IoT. Enables on-device inference without cloud calls." }
-        ]
+          { title: "Reasoning is a dial", desc: "Thinking is built into flagship models and steered by an effort setting. Lower effort on easy steps is now the first efficiency lever, because thinking tokens bill as output." },
+          { title: "Distillation to a cheap small tier", desc: "Small API models from Anthropic (Haiku 5.5) and OpenAI (GPT-6 Luna) list at $0.10 / $0.50 per million tokens. Route high-volume, well-evaluated steps there." },
+          { title: "Mixture of experts at trillion scale", desc: "Leading open-weight models are trillion-parameter MoE models that activate only a fraction per token: Muse Spark Open (816B total, 42B active), Mistral Large 4 (about 1.05T, about 52B active), Amazon Ergo (about 1.1T, about 55B active), Kimi K3.1 Pro (2.8T, 104B active)." },
+          { title: "Small and sparse", desc: "Qwen4-35B-A3B activates about 3B parameters; Gemma 4 E2B and E4B run in about 5 GB of RAM at 4-bit. Good candidates for private, high-volume classification." },
+          { title: "Caching", desc: "Cache reads on current Claude models cost 2.5% to 10% of the input price, so stable prompt structure is an efficiency decision, not just a cost one." },
+        ],
       },
       {
-        name: "Model Quantization Techniques",
+        name: "Accelerators: the Leader's View",
         items: [
-          { title: "What is Quantization?", desc: "Quantization reduces the precision of model weights (e.g., from FP16 to INT4). Trade-off: smaller model size and faster inference vs. slight quality loss. Visual comparison: A 7B parameter model at FP16 (14GB) vs. INT4 (3.5GB)—75% memory reduction." },
-          { title: "GGUF Format", desc: "GPT-Generated Unified Format—the standard for running models on CPU. Used with llama.cpp for local inference. Download from Hugging Face: TheBloke/Llama-2-7B-GGUF. Run locally without GPU. Q4_K_M variant offers best quality/size trade-off for most users." },
-          { title: "GPTQ (Generative Pre-trained Transformer Quantization)", desc: "Popular post-training quantization method for GPUs. Preserves quality better than naive quantization by calibrating on sample data. Use auto-gptq library: model = AutoGPTQForCausalLM.from_quantized('model-GPTQ'). Typically 4-bit weights with minimal perplexity increase." },
-          { title: "AWQ (Activation-aware Weight Quantization)", desc: "Advanced method that protects 'salient' weights—those most important for model quality. Often achieves better quality than GPTQ at the same bit level. Supported by vLLM and TGI for production inference. Use for deployment when quality matters." },
-          { title: "bitsandbytes Library", desc: "Enables on-the-fly quantization during model loading. Code: model = AutoModelForCausalLM.from_pretrained('llama-7b', load_in_4bit=True, device_map='auto'). No pre-quantization needed. Supports both 4-bit and 8-bit modes. Ideal for experimentation and quick deployment." },
-          { title: "Quantization Quality Benchmarks", desc: "INT8: typically loses only 0.5-1% quality vs FP16. INT4: loses 1-3% quality. GPTQ 4-bit: ~2% perplexity increase. AWQ 4-bit: ~1.5% perplexity increase. For most applications, INT4 quality loss is imperceptible to users." }
-        ]
+          { title: "The decision that matters", desc: "Accelerator choice is a cloud-contract and portability decision. Most consulting and payer work consumes models through Amazon Bedrock, Microsoft Foundry or Google's Agent Platform, not raw GPUs." },
+          { title: "Current generations (Dec 2026)", desc: "AWS: Trainium3 (Trn3 UltraServers GA Dec 2025), Trainium3SR for inference, Trainium4 announced for 2027, and NVIDIA Vera Rubin instances (P7) launching. Google: TPU v7 Ironwood (GA announced Nov 2025). NVIDIA: Blackwell Ultra shipping, Rubin ramping (exact availability by cloud to confirm)." },
+          { title: "When it matters to you", desc: "Self-hosting open weights at steady high volume, reserved capacity commitments, and data-residency or on-premises requirements. Ask for price per million tokens served, not price per chip hour." },
+        ],
       },
       {
-        name: "Parameter-Efficient Fine-Tuning (PEFT)",
+        name: "Running Open Weights Yourself",
         items: [
-          { title: "LoRA (Low-Rank Adaptation)", desc: "Freezes original model weights and injects small, trainable 'adapter' layers. Key benefit: Fine-tune a 7B model with only ~10MB of adapter weights. Instead of updating all 7 billion parameters, LoRA updates only a few million. Training cost reduced by 90%+." },
-          { title: "How LoRA Works", desc: "Decomposes weight updates into low-rank matrices. Original weight W (d×k) updated by W + BA where B is d×r and A is r×k. Rank r is typically 8-64 (much smaller than d or k). Mathematically equivalent to full fine-tuning but far more efficient. Adapters can be swapped at inference time." },
-          { title: "QLoRA (Quantized LoRA)", desc: "The breakthrough technique: Combine a quantized 4-bit base model with LoRA adapters. Allows fine-tuning of 70B models on a single consumer GPU (24GB VRAM). Published by Dettmers et al. 2023. Democratizes fine-tuning of large models—previously required 8xA100 GPUs, now works on RTX 4090." },
-          { title: "QLoRA Code Example", desc: "from peft import LoraConfig, get_peft_model. Config: LoraConfig(r=16, lora_alpha=32, target_modules=['q_proj', 'v_proj'], lora_dropout=0.05, bias='none', task_type='CAUSAL_LM'). Apply: model = get_peft_model(base_model, lora_config). Train normally—only LoRA weights update." },
-          { title: "Adapter Selection", desc: "Target modules matter: q_proj, v_proj for attention (most common). Add k_proj, o_proj for more capacity. Include down_proj, up_proj, gate_proj for MLP layers. More modules = more capacity but larger adapters. Start with attention-only, add if needed." }
-        ]
-      },
-      {
-        name: "Efficiency Techniques",
-        items: [
-          { title: "Sparsity", desc: "Skip zero-valued or unimportant computations. Structured sparsity: remove entire neurons/heads. Unstructured: prune individual weights. Sparse attention (e.g., BigBird, Longformer): O(n) instead of O(n²). Hardware like H100 has native 2:4 sparsity support for 2x speedup." },
-          { title: "Distillation", desc: "Train small 'student' model on large 'teacher' model outputs. Student learns soft probability distributions, not just labels. DistilBERT: 40% smaller, 60% faster, 97% of BERT performance. TinyLlama (1.1B) trained on Llama outputs. Compress frontier knowledge into deployable models." },
-          { title: "Dynamic Inference", desc: "Early exit: simple queries exit at early layers, saving compute. Speculative decoding: small model drafts, large model verifies. Adaptive compute: route easy tokens through fewer experts. Match computational resources to input difficulty—2-3x speedup on average queries." },
-          { title: "Pruning", desc: "Remove weights, neurons, or attention heads that contribute least to output quality. Magnitude pruning: remove smallest weights. Movement pruning: remove weights moving toward zero during training. Can achieve 50-90% sparsity with minimal quality loss." }
-        ]
+          { title: "Why", desc: "Data control, predictable cost at steady volume, and freedom to fine-tune. Bedrock and SageMaker also host many open models, which keeps the BAA and operations simpler than running your own cluster." },
+          { title: "Licenses differ", desc: "Gemma 4 and Qwen4-35B-A3B are Apache 2.0. Muse Spark Open, Amazon Ergo and Kimi K3.1 Pro use custom licenses with conditions. Legal review before client use." },
+          { title: "Quantization", desc: "Serving at 4-bit or 8-bit cuts memory sharply. Quality loss depends on the model and task, so measure it on your own eval set rather than trusting a published percentage. Common serving stacks: vLLM, SGLang, llama.cpp." },
+          { title: "Parameter-efficient fine-tuning", desc: "LoRA trains small adapter weights instead of the full model. QLoRA (Dettmers et al., 2023) combined a 4-bit base with LoRA and fine-tuned a 65B model on a single 48GB GPU. Today, managed fine-tuning on Bedrock, SageMaker or Foundry is usually the faster path." },
+        ],
       },
       {
         name: "Edge Deployment Strategies",
         items: [
-          { title: "Why Edge Deployment?", desc: "Run models on mobile devices and edge hardware for privacy (no data leaves device), latency (no network round-trip), and offline capability. Trade-off: limited compute/memory requires aggressive optimization." },
-          { title: "Edge Frameworks", desc: "ONNX Runtime: Cross-platform inference, supports quantized models. TensorFlow Lite: Google's mobile/embedded framework, strong Android support. Core ML: Apple's framework for iOS/macOS, Neural Engine acceleration. llama.cpp: CPU-optimized inference for LLMs." },
-          { title: "Cloud vs Edge Decision Tree", desc: "Use Cloud when: model > 3B params, accuracy is critical, device has network access, batch processing. Use Edge when: privacy required, latency < 100ms needed, offline capability required, simple tasks (classification, small LLMs)." },
-          { title: "Model Selection for Edge", desc: "Phi-3 Mini (3.8B): Best small LLM for edge. Gemma 2B: Google's efficient model. Llama 3.2 1B/3B: Meta's mobile-optimized models. TinyLlama (1.1B): Community favorite. All fit in 4-8GB RAM when quantized to 4-bit." }
-        ]
+          { title: "Why edge", desc: "Privacy (data stays on the device), latency and offline use. For payers, relevant mainly to field staff and member apps, rarely to core operations." },
+          { title: "Frameworks", desc: "ONNX Runtime, Core ML, LiteRT (formerly TensorFlow Lite) and llama.cpp." },
+          { title: "Models", desc: "Gemma 4 E2B and E4B (Apache 2.0) are Google's current small open models and fit in about 5 GB of RAM at 4-bit." },
+          { title: "Cloud vs edge", desc: "Use cloud when accuracy matters most or the model is large; use edge when data cannot leave the device, latency must be very low, or the task is simple classification." },
+        ],
       },
-      {
-        name: "Sustainable AI",
-        items: [
-          { title: "Carbon Footprint", desc: "GPT-3 training: ~500 tons CO2. GPT-4 estimated: 5,000+ tons. Track and report AI energy usage. Carbon-aware training: schedule jobs during high renewable energy availability. Major labs publishing sustainability reports." },
-          { title: "Efficient Model Design", desc: "Consider efficiency in architecture choices. MoE uses 10x fewer FLOPs than dense models of same capacity. Efficient attention mechanisms (Flash Attention, Multi-Query Attention). Quality per watt should be a design metric." },
-          { title: "Reuse Over Retrain", desc: "Use pre-trained models—training cost already paid. Fine-tune instead of train from scratch: 1000x cheaper. Amortize training cost across many users. Open models (Llama, Mistral) democratize access without duplicate training." },
-          { title: "Data Center Efficiency", desc: "PUE (Power Usage Effectiveness) improvements: Google data centers at 1.1 PUE. Renewable energy: Microsoft, Google, Amazon committed to 100% renewable. Water-efficient cooling: Microsoft testing underwater data centers. Location matters: Iceland, Nordic countries offer natural cooling + renewable power." }
-        ]
-      }
-    ]
+    ],
   },
   {
     num: 34,
@@ -149,63 +131,44 @@ const chapters = [
     icon: Type,
     topics: [
       {
-        name: "Tokenization Challenges",
+        name: "Why Tokens Still Matter",
         items: [
-          { title: "Subword Limitations", desc: "BPE/WordPiece based on character statistics. May split meaningful units poorly. Numbers, URLs, code affected." },
-          { title: "Multilingual Issues", desc: "English-centric vocabularies. Non-Latin scripts undertokenized. 2-3x more tokens for some languages." },
-          { title: "Fixed Vocabulary", desc: "Vocabulary set at training time. Can't add new tokens easily. New terms poorly handled." },
-          { title: "Loss of Information", desc: "Tokenization is lossy. Capitalization, spacing details lost. Matters for some applications." }
-        ]
+          { title: "Token counts change between models", desc: "Each model family has its own tokenizer, so the same document can cost a different number of tokens on a new model. Re-measure cost per document when you switch." },
+          { title: "Languages and formats", desc: "Non-English text, codes and tables can need noticeably more tokens than English prose. Budget member-communication work in Spanish and other languages separately." },
+          { title: "Research direction", desc: "Byte-level and learned-tokenization models remove the fixed vocabulary. Watch only; no decision needed today." },
+        ],
       },
-      {
-        name: "Alternative Approaches",
-        items: [
-          { title: "Byte-Level Models", desc: "ByT5, MegaByte work on raw bytes. No tokenizer needed. Handle any input, any language." },
-          { title: "Character-Level", desc: "Process individual characters. Fully general, no OOV. Longer sequences, higher cost." },
-          { title: "Patch-Based", desc: "Group bytes/characters into patches. MegaByte's approach. Balance granularity and efficiency." },
-          { title: "Learned Tokenization", desc: "Learn tokenization as part of model. End-to-end optimization. Emerging research direction." }
-        ]
-      },
-      {
-        name: "Future Directions",
-        items: [
-          { title: "Adaptive Vocabularies", desc: "Expand vocabulary for new domains. Dynamic tokenization based on input. Flexible approaches." },
-          { title: "Semantic Tokenization", desc: "Tokenize based on meaning, not characters. Concept-level units. Research area." },
-          { title: "Multimodal Tokens", desc: "Unified tokenization across modalities. Text, image, audio in same vocabulary. Gemini's approach." },
-          { title: "Efficiency Trade-offs", desc: "Finer tokenization = longer sequences = more compute. Balance granularity and cost." }
-        ]
-      }
-    ]
-  }
+    ],
+  },
 ];
 
 const syntheticDataComparison = [
-  { method: "LLM-Based Generation", cost: "Low", quality: "High", scalability: "Excellent", useCase: "NLP training data, instructions" },
-  { method: "Data Augmentation", cost: "Very Low", quality: "Medium", scalability: "Good", useCase: "Expanding existing datasets" },
-  { method: "Simulation", cost: "High", quality: "Very High", scalability: "Limited", useCase: "Robotics, autonomous systems" },
-  { method: "Distillation", cost: "Medium", quality: "High", scalability: "Excellent", useCase: "Model compression, deployment" },
+  { method: "Rule-based simulators (e.g. Synthea)", privacy: "Low (no real records used)", realism: "Medium", useCase: "Test environments, demos" },
+  { method: "Tabular generators trained on claims", privacy: "Medium to high: needs privacy evaluation", realism: "High", useCase: "Model development, analytics sandboxes" },
+  { method: "LLM-generated text", privacy: "Depends on prompts: never seed with PHI outside a BAA", realism: "Medium to high", useCase: "Synthetic letters, transcripts, policy variants" },
+  { method: "Distillation from a frontier model", privacy: "Low if inputs are de-identified", realism: "High for the target task", useCase: "Training a cheaper task model (check vendor terms)" },
 ];
 
 const hardwareComparison = [
-  { hardware: "NVIDIA H100", provider: "NVIDIA", strength: "Universal AI", costPerHour: "$3-4", bestFor: "Training & inference" },
-  { hardware: "Google TPU v5", provider: "Google Cloud", strength: "Transformers", costPerHour: "$1.5-3", bestFor: "Large model training" },
-  { hardware: "AWS Trainium", provider: "AWS", strength: "Cost efficiency", costPerHour: "$1-2", bestFor: "Production inference" },
-  { hardware: "Apple Neural Engine", provider: "Apple", strength: "On-device", costPerHour: "N/A", bestFor: "Edge AI, mobile" },
+  { option: "Managed model APIs (Bedrock, Foundry, Agent Platform)", buy: "Tokens", when: "Default for almost all consulting and payer work", watch: "Model retirements; regional availability" },
+  { option: "Provisioned throughput", buy: "Reserved model capacity", when: "Steady high volume or strict latency targets", watch: "Paying for idle capacity; model superseded mid-term" },
+  { option: "Self-hosted open weights on cloud GPUs or Trainium", buy: "Instance hours", when: "Data control, fine-tuning, very high steady volume", watch: "Operations burden; license terms" },
+  { option: "On-premises or in-facility inference", buy: "Hardware or a managed private deployment", when: "Strict residency or contractual requirements", watch: "Capacity planning; HIPAA scope to confirm" },
 ];
 
 const efficiencyTechniques = [
-  { technique: "FP16 Quantization", memoryReduction: "2x", qualityLoss: "Minimal", implementation: "Standard" },
-  { technique: "INT8 Quantization", memoryReduction: "4x", qualityLoss: "Low", implementation: "Moderate" },
-  { technique: "INT4 Quantization", memoryReduction: "8x", qualityLoss: "Medium", implementation: "Advanced" },
-  { technique: "Pruning", memoryReduction: "2-10x", qualityLoss: "Varies", implementation: "Complex" },
-  { technique: "Distillation", memoryReduction: "5-20x", qualityLoss: "Low-Medium", implementation: "Training required" },
+  { technique: "Effort tuning", what: "Lower thinking on easy steps", owner: "Application team", note: "First lever; test quality on hard cases" },
+  { technique: "Model routing to the small tier", what: "Send simple steps to $0.10 / $0.50 models", owner: "Application team", note: "Needs a per-step eval" },
+  { technique: "Prompt caching", what: "Reuse a stable prefix at 2.5% to 10% of input price", owner: "Application team", note: "Track cache hit rate" },
+  { technique: "Distillation", what: "Train a smaller model on a larger model's outputs", owner: "ML team", note: "Check vendor output-use terms" },
+  { technique: "Quantization (self-hosted)", what: "Serve weights at 8-bit or 4-bit", owner: "Platform team", note: "Measure quality loss on your own eval" },
 ];
 
 const tips = [
-  { icon: Lightbulb, title: "Start with Real Data Validation", desc: "Always measure synthetic data quality against real-world test sets" },
-  { icon: TrendingUp, title: "Hybrid Learning Works Best", desc: "Combine static models with RAG for practical continual learning" },
-  { icon: AlertTriangle, title: "Watch for Catastrophic Forgetting", desc: "Monitor base capabilities when fine-tuning on new data" },
-  { icon: Zap, title: "Quantize for Production", desc: "FP16 is safe default; INT8 for cost-sensitive deployments" },
+  { icon: Lightbulb, title: "Effort Before Hardware", desc: "Effort settings, routing and caching cut cost faster than any infrastructure change." },
+  { icon: TrendingUp, title: "Retrieval Beats Retraining", desc: "Keep models current by updating knowledge, not weights." },
+  { icon: AlertTriangle, title: "Synthetic Is Not De-identified", desc: "Synthetic data derived from PHI needs a privacy evaluation before release." },
+  { icon: Zap, title: "Buy Tokens, Not Chips", desc: "Accelerator choice is a contract and portability decision for most firms." },
 ];
 
 export default function GenAIEmerging() {
@@ -214,10 +177,11 @@ export default function GenAIEmerging() {
       <ContentPage
         badge="Part XV"
         title="Emerging Techniques"
-        description="Explore cutting-edge research in synthetic data generation, continual learning, AI hardware efficiency, and the future of tokenization in language models."
+        description="What a leader needs from the efficiency and data frontier in 2026: synthetic data for health plans, keeping models current, the effort and mixture-of-experts efficiency story, and when infrastructure choices matter."
         gradientColors="from-fuchsia-500 to-purple-500"
       >
         <div className="space-y-8">
+          <div className="flex items-center gap-2"><NewBadge kind="updated" /><span className="text-xs text-muted-foreground">Rewritten at executive altitude in the December 2026 refresh.</span></div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {tips.map((tip, idx) => {
               const Icon = tip.icon;
@@ -241,9 +205,9 @@ export default function GenAIEmerging() {
 
           <Card className="border-fuchsia-500/20" data-testid="table-synthetic-data">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <Beaker className="w-5 h-5 text-fuchsia-400" />
-                Synthetic Data Generation Methods Comparison
+                Synthetic Data Options for a Health Plan <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -251,9 +215,8 @@ export default function GenAIEmerging() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Method</TableHead>
-                    <TableHead>Cost</TableHead>
-                    <TableHead>Quality</TableHead>
-                    <TableHead>Scalability</TableHead>
+                    <TableHead>Privacy risk</TableHead>
+                    <TableHead>Realism</TableHead>
                     <TableHead>Best Use Case</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -261,9 +224,8 @@ export default function GenAIEmerging() {
                   {syntheticDataComparison.map((row, idx) => (
                     <TableRow key={idx}>
                       <TableCell className="font-medium">{row.method}</TableCell>
-                      <TableCell>{row.cost}</TableCell>
-                      <TableCell>{row.quality}</TableCell>
-                      <TableCell>{row.scalability}</TableCell>
+                      <TableCell>{row.privacy}</TableCell>
+                      <TableCell>{row.realism}</TableCell>
                       <TableCell className="text-muted-foreground">{row.useCase}</TableCell>
                     </TableRow>
                   ))}
@@ -274,30 +236,28 @@ export default function GenAIEmerging() {
 
           <Card className="border-fuchsia-500/20" data-testid="table-hardware">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <Cpu className="w-5 h-5 text-fuchsia-400" />
-                AI Hardware Comparison
+                How Compute Is Bought <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Hardware</TableHead>
-                    <TableHead>Provider</TableHead>
-                    <TableHead>Key Strength</TableHead>
-                    <TableHead>Cost/Hour</TableHead>
-                    <TableHead>Best For</TableHead>
+                    <TableHead>Option</TableHead>
+                    <TableHead>What you buy</TableHead>
+                    <TableHead>Use when</TableHead>
+                    <TableHead>Watch out</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {hardwareComparison.map((row, idx) => (
                     <TableRow key={idx}>
-                      <TableCell className="font-medium">{row.hardware}</TableCell>
-                      <TableCell>{row.provider}</TableCell>
-                      <TableCell>{row.strength}</TableCell>
-                      <TableCell>{row.costPerHour}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.bestFor}</TableCell>
+                      <TableCell className="font-medium">{row.option}</TableCell>
+                      <TableCell>{row.buy}</TableCell>
+                      <TableCell>{row.when}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.watch}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -307,28 +267,28 @@ export default function GenAIEmerging() {
 
           <Card className="border-fuchsia-500/20" data-testid="table-efficiency">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
                 <Zap className="w-5 h-5 text-fuchsia-400" />
-                Efficiency Techniques Comparison
+                Efficiency Levers in Priority Order <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Technique</TableHead>
-                    <TableHead>Memory Reduction</TableHead>
-                    <TableHead>Quality Loss</TableHead>
-                    <TableHead>Implementation</TableHead>
+                    <TableHead>Lever</TableHead>
+                    <TableHead>What it does</TableHead>
+                    <TableHead>Owner</TableHead>
+                    <TableHead>Note</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {efficiencyTechniques.map((row, idx) => (
                     <TableRow key={idx}>
                       <TableCell className="font-medium">{row.technique}</TableCell>
-                      <TableCell>{row.memoryReduction}</TableCell>
-                      <TableCell>{row.qualityLoss}</TableCell>
-                      <TableCell className="text-muted-foreground">{row.implementation}</TableCell>
+                      <TableCell>{row.what}</TableCell>
+                      <TableCell>{row.owner}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.note}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -382,6 +342,7 @@ export default function GenAIEmerging() {
                                 <div className="flex items-center gap-2">
                                   <ChevronRight className="w-4 h-4 text-fuchsia-400" />
                                   <span className="font-medium">{topic.name}</span>
+                                  {UPDATED_TOPICS.has(topic.name) && <NewBadge kind="updated" />}
                                   <Badge variant="outline" className="ml-2 text-xs">
                                     {topic.items.length} concepts
                                   </Badge>

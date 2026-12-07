@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -104,7 +105,7 @@ export default function ExecutiveBook2() {
             <CardTitle className="text-xl">Sustainable AI & Environmental Impact</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="prose prose-invert max-w-none">
+            <div className="prose dark:prose-invert max-w-none">
               <p className="text-muted-foreground leading-relaxed">
                 As AI systems scale globally, their environmental impact has become a critical concern for executives. 
                 Sustainable AI encompasses energy efficiency, carbon footprint reduction, responsible resource usage, 
@@ -133,7 +134,7 @@ export default function ExecutiveBook2() {
                         can consume as much energy as several households use in a year.
                       </p>
                       <div className="text-xs text-muted-foreground p-2 rounded bg-background/50">
-                        GPT-3 training: ~500 metric tons CO2 equivalent
+                        Historical reference: GPT-3 training was estimated at about 552 metric tons CO2 equivalent (Patterson et al., 2021). Current frontier vendors do not publish comparable figures.
                       </div>
                     </div>
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
@@ -197,12 +198,10 @@ export default function ExecutiveBook2() {
                     </Card>
                     <Card className="border-blue-500/20 bg-blue-500/5">
                       <CardContent className="pt-4">
-                        <h4 className="font-semibold text-blue-400 mb-2">ESG Integration</h4>
+                        <h4 className="font-semibold text-blue-400 mb-2">ESG Integration <NewBadge kind="updated" /></h4>
                         <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                          <li>GRI sustainability reporting</li>
-                          <li>SASB industry-specific metrics</li>
-                          <li>TCFD climate-related disclosures</li>
-                          <li>Sustainability as competitive advantage</li>
+                          <li>ISSB IFRS S2 climate disclosures (absorbs TCFD, which disbanded in 2023; SASB metrics are now maintained by the ISSB)</li>
+                          <li>GRI for broader sustainability reporting</li>
                         </ul>
                       </CardContent>
                     </Card>
@@ -219,19 +218,19 @@ export default function ExecutiveBook2() {
               <div className="grid gap-2">
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Track carbon footprint:</strong> Include AI carbon metrics in quarterly ESG reports—investors increasingly demand this transparency.</span>
+                  <span className="text-muted-foreground"><strong>Track carbon footprint:</strong> Include AI carbon metrics in quarterly ESG reports; investors increasingly demand this transparency.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Right-size models:</strong> Start with smaller models (7B-13B params) before scaling—often 90% of value at 10% of compute cost.</span>
+                  <span className="text-muted-foreground"><strong>Right-size by tier <NewBadge kind="updated" />:</strong> Small models (Claude Haiku 5.5 from $0.10/$0.50, GPT-6 Luna $0.10/$0.50 per 1M input/output tokens) for classification and routing; workhorse models ($2/$10, Sonnet 5.5 or GPT-6.2 Sol) for extraction; frontier ($4 to $8 input, $20 to $40 output) only where the golden set proves the cheaper tier falls short. Energy and cost fall together.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Choose green regions:</strong> AWS Oregon, GCP Iowa, Azure Sweden run on 90%+ renewable energy—no performance penalty.</span>
+                  <span className="text-muted-foreground"><strong>Choose regions deliberately:</strong> Each major cloud publishes customer carbon reporting by region. Use it, but for PHI workloads HIPAA-eligible service coverage, model availability and latency decide first.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Leverage sustainability as differentiator:</strong> 73% of consumers prefer sustainable brands—market your green AI initiatives.</span>
+                  <span className="text-muted-foreground"><strong>Have a short answer ready:</strong> When a client asks about AI energy use, point to the levers you control: model tier, prompt caching, batch processing and not re-running work.</span>
                 </div>
               </div>
             </div>
@@ -250,7 +249,7 @@ export default function ExecutiveBook2() {
             <CardTitle className="text-xl">AI Risk Management & Enterprise Risk Integration</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="prose prose-invert max-w-none">
+            <div className="prose dark:prose-invert max-w-none">
               <p className="text-muted-foreground leading-relaxed">
                 Comprehensive risk management is essential for responsible and effective AI deployment. AI introduces 
                 unique risks while also intersecting with traditional enterprise risk categories. Executives must 
@@ -280,11 +279,23 @@ export default function ExecutiveBook2() {
                       </p>
                       <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
                         <li>Model performance degradation as data distributions shift</li>
-                        <li>Adversarial attacks exploiting model vulnerabilities</li>
                         <li>Data quality issues affecting model accuracy</li>
                         <li>System failures and outages</li>
-                        <li>Scalability limitations under load</li>
                       </ul>
+                      <div className="p-3 rounded bg-red-500/5 border border-red-500/20 space-y-2">
+                        <p className="text-sm font-semibold text-red-400">GenAI and agent risks <NewBadge /></p>
+                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground ml-2">
+                          <li><strong>Ungrounded or hallucinated output:</strong> measure groundedness against the golden set before each release and in production sampling</li>
+                          <li><strong>Prompt injection:</strong> including indirect injection through faxes, attachments, emails and tickets the model reads</li>
+                          <li><strong>Excessive agency and tool misuse:</strong> agents taking actions beyond their task; enforce least privilege tools and policy outside the model</li>
+                          <li><strong>PHI leakage:</strong> through prompts, logs, traces and eval datasets, not just model output</li>
+                          <li><strong>Vendor model retirement:</strong> pinned versions retire on vendor schedules; keep a deprecation calendar and a re-qualification path</li>
+                        </ul>
+                        <p className="text-xs text-muted-foreground">
+                          Reference lists: OWASP Top 10 for LLM Applications (2025) and OWASP Top 10 for Agentic Applications (2026), whose first entry is ASI01 Agent Goal Hijack. Controls and detail sit in{" "}
+                          <a href="/executive/book5#chapter-70-5" className="text-red-400 underline">Book 5, Chapter 70.5, Section 4</a>.
+                        </p>
+                      </div>
                     </TabsContent>
                     <TabsContent value="operational" className="mt-4 space-y-3">
                       <p className="text-sm text-muted-foreground">
@@ -417,19 +428,19 @@ export default function ExecutiveBook2() {
               <div className="grid gap-2">
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Quantify risks in dollars:</strong> Present AI risks as potential financial impact ($1-5M data breach, $500K/day downtime) to get board attention.</span>
+                  <span className="text-muted-foreground"><strong>Quantify risks in dollars:</strong> Use your own exposure figures (claims affected, rework, regulatory penalties). Healthcare has had the highest average breach cost of any industry in IBM's annual Cost of a Data Breach study for over a decade.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Monthly model audits:</strong> Schedule automated drift detection—models degrade 15-30% within 6 months without monitoring.</span>
+                  <span className="text-muted-foreground"><strong>Re-test on a schedule and on every change:</strong> Re-run the golden set monthly and whenever a model, prompt or retrieval index changes. Input drift and vendor model retirements both move results without warning.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Map to existing ERM:</strong> Don't create parallel risk frameworks—integrate AI risks into existing enterprise risk register.</span>
+                  <span className="text-muted-foreground"><strong>Map to existing ERM:</strong> Don't create parallel risk frameworks; integrate AI risks into existing enterprise risk register.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Insurance gap analysis:</strong> Review cyber insurance policies for AI exclusions—many don't cover algorithmic discrimination claims.</span>
+                  <span className="text-muted-foreground"><strong>Insurance gap analysis:</strong> Review cyber insurance policies for AI exclusions; many don't cover algorithmic discrimination claims.</span>
                 </div>
               </div>
             </div>
@@ -448,7 +459,7 @@ export default function ExecutiveBook2() {
             <CardTitle className="text-xl">AI Crisis Response & Incident Management</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="prose prose-invert max-w-none">
+            <div className="prose dark:prose-invert max-w-none">
               <p className="text-muted-foreground leading-relaxed">
                 Despite best efforts at risk management, AI incidents and crises will occur. Effective response 
                 requires preparation, clear protocols, and decisive action under pressure.
@@ -511,7 +522,7 @@ export default function ExecutiveBook2() {
                   <div className="grid gap-3">
                     <div className="flex items-center gap-4 p-3 rounded bg-card/50">
                       <Badge variant="outline">Regulators</Badge>
-                      <span className="text-sm text-muted-foreground">Formal notifications, timely reporting, documentation</span>
+                      <span className="text-sm text-muted-foreground"><NewBadge kind="updated" /> For PHI, the HIPAA Breach Notification Rule (45 CFR 164.400 to 414) sets the clock. Individuals: without unreasonable delay, no later than 60 calendar days after discovery. HHS: within the same window if 500 or more people are affected; through the annual log if fewer. Prominent media: if more than 500 residents of one state are affected. A business associate, including a consulting firm, must notify the covered entity no later than 60 days after discovery. State breach laws can be stricter. The GenAI incident playbook in{" "}<a href="/executive/book4#chapter-46" className="text-orange-400 underline">Book 4, Chapter 46</a> follows this clock.</span>
                     </div>
                     <div className="flex items-center gap-4 p-3 rounded bg-card/50">
                       <Badge variant="outline">Customers</Badge>
@@ -581,11 +592,11 @@ export default function ExecutiveBook2() {
               <div className="grid gap-2">
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>First 60 minutes are critical:</strong> Have pre-drafted statements and a 24/7 on-call rotation—delays erode trust exponentially.</span>
+                  <span className="text-muted-foreground"><strong>First 60 minutes are critical:</strong> Have pre-drafted statements and a 24/7 on-call rotation; delays erode trust.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Run tabletop exercises quarterly:</strong> Simulate AI failures with cross-functional teams—stress-test your playbooks before real crises.</span>
+                  <span className="text-muted-foreground"><strong>Run tabletop exercises quarterly:</strong> Simulate AI failures with cross-functional teams; stress-test your playbooks before real crises.</span>
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
@@ -593,9 +604,73 @@ export default function ExecutiveBook2() {
                 </div>
                 <div className="flex items-start gap-2 text-sm">
                   <CheckCircle2 className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground"><strong>Document everything in real-time:</strong> Crisis logs become legal evidence—assign someone to chronicle decisions and rationale.</span>
+                  <span className="text-muted-foreground"><strong>Document everything in real-time:</strong> Crisis logs become legal evidence; assign someone to chronicle decisions and rationale.</span>
                 </div>
               </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Governance anchors: regulation, standards, model inventory */}
+        <Card className="mb-8 border-emerald-500/30" id="governance-anchors" data-testid="governance-anchors">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500/20 to-teal-500/20">
+                <Scale className="w-5 h-5 text-emerald-400" />
+              </div>
+              <Badge variant="outline" className="border-emerald-500/30">Chapters 17 to 20</Badge>
+              <NewBadge />
+            </div>
+            <CardTitle className="text-xl">Governance Anchors: Regulation, Standards and the Model Inventory</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <p className="text-muted-foreground leading-relaxed">
+              Risk, crisis, privacy and board oversight all rest on four anchors. Know the dates cold and know which artifact proves control.
+            </p>
+
+            <div className="p-4 rounded-lg border border-emerald-500/20 bg-emerald-500/5">
+              <h4 className="font-semibold text-emerald-400 mb-3">EU AI Act (Reg. (EU) 2024/1689, as amended by the Digital Omnibus, Reg. (EU) 2026/1744)</h4>
+              <div className="grid gap-2 text-sm text-muted-foreground">
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2025-02-02</Badge><span>Prohibited practices and AI literacy duties apply.</span></div>
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2025-08-02</Badge><span>General-purpose AI (GPAI) model obligations apply.</span></div>
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2026-08-02</Badge><span>AI Office enforcement powers over GPAI providers are live (fines up to 3% of global turnover). Article 50 transparency applies: tell people they are dealing with a chatbot, mark AI-generated content in machine-readable form, label deepfakes.</span></div>
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2026-12-02</Badge><span>New prohibition on non-consensual intimate imagery ("nudifier") apps and CSAM; Article 50(2) machine-readable marking deadline for systems already on the market before 2026-08-02. <NewBadge /></span></div>
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2027-12-02</Badge><span>Annex III high-risk obligations (moved from 2026-08-02 by the Omnibus). Annex III point 5(c), risk assessment and pricing for life and health insurance, and 5(b), creditworthiness, are the categories closest to our clients.</span></div>
+                <div className="flex items-start gap-3"><Badge variant="outline" className="shrink-0">2028-08-02</Badge><span>Annex I high-risk obligations (AI in products already regulated, such as medical devices).</span></div>
+              </div>
+              <p className="text-xs text-muted-foreground mt-3">
+                High-risk obligations: risk management system, data governance, technical documentation, record keeping (logs), transparency to deployers, human oversight, accuracy and robustness, conformity assessment before market entry. US health plans are in scope only where they place systems on the EU market or use outputs in the EU, but multinational clients standardize on it.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-blue-400 mb-2">United States (Dec 2026)</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li>No federal statute preempts state AI laws. Executive Order 14365 set up DOJ litigation against state laws; it cannot itself override them.</li>
+                  <li>Colorado SB 26-189 replaces the Colorado AI Act, effective 2027-01-01, and gives the insurance commissioner AI rulemaking authority.</li>
+                  <li>California SB 53 (frontier model transparency) in force since 2026-01-01; Texas TRAIGA in effect.</li>
+                  <li>Payers: ACA Section 1557 rule (2024) covers patient care decision support tools, including AI. CMS-0057-F prior authorization APIs are due 2027-01-01.</li>
+                </ul>
+              </div>
+              <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                <h4 className="font-semibold text-teal-400 mb-2">Standards to map controls to</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <li><strong>NIST AI RMF 1.0</strong> (Govern, Map, Measure, Manage), plus the <strong>Generative AI Profile, NIST AI 600-1</strong> (July 2024). A revision is announced but no draft is out.</li>
+                  <li><strong>ISO/IEC 42001:2023</strong>: the certifiable AI management system standard. Clients increasingly ask vendors for it alongside ISO 27001 and SOC 2.</li>
+                  <li>Map once: one control set, cross-referenced to NIST, ISO and the EU Act, not three parallel programs.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-lg border border-amber-500/20 bg-amber-500/5">
+              <h4 className="font-semibold text-amber-400 mb-2">The anchor artifact: a model inventory</h4>
+              <p className="text-sm text-muted-foreground mb-2">
+                Every regulation and standard above starts with the same question: what AI do you run? One row per AI system:
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Business owner; purpose and decision supported; whether it touches PHI and under which BAA; model, provider and pinned version; vendor retirement date; risk tier (EU Act, Colorado consequential decision, internal); golden set and latest eval result; human oversight point; agent tool permissions; incident history.
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -617,15 +692,15 @@ export default function ExecutiveBook2() {
               <div className="grid gap-2">
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Data Minimization:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Collect only what's needed—reduces breach risk by 60%</span>
+                  <span className="text-sm text-muted-foreground ml-2">Send the model only what the task needs; for PHI this is the HIPAA minimum necessary standard</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Differential Privacy:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Add noise for mathematical guarantees (epsilon 1-10)</span>
+                  <span className="text-sm text-muted-foreground ml-2">Add calibrated noise for a mathematical privacy guarantee; the privacy budget (epsilon) is set per use case</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Federated Learning:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Train on-device, share only gradients—used by Apple/Google</span>
+                  <span className="text-sm text-muted-foreground ml-2">Train on-device, share only gradients; used by Apple/Google</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Anonymization:</span>
@@ -633,7 +708,7 @@ export default function ExecutiveBook2() {
                 </div>
               </div>
               <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20">
-                <p className="text-xs text-muted-foreground"><strong>GDPR fines 2024:</strong> Meta fined $1.3B, TikTok $368M. Privacy is existential risk—not just compliance.</p>
+                <p className="text-xs text-muted-foreground"><strong>Scale of penalties <NewBadge kind="updated" />:</strong> In 2023 the Irish Data Protection Commission fined Meta EUR 1.2B (May, EU-US data transfers) and TikTok EUR 345M (September, children's data). For US health plans the binding rules are HIPAA, BAAs and state privacy law; GDPR applies only to EU personal data.</p>
               </div>
             </CardContent>
           </Card>
@@ -661,7 +736,7 @@ export default function ExecutiveBook2() {
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Fiduciary Duties:</span>
-                  <span className="text-sm text-muted-foreground ml-2">Duty of care requires AI competence in 2024+</span>
+                  <span className="text-sm text-muted-foreground ml-2">Duty of care requires AI competence now</span>
                 </div>
                 <div className="p-2 rounded bg-card/50">
                   <span className="text-sm font-medium">Reporting:</span>
@@ -669,7 +744,7 @@ export default function ExecutiveBook2() {
                 </div>
               </div>
               <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
-                <p className="text-xs text-muted-foreground"><strong>Board trend:</strong> 78% of Fortune 500 boards now have AI on agenda. Consider adding AI-savvy director.</p>
+                <p className="text-xs text-muted-foreground"><strong>Board ask:</strong> A quarterly one-page summary of the model inventory: systems in production, risk tier, owner, incidents, and what changed.</p>
               </div>
             </CardContent>
           </Card>
@@ -683,32 +758,32 @@ export default function ExecutiveBook2() {
           <div className="grid gap-2 md:grid-cols-2">
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Privacy by design:</strong> Build consent management and data minimization into architecture from day one—retrofitting costs 10x more.</span>
+              <span className="text-muted-foreground"><strong>Privacy by design:</strong> Put the trust boundary, minimum necessary filtering and PHI logging rules in the architecture on day one. Retrofitting them after a pilot is slow and expensive.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Data retention policy:</strong> Delete training data after model training—reduces breach exposure and storage costs.</span>
+              <span className="text-muted-foreground"><strong>Retention policy:</strong> Set retention for prompts, outputs and traces that contain PHI, and confirm the model provider's retention and abuse-monitoring terms in the BAA.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Right to explanation:</strong> GDPR Article 22 requires explainability—document model decisions for audit.</span>
+              <span className="text-muted-foreground"><strong>Automated decisions <NewBadge kind="updated" />:</strong> GDPR Article 22 gives people the right not to be subject to solely automated decisions with legal or similarly significant effect; the information duties sit in Articles 13 to 15. For US payers, CMS requires Medicare Advantage medical necessity determinations to rest on the individual member's circumstances (CY 2024 MA final rule, CMS-4201-F, April 2023), and Section 1557 covers bias in decision support tools. Keep a clinician on every adverse determination and log the evidence the tool showed.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Board AI committee:</strong> Establish dedicated AI oversight subcommittee—don't burden full board with technical details.</span>
+              <span className="text-muted-foreground"><strong>Board AI committee:</strong> Establish dedicated AI oversight subcommittee; don't burden full board with technical details.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Quarterly AI briefings:</strong> 15-min executive summaries covering risks, value delivered, and strategic initiatives—avoid technical jargon.</span>
+              <span className="text-muted-foreground"><strong>Quarterly AI briefings:</strong> 15-min executive summaries covering risks, value delivered, and strategic initiatives; avoid technical jargon.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>GDPR/CCPA audits:</strong> Annual third-party privacy audits—regulators are increasing AI-specific enforcement actions.</span>
+              <span className="text-muted-foreground"><strong>Privacy audits:</strong> Annual HIPAA risk analysis that names each AI tool, plus state privacy law reviews. The proposed HIPAA Security Rule update would make AI tools part of the risk analysis explicitly (still proposed as of Dec 2026).</span>
             </div>
           </div>
         </div>
 
-        {/* Chapter 20.5 - Data Strategy & Governance as a Strategic Asset */}
+        {/* Chapter 20.5 - Data Strategy for Health Plan AI */}
         <Card className="mb-8 border-teal-500/20" id="chapter-20-5" data-testid="chapter-20-5">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
@@ -717,62 +792,31 @@ export default function ExecutiveBook2() {
               </div>
               <Badge variant="outline" className="border-teal-500/30">Chapter 20.5</Badge>
             </div>
-            <CardTitle className="text-xl">Data Strategy & Governance as a Strategic Asset</CardTitle>
+            <CardTitle className="text-xl">Data Strategy for Health Plan AI <NewBadge kind="updated" /></CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-muted-foreground leading-relaxed">
-              In the AI era, data is not just an operational byproduct—it's the source of sustainable competitive advantage. Companies with superior data strategies don't just build better AI; they build moats that competitors cannot cross.
+              Models are interchangeable; a health plan's operational data and its labeled outcomes are not. The work is making that data usable for AI without breaking HIPAA, contracts or member trust.
             </p>
 
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="section-1" className="border-teal-500/20">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-3">
-                    <Shield className="w-4 h-4 text-teal-400" />
-                    <span className="font-semibold">Section 1: Data as a Defensible Moat</span>
+                    <Database className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 1: The Data Asset in a Health Plan</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-4">
-                  <p className="text-sm text-muted-foreground">
-                    Proprietary data is the new intellectual property. While models commoditize, unique datasets create lasting differentiation.
-                  </p>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Why Data Moats Matter</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Model commoditization:</strong> GPT-4, Claude, Gemini all approach similar capabilities. The differentiator is what you train/fine-tune on.</p>
-                        <p>• <strong>Data network effects:</strong> More users → more data → better model → more users. Winner-take-most dynamics.</p>
-                        <p>• <strong>Replication difficulty:</strong> Competitors can copy your model architecture but cannot replicate 10 years of customer interactions.</p>
-                        <p>• <strong>Valuation impact:</strong> Companies with proprietary data assets valued 2-5x higher than those dependent on public data.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Types of Defensible Data</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Behavioral data:</strong> User clicks, purchases, navigation patterns—reveals preferences models can't infer from text alone.</p>
-                        <p>• <strong>Transactional data:</strong> Pricing, supply chain, inventory—enables real-time optimization competitors can't match.</p>
-                        <p>• <strong>Domain expertise data:</strong> Expert annotations, proprietary taxonomies, institutional knowledge codified into structured data.</p>
-                        <p>• <strong>Sensor/IoT data:</strong> Physical world data from devices, manufacturing, logistics—impossible to recreate historically.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Building Your Moat</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Audit data assets:</strong> Catalog all data sources. Rate each on uniqueness (1-5), volume (1-5), refresh rate (1-5). Focus on high scorers.</p>
-                        <p>• <strong>Instrument everything:</strong> Every user interaction, every process step, every decision point. Data you don't capture is advantage you don't have.</p>
-                        <p>• <strong>Legal protection:</strong> Terms of service, data licensing, trade secret protections. Don't let partners walk away with your data.</p>
-                        <p>• <strong>Time advantage:</strong> Start collecting now. The company with 5 years of data beats the one starting today.</p>
-                      </div>
-                    </div>
+                  <div className="ml-2 text-sm text-muted-foreground space-y-1">
+                    <p>• <strong>Claims and remits:</strong> 837 claims, 835 remittances, pend and denial codes, adjustment history.</p>
+                    <p>• <strong>Authorizations:</strong> prior authorization requests, clinical attachments, determinations, appeals and overturns.</p>
+                    <p>• <strong>Provider contracts:</strong> fee schedules, reimbursement terms, amendments, network rosters.</p>
+                    <p>• <strong>Medical and payment policy text:</strong> coverage criteria, coding edits, benefit documents.</p>
+                    <p>• <strong>Member and provider correspondence:</strong> letters, call transcripts, grievances.</p>
+                  </div>
+                  <div className="p-3 rounded bg-teal-500/10 border border-teal-500/20 text-sm text-muted-foreground">
+                    <strong>Where the value is:</strong> labeled outcomes. Overturned denials, confirmed overpayments, SIU findings and reviewer corrections are the ground truth for golden sets and for proving value. Capture them on purpose; most plans throw them away in free-text notes.
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -780,52 +824,17 @@ export default function ExecutiveBook2() {
               <AccordionItem value="section-2" className="border-teal-500/20">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-3">
-                    <RefreshCcw className="w-4 h-4 text-teal-400" />
-                    <span className="font-semibold">Section 2: The Data Flywheel</span>
+                    <Lock className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 2: Rules for Using PHI with AI</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-4">
-                  <p className="text-sm text-muted-foreground">
-                    The most powerful business model in AI: product usage generates data that improves the product, which drives more usage. Compounding advantage.
-                  </p>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>How Flywheels Work</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Step 1 - Usage:</strong> Users interact with your product (searches, clicks, purchases, corrections)</p>
-                        <p>• <strong>Step 2 - Data capture:</strong> Every interaction becomes training signal (implicit or explicit feedback)</p>
-                        <p>• <strong>Step 3 - Model improvement:</strong> Retrain/fine-tune models on new data (weekly, daily, or real-time)</p>
-                        <p>• <strong>Step 4 - Better product:</strong> Improved model → better recommendations, predictions, automations</p>
-                        <p>• <strong>Step 5 - More usage:</strong> Better product attracts more users, generates more data. Repeat.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Case Studies: Flywheel Masters</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Tesla:</strong> 5B+ miles of driving data. Every Tesla improves Autopilot for every other Tesla. Competitors would need years to match.</p>
-                        <p>• <strong>Waze:</strong> User reports → traffic accuracy → more users → more reports. Acquired by Google for $1.1B largely for data moat.</p>
-                        <p>• <strong>Spotify:</strong> 500M users generate 100B+ plays/year. Recommendation engine improves with every listen. Churn drops 15% with personalization.</p>
-                        <p>• <strong>Netflix:</strong> Every pause, rewind, rating feeds algorithm. $1B/year on AI that's trained on data competitors can't access.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Designing Your Flywheel</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Identify the loop:</strong> What user action generates valuable signal? What model improves from that signal? How does improvement drive usage?</p>
-                        <p>• <strong>Minimize latency:</strong> Tesla updates weekly, Waze updates in minutes. Faster loop = faster compounding.</p>
-                        <p>• <strong>Maximize signal density:</strong> Not all data is equal. Explicit feedback (thumbs up) beats implicit (dwell time) beats passive (page views).</p>
-                        <p>• <strong>Close the loop visibly:</strong> Show users how their input improves the product. Increases engagement and data quality.</p>
-                      </div>
-                    </div>
+                  <div className="ml-2 text-sm text-muted-foreground space-y-1">
+                    <p>• <strong>Minimum necessary:</strong> send the model the fields the task needs, not the whole record.</p>
+                    <p>• <strong>BAAs down the chain:</strong> client to consultant, consultant to cloud, and any subcontractor. A BAA covers only the services it names.</p>
+                    <p>• <strong>HIPAA-eligible services only:</strong> Amazon Bedrock and Bedrock AgentCore are on the AWS HIPAA eligible list; Gemini Enterprise Agent Platform is on Google Cloud's covered list. On Azure, check the service on the Service Trust Portal scope list. Preview features are generally out of scope for PHI.</p>
+                    <p>• <strong>No training on client PHI without a contract right.</strong> Confirm the model provider does not train on inputs, and get the client's written permission before any fine-tuning or reuse of their data.</p>
+                    <p>• <strong>De-identification:</strong> HIPAA Safe Harbor or Expert Determination (45 CFR 164.514) before data leaves the client's boundary for accelerator development.</p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -833,62 +842,15 @@ export default function ExecutiveBook2() {
               <AccordionItem value="section-3" className="border-teal-500/20">
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-3">
-                    <DollarSign className="w-4 h-4 text-teal-400" />
-                    <span className="font-semibold">Section 3: Strategic Data Acquisition</span>
+                    <Handshake className="w-4 h-4 text-teal-400" />
+                    <span className="font-semibold">Section 3: Payer and Provider Data Sharing</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-4">
-                  <p className="text-sm text-muted-foreground">
-                    Build vs. Buy vs. Partner. The right data acquisition strategy depends on urgency, budget, and strategic importance.
-                  </p>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Build: Generate Data Organically</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Pros:</strong> Highest quality, exclusive ownership, aligned with use case, no licensing restrictions.</p>
-                        <p>• <strong>Cons:</strong> Slow (months to years), requires user base, cold start problem for new products.</p>
-                        <p>• <strong>Best for:</strong> Core differentiators, long-term moats, behavioral data specific to your product.</p>
-                        <p>• <strong>Tactics:</strong> Freemium models, gamification for labeling, user-generated content platforms.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Buy: Acquire or License Data</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Data brokers:</strong> Acxiom, Oracle Data Cloud, Nielsen—consumer/business data at scale. $0.01-$0.50 per record.</p>
-                        <p>• <strong>Acquisition for data:</strong> Acquiring companies primarily for their data assets (e.g., Microsoft/LinkedIn, Salesforce/Tableau).</p>
-                        <p>• <strong>Pros:</strong> Immediate availability, scale, historical depth.</p>
-                        <p>• <strong>Cons:</strong> Non-exclusive, compliance risks, quality varies, ongoing licensing costs.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Partner: Data Exchanges and Collaborations</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Data consortiums:</strong> Industry groups pooling anonymized data (e.g., healthcare, financial services).</p>
-                        <p>• <strong>Clean rooms:</strong> Snowflake, AWS Clean Rooms—analyze combined data without sharing raw records. Privacy-preserving collaboration.</p>
-                        <p>• <strong>Strategic partnerships:</strong> Exclusive data sharing with complementary businesses. Lower cost than acquisition, but requires ongoing relationship management.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Synthetic Data: The New Option</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>What it is:</strong> AI-generated data that mimics real data patterns without containing actual records.</p>
-                        <p>• <strong>Use cases:</strong> Privacy compliance, rare event simulation, data augmentation, testing/development.</p>
-                        <p>• <strong>Economics:</strong> Synthetic data generation costs $0.10-$1.00 per 1K records vs. $10-$100 for real data collection.</p>
-                        <p>• <strong>Limitations:</strong> Can't capture unknown patterns, quality depends on source data, validation critical.</p>
-                      </div>
-                    </div>
+                  <div className="ml-2 text-sm text-muted-foreground space-y-1">
+                    <p>• <strong>FHIR APIs under CMS-0057-F:</strong> Medicare Advantage, Medicaid, CHIP and QHP issuers must run Prior Authorization, Provider Access and Payer-to-Payer APIs by 2027-01-01. This is the structured channel AI intake will sit on.</p>
+                    <p>• <strong>Clean rooms:</strong> AWS Clean Rooms or Snowflake data clean rooms let a payer and a provider analyze joined data without exchanging raw records. Useful for network and value-based contract analytics.</p>
+                    <p>• <strong>Data rights in contracts:</strong> who may use derived data, model outputs and labeled outcomes after the engagement ends.</p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -897,62 +859,15 @@ export default function ExecutiveBook2() {
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-3">
                     <Scale className="w-4 h-4 text-teal-400" />
-                    <span className="font-semibold">Section 4: Modern Data Governance for AI</span>
+                    <span className="font-semibold">Section 4: Governance Capabilities and Roles</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="space-y-4 pt-4">
-                  <p className="text-sm text-muted-foreground">
-                    Data governance is no longer just about compliance. For AI, it's about ensuring data is high-quality, traceable, and accessible to the right models at the right time.
-                  </p>
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Beyond Compliance: The AI Governance Stack</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Data quality:</strong> Accuracy, completeness, consistency, timeliness. Bad data in = bad AI out. 80% of ML time is data cleaning.</p>
-                        <p>• <strong>Data lineage:</strong> Where did this data come from? How was it transformed? Can we reproduce this training set? Essential for audit and debugging.</p>
-                        <p>• <strong>Data accessibility:</strong> Can teams find and access the data they need? Data catalogs, self-service access, democratization without chaos.</p>
-                        <p>• <strong>Data security:</strong> Role-based access, encryption, anonymization. Balance accessibility with protection.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Key Governance Capabilities for AI</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Data catalogs:</strong> Alation, Collibra, Atlan—searchable inventory of all data assets with metadata, quality scores, ownership.</p>
-                        <p>• <strong>Feature stores:</strong> Feast, Tecton, Databricks—reusable ML features with versioning, serving, and monitoring.</p>
-                        <p>• <strong>Data observability:</strong> Monte Carlo, Bigeye—automated quality monitoring, anomaly detection, impact analysis.</p>
-                        <p>• <strong>MLOps integration:</strong> Connect governance to model training pipelines. Know which data trained which model version.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>CDO vs. CAIO: Roles and Responsibilities</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Chief Data Officer (CDO):</strong> Data strategy, governance, quality, compliance. Owns the data infrastructure and policies. Reports to CEO or COO.</p>
-                        <p>• <strong>Chief AI Officer (CAIO):</strong> AI strategy, model development, AI ethics, use case prioritization. Owns AI applications and outcomes. Reports to CEO or CTO.</p>
-                        <p>• <strong>Collaboration:</strong> CDO provides the data foundation; CAIO builds the AI capabilities on top. Misalignment here = AI failure.</p>
-                        <p>• <strong>Emerging pattern:</strong> Some companies combining into Chief Data & AI Officer (CDAIO). Reduces coordination overhead but requires rare skillset.</p>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="w-4 h-4 text-teal-400" />
-                        <span>Governance Maturity Levels</span>
-                      </div>
-                      <div className="ml-6 text-sm text-muted-foreground space-y-1">
-                        <p>• <strong>Level 1 (Ad hoc):</strong> No formal governance. Data silos, inconsistent quality, tribal knowledge. 60% of companies.</p>
-                        <p>• <strong>Level 2 (Reactive):</strong> Basic policies exist but enforced inconsistently. Compliance-driven. 25% of companies.</p>
-                        <p>• <strong>Level 3 (Managed):</strong> Centralized governance, data catalog, quality monitoring, clear ownership. 12% of companies.</p>
-                        <p>• <strong>Level 4 (Optimized):</strong> Self-service access, automated quality, AI-ready data pipelines, continuous improvement. 3% of companies.</p>
-                      </div>
-                    </div>
+                  <div className="ml-2 text-sm text-muted-foreground space-y-1">
+                    <p>• <strong>Catalog and lineage:</strong> Unity Catalog, AWS Glue Data Catalog with Lake Formation, or Microsoft Purview. You must be able to say which data fed which model version and which golden set.</p>
+                    <p>• <strong>Quality checks at ingestion:</strong> completeness and validity rules on claims and auth feeds before they reach a model.</p>
+                    <p>• <strong>Link to the model inventory:</strong> each inventory row names its data sources and their PHI status.</p>
+                    <p>• <strong>CDO and AI leader:</strong> the CDO owns data foundations and policy; the AI leader owns use cases, evaluation and outcomes. Disagreement on data access is the most common reason a pilot stalls, so settle the decision rights early.</p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -966,19 +881,19 @@ export default function ExecutiveBook2() {
                   <div className="space-y-1">
                     <div className="flex items-start gap-2 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
-                      <span><strong>Data asset audit:</strong> Inventory all data sources in 30 days. Score each on uniqueness, volume, and strategic value.</span>
+                      <span><strong>Map the data for the top use cases:</strong> source system, owner, PHI status, BAA coverage, refresh rate.</span>
                     </div>
                     <div className="flex items-start gap-2 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
-                      <span><strong>Identify your flywheel:</strong> Map how user interactions can improve your AI, which improves the product, which drives usage.</span>
+                      <span><strong>Start capturing labeled outcomes:</strong> reviewer overrides, appeal overturns and recoveries, in structured fields.</span>
                     </div>
                     <div className="flex items-start gap-2 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
-                      <span><strong>Appoint a CDO:</strong> If you don't have one, hire or promote. Data governance without ownership fails 90% of the time.</span>
+                      <span><strong>Fix data rights in the SOW:</strong> what we may reuse (de-identified patterns, prompts, code) and what stays with the client.</span>
                     </div>
                     <div className="flex items-start gap-2 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 flex-shrink-0" />
-                      <span><strong>Implement a data catalog:</strong> Start with top 50 data sources. Self-service discovery reduces time-to-insight by 40%.</span>
+                      <span><strong>Name one owner for data access decisions</strong> per engagement, so pilots do not wait on committees.</span>
                     </div>
                   </div>
                 </div>
@@ -1019,14 +934,14 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-green-400" />
-                <span><strong>Resources:</strong> 70% core, 20% adjacent, 10% exploratory</span>
+                <span><strong>Resources:</strong> 70% core, 20% adjacent, 10% exploratory (a rule of thumb, not a benchmark)</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-green-400" />
                 <span><strong>Governance:</strong> Stage-gates at PoC, pilot, production</span>
               </div>
               <div className="p-2 rounded bg-green-500/10 border border-green-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>McKinsey:</strong> Companies with clear AI roadmaps see 2x higher success rates.</p>
+                <p className="text-xs text-muted-foreground"><strong>Entry gate:</strong> No use case enters the roadmap without a baseline, a golden set plan and a named business owner.</p>
               </div>
             </CardContent>
           </Card>
@@ -1037,27 +952,27 @@ export default function ExecutiveBook2() {
                 <DollarSign className="w-5 h-5 text-blue-400" />
                 <Badge variant="outline" className="border-blue-500/30">Ch 22</Badge>
               </div>
-              <CardTitle className="text-lg">Business Model Innovation</CardTitle>
+              <CardTitle className="text-lg">Pricing AI Work <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                <span><strong>AI products:</strong> SaaS, API-as-a-service, embedded AI</span>
+                <span><strong>Build:</strong> fixed fee, scoped on NFRs and cost per outcome</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                <span><strong>Revenue:</strong> Usage-based, outcome-based, subscription</span>
+                <span><strong>Value:</strong> outcome-based or shared savings, on an agreed baseline</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                <span><strong>Platforms:</strong> Network effects, data moats, ecosystems</span>
+                <span><strong>Run:</strong> managed service priced per claim or document</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-blue-400" />
-                <span><strong>Defensibility:</strong> Data flywheel, switching costs</span>
+                <span><strong>Margin:</strong> reuse of accelerators across clients</span>
               </div>
               <div className="p-2 rounded bg-blue-500/10 border border-blue-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> By 2027, 30% of new apps will use AI to drive personalized UI.</p>
+                <p className="text-xs text-muted-foreground"><strong>Rule:</strong> Know your cost per outcome before you quote a price.</p>
               </div>
             </CardContent>
           </Card>
@@ -1085,16 +1000,20 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                <span><strong>Monitoring:</strong> Latency p99, throughput, model drift</span>
+                <span><strong>GenAI ops <NewBadge />:</strong> Eval gates on a golden set before every release, pinned model versions, prompt versioning</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                <span><strong>Monitoring:</strong> Latency, throughput, model drift, cost per outcome</span>
               </div>
               <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>Target:</strong> p99 latency &lt;100ms for real-time AI, &lt;500ms for interactive.</p>
+                <p className="text-xs text-muted-foreground"><strong>Latency targets <NewBadge kind="updated" />:</strong> Sub-100 ms p99 applies to classical ML scoring only. For GenAI steps, set time to first token and end-to-end p95 per step, measured on your own workload; an LLM writing several hundred tokens takes seconds, not milliseconds.</p>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Chapter 22 Expanded: Case Studies in AI-Native Business Models */}
+        {/* Chapter 22 Extended: Pricing AI Consulting Work */}
         <Card className="mb-8 border-blue-500/20" id="chapter-22-cases" data-testid="chapter-22-cases">
           <CardHeader>
             <div className="flex items-center gap-3 mb-2">
@@ -1102,302 +1021,101 @@ export default function ExecutiveBook2() {
                 <DollarSign className="w-5 h-5 text-blue-400" />
               </div>
               <Badge variant="outline" className="border-blue-500/30">Chapter 22 Extended</Badge>
+              <NewBadge />
             </div>
-            <CardTitle className="text-xl">Case Studies in AI-Native Business Models</CardTitle>
+            <CardTitle className="text-xl">Pricing AI Consulting Work</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-muted-foreground leading-relaxed">
-              Understanding how successful AI companies have built their business models provides actionable insights 
-              for executives designing AI monetization strategies. These three case studies represent fundamentally 
-              different approaches: platform/API-first, community-driven freemium, and vertical SaaS.
+              A consulting firm does not monetize AI the way a model vendor does. It sells outcomes to health plans, and AI changes the cost of producing them. Price on the outcome, know the unit cost underneath it, and keep the reuse margin.
             </p>
 
             <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="case-openai" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-openai">
+              <AccordionItem value="price-models" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-price-models">
                   <div className="flex items-center gap-3">
-                    <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Case 1</Badge>
-                    <span>OpenAI — Platform Strategy & Usage-Based Pricing</span>
+                    <Badge className="bg-green-500/20 text-green-400 border-green-500/30">22.4</Badge>
+                    <span>Four Pricing Models and When Each Fits</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-green-400 mb-2">Business Model Overview</h4>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        OpenAI operates a dual-track model: consumer products (ChatGPT) and developer platform (API). 
-                        The API-first approach creates an ecosystem where thousands of applications are built on OpenAI 
-                        infrastructure, generating usage-based revenue at scale.
-                      </p>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-green-400" />
-                          <span><strong>Revenue model:</strong> Usage-based pricing per token (input/output)</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-green-400" />
-                          <span><strong>Consumer:</strong> ChatGPT Plus at $20/month subscription</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-green-400" />
-                          <span><strong>Enterprise:</strong> ChatGPT Enterprise with SSO, compliance, custom pricing</span>
-                        </div>
-                      </div>
+                      <h4 className="font-semibold text-green-400 mb-2">Time and materials</h4>
+                      <p className="text-sm text-muted-foreground">Discovery, data assessment and feasibility, where the scope is genuinely unknown. Keep it short and end it with a fixed-fee proposal.</p>
                     </div>
                     <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-blue-400 mb-2">Platform Strategy</h4>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
-                        <li className="flex items-start gap-2">
-                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                          <span><strong>API-first:</strong> RESTful APIs with clear documentation, enabling any developer to integrate</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                          <span><strong>Model variety:</strong> GPT-4, GPT-3.5-turbo, embeddings, DALL-E, Whisper—one platform, many capabilities</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                          <span><strong>Ecosystem lock-in:</strong> Fine-tuning, custom GPTs, plugin marketplace create switching costs</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                          <span><strong>Tiered pricing:</strong> Lower prices for smaller/older models encourage experimentation</span>
-                        </li>
-                      </ul>
+                      <h4 className="font-semibold text-blue-400 mb-2">Fixed fee build</h4>
+                      <p className="text-sm text-muted-foreground">Scope on the NFRs (volume, latency, accuracy target on a named golden set, PHI boundary, integration points) and the estimated cost per outcome. Write the acceptance test into the SOW: the golden set, the threshold, and who signs.</p>
                     </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
-                    <h4 className="font-semibold text-green-400 mb-3 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4" />
-                      Pricing Deep Dive
-                    </h4>
-                    <div className="grid gap-3 md:grid-cols-3">
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">GPT-4 Turbo</p>
-                        <p className="text-sm text-muted-foreground">$10/1M input tokens</p>
-                        <p className="text-sm text-muted-foreground">$30/1M output tokens</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">GPT-3.5 Turbo</p>
-                        <p className="text-sm text-muted-foreground">$0.50/1M input tokens</p>
-                        <p className="text-sm text-muted-foreground">$1.50/1M output tokens</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Embeddings</p>
-                        <p className="text-sm text-muted-foreground">$0.13/1M tokens</p>
-                        <p className="text-sm text-muted-foreground">(text-embedding-3-large)</p>
-                      </div>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-amber-400 mb-2">Outcome-based or shared savings</h4>
+                      <p className="text-sm text-muted-foreground">Familiar in payment integrity, where contingency fees on recoveries are standard. Needs an agreed pre-go-live baseline, a measurement method both sides can audit, a dispute process, and attribution rules when other initiatives move the same number. Provider abrasion and appeal overturns must count against the savings.</p>
                     </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4" />
-                      Key Lessons for Executives
-                    </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• <strong>API-first creates distribution:</strong> 2M+ developers using OpenAI APIs, each a potential sales channel</li>
-                      <li>• <strong>Usage-based aligns value:</strong> Customers pay proportionally to value received</li>
-                      <li>• <strong>Model diversity = stickiness:</strong> Multiple models on one platform reduces switching</li>
-                      <li>• <strong>Consumer drives awareness, API drives revenue:</strong> ChatGPT is marketing for the platform</li>
-                    </ul>
+                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
+                      <h4 className="font-semibold text-purple-400 mb-2">Managed service</h4>
+                      <p className="text-sm text-muted-foreground">Price per claim, document or case processed, with model and cloud costs passed through or banded. Include re-qualification when a pinned model version is retired by the vendor.</p>
+                    </div>
                   </div>
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="case-midjourney" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-midjourney">
+              <AccordionItem value="cost-per-outcome" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-cost-per-outcome">
                   <div className="flex items-center gap-3">
-                    <Badge className="bg-purple-500/20 text-purple-400 border-purple-500/30">Case 2</Badge>
-                    <span>Midjourney — Community-Driven Freemium Model</span>
+                    <Badge className="bg-blue-500/20 text-blue-400 border-blue-500/30">22.5</Badge>
+                    <span>Cost per Outcome: The Number Under Every Quote</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-purple-400 mb-2">Business Model Overview</h4>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        Midjourney built a massively successful AI image generation business with only ~40 employees and 
-                        no external funding. Their secret: a community-first approach using Discord as the primary interface, 
-                        creating viral growth through shared creations.
-                      </p>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                          <span><strong>Revenue model:</strong> Subscription tiers with generation limits</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                          <span><strong>Platform:</strong> Discord-native (initially), now web app</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-purple-400" />
-                          <span><strong>Growth:</strong> Viral through shared galleries and community</span>
-                        </div>
-                      </div>
+                  <p className="text-sm text-muted-foreground">
+                    Cost per outcome = model tokens + OCR and parsing + human review + platform and hosting + support, divided by completed outcomes (not attempts).
+                  </p>
+                  <div className="grid gap-3 md:grid-cols-3">
+                    <div className="p-3 rounded bg-background/50">
+                      <p className="font-medium text-foreground">Small tier</p>
+                      <p className="text-sm text-muted-foreground">$0.10 / $0.50 per 1M tokens</p>
+                      <p className="text-xs text-muted-foreground">Claude Haiku 5.5 (from), GPT-6 Luna</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-blue-400 mb-2">Community Strategy</h4>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
-                        <li className="flex items-start gap-2">
-                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                          <span><strong>Discord-first:</strong> 16M+ users on Discord server, built-in community and support</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                          <span><strong>Public galleries:</strong> All generations visible by default, creating discovery and inspiration</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                          <span><strong>Prompt sharing:</strong> Community shares and iterates on prompts, improving output quality</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Users className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                          <span><strong>Creator economy:</strong> Artists share workflows, driving adoption</span>
-                        </li>
-                      </ul>
+                    <div className="p-3 rounded bg-background/50">
+                      <p className="font-medium text-foreground">Workhorse tier</p>
+                      <p className="text-sm text-muted-foreground">$2 / $10 per 1M tokens</p>
+                      <p className="text-xs text-muted-foreground">Claude Sonnet 5.5, GPT-6.2 Sol</p>
+                    </div>
+                    <div className="p-3 rounded bg-background/50">
+                      <p className="font-medium text-foreground">Frontier tier</p>
+                      <p className="text-sm text-muted-foreground">$4 to $8 / $20 to $40 per 1M tokens</p>
+                      <p className="text-xs text-muted-foreground">Claude Opus 5.5, Fable 5.2, GPT-6.2 Astra</p>
                     </div>
                   </div>
-
-                  <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                    <h4 className="font-semibold text-purple-400 mb-3 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4" />
-                      Subscription Tiers
-                    </h4>
-                    <div className="grid gap-3 md:grid-cols-4">
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Basic</p>
-                        <p className="text-lg text-purple-400">$10/mo</p>
-                        <p className="text-xs text-muted-foreground">~200 generations</p>
-                        <p className="text-xs text-muted-foreground">Limited concurrent jobs</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Standard</p>
-                        <p className="text-lg text-purple-400">$30/mo</p>
-                        <p className="text-xs text-muted-foreground">15 GPU-hours</p>
-                        <p className="text-xs text-muted-foreground">Unlimited relaxed mode</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Pro</p>
-                        <p className="text-lg text-purple-400">$60/mo</p>
-                        <p className="text-xs text-muted-foreground">30 GPU-hours</p>
-                        <p className="text-xs text-muted-foreground">Stealth mode (private)</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Mega</p>
-                        <p className="text-lg text-purple-400">$120/mo</p>
-                        <p className="text-xs text-muted-foreground">60 GPU-hours</p>
-                        <p className="text-xs text-muted-foreground">12 concurrent fast jobs</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4" />
-                      Key Lessons for Executives
-                    </h4>
+                  <p className="text-xs text-muted-foreground">List prices, input / output, December 2026.</p>
+                  <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                    <h4 className="font-semibold text-blue-400 mb-2">Illustrative: claims-pend document review</h4>
                     <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• <strong>Community as moat:</strong> 16M Discord users create network effects competitors can't replicate</li>
-                      <li>• <strong>Low overhead = profitability:</strong> ~$200M ARR with 40 employees = ~$5M revenue per employee</li>
-                      <li>• <strong>Privacy as premium feature:</strong> "Stealth mode" at higher tiers drives upgrades</li>
-                      <li>• <strong>Platform arbitrage:</strong> Discord eliminated need for custom infrastructure initially</li>
+                      <li>• 6,000 input and 500 output tokens per document on the workhorse tier: about $0.017 per document.</li>
+                      <li>• Same work on the small tier: under $0.001 per document.</li>
+                      <li>• Human review of 15% of documents at 4 minutes each and a $40 loaded hourly cost: about $0.40 per document.</li>
                     </ul>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      <strong>Lesson:</strong> the human-review rate, not the model price, drives the unit cost. Spend effort on the golden set and on confidence routing that safely lowers review volume. Illustrative inputs only; use the client's own volumes and rates.
+                    </p>
                   </div>
                 </AccordionContent>
               </AccordionItem>
 
-              <AccordionItem value="case-harvey" className="border-border/50">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-case-harvey">
+              <AccordionItem value="reuse" className="border-border/50">
+                <AccordionTrigger className="hover:no-underline" data-testid="accordion-reuse">
                   <div className="flex items-center gap-3">
-                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">Case 3</Badge>
-                    <span>Harvey AI — Vertical SaaS & Professional Services</span>
+                    <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/30">22.6</Badge>
+                    <span>Reuse, Ownership and Model Risk After Handoff</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-4">
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-cyan-400 mb-2">Business Model Overview</h4>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        Harvey AI represents the vertical SaaS approach: building deep, specialized AI for a specific 
-                        industry (legal) rather than horizontal capabilities. This enables premium pricing, defensible 
-                        expertise, and high switching costs.
-                      </p>
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                          <span><strong>Revenue model:</strong> Seat-based licensing + professional services</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                          <span><strong>Target:</strong> AmLaw 200 firms, corporate legal departments</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm">
-                          <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-                          <span><strong>Valuation:</strong> $1.5B (as of 2024), backed by Sequoia</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-4 rounded-lg bg-card/50 border border-border/50">
-                      <h4 className="font-semibold text-blue-400 mb-2">Vertical Strategy</h4>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
-                        <li className="flex items-start gap-2">
-                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                          <span><strong>Domain expertise:</strong> Fine-tuned on legal documents, case law, contracts</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                          <span><strong>Compliance:</strong> Built for attorney-client privilege, SOC 2, legal ethics rules</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                          <span><strong>Workflow integration:</strong> Connects to legal practice management, document systems</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Scale className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                          <span><strong>White-glove service:</strong> Implementation, training, ongoing customer success</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-cyan-500/10 border border-cyan-500/20">
-                    <h4 className="font-semibold text-cyan-400 mb-3 flex items-center gap-2">
-                      <DollarSign className="w-4 h-4" />
-                      Pricing Structure (Estimated)
-                    </h4>
-                    <div className="grid gap-3 md:grid-cols-3">
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Per Seat</p>
-                        <p className="text-lg text-cyan-400">$100-500/user/mo</p>
-                        <p className="text-xs text-muted-foreground">Varies by firm size</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Enterprise</p>
-                        <p className="text-lg text-cyan-400">$1M+/year</p>
-                        <p className="text-xs text-muted-foreground">Large firm deployments</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/50">
-                        <p className="font-medium text-foreground">Services</p>
-                        <p className="text-lg text-cyan-400">20-30% of ACV</p>
-                        <p className="text-xs text-muted-foreground">Implementation, customization</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                    <h4 className="font-semibold text-amber-400 mb-2 flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4" />
-                      Key Lessons for Executives
-                    </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• <strong>Vertical = premium pricing:</strong> Legal-specific AI commands 10x higher prices than generic tools</li>
-                      <li>• <strong>Compliance as moat:</strong> Legal ethics, security requirements exclude general-purpose AI</li>
-                      <li>• <strong>Services drive stickiness:</strong> Implementation investment creates switching costs</li>
-                      <li>• <strong>Enterprise sales motion:</strong> Long sales cycles (6-12 mo) but large contracts ($500K-$5M)</li>
-                    </ul>
-                  </div>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" /><span><strong>Reuse is the margin:</strong> an accelerator built for one plan is reconfigured, not rebuilt, for the next. Price the second deployment on value, not on the lower effort.</span></li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" /><span><strong>IP terms:</strong> the firm keeps the accelerator, prompts and code; the client keeps its data, configuration and outputs. No client PHI travels into the reusable asset.</span></li>
+                    <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" /><span><strong>Model risk after handoff:</strong> name who re-runs the golden set, who approves a model version change, and who answers when accuracy drops. If nobody is named, the consultant inherits the blame.</span></li>
+                  </ul>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1405,34 +1123,31 @@ export default function ExecutiveBook2() {
             <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20">
               <h4 className="font-semibold text-blue-400 mb-3 flex items-center gap-2">
                 <Lightbulb className="w-4 h-4" />
-                Choosing Your Business Model
+                Choosing the Pricing Model
               </h4>
               <div className="grid gap-4 md:grid-cols-3">
                 <div className="p-3 rounded bg-background/50 border border-green-500/20">
-                  <h5 className="font-medium text-green-400 mb-2">Choose Platform/API-First When:</h5>
+                  <h5 className="font-medium text-green-400 mb-2">Fixed fee when:</h5>
                   <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>• Building foundational AI capabilities</li>
-                    <li>• Developer ecosystem is key to strategy</li>
-                    <li>• Usage scales with customer value</li>
-                    <li>• You can achieve model leadership</li>
+                    <li>• NFRs and the golden set are agreed</li>
+                    <li>• The data has been seen, not described</li>
+                    <li>• Acceptance criteria are in the SOW</li>
+                  </ul>
+                </div>
+                <div className="p-3 rounded bg-background/50 border border-amber-500/20">
+                  <h5 className="font-medium text-amber-400 mb-2">Shared savings when:</h5>
+                  <ul className="text-xs text-muted-foreground space-y-1">
+                    <li>• A clean baseline exists</li>
+                    <li>• Savings are measurable per claim</li>
+                    <li>• The client controls adoption and agrees to it</li>
                   </ul>
                 </div>
                 <div className="p-3 rounded bg-background/50 border border-purple-500/20">
-                  <h5 className="font-medium text-purple-400 mb-2">Choose Community/Freemium When:</h5>
+                  <h5 className="font-medium text-purple-400 mb-2">Managed service when:</h5>
                   <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>• Product benefits from viral sharing</li>
-                    <li>• Community can drive product improvement</li>
-                    <li>• Low marginal cost per user</li>
-                    <li>• Clear upgrade triggers exist</li>
-                  </ul>
-                </div>
-                <div className="p-3 rounded bg-background/50 border border-cyan-500/20">
-                  <h5 className="font-medium text-cyan-400 mb-2">Choose Vertical SaaS When:</h5>
-                  <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>• Industry has specific requirements</li>
-                    <li>• Compliance is a barrier to entry</li>
-                    <li>• Customers value domain expertise</li>
-                    <li>• Enterprise sales motion fits your team</li>
+                    <li>• Volume is steady and forecastable</li>
+                    <li>• The client wants an outcome, not a team</li>
+                    <li>• Model change control stays with us</li>
                   </ul>
                 </div>
               </div>
@@ -1457,35 +1172,35 @@ export default function ExecutiveBook2() {
           <div className="grid gap-2 md:grid-cols-2">
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Start with 3-5 use cases:</strong> Don't boil the ocean—prioritize by business value × feasibility. Quick wins build momentum.</span>
+              <span className="text-muted-foreground"><strong>Start with 3-5 use cases:</strong> Don't boil the ocean; prioritize by business value × feasibility. Quick wins build momentum.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>90-day sprints:</strong> Break annual roadmaps into quarterly sprints—technology moves too fast for year-long plans.</span>
+              <span className="text-muted-foreground"><strong>90-day sprints:</strong> Break annual roadmaps into quarterly sprints; technology moves too fast for year-long plans.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Kill zombie projects:</strong> Review portfolio quarterly—sunset initiatives without clear path to value.</span>
+              <span className="text-muted-foreground"><strong>Kill zombie projects:</strong> Review portfolio quarterly; sunset initiatives without clear path to value.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Test pricing early:</strong> Before building AI products, validate customers will pay—many AI features become table stakes quickly.</span>
+              <span className="text-muted-foreground"><strong>Test pricing early:</strong> Before building an accelerator, confirm a client will pay for the outcome; many AI features become table stakes quickly.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Data moat first:</strong> Build unique data assets before building AI—models commoditize, data doesn't.</span>
+              <span className="text-muted-foreground"><strong>Labeled outcomes first:</strong> Models are interchangeable; golden sets and labeled outcomes from health plan work are not.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Design for 10x scale:</strong> Build infrastructure that can handle 10x current load—AI usage often spikes unpredictably.</span>
+              <span className="text-muted-foreground"><strong>Size to measured peaks:</strong> Set capacity from measured peak load in the NFRs (for example open enrollment and month-end claim volumes), not from average load or a fixed multiplier.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Cache aggressively:</strong> 80% of AI queries are repeats—semantic caching cuts costs by 60-80%.</span>
+              <span className="text-muted-foreground"><strong>Cache the stable prefix <NewBadge kind="updated" />:</strong> Prompt cache reads cost 10% of base input on most Claude models, 5% on Opus 5.5 and Sonnet 5.5, and 2.5% on Fable 5.2. Put policy text and instructions first so they cache.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>MLOps maturity:</strong> Level 0 (manual) to Level 2 (automated)—most orgs stuck at Level 0-1.</span>
+              <span className="text-muted-foreground"><strong>Eval gates before release:</strong> No model, prompt or retrieval change ships without passing the golden set.</span>
             </div>
           </div>
         </div>
@@ -1514,7 +1229,7 @@ export default function ExecutiveBook2() {
                 <span><strong>Multi-vendor:</strong> Avoid lock-in, maintain optionality</span>
               </div>
               <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>Gartner:</strong> 60% of orgs use 3+ AI vendors. Plan for orchestration.</p>
+                <p className="text-xs text-muted-foreground"><strong>Plan for more than one provider:</strong> route through a gateway so a model swap is a configuration change plus a golden-set re-run.</p>
               </div>
             </CardContent>
           </Card>
@@ -1561,14 +1276,14 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <Sparkles className="w-4 h-4 text-teal-400" />
-                <span><strong>Balance:</strong> 70% core, 20% adjacent, 10% transformational</span>
+                <span><strong>Balance:</strong> Use the 70/20/10 core, adjacent and exploratory split from Strategic AI Implementation above</span>
               </div>
               <div className="flex items-center gap-2 text-sm">
                 <Sparkles className="w-4 h-4 text-teal-400" />
                 <span><strong>Stage-gates:</strong> Concept, PoC, pilot, scale checkpoints</span>
               </div>
               <div className="p-2 rounded bg-teal-500/10 border border-teal-500/20 mt-2">
-                <p className="text-xs text-muted-foreground"><strong>Benchmark:</strong> Top performers invest 5-10% of IT budget in AI.</p>
+                <p className="text-xs text-muted-foreground"><strong>Fund by class:</strong> production use cases on measured value and run cost; experiments time-boxed with a stop date.</p>
               </div>
             </CardContent>
           </Card>
@@ -1582,7 +1297,7 @@ export default function ExecutiveBook2() {
           <div className="grid gap-2 md:grid-cols-2">
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Avoid single-vendor lock-in:</strong> Use abstraction layers (LangChain, LiteLLM)—AI providers change pricing and capabilities constantly.</span>
+              <span className="text-muted-foreground"><strong>Portability comes from evals, not libraries <NewBadge kind="updated" />:</strong> Call models through a gateway (Amazon Bedrock, Microsoft Foundry model router), keep a golden set that re-qualifies a new model in days, pin model versions, and keep a deprecation calendar. Claude, GPT and Gemini versions retire on vendor schedules.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
@@ -1598,19 +1313,19 @@ export default function ExecutiveBook2() {
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Exit clauses:</strong> Negotiate 90-day termination for convenience—AI market shifts rapidly.</span>
+              <span className="text-muted-foreground"><strong>Exit clauses:</strong> Negotiate termination for convenience (90 days is a common rule of thumb, not a standard) plus data return; the AI market shifts quickly.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>SLA penalties:</strong> Include uptime (99.9%), latency (p99 &lt;500ms), and availability guarantees with teeth.</span>
+              <span className="text-muted-foreground"><strong>What to negotiate <NewBadge kind="updated" />:</strong> Model APIs commit to availability, not latency. Negotiate availability with service credits, throughput (provisioned capacity or quotas) and version-retirement notice. Set latency targets yourself as time to first token and p95 per step, measured on your own workload.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Portfolio balance:</strong> Allocate 70% to proven tech, 20% to emerging, 10% to experimental—matches BCG 10-20-70 rule.</span>
+              <span className="text-muted-foreground"><strong>Portfolio balance:</strong> Most spend on proven patterns (extraction, classification, RAG with citations); a small, time-boxed share on agentic workflows and new models.</span>
             </div>
             <div className="flex items-start gap-2 text-sm">
               <CheckCircle2 className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
-              <span className="text-muted-foreground"><strong>Fail fast budget:</strong> Reserve 10-15% for experiments that can fail quickly—learning has value.</span>
+              <span className="text-muted-foreground"><strong>Fail fast budget:</strong> Fund the exploratory share from small, time-boxed experiments with a stop date and a golden-set test that decides go or no-go.</span>
             </div>
           </div>
         </div>
@@ -1632,7 +1347,7 @@ export default function ExecutiveBook2() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-sm text-muted-foreground">
-                  Change management is critical for AI adoption. McKinsey: 70% of transformations fail due to people issues.
+                  AI changes how reviewers and consultants do their work. The business owns adoption; the AI team facilitates it.
                 </p>
                 <div className="space-y-2">
                   <div className="p-2 rounded bg-card/50">
@@ -1641,11 +1356,11 @@ export default function ExecutiveBook2() {
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Coalition:</span>
-                    <span className="text-sm text-muted-foreground ml-2">15-20% early adopters drive rest</span>
+                    <span className="text-sm text-muted-foreground ml-2">Respected early adopters in each team demo real work</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Enablement:</span>
-                    <span className="text-sm text-muted-foreground ml-2">40+ hours training per employee</span>
+                    <span className="text-sm text-muted-foreground ml-2">Role-based training: when to trust, check and override the tool</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">ADKAR Model:</span>
@@ -1653,7 +1368,7 @@ export default function ExecutiveBook2() {
                   </div>
                 </div>
                 <div className="p-2 rounded bg-purple-500/10 border border-purple-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>Prosci:</strong> Projects with excellent change management are 6x more likely to meet objectives.</p>
+                  <p className="text-xs text-muted-foreground"><strong>Owner:</strong> A dedicated adoption role, accountable from design through rollout, so adoption is not everybody's job and therefore nobody's.</p>
                 </div>
               </CardContent>
             </Card>
@@ -1673,11 +1388,11 @@ export default function ExecutiveBook2() {
                 <div className="space-y-2">
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Business:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Revenue +X%, cost -Y%, NPS +Z</span>
+                    <span className="text-sm text-muted-foreground ml-2">Cost per claim or per case, pend rate, cycle time, appeal overturn rate, each against a measured pre-AI baseline <NewBadge kind="updated" /></span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Model:</span>
-                    <span className="text-sm text-muted-foreground ml-2">Accuracy, F1, latency p99, drift %</span>
+                    <span className="text-sm text-muted-foreground ml-2">Golden-set accuracy, groundedness, human-review rate, p95 latency, cost per outcome</span>
                   </div>
                   <div className="p-2 rounded bg-card/50">
                     <span className="text-sm font-medium">Adoption:</span>
@@ -1689,7 +1404,7 @@ export default function ExecutiveBook2() {
                   </div>
                 </div>
                 <div className="p-2 rounded bg-amber-500/10 border border-amber-500/20">
-                  <p className="text-xs text-muted-foreground"><strong>Deloitte:</strong> Only 22% of orgs measure AI ROI effectively. Be in that 22%.</p>
+                  <p className="text-xs text-muted-foreground"><strong>Measure against a baseline taken before go-live:</strong> cycle time, cost per outcome, accuracy, appeal overturn rate.</p>
                 </div>
               </CardContent>
             </Card>
@@ -1703,19 +1418,19 @@ export default function ExecutiveBook2() {
             <div className="grid gap-2 md:grid-cols-2">
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Executive sponsors are mandatory:</strong> Each AI initiative needs a C-level champion—70% of transformations fail without visible leadership.</span>
+                <span className="text-muted-foreground"><strong>Executive sponsors are mandatory:</strong> Each AI initiative needs a senior business owner who will defend it when the first errors appear.</span>
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Early wins matter:</strong> Celebrate and publicize quick wins within first 90 days—momentum creates more momentum.</span>
+                <span className="text-muted-foreground"><strong>Early wins matter:</strong> Celebrate and publicize quick wins within first 90 days; momentum creates more momentum.</span>
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Change champions:</strong> Identify 1 champion per 25 employees—peer influence outperforms top-down mandates.</span>
+                <span className="text-muted-foreground"><strong>Change champions:</strong> Name a champion in every team that uses the tool; peers persuade better than mandates.</span>
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Resistance mapping:</strong> Identify resisters early—often have valid concerns that improve the solution.</span>
+                <span className="text-muted-foreground"><strong>Resistance mapping:</strong> Identify resisters early; often have valid concerns that improve the solution.</span>
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
@@ -1723,7 +1438,7 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Executive dashboard weekly:</strong> One-page view: value delivered, risks, blockers, next milestones—no more than 5 minutes to read.</span>
+                <span className="text-muted-foreground"><strong>Executive dashboard weekly:</strong> One-page view: value delivered, risks, blockers, next milestones; no more than 5 minutes to read.</span>
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
@@ -1731,7 +1446,7 @@ export default function ExecutiveBook2() {
               </div>
               <div className="flex items-start gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                <span className="text-muted-foreground"><strong>Value attribution:</strong> Establish baselines before AI deployment—can't prove value without "before" metrics.</span>
+                <span className="text-muted-foreground"><strong>Value attribution:</strong> Establish baselines before AI deployment; can't prove value without "before" metrics.</span>
               </div>
             </div>
           </div>

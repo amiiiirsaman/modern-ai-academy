@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { AILogo } from "@/components/AILogo";
-import { Menu, X, Home, ChevronDown, ChevronRight, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard } from "lucide-react";
+import { Menu, X, Home, ChevronDown, ChevronRight, Crown, Bot, Shield, LogIn, LogOut, User, Settings, Award, LayoutDashboard, Sparkles, Flag, ListChecks } from "lucide-react";
+import { usePendingCount } from "@/components/admin/PendingApprovals";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSidebar } from "@/contexts/SidebarContext";
 import {
@@ -34,12 +35,18 @@ interface NavGroup {
 
 const agenticNavGroups: NavGroup[] = [
   {
+    title: "NEW · DEC 2026",
+    items: [
+      { href: "/agentic/whats-new", label: "What's New" },
+    ],
+  },
+  {
     title: "STRATEGY & LEARNING",
     items: [
       { href: "/platform/vision", label: "Vision & Roadmap" },
       { href: "/platform/capabilities", label: "Capability Overview" },
-      { href: "/platform/portfolio", label: "Technology Stacks by Cloud" },
-      { href: "/platform/paths", label: "Learning Paths & Skill Tracks" },
+      { href: "/platform/portfolio", label: "Stacks by Cloud" },
+      { href: "/platform/paths", label: "Learning Paths" },
       { href: "/services/buy-vs-make", label: "Buy vs Make" },
     ],
   },
@@ -66,7 +73,7 @@ const agenticNavGroups: NavGroup[] = [
     items: [
       { href: "/services/bedrock", label: "Model Platforms" },
       { href: "/services/nova", label: "Multimodal Models" },
-      { href: "/services/frameworks", label: "Orchestration Frameworks" },
+      { href: "/services/frameworks", label: "Orchestration" },
       { href: "/advanced/customization", label: "Model Customization" },
     ],
   },
@@ -94,7 +101,7 @@ const agenticNavGroups: NavGroup[] = [
   {
     title: "ANALYTICS & BI",
     items: [
-      { href: "/services/bi-tools", label: "BI Tools (QuickSight & Quick Suite)" },
+      { href: "/services/bi-tools", label: "BI Tools" },
     ],
   },
 ];
@@ -104,6 +111,7 @@ const genaiNavGroups: NavGroup[] = [
     title: "GENAI OVERVIEW",
     items: [
       { href: "/genai", label: "GenAI Home" },
+      { href: "/genai/whats-new", label: "What's New · Dec 2026" },
       { href: "/genai/content", label: "Full Curriculum" },
       { href: "/genai/playground", label: "GenAI Playground" },
       { href: "/genai/executives", label: "GenAI for Executives" },
@@ -121,7 +129,7 @@ const genaiNavGroups: NavGroup[] = [
     title: "MODEL TRAINING TECHNIQUES",
     items: [
       { href: "/genai/fine-tuning", label: "Fine-Tuning" },
-      { href: "/genai/rft", label: "Reinforcement Fine-tuning" },
+      { href: "/genai/rft", label: "RL Fine-tuning" },
       { href: "/genai/emerging", label: "Emerging Techniques" },
     ],
   },
@@ -154,7 +162,7 @@ const genaiNavGroups: NavGroup[] = [
     title: "APPLICATIONS",
     items: [
       { href: "/genai/applications", label: "Cutting-Edge Apps" },
-      { href: "/genai/protocols", label: "Communication Protocols" },
+      { href: "/genai/protocols", label: "Protocols" },
     ],
   },
 ];
@@ -164,16 +172,37 @@ const executiveNavGroups: NavGroup[] = [
     title: "EXECUTIVE OVERVIEW",
     items: [
       { href: "/executive", label: "Executive Home" },
-      { href: "/executive/frameworks", label: "Framework Comparison" },
+      { href: "/executive/frameworks", label: "Frameworks" },
+    ],
+  },
+  {
+    title: "TECH FOR LEADERS",
+    items: [
+      { href: "/executive/tech", label: "Tech Hub" },
+      { href: "/executive/tech/architecture", label: "Architecture" },
+      { href: "/executive/tech/security", label: "Security & Compliance" },
+      { href: "/executive/tech/operations", label: "Ops & Cost" },
+      { href: "/executive/tech/cloud", label: "Cloud Guide" },
+      { href: "/executive/ai-playbook-health-plans", label: "Health Plan Playbook" },
+    ],
+  },
+  {
+    title: "DEEP DIVES",
+    items: [
+      { href: "/executive/book1/technical-literacy", label: "Tech Literacy" },
+      { href: "/executive/book2/data-strategy", label: "Data Strategy" },
+      { href: "/executive/book2/ai-product", label: "AI Product" },
+      { href: "/executive/book4/network", label: "Executive Network" },
+      { href: "/executive/book5/agentic-ai", label: "Agentic AI" },
     ],
   },
   {
     title: "BOOKS",
     items: [
-      { href: "/executive/book1", label: "Foundation & Presence" },
+      { href: "/executive/book1", label: "Foundations" },
       { href: "/executive/book2", label: "Strategy & Risk" },
-      { href: "/executive/book3", label: "Consulting & Architecture" },
-      { href: "/executive/book4", label: "Finance & Organization" },
+      { href: "/executive/book3", label: "Consulting" },
+      { href: "/executive/book4", label: "Finance & Org" },
       { href: "/executive/book5", label: "Future Leadership" },
     ],
   },
@@ -184,9 +213,6 @@ const mlNavGroups: NavGroup[] = [
     title: "ML OVERVIEW",
     items: [
       { href: "/ml", label: "ML Home" },
-      { href: "/ml/curriculum", label: "Full Curriculum" },
-      { href: "/ml/paths", label: "Learning Paths" },
-      { href: "/ml/playground", label: "ML Playground" },
     ],
   },
   {
@@ -210,18 +236,18 @@ const mlNavGroups: NavGroup[] = [
     title: "CLASSIFICATION",
     items: [
       { href: "/ml/logistic-regression", label: "Logistic Regression" },
-      { href: "/ml/svm", label: "Support Vector Machines" },
+      { href: "/ml/svm", label: "SVMs" },
       { href: "/ml/tree-classifiers", label: "Tree-Based Classifiers" },
       { href: "/ml/ensemble-methods", label: "Ensemble Methods" },
-      { href: "/ml/probabilistic-classifiers", label: "Probabilistic Classifiers" },
-      { href: "/ml/instance-based", label: "Instance-Based Learning" },
+      { href: "/ml/probabilistic-classifiers", label: "Probabilistic Models" },
+      { href: "/ml/instance-based", label: "Instance-Based" },
     ],
   },
   {
     title: "UNSUPERVISED",
     items: [
       { href: "/ml/clustering", label: "Clustering Algorithms" },
-      { href: "/ml/dimensionality", label: "Dimensionality Reduction" },
+      { href: "/ml/dimensionality", label: "Dim. Reduction" },
       { href: "/ml/anomaly", label: "Anomaly Detection" },
       { href: "/ml/association", label: "Association Rules" },
     ],
@@ -254,7 +280,7 @@ const mlNavGroups: NavGroup[] = [
   {
     title: "DEPLOYMENT & PRACTICES",
     items: [
-      { href: "/ml/hyperparameter", label: "Hyperparameter Optimization" },
+      { href: "/ml/hyperparameter", label: "Hyperparameter Tuning" },
       { href: "/ml/deployment", label: "Model Deployment" },
       { href: "/ml/mlops", label: "MLOps & Production" },
       { href: "/ml/ethics", label: "Ethical AI" },
@@ -288,6 +314,8 @@ function AdminPortalButton() {
 function AuthNavButtons() {
   const { isAuthenticated, user, logout } = useAuth();
   const [, navigate] = useLocation();
+  const pendingCount = usePendingCount();
+  const isAdmin = !!user && ["admin", "super_admin"].includes(user.role);
 
   if (!isAuthenticated) {
     return (
@@ -308,10 +336,15 @@ function AuthNavButtons() {
             {(user?.nickname || user?.name || "U")[0].toUpperCase()}
           </div>
           <span className="hidden sm:inline max-w-[80px] truncate">{user?.nickname || user?.name?.split(" ")[0] || "User"}</span>
+          {pendingCount > 0 && (
+            <span className="rounded-full bg-red-600 px-1.5 text-[10px] font-bold leading-4 text-white" title={`${pendingCount} waiting for approval`} data-testid="badge-pending-count">
+              {pendingCount}
+            </span>
+          )}
           <ChevronDown className="w-3 h-3 opacity-50" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
+      <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium">{user?.name || "User"}</p>
@@ -335,13 +368,30 @@ function AuthNavButtons() {
           <Award className="w-4 h-4 mr-2" />
           Certificates
         </DropdownMenuItem>
-        {user?.role === "super_admin" && (
+        <DropdownMenuItem onClick={() => navigate("/my-flags")} data-testid="menu-my-flags">
+          <Flag className="w-4 h-4 mr-2" />
+          My flagged pages
+        </DropdownMenuItem>
+        {isAdmin && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate("/admin")}>
-              <Shield className="w-4 h-4 mr-2" />
-              Admin Portal
+            {user?.role === "super_admin" && (
+              <DropdownMenuItem onClick={() => navigate("/admin/users")} data-testid="menu-pending-approvals">
+                <Shield className="w-4 h-4 mr-2" />
+                <span className="flex-1">Users and approvals</span>
+                {pendingCount > 0 && <span className="rounded-full bg-red-600 px-1.5 text-[10px] font-bold leading-4 text-white">{pendingCount}</span>}
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem onClick={() => navigate("/admin/page-review")}>
+              <ListChecks className="w-4 h-4 mr-2" />
+              Page review
             </DropdownMenuItem>
+            {user?.role === "super_admin" && (
+              <DropdownMenuItem onClick={() => navigate("/admin")}>
+                <Crown className="w-4 h-4 mr-2" />
+                Admin Portal
+              </DropdownMenuItem>
+            )}
           </>
         )}
         <DropdownMenuSeparator />
@@ -373,6 +423,11 @@ function getNavGroups(track: Track): NavGroup[] {
 interface NavigationProps {
   hideSidebar?: boolean;
 }
+
+/** Routes of the four learning sections (GenAI, Agentic, ML, Executive). The review bar shows only on these. */
+export const LEARNING_ROUTES: ReadonlySet<string> = new Set(
+  [...agenticNavGroups, ...genaiNavGroups, ...executiveNavGroups, ...mlNavGroups].flatMap((g) => g.items.map((i) => i.href)),
+);
 
 export default function Navigation({ hideSidebar = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -505,7 +560,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                           <div className="flex flex-col items-start text-left">
                             <span className="text-left">{item.label}</span>
                             {item.subtitle && (
-                              <span className="text-[10px] text-muted-foreground/60 font-normal text-left">({item.subtitle})</span>
+                              <span className="text-[10px] text-muted-foreground font-normal text-left">({item.subtitle})</span>
                             )}
                           </div>
                         </Button>
@@ -641,7 +696,7 @@ export default function Navigation({ hideSidebar = false }: NavigationProps) {
                           <div className="flex flex-col items-start text-left">
                             <span className="text-left">{item.label}</span>
                             {item.subtitle && (
-                              <span className="text-[10px] text-muted-foreground/60 font-normal text-left">({item.subtitle})</span>
+                              <span className="text-[10px] text-muted-foreground font-normal text-left">({item.subtitle})</span>
                             )}
                           </div>
                         </Button>

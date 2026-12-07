@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -61,13 +62,12 @@ export default function Kiro() {
                 <p className="text-muted-foreground">Amazon's Spec-Driven Agentic AI IDE</p>
               </div>
               <Badge className="ml-auto bg-orange-500/20 text-orange-300 border-orange-500/30">
-                Launched July 2025
+                GA Nov 2025; HIPAA eligible (excludes Kiro Web)
               </Badge>
             </div>
             <p className="text-lg text-muted-foreground max-w-3xl">
-              Kiro is Amazon's revolutionary AI-powered IDE that transforms how developers build software. 
-              Unlike traditional code assistants, Kiro uses a spec-driven approach - turning natural language 
-              into complete specifications before writing a single line of code.
+              Kiro is AWS's spec-driven agentic IDE and CLI: it turns a request into requirements, a design
+              and a task list before writing code.
             </p>
           </div>
         </div>
@@ -102,8 +102,8 @@ export default function Kiro() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Automated agents that trigger on file saves - auto-generating tests, 
-                  documentation, and keeping everything in sync with your code.
+                  Event-driven agent actions (file create, save or delete, prompt submit, before or
+                  after a tool call or spec task) that generate tests, update docs or block risky tool calls.
                 </p>
               </CardContent>
             </Card>
@@ -267,20 +267,25 @@ export default function Kiro() {
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Bot className="w-5 h-5 text-orange-400" />
-                  Steering Files
+                  Steering Files <NewBadge kind="updated" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Configure AI behavior per project with steering files. Define coding standards, 
-                  preferred libraries, and project-specific rules that guide AI responses.
+                  Markdown files in <code>.kiro/steering/</code> (workspace) or <code>~/.kiro/steering/</code> (global)
+                  that hold standards, stack choices and rules. Optional YAML front matter sets the inclusion
+                  mode: always, fileMatch, manual or auto. Kiro also reads <code>AGENTS.md</code>.
                 </p>
                 <div className="bg-muted/50 p-3 rounded-lg font-mono text-xs">
-                  <div className="text-green-400"># .kiro/steering.yaml</div>
-                  <div className="text-muted-foreground">language: typescript</div>
-                  <div className="text-muted-foreground">framework: express</div>
-                  <div className="text-muted-foreground">testing: jest</div>
-                  <div className="text-muted-foreground">style: eslint-airbnb</div>
+                  <div className="text-green-400"># .kiro/steering/tech.md</div>
+                  <div className="text-muted-foreground">---</div>
+                  <div className="text-muted-foreground">inclusion: always</div>
+                  <div className="text-muted-foreground">---</div>
+                  <div className="text-muted-foreground">## Stack</div>
+                  <div className="text-muted-foreground">- TypeScript, Express, PostgreSQL; tests in Jest</div>
+                  <div className="text-muted-foreground">## Rules</div>
+                  <div className="text-muted-foreground">- Never log member identifiers or PHI</div>
+                  <div className="text-muted-foreground">- Every endpoint needs an OpenAPI entry and a test</div>
                 </div>
               </CardContent>
             </Card>
@@ -288,26 +293,27 @@ export default function Kiro() {
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Wrench className="w-5 h-5 text-amber-400" />
-                  Agent Hooks
+                  Agent Hooks <NewBadge kind="updated" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-3">
-                  Automate repetitive tasks with event-driven hooks. Generate tests when code changes, 
-                  update docs when APIs change, sync types across files.
+                  Hooks fire on documented events (kiro.dev/docs/hooks/types): file create, save and delete,
+                  prompt submit, agent stop, pre and post tool use, and pre and post spec task. There is no
+                  git commit trigger.
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm">
                     <Zap className="w-4 h-4 text-yellow-400" />
-                    <span>On file save → Generate unit tests</span>
+                    <span>File Save (src/**/*.ts) → generate or update unit tests</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <Zap className="w-4 h-4 text-yellow-400" />
-                    <span>On API change → Update OpenAPI spec</span>
+                    <span>Post Task Execution → update the OpenAPI spec and README</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <Zap className="w-4 h-4 text-yellow-400" />
-                    <span>On commit → Run lint & format</span>
+                    <span>Pre Tool Use (shell) → block commands outside an allowlist</span>
                   </div>
                 </div>
               </CardContent>
@@ -319,7 +325,79 @@ export default function Kiro() {
         <section>
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Cpu className="w-6 h-6 text-orange-400" />
-            Kiro vs Other AI IDEs
+            Kiro vs Other AI IDEs <NewBadge kind="updated" />
+          </h2>
+          <Card>
+            <CardContent className="p-6 space-y-3 text-sm text-muted-foreground">
+              <p>
+                All major AI IDEs now run agents: Claude Code, OpenAI Codex, GitHub Copilot (with MAI Code 2),
+                Google Antigravity and Cursor all support MCP, project instruction files and multi-step agentic work.
+                Feature checklists no longer separate them.
+              </p>
+              <p>
+                Kiro&apos;s difference is spec-driven work: requirements (in EARS notation), a design and a task list
+                are written and reviewed before code, and stay in the repo. That leaves an audit trail from requirement
+                to code. Choose Claude Code or Codex when the team wants a terminal-first agent from a model vendor;
+                choose Kiro when traceability and AWS billing and compliance matter more.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Status */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <Clock className="w-6 h-6 text-orange-400" />
+            Status, Dec 2026 <NewBadge />
+          </h2>
+          <Card className="border-orange-500/20">
+            <CardContent className="p-6">
+              <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
+                <li><strong>GA</strong> since Nov 2025 (IDE and Kiro CLI); iOS app released 2026-06-17.</li>
+                <li><strong>HIPAA eligible</strong> on the AWS list (updated 2026-11-16), excluding Kiro Web.</li>
+                <li><strong>Shared Kiro Crew</strong> (re:Invent 2026): a team agent workspace with shared memory, skills and schedules. Moves Kiro from a personal IDE to a team agent platform.</li>
+                <li><strong>Enterprise billing</strong> runs through AWS (kiro.dev/docs/enterprise/billing), so it can sit under an existing AWS agreement.</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Leader and payer angle */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <Target className="w-6 h-6 text-orange-400" />
+            For Leaders: Payer Clients and Governance <NewBadge />
+          </h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-base">Compliance and audit</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                HIPAA eligibility excludes Kiro Web; keep PHI work in the IDE or CLI under a BAA. Spec files give
+                requirement-to-code traceability that a health plan&apos;s auditors can follow.
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-base">Governance question</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                Decide which repos and which client data the agent may touch, which MCP servers are allowed, and when
+                autopilot is allowed versus step-by-step approval. Default: supervised mode on client repos.
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-base">Measure impact</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground">
+                Compare against a baseline team: cycle time, escaped defects and reviewer time per change.
+                Do not rely on vendor productivity claims.
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section>
+          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+            <DollarSign className="w-6 h-6 text-orange-400" />
+            Pricing <NewBadge kind="updated" />
           </h2>
           <Card>
             <CardContent className="p-0">
@@ -327,157 +405,33 @@ export default function Kiro() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border">
-                      <th className="text-left p-4 font-semibold">Feature</th>
-                      <th className="text-center p-4 font-semibold">GitHub Copilot</th>
-                      <th className="text-center p-4 font-semibold">Cursor</th>
-                      <th className="text-center p-4 font-semibold bg-orange-500/10">Kiro</th>
+                      <th className="text-left p-3 font-semibold">Plan</th>
+                      <th className="text-left p-3 font-semibold">Price per month</th>
+                      <th className="text-left p-3 font-semibold">Credits per month</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr className="border-b border-border">
-                      <td className="p-4">Code Completion</td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr className="border-b border-border">
-                      <td className="p-4">Chat + Code Generation</td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr className="border-b border-border">
-                      <td className="p-4">Spec-Driven Development</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr className="border-b border-border">
-                      <td className="p-4">Auto Requirements → Design → Code</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr className="border-b border-border">
-                      <td className="p-4">Agent Hooks (Event-Driven)</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr className="border-b border-border">
-                      <td className="p-4">MCP Protocol Support</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
-                    <tr>
-                      <td className="p-4">Project Steering Files</td>
-                      <td className="text-center p-4 text-muted-foreground">-</td>
-                      <td className="text-center p-4"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                      <td className="text-center p-4 bg-orange-500/10"><CheckCircle className="w-5 h-5 text-green-400 mx-auto" /></td>
-                    </tr>
+                  <tbody className="text-muted-foreground">
+                    <tr className="border-b border-border"><td className="p-3">Free</td><td className="p-3">$0</td><td className="p-3">50</td></tr>
+                    <tr className="border-b border-border"><td className="p-3">Pro</td><td className="p-3">$20</td><td className="p-3">1,000</td></tr>
+                    <tr className="border-b border-border"><td className="p-3">Pro+</td><td className="p-3">$40</td><td className="p-3">2,000</td></tr>
+                    <tr className="border-b border-border"><td className="p-3">Pro Max</td><td className="p-3">$100</td><td className="p-3">5,000</td></tr>
+                    <tr className="border-b border-border"><td className="p-3">Power</td><td className="p-3">$200</td><td className="p-3">10,000</td></tr>
+                    <tr><td className="p-3">Teams</td><td className="p-3">$20 per seat</td><td className="p-3">500 pooled per seat</td></tr>
                   </tbody>
                 </table>
               </div>
+              <p className="text-xs text-muted-foreground p-3 border-t border-border">
+                Extra credits $0.04 each. As of Dec 2026 (kiro.dev/pricing, accessed 2026-12-06); verify on kiro.dev before quoting.
+              </p>
             </CardContent>
           </Card>
-        </section>
-
-        {/* Pricing */}
-        <section>
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <DollarSign className="w-6 h-6 text-orange-400" />
-            Pricing Plans
-          </h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            <Card className="border-border">
-              <CardHeader>
-                <CardTitle className="text-lg">Free</CardTitle>
-                <div className="text-3xl font-bold">$0</div>
-                <p className="text-sm text-muted-foreground">per month</p>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    50 agentic interactions/month
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Basic spec generation
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Community support
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-            <Card className="border-orange-500/30 bg-gradient-to-br from-orange-900/10 to-transparent">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Pro</CardTitle>
-                  <Badge className="bg-orange-500/20 text-orange-300">Popular</Badge>
-                </div>
-                <div className="text-3xl font-bold">$19</div>
-                <p className="text-sm text-muted-foreground">per user/month</p>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    1,000 agentic interactions/month
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Full spec-driven workflow
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Agent hooks
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Priority support
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-            <Card className="border-border">
-              <CardHeader>
-                <CardTitle className="text-lg">Pro+</CardTitle>
-                <div className="text-3xl font-bold">$39</div>
-                <p className="text-sm text-muted-foreground">per user/month</p>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    3,000 agentic interactions/month
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Everything in Pro
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Advanced MCP integrations
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-400" />
-                    Enterprise support
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
         </section>
 
         {/* Models */}
         <section>
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Cpu className="w-6 h-6 text-orange-400" />
-            Powered By
+            Powered By <NewBadge kind="updated" />
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             <Card>
@@ -487,8 +441,8 @@ export default function Kiro() {
                     <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Claude Sonnet 4.0</h3>
-                    <p className="text-sm text-muted-foreground">Anthropic's latest for complex reasoning</p>
+                    <h3 className="font-semibold">Anthropic Claude (frontier tier)</h3>
+                    <p className="text-sm text-muted-foreground">Complex reasoning and agentic coding; see the Kiro docs for the current model list</p>
                   </div>
                 </div>
               </CardContent>
@@ -500,7 +454,7 @@ export default function Kiro() {
                     <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold">Claude Sonnet 3.7</h3>
+                    <h3 className="font-semibold">Anthropic Claude (fast tier)</h3>
                     <p className="text-sm text-muted-foreground">Fast & efficient for quick tasks</p>
                   </div>
                 </div>

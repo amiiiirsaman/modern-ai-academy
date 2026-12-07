@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,9 @@ import { CheckCircle, XCircle, Eye, Code, Layout, Bot, Cloud, Zap, BarChart3, Gl
 
 // Helper function to generate consistent test IDs
 const toTestId = (name: string) => name.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
+
+/** Cards rewritten in the December 2026 refresh (stale model and product names replaced). */
+const UPDATED_CARDS = new Set(["Strands Agents", "LangGraph (LangChain)", "Microsoft Agent Framework", "Claude Agent SDK", "OpenAI Agents SDK", "Google ADK 2.x", "AWS CloudWatch + AgentCore Observability", "Multi-Model AI", "AWS Quick Sight (part of AWS Quick)", "Amazon Q Business", "Shared Kiro Crew"]);
 
 const observabilityTools = [
   { 
@@ -41,7 +45,7 @@ const observabilityTools = [
     name: "Weights & Biases", 
     description: "MLOps platform with comprehensive experiment tracking and LLM monitoring.",
     features: ["Experiment tracking", "Model registry", "LLM tracing", "Prompts", "Sweeps"],
-    pricing: "$50/user/month (Teams)",
+    pricing: "Per-seat tiers; verify current list price",
     bestFor: "ML teams needing end-to-end MLOps",
     awsIntegration: "SageMaker integration, S3 artifacts",
     considerations: "Full MLOps platform, may be overkill for LLM-only"
@@ -50,79 +54,91 @@ const observabilityTools = [
     name: "Datadog LLM Observability", 
     description: "Enterprise observability with dedicated LLM monitoring features.",
     features: ["APM integration", "LLM traces", "Cost tracking", "Error analysis", "Dashboards"],
-    pricing: "Starting $31/host/month + LLM add-on",
+    pricing: "Per-host plus LLM add-on; verify current list price",
     bestFor: "Enterprise teams already using Datadog",
     awsIntegration: "Native AWS integration, CloudWatch sync",
     considerations: "Best when you're already in Datadog ecosystem"
   },
   { 
-    name: "AWS CloudWatch + X-Ray", 
-    description: "Native AWS observability with built-in Bedrock AgentCore integration.",
+    name: "AWS CloudWatch + AgentCore Observability", 
+    description: "AgentCore Observability: OpenTelemetry traces into CloudWatch; CloudWatch Observations (preview) adds agent views; fleet cost visibility for chargeback",
     features: ["Distributed tracing", "Metrics", "Logs", "Alarms", "Dashboards"],
     pricing: "Pay per use",
     bestFor: "AWS-native workloads and AgentCore deployments",
-    awsIntegration: "Native, zero-config with AgentCore",
-    considerations: "Best choice for production AWS deployments"
+    awsIntegration: "Native with AgentCore (OpenTelemetry)",
+    considerations: "Default for AWS-native agents; add an eval tool for quality signals"
   }
 ];
 
 const agenticFrameworks = [
   {
     name: "Strands Agents",
-    tagline: "AWS's lightweight production framework",
-    pros: ["Minimal boilerplate", "Native AWS integration", "Production-ready", "Type-safe", "Built-in streaming"],
+    tagline: "AWS's open-source agent SDK",
+    pros: ["AWS-native, deploys to AgentCore", "Python and TypeScript SDKs", "Swarm, Graph, agents-as-tools, A2A"],
     cons: ["Newer ecosystem", "Fewer community examples"],
-    codeLines: "5-10 lines for basic agent",
     learningCurve: "Low",
     productionReady: true,
     awsNative: true
   },
   {
-    name: "LangChain",
-    tagline: "Comprehensive but complex framework",
-    pros: ["Large ecosystem", "Extensive documentation", "Many integrations", "Active community"],
-    cons: ["High learning curve", "Verbose abstractions", "Breaking changes", "Over-engineered for simple tasks"],
-    codeLines: "50-100+ lines for basic agent",
+    name: "LangGraph (LangChain)",
+    tagline: "Graph-based agent orchestration, 1.x (1.2 added per-call approvals and built-in MCP)",
+    pros: ["Large ecosystem", "Explicit state and checkpoints", "Many integrations"],
+    cons: ["More code for simple agents", "Graph concepts to learn"],
     learningCurve: "High",
     productionReady: true,
     awsNative: false
   },
   {
-    name: "AutoGen",
-    tagline: "Microsoft's multi-agent conversation framework",
-    pros: ["Multi-agent focus", "Conversation patterns", "Human-in-the-loop"],
-    cons: ["Limited production tooling", "Azure-focused", "Less AWS integration"],
-    codeLines: "30-50 lines for basic agent",
+    name: "Microsoft Agent Framework",
+    tagline: "1.0 GA about April 2026; successor to the legacy AutoGen and Semantic Kernel agents",
+    pros: ["Workflows and multi-agent", "Python and .NET", "Entra/Foundry integration"],
+    cons: ["Microsoft-centric"],
     learningCurve: "Medium",
-    productionReady: false,
+    productionReady: true,
+    awsNative: false
+  },
+  {
+    name: "Claude Agent SDK",
+    tagline: "Claude Code's agent loop as a library (Python, TypeScript)",
+    pros: ["Built-in tools, MCP and sessions", "Subagents", "Permission modes and hooks"],
+    cons: ["Single vendor"],
+    learningCurve: "Medium",
+    productionReady: true,
+    awsNative: false
+  },
+  {
+    name: "OpenAI Agents SDK",
+    tagline: "April 2026 update added native sandboxing and a model harness; Responses API is the base",
+    pros: ["Native sandboxing", "Handoffs and agents-as-tools", "Responses API"],
+    cons: ["Single vendor"],
+    learningCurve: "Medium",
+    productionReady: true,
+    awsNative: false
+  },
+  {
+    name: "Google ADK 2.x",
+    tagline: "2.0 GA for Python, Go and TypeScript; graph-based Workflow Runtime",
+    pros: ["Graph workflows", "Python, Go and TypeScript", "Agent Runtime on Gemini Enterprise Agent Platform"],
+    cons: ["Google Cloud-centric", "Java still on 1.x"],
+    learningCurve: "Medium",
+    productionReady: true,
     awsNative: false
   },
   {
     name: "CrewAI",
     tagline: "Role-based multi-agent orchestration",
     pros: ["Intuitive role-based design", "Good for team workflows", "Clean abstractions"],
-    cons: ["Less flexible", "Limited tool ecosystem", "Smaller community"],
-    codeLines: "20-40 lines for basic agent",
-    learningCurve: "Medium",
-    productionReady: true,
-    awsNative: false
-  },
-  {
-    name: "Semantic Kernel",
-    tagline: "Microsoft's enterprise AI orchestration SDK",
-    pros: ["Enterprise focus", "Strong C#/.NET support", "Plugin architecture", "Memory management"],
-    cons: ["Microsoft-centric", "Steeper learning for Python devs", "Less community than LangChain"],
-    codeLines: "25-50 lines for basic agent",
+    cons: ["Less flexible", "Smaller community"],
     learningCurve: "Medium",
     productionReady: true,
     awsNative: false
   },
   {
     name: "Haystack",
-    tagline: "Production-ready NLP/LLM framework",
-    pros: ["Document-focused", "Pipeline architecture", "Good for RAG", "Strong typing"],
-    cons: ["NLP-focused origins", "Less agent-specific features", "Smaller agent community"],
-    codeLines: "30-60 lines for basic agent",
+    tagline: "Pipeline framework for LLM and RAG apps",
+    pros: ["Document-focused", "Pipeline architecture", "Good for RAG"],
+    cons: ["NLP-focused origins", "Fewer agent-specific features"],
     learningCurve: "Medium",
     productionReady: true,
     awsNative: false
@@ -130,19 +146,17 @@ const agenticFrameworks = [
   {
     name: "LlamaIndex",
     tagline: "Data framework for LLM applications",
-    pros: ["Best for RAG", "Data connectors", "Query engines", "Strong indexing"],
-    cons: ["RAG-focused, less general", "Complex for simple tasks", "Performance tuning needed"],
-    codeLines: "20-40 lines for RAG agent",
+    pros: ["Strong for RAG", "Data connectors", "Query engines"],
+    cons: ["RAG-focused, less general", "Complex for simple tasks"],
     learningCurve: "Medium",
     productionReady: true,
     awsNative: false
   },
   {
     name: "Pydantic AI",
-    tagline: "Type-safe agent framework from Pydantic team",
-    pros: ["Type-safe", "Validation built-in", "Clean Python API", "Dependency injection"],
-    cons: ["Newer framework", "Smaller community", "Limited integrations"],
-    codeLines: "15-30 lines for basic agent",
+    tagline: "Type-safe agent framework from the Pydantic team",
+    pros: ["Type-safe", "Validation built-in", "Clean Python API"],
+    cons: ["Newer framework", "Smaller community"],
     learningCurve: "Low",
     productionReady: true,
     awsNative: false
@@ -190,7 +204,7 @@ const frontendTools = [
     name: "Heroku",
     description: "Platform-as-a-Service for deploying apps without infrastructure management.",
     pros: ["Zero DevOps", "Git-based deploys", "Add-ons marketplace", "Easy scaling"],
-    cons: ["Higher cost at scale", "Limited customization", "Cold starts on free tier", "Not AWS-native"],
+    cons: ["Higher cost at scale", "Limited customization", "No free tier; dyno costs rise at scale", "Not AWS-native"],
     bestFor: "Startups and small teams wanting managed infrastructure",
     deployment: "Heroku Platform",
     awsIntegration: "Not AWS-native, requires manual data sync"
@@ -232,15 +246,16 @@ const kiroFeatures = [
   { name: "Property-Based Testing", description: "Automatically tests code against specifications" },
   { name: "Kiro Powers", description: "Domain-specific expertise from Datadog, Netlify, Postman, Supabase, and more" },
   { name: "MCP Support", description: "Model Context Protocol for connecting specialized tools and documentation" },
-  { name: "Multi-Model AI", description: "Claude Sonnet 4.0 (primary), Claude 3.7 (fallback), Anthropic Opus 4.5" },
+  { name: "Multi-Model AI", description: "Anthropic Claude models in frontier and fast tiers (see the Kiro docs for the current list)" },
+  { name: "Shared Kiro Crew", description: "Team-shared agent workspace with shared memory, skills and schedules (re:Invent 2026)" },
 ];
 
 const biTools = [
   {
-    name: "Amazon QuickSight",
-    tagline: "AWS-native AI-powered BI",
+    name: "AWS Quick Sight (part of AWS Quick)",
+    tagline: "AWS-native BI inside the AWS Quick workspace (renamed from Amazon QuickSight, a legacy name)",
     aiFeatures: ["Natural language Q&A", "Executive summaries", "Data stories", "Scenario analysis", "Dashboard authoring with NL"],
-    pricing: "Reader $3/mo, Author $24/mo, Pro $50/mo + $250/mo enablement",
+    pricing: "See AWS Quick pricing (bundled license, Nov 2026)",
     pros: ["AWS-native integration", "Pay-per-session option", "SPICE in-memory engine", "Embedded analytics"],
     cons: ["Smaller visualization library than competitors", "Learning curve for advanced features", "AWS ecosystem lock-in"],
     bestFor: "AWS-native organizations wanting integrated BI"
@@ -249,7 +264,7 @@ const biTools = [
     name: "Tableau",
     tagline: "Industry-leading data visualization",
     aiFeatures: ["Tableau Agent (Einstein)", "Natural language queries", "Anomaly detection", "Tableau Pulse insights", "Calculation assistant"],
-    pricing: "Creator $75/mo, Explorer $42/mo, Viewer $15/mo + Tableau+",
+    pricing: "Per-role seat tiers; list price, verify on vendor site",
     pros: ["Best-in-class visualizations", "Strong data prep", "Large community", "Einstein Trust Layer"],
     cons: ["High cost per user", "AI requires Tableau+ tier", "Salesforce ecosystem focus"],
     bestFor: "Data-driven organizations needing advanced visualizations"
@@ -258,25 +273,25 @@ const biTools = [
     name: "Power BI",
     tagline: "Microsoft's enterprise BI platform",
     aiFeatures: ["Copilot integration", "DAX generation", "Smart narratives", "Q&A natural language", "Report generation"],
-    pricing: "Pro $10/mo, Premium $20/mo, Capacity $4,995/mo, +$30/mo Copilot",
+    pricing: "Per-user and capacity tiers; Copilot extra; list price, verify on vendor site",
     pros: ["Microsoft 365 integration", "Lower entry cost", "Strong Excel connection", "Copilot ecosystem"],
     cons: ["Premium required for Copilot", "Can be expensive at scale", "Complex licensing"],
     bestFor: "Microsoft-centric organizations"
   },
   {
     name: "Amazon Q Business",
-    tagline: "Enterprise AI assistant for work",
+    tagline: "Enterprise AI assistant (reported in maintenance, no new customers; confirm with AWS)",
     aiFeatures: ["40+ data connectors", "Enterprise search", "Document Q&A", "Task automation", "Secure data access"],
-    pricing: "Lite $3/user/mo, Pro $20/user/mo",
-    pros: ["Works across enterprise data", "Strong security/compliance", "AWS integration", "Generative responses"],
-    cons: ["Broader focus than pure BI", "Newer product", "Requires IAM Identity Center"],
-    bestFor: "Enterprise knowledge management and search"
+    pricing: "Existing customers only",
+    pros: ["Existing deployments keep running", "On the HIPAA eligible list"],
+    cons: ["Maintenance: no new customers after 2026-07-30 (secondary source)", "Do not start new builds"],
+    bestFor: "Existing estates only; new work goes to AWS Quick or Bedrock Managed Knowledge Base"
   },
   {
     name: "Microsoft Copilot",
     tagline: "AI assistant across Microsoft 365",
     aiFeatures: ["Excel analysis", "PowerPoint generation", "Word document creation", "Outlook summarization", "Cross-app intelligence"],
-    pricing: "$30/user/month (requires M365 license)",
+    pricing: "Per-user add-on to Microsoft 365; list price, verify on vendor site",
     pros: ["Deep Office integration", "Familiar interface", "Cross-application context", "Enterprise security"],
     cons: ["Microsoft ecosystem only", "Additional cost on top of M365", "Variable quality by app"],
     bestFor: "Organizations fully committed to Microsoft 365"
@@ -287,52 +302,42 @@ const enterprisePlatforms = [
   {
     name: "AWS Bedrock + AgentCore",
     category: "Cloud Native",
-    description: "AWS's managed foundation model service with production-grade agent deployment framework.",
-    timeToFirstAgent: "1-3 weeks",
-    trainingTime: "2-4 weeks",
-    costRange: "$500-$5,000/mo",
-    integrations: "200+ AWS services",
-    latency: "300ms-1.5s",
-    throughput: "1000s req/sec",
-    strengths: ["Native AWS integration", "Enterprise security", "Serverless scaling", "Model variety"],
-    limitations: ["AWS ecosystem lock-in", "Learning curve for non-AWS teams"]
+    description: "Multi-provider model catalog plus AgentCore (Runtime, Gateway, Identity, Policy, Memory, Evaluations, Observability). AgentCore is on the AWS HIPAA list.",
+    strengths: ["Policy outside the model (AgentCore Policy, Cedar)", "Broad model catalog", "Serverless scaling"],
+    limitations: ["Bedrock Agents Classic is in maintenance: start new builds on AgentCore", "Learning curve for non-AWS teams"]
   },
   {
-    name: "Azure AI + Copilot Studio",
+    name: "Microsoft Foundry (Foundry Agent Service) + Copilot Studio",
     category: "Cloud Native",
-    description: "Microsoft's AI platform with low-code agent builder for rapid deployment.",
-    timeToFirstAgent: "1-2 days",
-    trainingTime: "1-2 days",
-    costRange: "$200/mo (Copilot Studio)",
-    integrations: "150+ Azure services",
-    latency: "400ms-2s",
-    throughput: "1000s req/sec",
-    strengths: ["Fastest time-to-value", "Microsoft 365 integration", "Low-code builder", "Pre-built templates"],
-    limitations: ["Limited customization", "Microsoft ecosystem focus", "Premium features cost extra"]
+    description: "Microsoft's model and agent platform (OpenAI models first-party) with Copilot Studio for low-code agents.",
+    strengths: ["Entra Agent ID for agent identities", "Microsoft 365 and Purview integration", "Low-code builder"],
+    limitations: ["Foundry Agent Service HIPAA scope: confirm in the Service Trust Portal", "Microsoft ecosystem focus"]
+  },
+  {
+    name: "Google Gemini Enterprise Agent Platform",
+    category: "Cloud Native",
+    description: "Google's agent platform (formerly Vertex AI) with ADK, Agent Runtime, and Agent Identity, Registry and Gateway.",
+    strengths: ["ADK 2.0 graph workflows", "BigQuery integration", "Agent registry and gateway"],
+    limitations: ["Pre-GA features excluded from PHI use", "Runtime naming in flux (Agent Engine vs Agent Runtime)"]
+  },
+  {
+    name: "Databricks Agent Bricks",
+    category: "Data Platform",
+    description: "Agent building on the lakehouse with Model Serving and Unity Catalog governance, next to the claims data many plans already keep there.",
+    strengths: ["Unity Catalog governance", "AI Functions (ai_extract, ai_classify) are HIPAA eligible", "Agents run next to the data"],
+    limitations: ["HIPAA scope of the full agent platform not confirmed", "Compliance security profile required on PHI workspaces"]
   },
   {
     name: "UiPath AI Platform",
     category: "RPA/Automation",
     description: "Enterprise automation platform with AI-powered process discovery and document processing.",
-    timeToFirstAgent: "2-6 weeks",
-    trainingTime: "4-8 weeks",
-    costRange: "$2,000-$20,000/mo",
-    integrations: "500+ connectors",
-    latency: "1-5s (document processing)",
-    throughput: "Enterprise scale",
-    strengths: ["Process Mining", "IDP (document processing)", "500+ connectors", "Orchestrator control"],
+    strengths: ["Process Mining", "IDP (document processing)", "Large connector library", "Orchestrator control"],
     limitations: ["High cost", "Steep learning curve", "RPA-focused"]
   },
   {
     name: "Pega Platform",
     category: "Enterprise BPM",
     description: "Enterprise case management platform with AI-powered decisioning and workflow automation.",
-    timeToFirstAgent: "4-12 weeks",
-    trainingTime: "12-24 weeks",
-    costRange: "$5,000-$50,000/mo",
-    integrations: "400+ connectors",
-    latency: "100ms-500ms (decisioning)",
-    throughput: "Enterprise scale",
     strengths: ["Case management", "Decision automation", "Industry solutions", "Enterprise governance"],
     limitations: ["Highest cost", "Longest learning curve", "Complex implementation"]
   },
@@ -340,43 +345,18 @@ const enterprisePlatforms = [
     name: "Salesforce Agentforce",
     category: "CRM Platform",
     description: "Salesforce's AI agent platform for customer service, sales, and marketing automation.",
-    timeToFirstAgent: "1-3 weeks",
-    trainingTime: "2-4 weeks",
-    costRange: "$1,000-$10,000/mo",
-    integrations: "100+ actions",
-    latency: "500ms-2s",
-    throughput: "Enterprise scale",
     strengths: ["CRM integration", "Pre-built agents (Sales/Service/Marketing)", "Data Cloud", "Einstein AI"],
     limitations: ["Salesforce ecosystem only", "Per-conversation pricing", "Limited customization"]
   },
   {
     name: "n8n",
     category: "Workflow Automation",
-    description: "Open-source workflow automation platform with 400+ integrations and self-hosting option.",
-    timeToFirstAgent: "3-7 days",
-    trainingTime: "1-2 weeks",
-    costRange: "$0-$200/mo",
-    integrations: "400+ nodes",
-    latency: "200ms-1s",
-    throughput: "100s req/sec",
+    description: "Open-source workflow automation platform with native AI agent nodes and a self-hosting option.",
     strengths: ["Open source option", "Low cost", "Visual workflow builder", "Self-hosting"],
-    limitations: ["Smaller community", "Enterprise features limited", "Manual AI integration"]
+    limitations: ["Enterprise features limited", "Governance and audit are yours to build"]
   }
 ];
 
-const platformMetrics = {
-  deflectionRates: [
-    { useCase: "Customer Service", rate: "60-80%" },
-    { useCase: "HR Queries", rate: "70-90%" },
-    { useCase: "IT Support", rate: "50-70%" },
-    { useCase: "Sales Admin", rate: "30-50%" }
-  ],
-  straightThroughProcessing: [
-    { process: "Invoice Processing", rate: "70-90%" },
-    { process: "Claims Processing", rate: "50-70%" },
-    { process: "Loan Processing", rate: "40-60%" }
-  ]
-};
 
 const StatusIcon = ({ value }: { value: boolean | string }) => {
   if (typeof value === "boolean") {
@@ -401,11 +381,11 @@ export default function ToolsComparison() {
         ]}
       >
         <TLDRBox points={[
-          "For AWS production: Use Strands + AgentCore + CloudWatch/X-Ray for best integration",
-          "For prototyping: Streamlit or Gradio get you moving fast, LangChain if you need flexibility",
+          "For AWS production: Strands + AgentCore + CloudWatch (AgentCore Observability)",
+          "For prototyping: Streamlit or Gradio get you moving fast, LangGraph if you need explicit control",
           "For observability: AWS native tools for production, LangFuse for open-source flexibility",
-          "For AI development: Kiro provides spec-driven development with autonomous agents",
-          "For BI: QuickSight for AWS-native, Power BI for Microsoft, Tableau for best visualizations"
+          "For AI development: every major AI IDE now runs agents; Kiro's difference is spec-driven work with an audit trail",
+          "For BI: AWS Quick for AWS-native, Power BI for Microsoft, Tableau for visualization depth; avoid new Amazon Q Business builds"
         ]} />
 
         <Tabs defaultValue="observability" className="mb-8">
@@ -442,6 +422,12 @@ export default function ToolsComparison() {
               <p className="text-muted-foreground mb-6">
                 Observability is critical for production AI agents. Compare platforms for tracing, debugging, and monitoring LLM applications.
               </p>
+
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> traces hold prompts, retrieved documents and tool results, so treat them as PHI. Keep them in a store covered by the client&apos;s BAA (CloudWatch is on the AWS HIPAA list), match retention to the client&apos;s record policy, and redact member identifiers before anything reaches a SaaS tracer without a BAA. <NewBadge /></p>
+                </CardContent>
+              </Card>
 
               <div className="grid gap-4 md:grid-cols-2">
                 {observabilityTools.map((tool) => (
@@ -488,9 +474,9 @@ export default function ToolsComparison() {
                   <div className="flex gap-3">
                     <Cloud className="w-5 h-5 text-green-400 flex-shrink-0 mt-1" />
                     <div>
-                      <h4 className="font-semibold text-green-300 mb-1">AWS Recommendation</h4>
+                      <h4 className="font-semibold text-green-300 mb-1">AWS Recommendation <NewBadge kind="updated" /></h4>
                       <p className="text-sm text-muted-foreground">
-                        For production AWS deployments, CloudWatch + X-Ray provides zero-config observability with AgentCore. 
+                        AgentCore Observability emits OpenTelemetry traces to CloudWatch (GenAI observability); add an evaluation tool for quality signals. 
                         Use LangFuse for development and debugging if you need more detailed LLM-specific traces.
                         For enterprise teams already using Datadog, their LLM Observability add-on integrates well with existing APM.
                       </p>
@@ -512,10 +498,11 @@ export default function ToolsComparison() {
                 </Card>
                 <Card className="border-purple-500/30 bg-purple-500/5">
                   <CardContent className="pt-6">
-                    <h4 className="font-semibold text-purple-300 mb-2">Adopt OpenTelemetry Standards</h4>
+                    <h4 className="font-semibold text-purple-300 mb-2">Adopt OpenTelemetry Standards <NewBadge kind="updated" /></h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Use GenAI semantic conventions (gen_ai.system, gen_ai.request.model, gen_ai.usage.prompt_tokens). 
-                      Keep spans short and specific - nest spans for tool calls, retrieval, and generation separately.
+                      Use the GenAI semantic conventions: gen_ai.provider.name, gen_ai.request.model, gen_ai.usage.input_tokens and
+                      gen_ai.usage.output_tokens, with agent spans invoke_agent and execute_tool. The conventions are still in
+                      Development status, not Stable, so pin the version your tools emit. Nest spans for tool calls, retrieval and generation.
                     </p>
                   </CardContent>
                 </Card>
@@ -523,7 +510,7 @@ export default function ToolsComparison() {
                   <CardContent className="pt-6">
                     <h4 className="font-semibold text-purple-300 mb-2">Implement Layered Guardrails</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Map controls to OWASP Top 10 for LLMs 2025 (prompt injection, data leakage, toxicity). 
+                      Map controls to the OWASP Top 10 for LLMs and, for agents, the OWASP Top 10 for Agentic Applications (2026), led by ASI01 goal hijack. 
                       Use confidence thresholds with fallbacks instead of binary blocking to prevent alert fatigue.
                     </p>
                   </CardContent>
@@ -532,7 +519,7 @@ export default function ToolsComparison() {
                   <CardContent className="pt-6">
                     <h4 className="font-semibold text-purple-300 mb-2">Log Smart, Not Everything</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Log prompt_template_version, model, temperature, token counts, and cost. 
+                      Log prompt_template_version, pinned model ID, effort level, token counts, and cost. 
                       Avoid logging full raw documents - use hashes/snippets and store payloads in secure object storage. Enforce TTL for compaction.
                     </p>
                   </CardContent>
@@ -548,6 +535,12 @@ export default function ToolsComparison() {
                 Choose the right framework based on your team's expertise, production requirements, and AWS integration needs.
               </p>
 
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> framework choice follows the client&apos;s cloud (Strands + AgentCore on AWS, Microsoft Agent Framework + Foundry on Azure, ADK on GCP). Use MCP for tools so connectors move between clients, and run PHI only on HIPAA-eligible runtimes. <NewBadge /></p>
+                </CardContent>
+              </Card>
+
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {agenticFrameworks.map((framework) => (
                   <Card key={framework.name} className="border-border/50" data-testid={`card-framework-${toTestId(framework.name)}`}>
@@ -556,6 +549,7 @@ export default function ToolsComparison() {
                         <CardTitle className="text-lg flex items-center gap-2">
                           <Bot className="w-5 h-5 text-blue-400" />
                           {framework.name}
+                          {UPDATED_CARDS.has(framework.name) && <NewBadge kind="updated" />}
                         </CardTitle>
                       </div>
                       <div className="flex gap-2 flex-wrap mt-1">
@@ -566,18 +560,12 @@ export default function ToolsComparison() {
                     </CardHeader>
                     <CardContent>
                       <div className="grid gap-4 mb-4">
-                        <div className="grid grid-cols-2 gap-4 text-sm">
-                          <div>
-                            <span className="text-muted-foreground">Learning Curve:</span>
-                            <span className={`ml-2 font-medium ${
-                              framework.learningCurve === "Low" ? "text-green-400" :
-                              framework.learningCurve === "Medium" ? "text-yellow-400" : "text-red-400"
-                            }`}>{framework.learningCurve}</span>
-                          </div>
-                          <div>
-                            <span className="text-muted-foreground">Basic Agent:</span>
-                            <span className="ml-2 font-medium text-xs">{framework.codeLines}</span>
-                          </div>
+                        <div className="text-sm">
+                          <span className="text-muted-foreground">Learning Curve:</span>
+                          <span className={`ml-2 font-medium ${
+                            framework.learningCurve === "Low" ? "text-green-400" :
+                            framework.learningCurve === "Medium" ? "text-yellow-400" : "text-red-400"
+                          }`}>{framework.learningCurve}</span>
                         </div>
                       </div>
                       
@@ -609,6 +597,7 @@ export default function ToolsComparison() {
                   </Card>
                 ))}
               </div>
+              <p className="text-xs text-muted-foreground mt-3">Legacy: AutoGen (archived, reported 2026-11-20) and Semantic Kernel agents (fixes only) are superseded by Microsoft Agent Framework.</p>
 
               <Card className="border-purple-500/30 bg-purple-500/5 mt-6">
                 <CardContent className="pt-6">
@@ -617,9 +606,9 @@ export default function ToolsComparison() {
                     <div>
                       <h4 className="font-semibold text-purple-300 mb-1">When to Choose Strands</h4>
                       <p className="text-sm text-muted-foreground">
-                        If you're building on AWS and want the fastest path to production, Strands + AgentCore is the recommended stack.
-                        It provides native integration with Bedrock models, built-in observability, and enterprise-grade security out of the box.
-                        For RAG-heavy applications, consider combining with LlamaIndex for indexing.
+                        If you build on AWS and deploy to AgentCore, Strands is the shortest path. If you are committed to one model vendor,
+                        that vendor's SDK (Claude Agent SDK, OpenAI Agents SDK, Google ADK) may fit better. For RAG-heavy applications,
+                        LlamaIndex can handle indexing.
                       </p>
                     </div>
                   </div>
@@ -657,10 +646,10 @@ export default function ToolsComparison() {
                 </Card>
                 <Card className="border-blue-500/30 bg-blue-500/5">
                   <CardContent className="pt-6">
-                    <h4 className="font-semibold text-blue-300 mb-2">Optimize for Cost and Speed</h4>
+                    <h4 className="font-semibold text-blue-300 mb-2">Optimize for Cost and Speed <NewBadge kind="updated" /></h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Plan-and-execute agents are 15% faster and cheaper than ReAct-style. Use smaller, domain-specific models for sub-tasks.
-                      Force JSON mode outputs (23% smaller payloads vs text) and compress history with msgpack.
+                      Use structured outputs or strict tool use (GA on Claude API, Bedrock, Google Cloud, Foundry), route sub-tasks to
+                      small-tier models, cache the stable prompt prefix (cache reads 2.5-10% of input price), and measure cost per successful task.
                     </p>
                   </CardContent>
                 </Card>
@@ -674,6 +663,12 @@ export default function ToolsComparison() {
               <p className="text-muted-foreground mb-6">
                 Choose the right frontend approach and deployment platform based on your team's skills, timeline, and production requirements.
               </p>
+
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> Python UI kits are fine for internal pilots inside the client&apos;s cloud account. Anything members or providers use needs a production stack, SSO and an accessibility review, and any host that touches PHI must be under a BAA. <NewBadge /></p>
+                </CardContent>
+              </Card>
 
               <div className="grid gap-4 md:grid-cols-2">
                 {frontendTools.map((tool) => (
@@ -787,11 +782,16 @@ export default function ToolsComparison() {
 
           <TabsContent value="kiro">
             <section className="mb-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Kiro: AWS's Agentic AI IDE</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Kiro: AWS's Agentic AI IDE <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-6">
-                Kiro is AWS's spec-driven AI development environment that transforms how developers build software from prototype to production.
-                Launched in July 2025 and reaching general availability in November 2025.
+                Kiro is AWS's spec-driven agentic IDE and CLI. GA since November 2025 and HIPAA eligible (excludes Kiro Web); Shared Kiro Crew (re:Invent 2026) adds a team agent workspace. Enterprise subscriptions are billed through AWS.
               </p>
+
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> use the IDE or CLI (not Kiro Web) near PHI, keep client repos in supervised mode, and keep spec files as requirement-to-code evidence for audits. <NewBadge /></p>
+                </CardContent>
+              </Card>
 
               <div className="grid gap-6 md:grid-cols-2 mb-8">
                 <Card className="border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-blue-500/10">
@@ -803,8 +803,7 @@ export default function ToolsComparison() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Unlike "vibe coding" in other AI IDEs, Kiro converts natural language into detailed specifications
-                      using EARS notation with requirements and acceptance criteria. Every line of code traces back to its originating requirement.
+                      Kiro converts natural language into specifications (requirements in EARS notation, design, tasks) before writing code, so each change traces to a written requirement.
                     </p>
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
@@ -827,24 +826,13 @@ export default function ToolsComparison() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <TrendingUp className="w-5 h-5 text-orange-400" />
-                      Performance Impact
+                      Measuring impact
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Real-world results from AWS internal adoption show dramatic efficiency gains:
+                    <p className="text-sm text-muted-foreground">
+                      Amazon has published large internal productivity gains (Amazon-reported, illustrative; not independently verified). Measure your own: cycle time per story, escaped defects, and reviewer time per merged change, against a baseline team.
                     </p>
-                    <div className="space-y-3">
-                      <div className="p-3 rounded-md bg-background/50">
-                        <p className="text-sm font-medium text-orange-300">Internal Amazon Project</p>
-                        <p className="text-xs text-muted-foreground">30 developers, 18 months (traditional)</p>
-                        <p className="text-xs text-muted-foreground">6 developers, 76 days (with Kiro) - 81% reduction</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge className="bg-orange-500/20 text-orange-300">70% faster development cycles</Badge>
-                        <Badge className="bg-green-500/20 text-green-300">95% accuracy with Claude 4</Badge>
-                      </div>
-                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -854,7 +842,7 @@ export default function ToolsComparison() {
                 {kiroFeatures.map((feature) => (
                   <Card key={feature.name} className="border-border/50">
                     <CardContent className="pt-4">
-                      <h4 className="font-semibold text-sm mb-1">{feature.name}</h4>
+                      <h4 className="font-semibold text-sm mb-1">{feature.name}{UPDATED_CARDS.has(feature.name) && <> <NewBadge kind="updated" /></>}</h4>
                       <p className="text-xs text-muted-foreground">{feature.description}</p>
                     </CardContent>
                   </Card>
@@ -864,26 +852,7 @@ export default function ToolsComparison() {
               <h3 className="text-xl font-bold mb-4">Pricing</h3>
               <Card className="border-border/50 mb-8">
                 <CardContent className="pt-6">
-                  <div className="grid gap-4 md:grid-cols-3">
-                    <div className="p-4 rounded-md bg-muted/30">
-                      <h4 className="font-semibold mb-2">Free Tier</h4>
-                      <p className="text-2xl font-bold text-green-400">$0</p>
-                      <p className="text-sm text-muted-foreground">50 agentic interactions/month</p>
-                    </div>
-                    <div className="p-4 rounded-md bg-muted/30 border-purple-500/30 border">
-                      <h4 className="font-semibold mb-2">Pro</h4>
-                      <p className="text-2xl font-bold text-purple-400">$19<span className="text-sm font-normal">/user/mo</span></p>
-                      <p className="text-sm text-muted-foreground">1,000 interactions/month</p>
-                    </div>
-                    <div className="p-4 rounded-md bg-muted/30">
-                      <h4 className="font-semibold mb-2">Pro+</h4>
-                      <p className="text-2xl font-bold text-blue-400">$39<span className="text-sm font-normal">/user/mo</span></p>
-                      <p className="text-sm text-muted-foreground">3,000 interactions/month</p>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-4">
-                    Note: An "interaction" includes any AI agent execution. Creating a full project spec typically consumes 15-25 interactions.
-                  </p>
+                  <p className="text-sm text-muted-foreground">Subscription tiers with usage limits; enterprise billing runs through AWS. Check kiro.dev for current tiers rather than relying on a copied price table.</p>
                 </CardContent>
               </Card>
 
@@ -894,10 +863,7 @@ export default function ToolsComparison() {
                     <div>
                       <h4 className="font-semibold text-blue-300 mb-1">Kiro vs Other AI IDEs</h4>
                       <p className="text-sm text-muted-foreground">
-                        Unlike Cursor, Windsurf, or GitHub Copilot which focus on code completion, Kiro's spec-driven approach
-                        produces production-ready code with comprehensive tests and documentation. It works across multiple
-                        repositories and integrates with Jira and GitHub for enterprise workflows. Amazon has standardized all
-                        internal developers on Kiro as of late 2025.
+                        All major AI IDEs now run agents (Claude Code, OpenAI Codex, GitHub Copilot with MAI Code 2, Google Antigravity, Cursor). Kiro's difference is spec-driven work (requirements, design, tasks) that leaves an audit trail. Kiro is GA and HIPAA eligible (excludes Kiro Web); Shared Kiro Crew (re:Invent 2026) adds a team agent workspace.
                       </p>
                     </div>
                   </div>
@@ -950,8 +916,14 @@ export default function ToolsComparison() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 text-foreground">Business Intelligence & AI Analytics Comparison</h2>
               <p className="text-muted-foreground mb-6">
-                Compare Amazon QuickSight with other leading BI platforms and AI assistants for enterprise analytics.
+                Compare AWS Quick Sight (formerly Amazon QuickSight, renamed) with other BI platforms and AI assistants. Vendor prices change often: treat any list price as "verify on the vendor site".
               </p>
+
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> natural-language Q&amp;A over claims dashboards needs row-level security that matches line-of-business and member access, and each answer should name the governed dataset it came from. <NewBadge /></p>
+                </CardContent>
+              </Card>
 
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
                 {biTools.map((tool) => (
@@ -1023,10 +995,10 @@ export default function ToolsComparison() {
                     <thead>
                       <tr className="border-b border-border">
                         <th className="text-left py-2 px-3 font-medium">Feature</th>
-                        <th className="text-center py-2 px-3 font-medium">QuickSight</th>
+                        <th className="text-center py-2 px-3 font-medium">AWS Quick Sight</th>
                         <th className="text-center py-2 px-3 font-medium">Tableau</th>
                         <th className="text-center py-2 px-3 font-medium">Power BI</th>
-                        <th className="text-center py-2 px-3 font-medium">Q Business</th>
+                        <th className="text-center py-2 px-3 font-medium">Q Business (maintenance)</th>
                         <th className="text-center py-2 px-3 font-medium">MS Copilot</th>
                       </tr>
                     </thead>
@@ -1099,10 +1071,10 @@ export default function ToolsComparison() {
                     <div>
                       <h4 className="font-semibold text-orange-300 mb-1">Choosing the Right BI Solution</h4>
                       <p className="text-sm text-muted-foreground">
-                        <strong>QuickSight</strong> for AWS-native organizations wanting integrated BI with pay-per-session pricing.
+                        <strong>AWS Quick</strong> for AI-assisted BI and documents on AWS.
                         <strong> Tableau</strong> for best-in-class visualizations and data exploration.
                         <strong> Power BI</strong> for Microsoft-centric organizations with existing Office 365 investments.
-                        <strong> Amazon Q Business</strong> for enterprise knowledge management across 40+ data sources.
+                        Avoid starting new builds on <strong>Amazon Q Business</strong>, which is reported in maintenance; use AWS Quick or Bedrock Managed Knowledge Base.
                         <strong> Microsoft Copilot</strong> for deep integration with Microsoft 365 apps.
                       </p>
                     </div>
@@ -1114,10 +1086,10 @@ export default function ToolsComparison() {
               <div className="grid gap-4 md:grid-cols-2">
                 <Card className="border-cyan-500/30 bg-cyan-500/5">
                   <CardContent className="pt-6">
-                    <h4 className="font-semibold text-cyan-300 mb-2">QuickSight: Use SPICE for Performance</h4>
+                    <h4 className="font-semibold text-cyan-300 mb-2">AWS Quick Sight: Use SPICE for Performance</h4>
                     <p className="text-sm text-muted-foreground mb-3">
                       SPICE (Super-fast, Parallel, In-memory Calculation Engine) is faster than direct queries and reduces database load. 
-                      Move calculations to data prep stage to materialize in SPICE. Use incremental refresh (100x/24hrs vs 32 full/24hrs).
+                      Move calculations to data prep stage to materialize in SPICE. Prefer incremental refresh over full refresh.
                     </p>
                   </CardContent>
                 </Card>
@@ -1134,7 +1106,7 @@ export default function ToolsComparison() {
                   <CardContent className="pt-6">
                     <h4 className="font-semibold text-cyan-300 mb-2">Power BI: Deploy Within Azure</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Deploy within Azure ecosystem for seamless integration. Leverage Excel/SharePoint familiarity for faster adoption.
+                      Deploy within the Azure estate to use existing identity and data integration. Leverage Excel/SharePoint familiarity for faster adoption.
                       Use natural language Q&A for executive dashboards. Keep datasets manageable for concurrency.
                     </p>
                   </CardContent>
@@ -1156,8 +1128,14 @@ export default function ToolsComparison() {
             <section className="mb-8">
               <h2 className="text-2xl font-bold mb-4 text-foreground">Enterprise AI Platforms Comparison</h2>
               <p className="text-muted-foreground mb-6">
-                Compare enterprise-grade platforms for building and deploying AI agents, from cloud-native solutions to RPA automation.
+                Compare enterprise platforms for building and deploying AI agents, from cloud-native to RPA. Cost is consumption-based for most of them: model per-outcome cost from a pilot rather than trusting a list range. <NewBadge kind="updated" />
               </p>
+
+              <Card className="border-emerald-500/30 bg-emerald-500/5 mb-6">
+                <CardContent className="pt-4 pb-4">
+                  <p className="text-sm text-muted-foreground"><strong className="text-emerald-300">For payer clients:</strong> start from the platform the client already runs, and confirm each agent service is on that provider&apos;s HIPAA list before PHI touches it. Previews are out of scope. <NewBadge /></p>
+                </CardContent>
+              </Card>
 
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {enterprisePlatforms.map((platform) => (
@@ -1174,48 +1152,6 @@ export default function ToolsComparison() {
                     <CardContent>
                       <p className="text-sm text-muted-foreground mb-4">{platform.description}</p>
                       
-                      <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
-                        <div className="flex gap-2">
-                          <Clock className="w-3 h-3 text-blue-400 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-muted-foreground block">Time to First Agent</span>
-                            <span className="font-medium">{platform.timeToFirstAgent}</span>
-                          </div>
-                        </div>
-                        <div className="flex gap-2">
-                          <Users className="w-3 h-3 text-green-400 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-muted-foreground block">Training Time</span>
-                            <span className="font-medium">{platform.trainingTime}</span>
-                          </div>
-                        </div>
-                        <div className="flex gap-2">
-                          <DollarSign className="w-3 h-3 text-yellow-400 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-muted-foreground block">Cost Range</span>
-                            <span className="font-medium">{platform.costRange}</span>
-                          </div>
-                        </div>
-                        <div className="flex gap-2">
-                          <Layers className="w-3 h-3 text-purple-400 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <span className="text-muted-foreground block">Integrations</span>
-                            <span className="font-medium">{platform.integrations}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
-                        <div>
-                          <span className="text-muted-foreground">Latency:</span>
-                          <span className="ml-1 font-medium">{platform.latency}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Throughput:</span>
-                          <span className="ml-1 font-medium">{platform.throughput}</span>
-                        </div>
-                      </div>
-
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <h4 className="text-xs font-medium text-green-400 uppercase mb-2">Strengths</h4>
@@ -1245,52 +1181,14 @@ export default function ToolsComparison() {
                 ))}
               </div>
 
-              <h3 className="text-xl font-bold mt-8 mb-4">Automation Impact Metrics</h3>
-              <div className="grid gap-6 md:grid-cols-2">
-                <Card className="border-border/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <TrendingUp className="w-5 h-5 text-blue-400" />
-                      Deflection Rates by Use Case
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Percentage of queries handled without human intervention across different use cases.
-                    </p>
-                    <div className="space-y-3">
-                      {platformMetrics.deflectionRates.map((item) => (
-                        <div key={item.useCase} className="flex justify-between items-center">
-                          <span className="text-sm">{item.useCase}</span>
-                          <Badge className="bg-blue-500/20 text-blue-300 border-blue-500/30">{item.rate}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-border/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Zap className="w-5 h-5 text-green-400" />
-                      Straight-Through Processing
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      End-to-end automation rates without human touchpoints for common processes.
-                    </p>
-                    <div className="space-y-3">
-                      {platformMetrics.straightThroughProcessing.map((item) => (
-                        <div key={item.process} className="flex justify-between items-center">
-                          <span className="text-sm">{item.process}</span>
-                          <Badge className="bg-green-500/20 text-green-300 border-green-500/30">{item.rate}</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              <Card className="border-border/50 mt-8">
+                <CardContent className="pt-6">
+                  <h3 className="text-lg font-bold mb-2 flex flex-wrap items-center gap-2">What to measure in a pilot <NewBadge /></h3>
+                  <p className="text-sm text-muted-foreground">
+                    Deflection and straight-through rates vary too much by process and data quality to quote. Measure against your own pre-pilot baseline: resolution rate without a human, cost per resolved case, reviewer override rate, and time to completion.
+                  </p>
+                </CardContent>
+              </Card>
 
               <Card className="border-orange-500/30 bg-orange-500/5 mt-6">
                 <CardContent className="pt-6">
@@ -1299,8 +1197,9 @@ export default function ToolsComparison() {
                     <div>
                       <h4 className="font-semibold text-orange-300 mb-1">Platform Selection Strategy</h4>
                       <p className="text-sm text-muted-foreground">
-                        <strong>AWS Bedrock + AgentCore</strong> for cloud-native AI workloads with enterprise security needs.
-                        <strong> Copilot Studio</strong> for fastest time-to-value and Microsoft ecosystem integration.
+                        Follow the client&apos;s estate: <strong>AWS Bedrock + AgentCore</strong> on AWS,
+                        <strong> Microsoft Foundry + Copilot Studio</strong> in Microsoft shops,
+                        <strong> Gemini Enterprise Agent Platform</strong> on GCP, <strong> Databricks Agent Bricks</strong> where the data already sits in Databricks.
                         <strong> UiPath</strong> for document processing and process automation at scale.
                         <strong> n8n</strong> for cost-conscious teams wanting open-source flexibility.
                         Consider a <strong>hybrid approach</strong>: no-code for simple use cases, low-code for moderate complexity, code for maximum control.
@@ -1326,7 +1225,7 @@ export default function ToolsComparison() {
                   <CardContent className="pt-6">
                     <h4 className="font-semibold text-purple-300 mb-2">Invest in Skill Development</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Training times vary significantly: Copilot Studio (1-2 days), AWS/Azure (2-4 weeks), Pega (12-24 weeks).
+                      Training time varies widely by platform: low-code builders take days, code-first cloud stacks and BPM suites take weeks.
                       Factor training investment into total cost of ownership calculations.
                       Build proficiency levels: basic, intermediate, advanced.
                     </p>
@@ -1346,9 +1245,8 @@ export default function ToolsComparison() {
                   <CardContent className="pt-6">
                     <h4 className="font-semibold text-purple-300 mb-2">Plan for Integration</h4>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Integration counts vary: UiPath (500+), n8n (400+), AWS (200+), Agentforce (100+).
-                      Custom integration effort ranges from 1-2 days (n8n) to 5-10 days (UiPath/Pega).
-                      Evaluate existing connector coverage before committing.
+                      Vendor connector counts are marketing numbers. Check coverage for your actual systems (claims platform,
+                      care management, document repositories) and prefer MCP-based tools so connectors move between platforms.
                     </p>
                   </CardContent>
                 </Card>
@@ -1380,7 +1278,7 @@ export default function ToolsComparison() {
                         <Badge variant="secondary">CloudWatch</Badge>
                       </div>
                     </td>
-                    <td className="py-3 px-3 text-muted-foreground">Native integration, zero-config observability, enterprise security</td>
+                    <td className="py-3 px-3 text-muted-foreground">Native integration, OpenTelemetry traces into CloudWatch, AgentCore Policy</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 px-3">Spec-Driven Development</td>
@@ -1391,7 +1289,7 @@ export default function ToolsComparison() {
                         <Badge variant="secondary">AgentCore</Badge>
                       </div>
                     </td>
-                    <td className="py-3 px-3 text-muted-foreground">Full traceability, autonomous agents, production-ready code</td>
+                    <td className="py-3 px-3 text-muted-foreground">Requirements-to-code traceability; HIPAA eligible (excludes Kiro Web)</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 px-3">Rapid Prototyping</td>
@@ -1419,12 +1317,11 @@ export default function ToolsComparison() {
                     <td className="py-3 px-3">AWS-Native BI</td>
                     <td className="py-3 px-3">
                       <div className="flex flex-wrap gap-1">
-                        <Badge variant="secondary">QuickSight</Badge>
-                        <Badge variant="secondary">Amazon Q</Badge>
+                        <Badge variant="secondary">AWS Quick</Badge>
                         <Badge variant="secondary">Athena</Badge>
                       </div>
                     </td>
-                    <td className="py-3 px-3 text-muted-foreground">Integrated analytics, AI-powered insights, pay-per-session</td>
+                    <td className="py-3 px-3 text-muted-foreground">Integrated analytics and documents under one license</td>
                   </tr>
                   <tr className="border-b border-border/50">
                     <td className="py-3 px-3">Microsoft Ecosystem</td>

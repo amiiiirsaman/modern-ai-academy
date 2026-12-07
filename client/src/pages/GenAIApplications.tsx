@@ -2,63 +2,102 @@ import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Bot, CheckCircle2, Sparkles } from "lucide-react";
+import { Bot, CheckCircle2, FileText, Headphones, Monitor, Code2, Sparkles } from "lucide-react";
 import RelatedContent from "@/components/RelatedContent";
+import { NewBadge } from "@/components/NewBadge";
 
-const chapters = [
+type Decision = "Adopt now" | "Pilot" | "Watch";
+
+type Topic = {
+  name: string;
+  decision: Decision;
+  why: string;
+  items: { title: string; desc: string }[];
+};
+
+type Chapter = {
+  num: number;
+  title: string;
+  icon: typeof Bot;
+  topics: Topic[];
+};
+
+const decisionStyle: Record<Decision, string> = {
+  "Adopt now": "bg-emerald-600 text-white hover:bg-emerald-600",
+  Pilot: "bg-amber-500 text-black hover:bg-amber-500",
+  Watch: "bg-slate-500 text-white hover:bg-slate-500",
+};
+
+// Sources: docs/investigations/industry-update-2026-12.md sections 2 and 4;
+// docs/investigations/cloud-services-2026-12.md section 4 (HIPAA eligibility, list updated 2026-11-16).
+const chapters: Chapter[] = [
   {
     num: 35,
-    title: "Generative AI in Robotics",
+    title: "Application Frontiers for a Payer-Focused Practice (Dec 2026)",
+    icon: Sparkles,
+    topics: [
+      {
+        name: "Document intelligence: claims, appeals, medical records",
+        decision: "Adopt now",
+        why: "Mature, measurable, and the bulk of payer back-office work is documents. Start here.",
+        items: [
+          { title: "What it does", desc: "Parse and extract from claim attachments, appeal letters, medical records and policy PDFs into structured fields, then summarize for a reviewer. Structured outputs (schema-constrained JSON) are now a GA vendor feature, so extraction no longer depends on prompt tricks." },
+          { title: "Payer example", desc: "Payment-integrity clinical review: pull diagnoses, procedures, dates of service and supporting notes from a record packet and map them to the claim lines under review. A coder or nurse decides; the model prepares." },
+          { title: "Stack", desc: "Amazon Textract and Bedrock Data Automation for parsing; a Claude or Nova 2 model on Bedrock for extraction. Bedrock and Textract are on the AWS HIPAA eligible list; confirm feature-level scope with the account team." },
+          { title: "Risk note", desc: "Errors are silent: a missed field looks like a clean record. Measure field-level accuracy against a labeled sample from the plan's own documents before go-live, and keep the source page link on every extracted value." },
+        ],
+      },
+      {
+        name: "Coding agents",
+        decision: "Adopt now",
+        why: "The lead commercial use case in 2026. Delivery teams that do not use them will be slower and more expensive than competitors who do.",
+        items: [
+          { title: "What it does", desc: "Agents that read a repository, write and run code and tests, and open changes for review: Claude Code, OpenAI Codex, GitHub Copilot, Google Antigravity, Kiro." },
+          { title: "Payer example", desc: "Claim-edit rule migration, SQL for payment-integrity data mining, FHIR API work for CMS-0057-F (due 2027-01-01), and test-data pipelines." },
+          { title: "Stack", desc: "Pick tools the client can approve. Kiro is on the AWS HIPAA eligible list (excluding Kiro Web); for the others, keep PHI out of the coding environment and use synthetic or de-identified data." },
+          { title: "Risk note", desc: "Code review and branch protection stay mandatory. Agents can run commands, so sandbox them and give them least-privilege credentials." },
+        ],
+      },
+      {
+        name: "Real-time voice agents",
+        decision: "Pilot",
+        why: "Every major lab now ships a real-time voice model, and contact centers are a large payer cost line. Disclosure and escalation design decide whether it works.",
+        items: [
+          { title: "What it does", desc: "Speech-to-speech agents that hold a natural conversation, look up data through tools and hand off to a person. Current models: GPT-Realtime-2.1, Gemini 4 Live, Nova 2 Sonic, MAI Realtime 1." },
+          { title: "Payer example", desc: "Provider line: claim status, eligibility and prior-auth status checks. Member line: ID card requests, benefits questions, routing. Start with provider calls, which are more structured and lower risk." },
+          { title: "Stack", desc: "Amazon Connect Customer (HIPAA eligible) with a Bedrock model, or the client's existing contact-center platform. Confirm the voice model itself is in BAA scope before any member call carries PHI." },
+          { title: "Risk note", desc: "EU AI Act Article 50 (from 2026-08-02) requires telling people they are talking to AI; several US states have similar disclosure rules. Never let a voice agent communicate an adverse benefit decision." },
+        ],
+      },
+      {
+        name: "Computer-use and browser agents",
+        decision: "Pilot",
+        why: "Capability crossed a threshold in 2026, but reliability on long workflows and prompt injection from web content are still open problems.",
+        items: [
+          { title: "What it does", desc: "Agents that operate screens and browsers the way a person does. The OSWorld human baseline (about 72%) was passed in early 2026; Claude in Chrome reached GA in August 2026." },
+          { title: "Payer example", desc: "Provider portal lookups, pulling records from legacy screens with no API, and reconciling provider directory data across portals. Useful where an API would take a year to get." },
+          { title: "Stack", desc: "AgentCore Browser on AWS, or vendor browser agents in a managed, logged environment. Treat it as a bridge until a proper API exists." },
+          { title: "Risk note", desc: "Agent goal hijack (indirect prompt injection) is first on the OWASP Agentic Top 10 (2026). Run read-only first, with an allowlist of sites and human approval for any write or submit action." },
+        ],
+      },
+    ],
+  },
+  {
+    num: 36,
+    title: "On the Horizon",
     icon: Bot,
     topics: [
       {
-        name: "Language-Conditioned Robotics",
-        items: [
-          { title: "Natural Language Control", desc: "Control robots with spoken or written commands. 'Pick up the red cup and put it on the table.' LLMs enable flexible instruction." },
-          { title: "Task Planning", desc: "LLMs decompose high-level goals into action sequences. Break complex tasks into executable steps. Handle ambiguity." },
-          { title: "Grounding Language to Actions", desc: "Map language to robot capabilities. Understand what robot can and cannot do. Generate feasible plans." },
-          { title: "Real-Time Adaptation", desc: "Replan when environment changes. Handle failures gracefully. Conversational interaction during execution." }
-        ]
+        name: "Robotics and physical AI",
+        decision: "Watch",
+        why: "Vision-language-action models are advancing fast (Gemini Robotics, NVIDIA GR00T, Physical Intelligence pi models, Figure Helix; current versions to confirm on vendor pages), but there is no near-term use in payer operations. Track it for client conversations only.",
+        items: [],
       },
-      {
-        name: "Vision-Language-Action Models",
-        items: [
-          { title: "Multimodal Understanding", desc: "Combine vision, language, and action. See the world, understand instructions, plan actions. End-to-end systems." },
-          { title: "RT-1, RT-2", desc: "Google's Robotics Transformer models. Trained on robot experience. Generalize to new objects and tasks." },
-          { title: "PaLM-E", desc: "Embodied multimodal language model. 562B parameters. Understands both language and physical world." },
-          { title: "Simulation to Reality", desc: "Train in simulation, deploy in real world. Domain randomization. Sim-to-real transfer." }
-        ]
-      },
-      {
-        name: "Applications",
-        items: [
-          { title: "Manipulation", desc: "Pick-and-place, assembly, packaging. Language-conditioned grasping. Flexible object handling." },
-          { title: "Navigation", desc: "Follow natural language directions. 'Go to the kitchen, then find the blue chair.' Semantic understanding of environment." },
-          { title: "Human-Robot Collaboration", desc: "Work alongside humans. Understand verbal instructions in real-time. Safe and intuitive interaction." },
-          { title: "Home Robots", desc: "Domestic assistance. Cleaning, organizing, fetching. Commercially emerging: Figure, 1X, Boston Dynamics." }
-        ]
-      },
-      {
-        name: "Challenges",
-        items: [
-          { title: "Data Scarcity", desc: "Robot data is expensive to collect. Limited compared to internet text. Simulation and synthetic data help." },
-          { title: "Generalization", desc: "Robots must handle novel situations. New objects, environments, instructions. Current systems still brittle." },
-          { title: "Safety", desc: "Physical robots can cause harm. Must be fail-safe. Uncertainty quantification critical." },
-          { title: "Latency", desc: "Real-time control requires fast inference. LLMs are slow for control loops. Edge deployment challenges." }
-        ]
-      },
-      {
-        name: "Future Outlook",
-        items: [
-          { title: "General-Purpose Robots", desc: "Humanoid robots with general capabilities. Figure AI, Tesla Optimus, 1X. 5-10 year horizon." },
-          { title: "Foundation Models for Robotics", desc: "Pre-trained on diverse robot data. Fine-tune for specific tasks. Reduce training requirements." },
-          { title: "Autonomous Vehicles", desc: "Generative AI for driving decisions. Language-based interaction. Waymo, Tesla, Cruise." },
-          { title: "Industrial Automation", desc: "Flexible manufacturing. Quick reprogramming via language. Reduce setup time and cost." }
-        ]
-      }
-    ]
-  }
+    ],
+  },
 ];
+
+const topicIcons = [FileText, Code2, Headphones, Monitor];
 
 export default function GenAIApplications() {
   return (
@@ -66,7 +105,7 @@ export default function GenAIApplications() {
       <ContentPage
         badge="Part XVI"
         title="Cutting-Edge Applications"
-        description="Explore the frontier of generative AI in robotics: language-conditioned control, vision-language-action models, and the future of autonomous physical systems."
+        description="The 2026 generative AI application frontiers that matter for a health plan practice: document intelligence, coding agents, voice agents and computer-use agents. Each card ends in a decision: adopt now, pilot, or watch."
         gradientColors="from-cyan-500 to-blue-500"
       >
         <div className="space-y-10">
@@ -82,44 +121,55 @@ export default function GenAIApplications() {
                     <Badge variant="outline" className="shrink-0">Chapter {chapter.num}</Badge>
                   </div>
                   <h2 className="text-2xl font-bold leading-tight">{chapter.title}</h2>
+                  <NewBadge kind="updated" />
                 </div>
-                
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {chapter.topics.map((topic, topicIdx) => (
-                    <Card key={topicIdx} className="border-cyan-500/20 bg-cyan-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-cyan-400" />
-                          {topic.name}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {topic.items.map((item, itemIdx) => (
-                            <div key={itemIdx} className="flex flex-row items-start gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-                              <div>
-                                <span className="font-medium text-sm text-foreground">{item.title}</span>
-                                <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
-                              </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  {chapter.topics.map((topic, topicIdx) => {
+                    const TopicIcon = chapter.num === 35 ? topicIcons[topicIdx] ?? Sparkles : Bot;
+                    return (
+                      <Card key={topicIdx} className="border-cyan-500/20 bg-cyan-500/5" data-testid={`card-topic-${chapter.num}-${topicIdx}`}>
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
+                            <span className="flex items-center gap-2 min-w-0">
+                              <TopicIcon className="w-4 h-4 text-cyan-400 shrink-0" />
+                              <span>{topic.name}</span>
+                            </span>
+                            <Badge className={decisionStyle[topic.decision]}>{topic.decision}</Badge>
+                          </CardTitle>
+                          <p className="text-sm text-muted-foreground">
+                            <span className="font-medium text-foreground">Decision: </span>
+                            {topic.why}
+                          </p>
+                        </CardHeader>
+                        {topic.items.length > 0 && (
+                          <CardContent>
+                            <div className="space-y-3">
+                              {topic.items.map((item, itemIdx) => (
+                                <div key={itemIdx} className="flex flex-row items-start gap-2">
+                                  <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                                  <div>
+                                    <span className="font-medium text-sm text-foreground">{item.title}</span>
+                                    <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                                  </div>
+                                </div>
+                              ))}
                             </div>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                          </CardContent>
+                        )}
+                      </Card>
+                    );
+                  })}
                 </div>
               </section>
             );
           })}
 
-          <RelatedContent 
+          <RelatedContent
             links={[
-              { 
-                text: "See how this applies in the Agentic AI section on Multi-Agent Systems", 
-                href: "/architecture/multi-agent" 
-              }
-            ]} 
+              { text: "Payer use cases and regulation in detail: GenAI in Healthcare", href: "/genai/healthcare" },
+              { text: "Agent controls (identity, policy, approvals): Multi-Agent Systems", href: "/architecture/multi-agent" },
+            ]}
           />
         </div>
       </ContentPage>

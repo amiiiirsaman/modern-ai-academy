@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +21,17 @@ interface Service {
   color: string;
   link: string;
   features: string[];
+  /** HIPAA status. AWS: per the AWS HIPAA eligible services list (updated 2026-11-16). Azure: check the Service Trust Portal appendix. */
+  hipaa?: "listed" | "feature" | "not-listed" | "check" | "no-phi";
 }
+
+const HIPAA_LABEL: Record<NonNullable<Service["hipaa"]>, { text: string; cls: string }> = {
+  "listed": { text: "HIPAA eligible (AWS list, 2026-11-16)", cls: "bg-emerald-500/20 text-emerald-300" },
+  "feature": { text: "Bedrock feature, not listed separately: confirm with AWS", cls: "bg-amber-500/20 text-amber-300" },
+  "not-listed": { text: "Not on HIPAA list: no PHI", cls: "bg-red-500/20 text-red-300" },
+  "check": { text: "HIPAA: check the Service Trust Portal appendix", cls: "bg-slate-500/20 text-slate-300" },
+  "no-phi": { text: "Access control only; holds no PHI", cls: "bg-slate-500/20 text-slate-300" },
+};
 
 interface ServiceCategory {
   category: string;
@@ -33,35 +44,39 @@ const awsServices: ServiceCategory[] = [
     items: [
       {
         name: "Amazon Bedrock",
-        description: "Unified API to access foundation models from Amazon, Anthropic, Meta, Cohere, and others. The AI engine powering the agentic ecosystem.",
+        description: "Managed multi-provider model catalog: Amazon, Anthropic, OpenAI, Meta, Mistral, xAI and others behind one API and the AWS BAA.",
         icon: Brain,
         color: "purple",
         link: "/services/bedrock",
-        features: ["Claude, Llama, Titan, Nova models", "Knowledge Bases for RAG", "Guardrails", "Fine-tuning"]
+        features: ["Claude, OpenAI GPT-6.2 Astra and Sol, Amazon Nova 2 and Ergo, Meta, Mistral, xAI", "Knowledge Bases and Managed Knowledge Base", "Guardrails", "Fine-tuning"],
+        hipaa: "listed"
       },
       {
-        name: "Amazon Nova 2",
-        description: "AWS's flagship foundation model family optimized for agentic workloads with best-in-class tool orchestration.",
+        name: "Amazon Nova and Ergo",
+        description: "Amazon's own models after the 2026 Nova wind-down: retained Nova products plus Ergo, Amazon's first open-weight model. Served through Bedrock. Nova Act is HIPAA eligible; confirm Ergo coverage with your AWS account team before PHI use.",
         icon: Zap,
         color: "blue",
         link: "/services/nova",
-        features: ["Nova 2 Pro (complex reasoning)", "Nova 2 Lite (high-volume)", "Nova 2 Sonic (real-time voice)", "Nova 2 Omni (multimodal)"]
+        features: ["Nova 2 Lite (high volume)", "Nova 2.5 Sonic (speech-to-speech)", "Nova Act (UI automation, HIPAA eligible)", "Amazon Ergo ($1 / $3 per 1M tokens)"],
+        hipaa: "feature"
       },
       {
-        name: "Amazon SageMaker",
-        description: "Fully managed machine learning service for building, training, and deploying custom models at scale.",
+        name: "Amazon SageMaker AI",
+        description: "Managed ML service for training and hosting custom models. Several features (Clarify, Model Monitor, Ground Truth) are reported in maintenance for new customers; verify before designing on them.",
         icon: Cpu,
         color: "orange",
         link: "/architecture/foundation",
-        features: ["Custom model training", "Hyperpod clusters", "Model registry", "MLOps pipelines"]
+        features: ["Custom model training", "Hyperpod clusters", "Model registry", "MLOps pipelines"],
+        hipaa: "listed"
       },
       {
         name: "Reinforcement Fine-tuning",
-        description: "Automated RLHF/RLAIF in Amazon Bedrock for 66% average accuracy gains over base models.",
+        description: "Reward-based fine-tuning in Bedrock for narrow tasks; use only after a golden set shows prompting and retrieval fall short. Legacy-state models cannot start new fine-tuning jobs.",
         icon: Zap,
         color: "green",
         link: "/advanced/customization",
-        features: ["RLHF automation", "Behavioral tuning", "Custom workflows", "Decision optimization"]
+        features: ["Reward-based tuning", "Narrow, high-volume tasks", "Golden set first", "Check model lifecycle"],
+        hipaa: "feature"
       }
     ]
   },
@@ -70,27 +85,29 @@ const awsServices: ServiceCategory[] = [
     items: [
       {
         name: "Amazon Bedrock AgentCore",
-        description: "Fully managed, serverless platform for running, operating, and governing AI agents in production.",
+        description: "Managed platform for running and governing agents: Runtime, Memory, Gateway, Identity, Policy, Evaluations, Observability. HIPAA eligible.",
         icon: Server,
         color: "purple",
         link: "/services/agentcore",
-        features: ["Serverless Runtime", "Memory & Identity", "Observability", "Policy Enforcement"]
+        features: ["Runtime and harness", "Policy (Cedar, GA)", "Evaluations (GA)", "IAM for agents (preview)"],
+        hipaa: "listed"
       },
       {
         name: "Strands Agents",
-        description: "Open-source Python SDK for building autonomous AI agents with AWS integration.",
+        description: "AWS's open-source agent SDK (Python and TypeScript), model-agnostic, built to deploy on AgentCore.",
         icon: Code,
         color: "green",
         link: "/services/strands",
-        features: ["Model-agnostic", "Tool integration", "Multi-agent (Swarm)", "AgentCore deployment"]
+        features: ["Python and TypeScript", "Swarm, Graph, A2A", "Strands Evals", "AgentCore deployment"]
       },
       {
         name: "AgentCore Memory",
-        description: "Fully managed memory service with short-term and long-term storage for personalized agent experiences.",
+        description: "Managed agent memory: short-term session events, long-term extracted memories, episodic memory, and Cedar-governed, tenant-partitioned access (2026-08-28).",
         icon: Database,
         color: "cyan",
         link: "/advanced/memory",
-        features: ["Short-term memory", "Long-term semantic memory", "User preferences", "Privacy controls"]
+        features: ["Short-term", "Long-term", "Episodic", "Fine-grained access"],
+        hipaa: "listed"
       }
     ]
   },
@@ -98,12 +115,31 @@ const awsServices: ServiceCategory[] = [
     category: "Data & Knowledge",
     items: [
       {
-        name: "Knowledge Bases for Bedrock",
-        description: "Managed RAG service that connects agents to your enterprise documents for grounded responses.",
+        name: "Bedrock Managed Knowledge Base",
+        description: "Fully managed RAG (GA 2026-06-17): six connectors, managed vector storage, Agentic Retriever, auto sync scheduling. Start here before assembling your own.",
         icon: FileText,
         color: "blue",
         link: "/advanced/rag",
-        features: ["Automatic chunking", "Vector embeddings", "S3 integration", "Automatic citations"]
+        features: ["6 connectors", "Managed vectors", "Agentic Retriever", "Smart Parsing"],
+        hipaa: "feature"
+      },
+      {
+        name: "Knowledge Bases for Bedrock",
+        description: "Configurable RAG when you need to choose chunking, embeddings and the vector store yourself.",
+        icon: FileText,
+        color: "blue",
+        link: "/advanced/rag",
+        features: ["Custom chunking", "Choice of vector store", "Metadata filters", "Citations"],
+        hipaa: "feature"
+      },
+      {
+        name: "Amazon S3 Vectors",
+        description: "Vector storage in S3 (GA 2025-12, 14 Regions). Lowest-cost option at large scale when latency can be relaxed; integrates with Knowledge Bases. S3 is listed; S3 Vectors is not listed separately.",
+        icon: Database,
+        color: "cyan",
+        link: "/advanced/rag",
+        features: ["Large scale", "Low cost", "Relaxed latency", "Knowledge Bases integration"],
+        hipaa: "feature"
       },
       {
         name: "Knowledge Graphs (GraphRAG)",
@@ -116,6 +152,65 @@ const awsServices: ServiceCategory[] = [
     ]
   },
   {
+    category: "Document AI and Health Services",
+    items: [
+      {
+        name: "Amazon Textract",
+        description: "OCR, forms and tables with deterministic output. The default for claims forms, EOBs and faxed prior authorization requests.",
+        icon: FileText,
+        color: "orange",
+        link: "/genai/healthcare",
+        features: ["OCR", "Forms and tables", "Queries", "Deterministic output"],
+        hipaa: "listed"
+      },
+      {
+        name: "Bedrock Data Automation",
+        description: "Documents, images, audio and video to schema-defined output (GA 2025-03-03). Use for mixed formats; build a labeled golden set before choosing it over Textract.",
+        icon: FileText,
+        color: "purple",
+        link: "/services/bedrock",
+        features: ["Multimodal", "Schema-defined output", "Mixed formats", "Golden set first"],
+        hipaa: "feature"
+      },
+      {
+        name: "Amazon Comprehend Medical",
+        description: "Extracts medical entities (conditions, medications, procedures) and links them to ICD-10-CM and RxNorm codes.",
+        icon: Brain,
+        color: "cyan",
+        link: "/genai/healthcare",
+        features: ["Medical entities", "ICD-10-CM linking", "RxNorm linking", "PHI detection"],
+        hipaa: "listed"
+      },
+      {
+        name: "AWS Transcribe and HealthScribe",
+        description: "Speech to text; HealthScribe adds clinical conversation notes. Listed as \"AWS Transcribe\" on the HIPAA list.",
+        icon: MessageSquare,
+        color: "blue",
+        link: "/genai/healthcare",
+        features: ["Call transcription", "Clinical notes", "Speaker labels", "Custom vocabulary"],
+        hipaa: "listed"
+      },
+      {
+        name: "AWS HealthLake",
+        description: "FHIR data store for clinical and claims-adjacent data, for interoperability and analytics.",
+        icon: Database,
+        color: "green",
+        link: "/genai/healthcare",
+        features: ["FHIR R4", "Interoperability", "Analytics export", "Medical NLP"],
+        hipaa: "listed"
+      },
+      {
+        name: "Amazon Connect Customer",
+        description: "Contact center with agentic AI: predicts needs, resolves across teams, flags human handoff, and scores self-service AI agents.",
+        icon: Users,
+        color: "yellow",
+        link: "/genai/healthcare",
+        features: ["Member service", "Human handoff", "Self-service AI scoring", "Call analytics"],
+        hipaa: "listed"
+      }
+    ]
+  },
+  {
     category: "Security & Governance",
     items: [
       {
@@ -124,15 +219,17 @@ const awsServices: ServiceCategory[] = [
         icon: Key,
         color: "yellow",
         link: "/architecture/foundation",
-        features: ["Role-based access", "Least privilege", "Service accounts", "Temporary credentials"]
+        features: ["Role-based access", "Least privilege", "Service accounts", "Temporary credentials"],
+        hipaa: "no-phi"
       },
       {
         name: "Bedrock Guardrails",
-        description: "Content filtering and safety controls to prevent harmful outputs and enforce responsible AI.",
+        description: "Content filters, PII masking, denied topics, grounding and Automated Reasoning checks. Integrated into AgentCore policy (2026-06-17).",
         icon: Shield,
         color: "red",
-        link: "/architecture/foundation",
-        features: ["Content filtering", "PII detection", "Topic restrictions", "Custom policies"]
+        link: "/services/bedrock",
+        features: ["Content filtering", "PII detection", "Denied topics", "Automated Reasoning checks"],
+        hipaa: "feature"
       },
       {
         name: "AWS Secrets Manager",
@@ -140,7 +237,44 @@ const awsServices: ServiceCategory[] = [
         icon: Key,
         color: "green",
         link: "/architecture/foundation",
-        features: ["Automatic rotation", "Encrypted storage", "Audit logging", "Cross-account access"]
+        features: ["Automatic rotation", "Encrypted storage", "Audit logging", "Cross-account access"],
+        hipaa: "no-phi"
+      },
+      {
+        name: "AgentCore Policy",
+        description: "Cedar-based policy engine outside agent code (GA 2026-03-03): decides which tool calls each agent may make, and logs every decision.",
+        icon: Shield,
+        color: "purple",
+        link: "/services/agentcore",
+        features: ["Cedar policies", "Enforced on tool calls", "Decision logs", "Guardrails integrated"],
+        hipaa: "listed"
+      },
+      {
+        name: "AWS IAM for agents",
+        description: "Each agent or workload gets its own verifiable identity in IAM policies and CloudTrail (preview, 2026-12-01). Works with AgentCore Runtime, Gateway and EKS.",
+        icon: Key,
+        color: "yellow",
+        link: "/services/agentcore",
+        features: ["Per-agent identity", "CloudTrail", "IAM Credential Broker (preview)", "Preview"],
+        hipaa: "not-listed"
+      },
+      {
+        name: "AWS Greenlight",
+        description: "Automated reasoning service (preview): natural-language rules compiled to deterministic rules and enforced outside the agent.",
+        icon: Shield,
+        color: "green",
+        link: "/services/agentcore",
+        features: ["Deterministic rules", "Enforced outside the agent", "Rule proposals", "Preview"],
+        hipaa: "not-listed"
+      },
+      {
+        name: "AWS Continuum",
+        description: "AWS security service that absorbed AWS Security Agent: agent discovery (gated preview), threats, supply chain and continuous pentest.",
+        icon: Eye,
+        color: "red",
+        link: "/executive/tech/security",
+        features: ["Shadow-agent discovery", "Continuous pentest", "Supply chain (preview)", "Threats (gated preview)"],
+        hipaa: "not-listed"
       }
     ]
   },
@@ -153,47 +287,61 @@ const awsServices: ServiceCategory[] = [
         icon: BarChart3,
         color: "blue",
         link: "/operations/observability",
-        features: ["Custom metrics", "Log insights", "Dashboards", "Automated alerts"]
+        features: ["Custom metrics", "Log insights", "Dashboards", "Automated alerts"],
+        hipaa: "listed"
       },
       {
-        name: "AWS X-Ray",
-        description: "Distributed tracing for analyzing agent execution paths and debugging latency issues.",
+        name: "AWS Distro for OpenTelemetry + CloudWatch",
+        description: "Distributed tracing through OpenTelemetry into CloudWatch. AgentCore Observability already emits OpenTelemetry. CloudWatch is HIPAA listed; ADOT is an open-source collector you run inside your own controls. The X-Ray SDKs and Daemon are in maintenance (since 2026-02-25) and reach end of support on 2027-02-25.",
         icon: Eye,
         color: "purple",
         link: "/operations/observability",
-        features: ["Request tracing", "Service maps", "Latency analysis", "Error tracking"]
+        features: ["OpenTelemetry", "Agent traces", "Service maps", "X-Ray SDKs end of support 2027-02-25"],
+        hipaa: "listed"
       },
       {
-        name: "AgentCore Evaluators",
-        description: "13 pre-built LLM-as-judge evaluators for quality assessment of agent responses.",
+        name: "AgentCore Evaluations",
+        description: "Managed agent evaluation (GA 2026-03-31): run offline on your golden set and online on sampled production traces. Validate any LLM judge against human labels first.",
         icon: MessageSquare,
         color: "cyan",
         link: "/operations/observability",
-        features: ["Accuracy evaluation", "Hallucination detection", "Relevance scoring", "Custom evaluators"]
+        features: ["Offline and online", "Built-in and custom evaluators", "A/B testing", "Golden set first"],
+        hipaa: "listed"
       }
     ]
   }
 ];
+
+/** AWS and Azure service cards added or rewritten in the December 2026 refresh. */
+const UPDATED_SERVICES = new Set([
+  "Amazon Bedrock", "Amazon Nova and Ergo", "Amazon SageMaker AI", "Reinforcement Fine-tuning", "Amazon Bedrock AgentCore", "Strands Agents", "AgentCore Memory",
+  "Bedrock Managed Knowledge Base", "Amazon S3 Vectors", "AgentCore Evaluations", "Bedrock Guardrails",
+  "Amazon Textract", "Bedrock Data Automation", "Amazon Comprehend Medical", "AWS Transcribe and HealthScribe", "AWS HealthLake", "Amazon Connect Customer",
+  "AgentCore Policy", "AWS IAM for agents", "AWS Greenlight", "AWS Continuum", "AWS Distro for OpenTelemetry + CloudWatch",
+  "Azure Document Intelligence", "Azure Content Understanding",
+  "Foundry Models", "Microsoft Foundry", "Foundry Managed Training", "Foundry Agent Service", "Microsoft Agent Framework", "Foundry IQ",
+  "Microsoft Entra Agent ID", "Foundry Tracing and Evaluations",
+]);
 
 const azureServices: ServiceCategory[] = [
   {
     category: "Foundation Models & AI Platform",
     items: [
       {
-        name: "Azure OpenAI Service",
-        description: "Enterprise-grade access to OpenAI models including GPT-4o, o1, and o3 with Azure security and compliance.",
+        name: "Foundry Models",
+        description: "Microsoft Foundry's model catalog (11,000+ models): OpenAI models first-party, Anthropic Claude, Microsoft MAI models, and open models, with a model router.",
         icon: Brain,
         color: "blue",
         link: "/services/azure-openai",
-        features: ["GPT-4o, o1, o3 models", "Content Safety", "Private endpoints", "Enterprise SLAs"]
+        features: ["OpenAI (first-party)", "Claude", "MAI models", "Model router"]
       },
       {
-        name: "Azure AI Foundry",
+        name: "Microsoft Foundry",
         description: "Unified platform for building, evaluating, and deploying generative AI applications.",
         icon: Zap,
         color: "purple",
         link: "/services/ai-foundry",
-        features: ["Model catalog", "Prompt flow", "Evaluation tools", "Responsible AI"]
+        features: ["Foundry Models", "Foundry Agent Service", "Evaluations and tracing", "Foundry Tools"]
       },
       {
         name: "Azure Machine Learning",
@@ -204,12 +352,12 @@ const azureServices: ServiceCategory[] = [
         features: ["AutoML", "Managed endpoints", "Model registry", "Feature store"]
       },
       {
-        name: "Fine-tuning & Customization",
-        description: "Fine-tune OpenAI models on your data with Azure's managed infrastructure.",
+        name: "Foundry Managed Training",
+        description: "Managed Training and Programmed Training: SFT and RL on supported open-weight models (preview, Ignite 2026).",
         icon: Zap,
         color: "green",
         link: "/services/azure-finetune",
-        features: ["GPT-4 fine-tuning", "Distillation", "Provisioned throughput", "Custom models"]
+        features: ["SFT", "Reinforcement learning", "Open-weight models", "Preview"]
       }
     ]
   },
@@ -217,24 +365,24 @@ const azureServices: ServiceCategory[] = [
     category: "Agent Runtime & Operations",
     items: [
       {
-        name: "Azure AI Agent Service",
-        description: "Managed service for building and deploying AI agents with built-in orchestration.",
+        name: "Foundry Agent Service",
+        description: "GA managed agent runtime with identity and authorization (formerly Azure AI Agent Service, a legacy name).",
         icon: Server,
         color: "blue",
         link: "/services/azure-agents",
-        features: ["Agent orchestration", "Tool calling", "Code interpreter", "File search"]
+        features: ["Managed runtime", "Entra Agent ID", "Tool calling", "Foundry on AKS (preview)"]
       },
       {
-        name: "Semantic Kernel",
-        description: "Open-source SDK for building AI orchestration and agents with .NET, Python, and Java.",
+        name: "Microsoft Agent Framework",
+        description: "Microsoft's agent framework for orchestration and agents. It superseded Semantic Kernel (now fixes only) and AutoGen (archived) for agent work.",
         icon: Code,
         color: "purple",
         link: "/services/semantic-kernel",
-        features: ["Multi-language SDK", "Plugin system", "Memory connectors", "Planners"]
+        features: ["Agent orchestration", "Tool and plugin system", "Multi-agent patterns", "Migration path from legacy SDKs"]
       },
       {
         name: "Azure AI Search",
-        description: "Enterprise search with vector, keyword, and hybrid retrieval for RAG applications.",
+        description: "Index service under Foundry IQ for vector, keyword and hybrid retrieval. Current product name unverified; check the Azure portal.",
         icon: Search,
         color: "cyan",
         link: "/services/azure-search",
@@ -246,12 +394,12 @@ const azureServices: ServiceCategory[] = [
     category: "Data & Knowledge",
     items: [
       {
-        name: "Azure AI Search (RAG)",
-        description: "Built-in RAG capabilities with automatic chunking, vectorization, and retrieval.",
+        name: "Foundry IQ",
+        description: "Knowledge layer for agents: SharePoint indexed source (GA), knowledge graphs (preview), Microsoft-Retriever-1 (preview).",
         icon: FileText,
         color: "blue",
         link: "/services/azure-rag",
-        features: ["On Your Data", "Integrated vectorization", "Semantic chunking", "Citation support"]
+        features: ["SharePoint source (GA)", "Knowledge graphs (preview)", "Retriever (preview)", "Citations"]
       },
       {
         name: "Microsoft Graph",
@@ -260,6 +408,27 @@ const azureServices: ServiceCategory[] = [
         color: "purple",
         link: "/services/ms-graph",
         features: ["Microsoft 365 data", "User context", "Organizational insights", "Secure access"]
+      }
+    ]
+  },
+  {
+    category: "Document AI",
+    items: [
+      {
+        name: "Azure Document Intelligence",
+        description: "OCR, key-value pairs and tables from forms and documents (Foundry Tools). The Azure counterpart to Textract.",
+        icon: FileText,
+        color: "orange",
+        link: "/genai/healthcare",
+        features: ["OCR", "Key-value pairs", "Tables", "Custom models"]
+      },
+      {
+        name: "Azure Content Understanding",
+        description: "Documents, images and video to structured data (Foundry Tools). The Azure counterpart to Bedrock Data Automation.",
+        icon: FileText,
+        color: "purple",
+        link: "/genai/healthcare",
+        features: ["Multimodal", "Structured output", "Mixed formats", "Golden set first"]
       }
     ]
   },
@@ -275,8 +444,16 @@ const azureServices: ServiceCategory[] = [
         features: ["Managed identities", "Conditional access", "Token management", "B2B/B2C"]
       },
       {
+        name: "Microsoft Entra Agent ID",
+        description: "Each agent gets its own directory identity; governance features need an Agent 365 license.",
+        icon: Key,
+        color: "purple",
+        link: "/services/entra-id",
+        features: ["Per-agent identity", "Revocable", "Agent 365 governance", "Audit"]
+      },
+      {
         name: "Azure AI Content Safety",
-        description: "Multi-modal content filtering for text, images, and prompts.",
+        description: "Content filtering for text, images and prompts; Foundry also applies guardrails at agent level. Current product name unverified.",
         icon: Shield,
         color: "red",
         link: "/services/content-safety",
@@ -304,20 +481,12 @@ const azureServices: ServiceCategory[] = [
         features: ["Application Insights", "Log Analytics", "Metrics explorer", "Alerts"]
       },
       {
-        name: "Azure AI Foundry Tracing",
-        description: "Built-in tracing for prompt flow and agent execution with OpenTelemetry.",
+        name: "Foundry Tracing and Evaluations",
+        description: "Integrated tracing, evaluations and safety controls (GA); multi-turn evaluation and Agent Optimizer (GA) in the continuous improvement loop.",
         icon: Eye,
         color: "purple",
         link: "/services/foundry-tracing",
-        features: ["LLM tracing", "Token tracking", "Latency analysis", "Span visualization"]
-      },
-      {
-        name: "Azure AI Evaluation",
-        description: "Built-in evaluators for quality, safety, and performance assessment.",
-        icon: MessageSquare,
-        color: "cyan",
-        link: "/services/azure-eval",
-        features: ["Quality metrics", "Safety evaluation", "Groundedness", "Custom evaluators"]
+        features: ["Agent tracing", "Multi-turn evaluation", "Safety evaluation (preview)", "Agent Optimizer"]
       }
     ]
   }
@@ -332,23 +501,22 @@ interface ComparisonRow {
 }
 
 const comparisonData: ComparisonRow[] = [
-  { category: "Models", capability: "First-party models", aws: { service: "Nova 2, Titan", rating: "good" }, azure: { service: "None (partner only)", rating: "none" }, notes: "AWS has proprietary models; Azure relies on OpenAI partnership" },
-  { category: "Models", capability: "OpenAI models", aws: { service: "Via API Gateway", rating: "fair" }, azure: { service: "Azure OpenAI", rating: "best" }, notes: "Azure has exclusive enterprise access to latest OpenAI models" },
-  { category: "Models", capability: "Open source models", aws: { service: "Llama, Mistral, Cohere", rating: "best" }, azure: { service: "Meta, Mistral (catalog)", rating: "good" }, notes: "Bedrock has broader OSS model selection" },
-  { category: "Models", capability: "Model variety", aws: { service: "30+ models", rating: "best" }, azure: { service: "15+ models", rating: "good" }, notes: "Bedrock offers more model providers" },
-  { category: "Agents", capability: "Agent runtime", aws: { service: "AgentCore", rating: "best" }, azure: { service: "AI Agent Service", rating: "good" }, notes: "AgentCore is more mature with memory & governance" },
-  { category: "Agents", capability: "Agent SDK", aws: { service: "Strands (Python)", rating: "good" }, azure: { service: "Semantic Kernel (multi-lang)", rating: "best" }, notes: "SK supports .NET, Python, Java; Strands is Python-only" },
-  { category: "Agents", capability: "Multi-agent orchestration", aws: { service: "Strands Swarm", rating: "good" }, azure: { service: "AutoGen integration", rating: "good" }, notes: "Both support multi-agent patterns" },
-  { category: "RAG", capability: "Managed RAG", aws: { service: "Knowledge Bases", rating: "best" }, azure: { service: "On Your Data", rating: "good" }, notes: "AWS KB has more advanced chunking strategies" },
-  { category: "RAG", capability: "Vector search", aws: { service: "OpenSearch, Aurora", rating: "good" }, azure: { service: "AI Search", rating: "best" }, notes: "Azure AI Search has superior hybrid search" },
-  { category: "RAG", capability: "GraphRAG", aws: { service: "Neptune, Bedrock KB", rating: "best" }, azure: { service: "Cosmos DB, GraphRAG", rating: "good" }, notes: "AWS has deeper graph integration with KB" },
-  { category: "Safety", capability: "Content filtering", aws: { service: "Bedrock Guardrails", rating: "best" }, azure: { service: "Content Safety", rating: "best" }, notes: "Both offer comprehensive content filtering" },
-  { category: "Safety", capability: "PII detection", aws: { service: "Guardrails + Comprehend", rating: "best" }, azure: { service: "Content Safety", rating: "good" }, notes: "AWS has more granular PII controls" },
-  { category: "Safety", capability: "Prompt injection defense", aws: { service: "Guardrails", rating: "good" }, azure: { service: "Prompt Shields", rating: "best" }, notes: "Azure Prompt Shields is more specialized" },
-  { category: "Ops", capability: "LLM tracing", aws: { service: "X-Ray + AgentCore", rating: "good" }, azure: { service: "Foundry Tracing", rating: "best" }, notes: "Foundry has purpose-built LLM traces" },
-  { category: "Ops", capability: "Evaluation", aws: { service: "AgentCore Evaluators", rating: "best" }, azure: { service: "AI Evaluation", rating: "good" }, notes: "AgentCore has more built-in evaluators" },
-  { category: "Enterprise", capability: "M365 integration", aws: { service: "Via connectors", rating: "fair" }, azure: { service: "Native Graph API", rating: "best" }, notes: "Azure has native Microsoft 365 integration" },
-  { category: "Enterprise", capability: "Fine-tuning", aws: { service: "RFT, Distillation", rating: "best" }, azure: { service: "GPT fine-tuning", rating: "good" }, notes: "AWS RFT offers automated RLHF" },
+  { category: "Models", capability: "First-party models", aws: { service: "Nova 2 Lite, Amazon Ergo (open weights)", rating: "good" }, azure: { service: "Microsoft MAI models", rating: "good" }, notes: "Both clouds now ship first-party models" },
+  { category: "Models", capability: "OpenAI models", aws: { service: "Bedrock (GPT-6.2 Astra and Sol listed; Daybreak variants for eligible customers; gpt-oss)", rating: "good" }, azure: { service: "Foundry Models (first-party)", rating: "best" }, notes: "OpenAI models are first-party on Foundry and now in the Bedrock catalog; check model-by-model availability" },
+  { category: "Models", capability: "Claude models", aws: { service: "Bedrock; on-premises via AWS AI Factories", rating: "best" }, azure: { service: "Foundry Models", rating: "good" }, notes: "Claude is on both; on-premises Claude is AWS only (HIPAA status not determined)" },
+  { category: "Models", capability: "Model breadth", aws: { service: "19 providers incl. Anthropic, OpenAI, xAI", rating: "good" }, azure: { service: "11,000+ models (Foundry Models)", rating: "good" }, notes: "Check per-model, per-Region availability, not counts" },
+  { category: "Agents", capability: "Agent runtime", aws: { service: "AgentCore", rating: "good" }, azure: { service: "Foundry Agent Service", rating: "good" }, notes: "Both GA; Bedrock Agents Classic is reported in maintenance" },
+  { category: "Agents", capability: "Agent SDK", aws: { service: "Strands (Python, TypeScript)", rating: "good" }, azure: { service: "Microsoft Agent Framework", rating: "good" }, notes: "Microsoft Agent Framework superseded Semantic Kernel and AutoGen (both legacy) for agents; Strands ships Python and TypeScript SDKs" },
+  { category: "Agents", capability: "Agent identity", aws: { service: "AgentCore Identity; IAM for agents (preview)", rating: "good" }, azure: { service: "Entra Agent ID", rating: "good" }, notes: "Each agent should act under its own revocable identity" },
+  { category: "Agents", capability: "Policy outside the model", aws: { service: "AgentCore Policy (GA); Greenlight (preview)", rating: "best" }, azure: { service: "Foundry agent-level guardrails; Agent 365", rating: "good" }, notes: "AWS has a GA Cedar policy engine on tool calls" },
+  { category: "RAG", capability: "Managed RAG", aws: { service: "Bedrock Managed Knowledge Base (GA) / Knowledge Bases", rating: "good" }, azure: { service: "Foundry IQ", rating: "good" }, notes: "Managed KB for S3, SharePoint, Confluence; Foundry IQ for Microsoft 365-centric estates" },
+  { category: "RAG", capability: "Vector storage", aws: { service: "S3 Vectors, OpenSearch", rating: "good" }, azure: { service: "Azure AI Search (name unverified)", rating: "good" }, notes: "S3 Vectors for low cost at scale; OpenSearch for high QPS or hybrid search" },
+  { category: "Document AI", capability: "OCR and document extraction", aws: { service: "Textract; Bedrock Data Automation", rating: "good" }, azure: { service: "Document Intelligence; Content Understanding", rating: "good" }, notes: "Core payer workload (claims, faxes, EOBs). Pick on a labeled golden set, not on demos" },
+  { category: "Safety", capability: "Content filtering", aws: { service: "Bedrock Guardrails", rating: "good" }, azure: { service: "Content Safety (name unverified)", rating: "good" }, notes: "Filters reduce risk; they do not stop indirect prompt injection" },
+  { category: "Ops", capability: "Evaluation", aws: { service: "AgentCore Evaluations (GA)", rating: "good" }, azure: { service: "Foundry evaluations (GA)", rating: "good" }, notes: "Validate any LLM judge against human labels" },
+  { category: "Ops", capability: "Spend control", aws: { service: "Bedrock Gateway (gated preview)", rating: "fair" }, azure: { service: "Agent 365 cost management (preview)", rating: "fair" }, notes: "Both in preview; keep PHI off preview features" },
+  { category: "Enterprise", capability: "Microsoft 365 integration", aws: { service: "Via connectors", rating: "fair" }, azure: { service: "Native Graph API, Foundry IQ", rating: "best" }, notes: "Azure has native Microsoft 365 integration" },
+  { category: "Enterprise", capability: "HIPAA mechanics", aws: { service: "BAA via AWS Artifact; eligible list", rating: "good" }, azure: { service: "BAA in Product Terms by default", rating: "good" }, notes: "A BAA covers only listed services; preview features are generally out of scope" },
 ];
 
 function RatingBadge({ rating, testId }: { rating: "best" | "good" | "fair" | "none"; testId?: string }) {
@@ -410,11 +578,19 @@ function ServiceGrid({ services, vendor }: { services: ServiceCategory[]; vendor
                   <CardHeader className="pb-2">
                     <div className="flex items-center gap-3">
                       <Icon className={`w-6 h-6 ${iconColors[service.color]}`} />
-                      <CardTitle className="text-lg">{service.name}</CardTitle>
+                      <CardTitle className="text-lg">{service.name}{UPDATED_SERVICES.has(service.name) && <> <NewBadge kind="updated" /></>}</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">{service.description}</p>
+                    <p className="text-sm text-muted-foreground mb-3">{service.description}</p>
+                    {(() => {
+                      const h = service.hipaa ?? (vendor === "azure" ? "check" : undefined);
+                      return h ? (
+                        <Badge className={`${HIPAA_LABEL[h].cls} text-[10px] mb-3`} data-testid={`badge-hipaa-${vendor}-${service.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                          {HIPAA_LABEL[h].text}
+                        </Badge>
+                      ) : null;
+                    })()}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {service.features.map((feature, idx) => (
                         <Badge 
@@ -458,18 +634,23 @@ export default function ServicesCatalog() {
     <PageLayout>
       <ContentPage
         title="Cloud AI Services Catalog"
-        subtitle="Complete guide to AWS and Azure services for building, deploying, and operating enterprise AI agents."
+        subtitle="AWS and Azure services for building, deploying and operating enterprise AI agents (December 2026). For GCP and Databricks, see the Cloud Services Guide."
         badge="Multi-Cloud Reference"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services/catalog" },
         ]}
       >
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Rewritten against the December 2026 cloud dossier. <Link href="/executive/tech/cloud" className="text-purple-400 hover:text-purple-300">Cloud Services Guide (AWS, Azure, GCP, Databricks)</Link></span>
+        </div>
         <TLDRBox points={[
-          "AWS excels in model variety (30+), managed agent runtime (AgentCore), and advanced RAG (Knowledge Bases)",
-          "Azure leads in OpenAI access, Microsoft 365 integration, and enterprise ecosystem",
-          "Both offer strong safety controls: Bedrock Guardrails vs Content Safety",
-          "Choose based on existing cloud investment and specific capability needs"
+          "Both clouds now host OpenAI and Claude models and ship first-party models (Nova 2 and Ergo; MAI)",
+          "AWS: AgentCore with GA Policy and Evaluations, Managed Knowledge Base, S3 Vectors, Textract and Bedrock Data Automation for documents",
+          "Each AWS card shows its status on the AWS HIPAA eligible list (2026-11-16); new and preview services are not listed, so keep PHI off them",
+          "Azure: Foundry Agent Service, Entra Agent ID, Foundry IQ and native Microsoft 365 integration",
+          "Choose by where your data, identity and BAA already live, then check per-model, per-Region availability"
         ]} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-8" data-testid="services-tabs">
@@ -495,8 +676,7 @@ export default function ServicesCatalog() {
                 <span className="font-semibold text-orange-300" data-testid="text-aws-title">Amazon Web Services</span>
               </div>
               <p className="text-sm text-muted-foreground" data-testid="text-aws-summary">
-                AWS offers the most comprehensive agentic AI stack with Amazon Bedrock, AgentCore, and 30+ foundation models. 
-                Best for organizations wanting model flexibility and deep AWS integration.
+                Bedrock (19 model providers), AgentCore for agents, Managed Knowledge Base for RAG. Best for organizations whose data and BAA are already on AWS.
               </p>
             </div>
             <ServiceGrid services={awsServices} vendor="aws" />
@@ -509,8 +689,7 @@ export default function ServicesCatalog() {
                 <span className="font-semibold text-blue-300" data-testid="text-azure-title">Microsoft Azure</span>
               </div>
               <p className="text-sm text-muted-foreground" data-testid="text-azure-summary">
-                Azure provides tight integration with Microsoft 365 and exclusive access to the latest OpenAI models. 
-                Best for enterprises invested in the Microsoft ecosystem.
+                Microsoft Foundry with first-party OpenAI models, Foundry Agent Service and Entra Agent ID. Best for Microsoft 365, Entra and Fabric-centric enterprises.
               </p>
             </div>
             <ServiceGrid services={azureServices} vendor="azure" />
@@ -518,9 +697,9 @@ export default function ServicesCatalog() {
 
           <TabsContent value="compare">
             <div className="mb-6">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">AWS vs Azure: Feature Comparison</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground">AWS vs Azure: Feature Comparison <NewBadge kind="updated" /></h2>
               <p className="text-muted-foreground mb-4">
-                Detailed comparison of AI capabilities across both cloud platforms. Filter by category to focus on specific areas.
+                Ratings are a judgment of fit, not a benchmark. Filter by category.
               </p>
               
               <div className="flex flex-wrap gap-2 mb-6">
@@ -606,19 +785,19 @@ export default function ServicesCatalog() {
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li className="flex items-start gap-2" data-testid="item-aws-reason-0">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>You need access to 30+ foundation models from multiple providers</span>
+                      <span>Your data, identity and BAA are already on AWS</span>
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-aws-reason-1">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>Enterprise-grade agent runtime with memory and governance (AgentCore)</span>
+                      <span>You want GA policy enforcement outside the model (AgentCore Policy)</span>
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-aws-reason-2">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>Advanced RAG with Knowledge Bases and GraphRAG patterns</span>
+                      <span>Simple enterprise RAG via Managed Knowledge Base</span>
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-aws-reason-3">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>Automated RLHF with Reinforcement Fine-tuning</span>
+                      <span>You need Claude on-premises (AI Factories) or Ergo open weights</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -629,13 +808,13 @@ export default function ServicesCatalog() {
                   <CardTitle className="text-lg flex items-center gap-2">
                     <Cloud className="w-5 h-5 text-blue-400" />
                     Choose Azure When
-                  </CardTitle>
+                   <NewBadge kind="updated" /></CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="text-sm text-muted-foreground space-y-2">
                     <li className="flex items-start gap-2" data-testid="item-azure-reason-0">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>You need exclusive access to latest OpenAI models (o1, o3)</span>
+                      <span>You want OpenAI models first-party, with Entra Agent ID</span>
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-azure-reason-1">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
@@ -643,7 +822,7 @@ export default function ServicesCatalog() {
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-azure-reason-2">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
-                      <span>Multi-language SDK support (.NET, Java, Python)</span>
+                      <span>Fabric and OneLake are the client's data platform, so agents sit next to the data</span>
                     </li>
                     <li className="flex items-start gap-2" data-testid="item-azure-reason-3">
                       <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
@@ -677,6 +856,7 @@ export default function ServicesCatalog() {
                 <div className="flex flex-wrap gap-2">
                   <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-aws-basic-0">Bedrock</Badge>
                   <Badge className="bg-green-500/20 text-green-300" data-testid="badge-stack-aws-basic-1">Strands</Badge>
+                  <Badge className="bg-rose-500/20 text-rose-300">AgentCore Policy</Badge>
                   <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-aws-basic-2">AgentCore</Badge>
                   <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-aws-basic-3">CloudWatch</Badge>
                 </div>
@@ -688,16 +868,16 @@ export default function ServicesCatalog() {
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Cloud className="w-4 h-4 text-blue-400" />
                   Azure Basic Agent Stack
-                </CardTitle>
+                 <NewBadge kind="updated" /></CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4" data-testid="text-pattern-azure-basic-desc">
                   Minimal setup for production agents on Azure
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-azure-basic-0">Azure OpenAI</Badge>
-                  <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-azure-basic-1">Semantic Kernel</Badge>
-                  <Badge className="bg-cyan-500/20 text-cyan-300" data-testid="badge-stack-azure-basic-2">AI Search</Badge>
+                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-azure-basic-0">Foundry Models</Badge>
+                  <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-azure-basic-1">Microsoft Agent Framework</Badge>
+                  <Badge className="bg-cyan-500/20 text-cyan-300" data-testid="badge-stack-azure-basic-2">Foundry Agent Service</Badge>
                   <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-azure-basic-3">Monitor</Badge>
                 </div>
               </CardContent>
@@ -715,8 +895,8 @@ export default function ServicesCatalog() {
                   Document-grounded agents with governance
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-aws-rag-0">Bedrock + KB</Badge>
-                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-aws-rag-1">OpenSearch</Badge>
+                  <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-aws-rag-0">Managed Knowledge Base</Badge>
+                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-aws-rag-1">S3 Vectors or OpenSearch</Badge>
                   <Badge className="bg-red-500/20 text-red-300" data-testid="badge-stack-aws-rag-2">Guardrails</Badge>
                   <Badge className="bg-yellow-500/20 text-yellow-300" data-testid="badge-stack-aws-rag-3">IAM</Badge>
                 </div>
@@ -735,8 +915,8 @@ export default function ServicesCatalog() {
                   Document-grounded agents with M365 integration
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-azure-rag-0">Azure OpenAI</Badge>
-                  <Badge className="bg-cyan-500/20 text-cyan-300" data-testid="badge-stack-azure-rag-1">AI Search</Badge>
+                  <Badge className="bg-blue-500/20 text-blue-300" data-testid="badge-stack-azure-rag-0">Foundry Models</Badge>
+                  <Badge className="bg-cyan-500/20 text-cyan-300" data-testid="badge-stack-azure-rag-1">Foundry IQ</Badge>
                   <Badge className="bg-purple-500/20 text-purple-300" data-testid="badge-stack-azure-rag-2">Graph API</Badge>
                   <Badge className="bg-red-500/20 text-red-300" data-testid="badge-stack-azure-rag-3">Content Safety</Badge>
                 </div>

@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,98 +8,98 @@ import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import { Network, Brain, Wrench, Bot, Shield, Zap, Database, Lock, Key, Eye, Filter, DollarSign, Search, Globe, Server, Cloud } from "lucide-react";
 
-const litellmCode = `# LiteLLM Gateway Configuration
+const litellmCode = `# LiteLLM SDK call: one API across providers
 from litellm import completion
 
-# Unified API for multiple providers
 response = completion(
-    model="bedrock/anthropic.claude-3-sonnet",
+    model="bedrock/<your-claude-sonnet-5-5-bedrock-model-id>",  # placeholder: copy from the Bedrock console
     messages=[{"role": "user", "content": "Hello!"}],
-    # Automatic fallback to alternative models
-    fallbacks=["bedrock/amazon.titan-text-express", "openai/gpt-4"],
-    # Cost tracking and budget enforcement
-    metadata={"user_id": "user_123", "team": "engineering"},
-    # Rate limiting
-    max_tokens=1000
+    # Fallback to alternative models if the primary fails
+    fallbacks=["bedrock/<your-nova-2-lite-or-ergo-model-id>"],
+    # Tags used for cost attribution in the proxy's spend logs
+    metadata={"user_id": "user_123", "team": "claims-analytics"},
+    # Caps the length of this one answer; it is NOT a rate limit or a budget
+    max_tokens=1000,
 )`;
 
-const mcpServerCode = `# MCP Tool Server Registration
-from bedrock_agentcore.tools import MCPToolServer
+const litellmProxyCode = `# LiteLLM proxy config.yaml: limits live in the proxy, not in the app
+model_list:
+  - model_name: claude-sonnet
+    litellm_params:
+      model: bedrock/<your-claude-sonnet-5-5-bedrock-model-id>
+      rpm: 300          # requests per minute for this deployment
+      tpm: 400000       # tokens per minute for this deployment
 
-# Register tools with the Tool Gateway
-tool_server = MCPToolServer(
-    name="enterprise-tools",
-    version="1.0.0",
-    tools=[
-        {
-            "name": "search_documents",
-            "description": "Search internal documents",
-            "inputSchema": {
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL   # spend tracking per key and team
+
+# Per-team budgets and rate limits are set when you create the team or key, e.g.
+# POST /team/new {"team_alias": "client-a", "max_budget": 500, "budget_duration": "30d",
+#                 "rpm_limit": 100, "tpm_limit": 200000}`;
+
+const gatewayTargetCode = `{
+  "name": "claims-tools",
+  "targetConfiguration": {
+    "mcp": {
+      "lambda": {
+        "lambdaArn": "arn:aws:lambda:us-east-1:<account-id>:function:claims-tools",
+        "toolSchema": {
+          "inlinePayload": [
+            {
+              "name": "get_claim_status",
+              "description": "Read-only. Return status and pend reason for one claim.",
+              "inputSchema": {
                 "type": "object",
-                "properties": {
-                    "query": {"type": "string"},
-                    "filters": {"type": "object"}
-                }
+                "properties": { "claim_id": { "type": "string" } },
+                "required": ["claim_id"]
+              }
             }
-        },
-        {
-            "name": "create_ticket",
-            "description": "Create a support ticket",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "title": {"type": "string"},
-                    "description": {"type": "string"},
-                    "priority": {"type": "string", "enum": ["low", "medium", "high"]}
-                }
-            }
+          ]
         }
-    ]
-)
+      }
+    }
+  },
+  "credentialProviderConfigurations": [
+    { "credentialProviderType": "GATEWAY_IAM_ROLE" }
+  ]
+}`;
 
-# Tools are now discoverable via semantic search
-tool_server.start(port=8080)`;
+const agentCardCode = `// A2A 1.0 Agent Card, served at /.well-known/agent-card.json
+{
+  "name": "Medical Policy Agent",
+  "description": "Answers coverage questions from the plan's published medical policies, with citations.",
+  "version": "2.3.0",
+  "supportedInterfaces": [
+    { "url": "https://agents.example.com/a2a/v1", "protocolBinding": "JSONRPC", "protocolVersion": "1.0" }
+  ],
+  "capabilities": { "streaming": true, "pushNotifications": false },
+  "securitySchemes": {
+    "corp-oidc": { "openIdConnectSecurityScheme": { "openIdConnectUrl": "https://login.example.com/.well-known/openid-configuration" } }
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    { "id": "coverage-lookup", "name": "Coverage lookup", "description": "Find the policy and criteria for a procedure code.", "tags": ["medical-policy"] }
+  ],
+  "signatures": [ { "protected": "<JWS header>", "signature": "<JWS signature>" } ]
+}`;
 
-const a2aProtocolCode = `# A2A Protocol Implementation
-import asyncio
-from bedrock_agentcore.a2a import AgentCard, A2AClient
-
-# Define agent capabilities
-research_agent = AgentCard(
-    name="research-agent",
-    description="Specialized in information gathering and analysis",
-    capabilities=["web_search", "document_analysis", "summarization"],
-    endpoint="https://agents.example.com/research"
-)
-
-async def delegate_research_task():
-    # Agent-to-Agent communication
-    client = A2AClient()
-    
-    # Capability-based agent discovery
-    agents = client.discover(capabilities=["document_analysis"])
-    
-    # Delegate task to specialized agent
-    result = await client.delegate(
-        agent=research_agent,
-        task="Analyze Q3 earnings reports for tech sector",
-        context={
-            "requester": "planning-agent",
-            "priority": "high",
-            "deadline": "2024-01-15"
-        }
-    )
-    return result
-
-# Run the async function
-result = asyncio.run(delegate_research_task())`;
+// ContentPage wraps children in .prose, whose pre styles give code a dark background in light mode.
+function GatewayCode(props: ComponentProps<typeof CodeBlock>) {
+  return (
+    <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words">
+      <CodeBlock {...props} />
+    </div>
+  );
+}
 
 export default function Gateways() {
   return (
     <PageLayout>
       <ContentPage
         title="Gateway Patterns"
-        subtitle="Architecture for building scalable, secure, and manageable agent systems at enterprise scale."
+        subtitle="Gateways are where you enforce identity, policy, spend and logging between agents and the models, tools and other agents they call."
         badge="Session 2: Scaling Agentic AI"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -108,7 +110,7 @@ export default function Gateways() {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Why Gateways Matter</h2>
           <p className="text-muted-foreground mb-6">
-            The gateway pattern is fundamental to building scalable, secure, and manageable agent systems. Gateways serve as the control plane, sitting between agents and the resources they consume.
+            An agent's own instructions can be overridden by a prompt injection; a gateway cannot. Put identity, policy, budgets and audit logs in the gateway, between agents and the models, tools and other agents they call.
           </p>
           
           <div className="grid gap-4 md:grid-cols-3 mb-8">
@@ -119,13 +121,66 @@ export default function Gateways() {
             ].map((item) => (
               <Card key={item.label} className="border-border/50 text-center">
                 <CardContent className="pt-6">
-                  <item.icon className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                  <h4 className="font-medium">{item.label}</h4>
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <item.icon className="w-8 h-8 text-purple-400 shrink-0" />
+                    <h4 className="font-medium">{item.label}</h4>
+                  </div>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-gateway-products">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Gateway Products in December 2026 <NewBadge /></h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Product</th>
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Gateway type</th>
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">Status</th>
+                  <th className="text-left py-3 px-4 font-semibold text-foreground">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["AgentCore Gateway (AWS)", "Tool", "GA (Oct 2025); HIPAA eligible as part of AgentCore", "Turns APIs (OpenAPI) and Lambda into MCP tools; semantic tool search; OAuth to targets"],
+                  ["AgentCore Policy (AWS)", "Tool policy", "GA 2026-03-03", "Cedar rules evaluated at the gateway for every tool call, outside the agent's code"],
+                  ["Amazon Bedrock Gateway (AWS)", "Model", "Gated preview (2026-12-01); not HIPAA eligible yet", "Dollar spend limits per user, group or IAM role across Bedrock models; smart routing within a model family"],
+                  ["AWS IAM for agents", "Identity", "Preview (2026-12-01)", "Each agent gets its own identity, usable in IAM policies and visible in CloudTrail"],
+                  ["Agent Gateway (Google Cloud)", "Tool and agent", "Announced 2026-04-22", "Gateway on Gemini Enterprise Agent Platform with Agent Identity and Agent Registry"],
+                  ["Unity AI Gateway (Databricks)", "Model and tool", "Announced June 2026; GA status to confirm", "Governs model and MCP traffic under Unity Catalog permissions"],
+                  ["LiteLLM (open source)", "Model", "Self-hosted", "One API across providers, budgets and rate limits per key and team; you run and patch it"],
+                ].map(([p, t, st, d]) => (
+                  <tr key={p} className="border-b border-border/50 align-top">
+                    <td className="py-3 px-4 font-medium text-foreground">{p}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{t}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{st}</td>
+                    <td className="py-3 px-4 text-muted-foreground">{d}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mb-12" data-testid="section-gateway-hipaa">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">
+            <Shield className="w-6 h-6 text-green-400" />
+            Gateways Under HIPAA <NewBadge />
+          </h2>
+          <Card className="border-green-500/30 bg-green-500/5">
+            <CardContent className="pt-6">
+              <FeatureList features={[
+                "The PHI boundary sits at the gateway: redact PHI from request and response logs, and keep PHI out of prompt caches and third-party proxies that are not under a BAA",
+                "Set spend caps per client engagement and per team, so one runaway agent cannot consume another client's budget",
+                "Bedrock Gateway, AWS Greenlight and other preview features are not on the AWS HIPAA eligible list (updated 2026-11-16): keep them away from PHI until listed",
+                "A self-hosted proxy such as LiteLLM is your own system to secure, patch and audit; for a regulated client, weigh it against managed options (AgentCore Gateway, and Bedrock Gateway once it is GA and eligible)",
+              ]} />
+            </CardContent>
+          </Card>
         </section>
 
         <section className="mb-12">
@@ -138,7 +193,7 @@ export default function Gateways() {
                   <Brain className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl">LLM Gateway</CardTitle>
+                  <CardTitle className="text-xl">LLM Gateway <NewBadge kind="updated" /></CardTitle>
                   <Badge className="mt-1 bg-purple-500/20 text-purple-300">Foundation Models</Badge>
                 </div>
               </div>
@@ -214,7 +269,8 @@ export default function Gateways() {
                 </div>
               </div>
               
-              <CodeBlock code={litellmCode} language="python" title="LiteLLM Gateway Example" />
+              <GatewayCode code={litellmCode} language="python" title="LiteLLM SDK Example" />
+              <GatewayCode code={litellmProxyCode} language="yaml" title="Budgets and Rate Limits in the Proxy" />
             </CardContent>
           </Card>
 
@@ -247,7 +303,7 @@ export default function Gateways() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Tool Gateway</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Tool Gateway <NewBadge kind="updated" /></h2>
           
           <Card className="border-blue-500/30 bg-blue-500/5 mb-6">
             <CardHeader>
@@ -263,7 +319,7 @@ export default function Gateways() {
             </CardHeader>
             <CardContent className="space-y-6">
               <p className="text-muted-foreground">
-                Manages agent access to external tools, APIs, and services with policy controls and standardized integration via MCP (Model Context Protocol).
+                Manages agent access to tools over MCP. Current MCP spec: 2026-07-28 (stateless, with a mandatory server/discover call), governed by the Agentic AI Foundation (AAIF) under the Linux Foundation. MCP tool annotations such as read-only or destructive are hints from the server, not enforcement, so the gateway must enforce policy.
               </p>
               
               <div className="grid gap-4 md:grid-cols-3">
@@ -297,21 +353,24 @@ export default function Gateways() {
                     MCP Support
                   </h4>
                   <FeatureList features={[
-                    "Standard tool protocol",
+                    "MCP spec 2026-07-28",
                     "Schema validation",
-                    "Error handling",
-                    "Retry policies"
+                    "Policy check per call (Cedar)",
+                    "12-month deprecation window"
                   ]} />
                 </div>
               </div>
               
-              <CodeBlock code={mcpServerCode} language="python" title="MCP Tool Server Registration" />
+              <GatewayCode code={gatewayTargetCode} language="json" title="AgentCore Gateway Lambda Target (create_gateway_target body)" />
+              <p className="text-sm text-muted-foreground">
+                Agents see this tool on the gateway's MCP endpoint, prefixed with the target name. An OpenAPI spec can be a target the same way, and AgentCore Policy (Cedar) checks each call before it reaches the Lambda.
+              </p>
             </CardContent>
           </Card>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">A2A Gateway (Agent-to-Agent)</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">A2A Gateway (Agent-to-Agent) <NewBadge kind="updated" /></h2>
           
           <Card className="border-cyan-500/30 bg-cyan-500/5 mb-6">
             <CardHeader>
@@ -327,7 +386,7 @@ export default function Gateways() {
             </CardHeader>
             <CardContent className="space-y-6">
               <p className="text-muted-foreground">
-                Enables secure communication between specialized agents using the A2A Protocol with capability-based discovery and delegation.
+                A2A connects agents owned by different teams or vendors. A2A 1.0 shipped in March 2026 (signed Agent Cards, multi-tenancy, multiple transports); v1.0.1 followed in May 2026, and the project moved into AAIF in August 2026. Each agent publishes an Agent Card that says what it can do and how to authenticate. Use A2A across team or vendor boundaries; inside one system, subagents are simpler.
               </p>
               
               <div className="grid gap-4 md:grid-cols-3">
@@ -337,8 +396,8 @@ export default function Gateways() {
                     Agent Discovery
                   </h4>
                   <FeatureList features={[
-                    "Capability-based search",
-                    "Agent card registry",
+                    "Agent Cards at /.well-known/agent-card.json",
+                    "Agent registry (e.g. Google Agent Registry)",
                     "Load balancing",
                     "Health monitoring"
                   ]} />
@@ -349,8 +408,8 @@ export default function Gateways() {
                     Security
                   </h4>
                   <FeatureList features={[
-                    "Mutual authentication",
-                    "Context boundary enforcement",
+                    "Signed Agent Cards (JWS)",
+                    "Auth per securitySchemes (OIDC, OAuth)",
                     "Permission scoping",
                     "Delegation chains"
                   ]} />
@@ -369,7 +428,7 @@ export default function Gateways() {
                 </div>
               </div>
               
-              <CodeBlock code={a2aProtocolCode} language="python" title="A2A Protocol Implementation" />
+              <GatewayCode code={agentCardCode} language="json" title="A2A 1.0 Agent Card" />
             </CardContent>
           </Card>
         </section>
@@ -391,7 +450,7 @@ export default function Gateways() {
                   "Use least-privilege access for all agents",
                   "Enable comprehensive audit logging",
                   "Encrypt all inter-gateway communication",
-                  "Use Bedrock Guardrails for content filtering"
+                  "Use Bedrock Guardrails for content filtering and AgentCore Policy for tool calls"
                 ]} />
               </CardContent>
             </Card>
@@ -417,25 +476,7 @@ export default function Gateways() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Sage UK Case Study: Agent Mesh Architecture</h2>
-          <Card className="border-border/50">
-            <CardContent className="pt-6">
-              <p className="text-muted-foreground mb-4">
-                Enterprise case study demonstrating how multiple specialized agents can work together through a mesh architecture to solve complex business problems.
-              </p>
-              <FeatureList features={[
-                "Multiple specialized agents collaborate through A2A gateway",
-                "Centralized policy enforcement for compliance",
-                "Distributed tracing across agent boundaries",
-                "Shared memory with namespace isolation",
-                "Cost attribution per business unit"
-              ]} />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Implementation Tips</h2>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Implementation Tips <NewBadge kind="updated" /></h2>
           
           <Card className="border-border/50">
             <CardContent className="pt-6">
@@ -446,10 +487,10 @@ export default function Gateways() {
                     Quick Wins
                   </h4>
                   <FeatureList features={[
-                    "Start with LiteLLM for model gateway",
-                    "Use AgentCore Identity for OAuth 2.0",
-                    "Tag all requests for cost allocation",
-                    "Enable OpenTelemetry tracing"
+                    "Put tools behind AgentCore Gateway and Cedar policy before adding more agents",
+                    "Use AgentCore Identity for OAuth to downstream systems",
+                    "Tag every request with client, team and agent for cost allocation",
+                    "Choose managed (AgentCore Gateway, Bedrock Gateway when GA) or self-hosted (LiteLLM) deliberately"
                   ]} />
                 </div>
                 <div>
@@ -460,8 +501,8 @@ export default function Gateways() {
                   <FeatureList features={[
                     "Secrets Manager for API keys",
                     "ElastiCache for response caching",
-                    "CloudWatch for monitoring",
-                    "X-Ray for distributed tracing"
+                    "AgentCore Observability and CloudWatch for monitoring",
+                    "OpenTelemetry (AWS Distro for OpenTelemetry) for distributed tracing"
                   ]} />
                 </div>
               </div>

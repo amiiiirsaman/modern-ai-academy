@@ -23,7 +23,8 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, name?: string) => Promise<void>;
+  /** Resolves to "pending" when the account waits for admin approval (no sign-in). */
+  register: (email: string, password: string, name?: string) => Promise<"pending" | "signed-in">;
   logout: () => void;
   updateUser: (updates: Partial<User>) => Promise<void>;
 }
@@ -106,9 +107,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error(data.error || "Registration failed");
     }
 
+    if (data.pending || !data.token) return "pending";
     localStorage.setItem("auth_token", data.token);
     setToken(data.token);
     setUser(data.user);
+    return "signed-in";
   };
 
   const logout = () => {

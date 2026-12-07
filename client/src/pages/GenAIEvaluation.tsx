@@ -1,23 +1,31 @@
+import { Link } from "wouter";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap, ChevronRight, Sparkles, Code, Calculator, Brain, FileText, MessageSquare, Shield, Globe, Cpu } from "lucide-react";
+import { NewBadge } from "@/components/NewBadge";
+import { BarChart3, Trophy, CheckCircle2, Lightbulb, TrendingUp, AlertTriangle, Zap, ChevronRight, Sparkles, Scale, ShieldCheck, Pin, ListChecks } from "lucide-react";
+
+/*
+ * Benchmark status, judge calibration guidance and model lifecycle dates as of 2026-12-06.
+ * Source: docs/investigations/industry-update-2026-12.md sections 1, 2, 3.3 and 7.
+ */
+const EVAL_AS_OF = "2026-12-06";
 
 const tips = [
-  { icon: Lightbulb, title: "LLM-as-Judge", desc: "Use GPT-5 or Claude Opus 4.5 to evaluate outputs - correlates 85-95% with human judgment", color: "text-violet-400" },
-  { icon: TrendingUp, title: "Multiple Metrics", desc: "Don't rely on single benchmarks - use MMLU + SWE-bench + human eval together", color: "text-purple-400" },
-  { icon: AlertTriangle, title: "Data Contamination", desc: "Benchmarks may be in training data - validate with held-out tests", color: "text-amber-400" },
-  { icon: Zap, title: "Arena Testing", desc: "LMSYS Chatbot Arena provides real user preferences via blind A/B testing", color: "text-cyan-400" },
+  { icon: Lightbulb, title: "Calibrate the Judge", desc: "An LLM judge is only trusted after it agrees with human labels, measured with Cohen's or Fleiss' kappa, not raw match rate.", color: "text-violet-400" },
+  { icon: TrendingUp, title: "Your Golden Set Beats Leaderboards", desc: "MMLU, GPQA Diamond and SWE-bench Verified are saturated. Decide on your own task data.", color: "text-purple-400" },
+  { icon: AlertTriangle, title: "Data Contamination", desc: "Public test sets leak into training data. Leaderboards moved to private test sets in 2026.", color: "text-amber-400" },
+  { icon: Zap, title: "Gate Every Release", desc: "No prompt, model or retrieval change ships unless the golden set passes its regression floor.", color: "text-cyan-400" },
 ];
 
 const metricComparison = [
   { metric: "BLEU Score", measures: "N-gram overlap", bestFor: "Translation", limitations: "Ignores semantics", range: "0-1 (higher better)" },
   { metric: "ROUGE", measures: "Recall vs reference", bestFor: "Summarization", limitations: "Ignores fluency", range: "0-1 (higher better)" },
   { metric: "Perplexity", measures: "Prediction quality", bestFor: "Language modeling", limitations: "Not task-specific", range: "Lower is better" },
-  { metric: "LLM-as-Judge", measures: "Overall quality", bestFor: "General evaluation", limitations: "Requires capable judge", range: "Custom rubric" },
+  { metric: "LLM-as-Judge", measures: "Overall quality", bestFor: "General evaluation", limitations: "Must be calibrated to human labels", range: "Custom rubric (0-5 or pass/fail)" },
 ];
 
 const evaluationToolsComparison = [
@@ -26,155 +34,30 @@ const evaluationToolsComparison = [
   { tool: "Evidently AI", llmJudge: "Yes", openSource: "Yes (Apache 2.0)", pricing: "Free / Cloud", highlights: "ML monitoring focus, data drift detection, dashboards, reports", bestFor: "Production monitoring, drift detection" },
   { tool: "Ragas", llmJudge: "Yes (RAG-focused)", openSource: "Yes", pricing: "Free", highlights: "RAG-specific: faithfulness, relevancy, context precision", bestFor: "RAG pipeline evaluation" },
   { tool: "LangSmith", llmJudge: "Yes", openSource: "No (SaaS)", pricing: "Free tier + paid", highlights: "LangChain integration, tracing, playground, datasets", bestFor: "LangChain users, debugging chains" },
+  { tool: "MLflow", llmJudge: "Yes", openSource: "Yes", pricing: "Free (open source)", highlights: "Judge calibration guidance, experiment tracking, model registry", bestFor: "Teams already on MLflow" },
   { tool: "Weights & Biases", llmJudge: "Via integrations", openSource: "No (SaaS)", pricing: "Free tier + paid", highlights: "Experiment tracking, prompts, model registry, team features", bestFor: "ML experiment tracking, prompt versioning" },
+  { tool: "Langfuse", llmJudge: "Yes", openSource: "Yes (core)", pricing: "Self-host free / Cloud", highlights: "Tracing, prompt management, datasets and evaluations; self-hosting keeps PHI traces in your account", bestFor: "Teams that must keep traces in their own cloud" },
+  { tool: "Arize Phoenix", llmJudge: "Yes", openSource: "Yes", pricing: "Free / Arize platform", highlights: "OpenTelemetry-based tracing, RAG and agent evaluation", bestFor: "OpenTelemetry-native observability" },
+  { tool: "Managed cloud evaluation", llmJudge: "Yes", openSource: "No (cloud service)", pricing: "Consumption", highlights: "AgentCore Evaluations (GA 2026-03), Foundry evaluations (GA), agent evaluation on Gemini Enterprise Agent Platform", bestFor: "Running evals inside the BAA-covered cloud account" },
 ];
 
-const benchmarkComparison = [
-  { benchmark: "MMLU", tests: "57 subjects knowledge", gpt5Score: "91.4%", claudeOpus45Score: "~88-90%", gemini3Score: "~90%", difficulty: "Moderate", bestFor: "General knowledge - use for broad capability assessment" },
-  { benchmark: "HumanEval", tests: "Python coding", gpt5Score: "~85%", claudeOpus45Score: "~88%", gemini3Score: "~82%", difficulty: "Moderate", bestFor: "Code generation - essential for dev tools" },
-  { benchmark: "SWE-bench Verified", tests: "Real GitHub issues", gpt5Score: "~65%", claudeOpus45Score: "72.7%", gemini3Score: "~60%", difficulty: "Hard", bestFor: "Production coding - most realistic coding metric" },
-  { benchmark: "GSM8K", tests: "Math word problems", gpt5Score: "~96%", claudeOpus45Score: "~95%", gemini3Score: "~95%", difficulty: "Easy", bestFor: "Basic reasoning - minimum bar for assistants" },
-  { benchmark: "MATH", tests: "Competition math", gpt5Score: "~75%", claudeOpus45Score: "~70%", gemini3Score: "~72%", difficulty: "Hard", bestFor: "Advanced reasoning - R&D, tutoring apps" },
-  { benchmark: "GPQA Diamond", tests: "Graduate science", gpt5Score: "~70%", claudeOpus45Score: "~68%", gemini3Score: "~75%", difficulty: "Very Hard", bestFor: "Expert knowledge - scientific applications" },
+const benchmarkStatus = [
+  { status: "Saturated or retired", benchmarks: "MMLU (excluded from scoring by mirrors), GPQA Diamond (low-to-mid 90s), ARC-AGI-1, SWE-bench Verified (OpenAI stopped reporting it in Feb 2026; frontier estimated 96-97%)", useIt: "Do not use to differentiate frontier models", source: "2026-08" },
+  { status: "Replaced", benchmarks: "Humanity's Last Exam replaced by HLE-Diamond in AA Index v5; GDPval-AA, SciCode, AA-LCR removed from the index (single source)", useIt: "Check which version a vendor quotes", source: "2026-10-27" },
+  { status: "Still informative", benchmarks: "Terminal-Bench 4.0, Terminal-Bench-Science, FrontierCode 2.0 (private, merge-worthiness), SWE-bench Pro, OSWorld 2.x, CritPt v2, AA-Omniscience, ARC-AGI-3 (scores disputed; do not quote)", useIt: "Agentic coding and computer use claims", source: "2026-10-27" },
 ];
 
-// Frontier Model Strengths Comparison
-const frontierModelStrengths = [
-  {
-    category: "Coding & Software Engineering",
-    icon: Code,
-    leader: "Claude Opus 4.5",
-    leaderColor: "text-orange-400",
-    summary: "Claude leads in real-world coding tasks",
-    details: [
-      { model: "Claude Opus 4.5", score: "72.7%", benchmark: "SWE-bench Verified", notes: "Best at multi-file refactoring, agentic coding" },
-      { model: "GPT-5", score: "~65%", benchmark: "SWE-bench Verified", notes: "Strong overall, good API integration" },
-      { model: "Gemini 3", score: "~60%", benchmark: "SWE-bench Verified", notes: "Improving rapidly, good codebase understanding" },
-    ],
-    userReports: "Developers report Claude excels at understanding large codebases, following complex instructions, and producing production-ready code with fewer iterations."
-  },
-  {
-    category: "Advanced Mathematics & Reasoning",
-    icon: Calculator,
-    leader: "GPT-5 / o1",
-    leaderColor: "text-green-400",
-    summary: "OpenAI reasoning models lead on competition math",
-    details: [
-      { model: "o1-preview", score: "83%", benchmark: "AIME", notes: "Chain-of-thought reasoning specialist" },
-      { model: "GPT-5", score: "~75%", benchmark: "MATH", notes: "Strong competition-level math" },
-      { model: "Gemini 3", score: "~72%", benchmark: "MATH", notes: "Good at step-by-step solutions" },
-      { model: "Claude Opus 4.5", score: "~70%", benchmark: "MATH", notes: "Reliable but not specialized" },
-    ],
-    userReports: "For competition math, tutoring, and research applications, OpenAI's o1 reasoning model significantly outperforms general-purpose models. GPT-5 is best for everyday math tasks."
-  },
-  {
-    category: "Scientific Knowledge & Research",
-    icon: Brain,
-    leader: "Gemini 3",
-    leaderColor: "text-blue-400",
-    summary: "Gemini leads on graduate-level science",
-    details: [
-      { model: "Gemini 3", score: "~75%", benchmark: "GPQA Diamond", notes: "PhD-level physics, chemistry, biology" },
-      { model: "GPT-5", score: "~70%", benchmark: "GPQA Diamond", notes: "Strong general science" },
-      { model: "Claude Opus 4.5", score: "~68%", benchmark: "GPQA Diamond", notes: "Good reasoning, less specialized" },
-    ],
-    userReports: "Researchers report Gemini excels at complex scientific reasoning, literature synthesis, and technical explanations. Best for R&D applications."
-  },
-  {
-    category: "General Knowledge & MMLU",
-    icon: Globe,
-    leader: "GPT-5",
-    leaderColor: "text-green-400",
-    summary: "GPT-5 leads on broad knowledge benchmarks",
-    details: [
-      { model: "GPT-5", score: "91.4%", benchmark: "MMLU", notes: "Highest across 57 subjects" },
-      { model: "Gemini 3", score: "~90%", benchmark: "MMLU", notes: "Close second, strong on technical subjects" },
-      { model: "Claude Opus 4.5", score: "~88-90%", benchmark: "MMLU", notes: "Consistent across all domains" },
-    ],
-    userReports: "For general-purpose assistants and broad Q&A, all three models perform well. GPT-5 has slight edge in factual recall."
-  },
-  {
-    category: "Long-Form Writing & Creative",
-    icon: FileText,
-    leader: "Claude Opus 4.5",
-    leaderColor: "text-orange-400",
-    summary: "Claude preferred for nuanced, long-form content",
-    details: [
-      { model: "Claude Opus 4.5", score: "1st", benchmark: "LMSYS Arena (Writing)", notes: "Best prose quality, maintains context" },
-      { model: "GPT-5", score: "2nd", benchmark: "LMSYS Arena (Writing)", notes: "Good creativity, sometimes verbose" },
-      { model: "Gemini 3", score: "3rd", benchmark: "LMSYS Arena (Writing)", notes: "Improving, good technical writing" },
-    ],
-    userReports: "Users consistently prefer Claude for essays, reports, and creative writing. Claude's 200K context helps maintain coherence in long documents."
-  },
-  {
-    category: "Conversation & Instruction Following",
-    icon: MessageSquare,
-    leader: "Tie (Claude/GPT-5)",
-    leaderColor: "text-purple-400",
-    summary: "Both lead in LMSYS Arena for chat quality",
-    details: [
-      { model: "Claude Opus 4.5", score: "~1320", benchmark: "LMSYS Arena ELO", notes: "Nuanced, follows complex instructions" },
-      { model: "GPT-5", score: "~1310", benchmark: "LMSYS Arena ELO", notes: "Reliable, good at formatting" },
-      { model: "Gemini 3", score: "~1290", benchmark: "LMSYS Arena ELO", notes: "Fast, good for casual chat" },
-    ],
-    userReports: "For customer service and assistant applications, Claude and GPT-5 are both excellent. Gemini offers better latency for real-time applications."
-  },
-  {
-    category: "Safety & Harmlessness",
-    icon: Shield,
-    leader: "Claude Opus 4.5",
-    leaderColor: "text-orange-400",
-    summary: "Claude most reliable for safety-critical applications",
-    details: [
-      { model: "Claude Opus 4.5", score: "Lowest", benchmark: "Jailbreak Rate", notes: "Constitutional AI, robust guardrails" },
-      { model: "GPT-5", score: "Low", benchmark: "Jailbreak Rate", notes: "Strong moderation, occasional gaps" },
-      { model: "Gemini 3", score: "Low", benchmark: "Jailbreak Rate", notes: "Conservative, sometimes over-refuses" },
-    ],
-    userReports: "For healthcare, legal, and enterprise applications, Claude is often preferred for predictable safety behavior and lower hallucination rates."
-  },
-  {
-    category: "Multimodal & Vision",
-    icon: Globe,
-    leader: "Gemini 3",
-    leaderColor: "text-blue-400",
-    summary: "Gemini leads in native multimodal understanding",
-    details: [
-      { model: "Gemini 3", score: "Native", benchmark: "Multimodal Tasks", notes: "Built multimodal, video, audio, images" },
-      { model: "GPT-5", score: "Strong", benchmark: "Vision Tasks", notes: "Excellent image understanding" },
-      { model: "Claude Opus 4.5", score: "Good", benchmark: "Vision Tasks", notes: "Strong vision, no audio/video" },
-    ],
-    userReports: "For video understanding, complex image analysis, and multimodal workflows, Gemini has architectural advantages. GPT-5 vision is excellent for single images."
-  },
+const lifecycleExamples = [
+  { model: "o3, o3-pro and GPT-5 family (deprecated)", event: "OpenAI shutdown", date: "2026-12-11", action: "Re-validate on GPT-6.2 Sol or GPT-6.1 Terra now" },
+  { model: "Gemini 4 Argon (deprecated)", event: "Requests route to Gemini 4 Carbon", date: "after 2026-12-15", action: "Silent model swap: re-run evals before the date" },
+  { model: "Claude Opus 4.5 (deprecated)", event: "Anthropic retirement; Bedrock EOL 2027-05-23", date: "2027-01-22", action: "Migrate to Claude Opus 5.5 and re-run the golden set; Bedrock users have until 2027-05-23" },
+  { model: "Claude Sonnet 4.5", event: "Retired on Anthropic platforms; Bedrock EOL 2027-04-08 (GovCloud 2027-04-27)", date: "2026-11-30", action: "Calls to Anthropic's API fail; on Bedrock it is Legacy until EOL, so migrate before 2027-04-08" },
+  { model: "Mistral Medium 3.5 (deprecated)", event: "Mistral retirement", date: "2027-04-30", action: "Plan the move to Mistral Large 4 or Small 4" },
 ];
 
-const modelSummaryCards = [
-  {
-    model: "GPT-5",
-    provider: "OpenAI",
-    color: "green",
-    strengths: ["General knowledge (MMLU 91.4%)", "Math reasoning with o1", "API ecosystem & tools", "Broad capability baseline"],
-    bestFor: ["General-purpose assistants", "Math tutoring (with o1)", "Enterprise applications", "Function calling workflows"],
-    considerations: ["Higher latency for complex tasks", "Rate limits at scale", "Pricing at volume"]
-  },
-  {
-    model: "Claude Opus 4.5",
-    provider: "Anthropic",
-    color: "orange",
-    strengths: ["Software engineering (SWE-bench 72.7%)", "Long-form writing", "200K context window", "Safety & reliability"],
-    bestFor: ["Agentic coding", "Document analysis", "Enterprise with safety needs", "Creative writing"],
-    considerations: ["Smaller API ecosystem", "Less specialized for math", "Higher cost per token"]
-  },
-  {
-    model: "Gemini 3",
-    provider: "Google",
-    color: "blue",
-    strengths: ["Scientific reasoning (GPQA 75%)", "Native multimodal", "2M context window", "Speed & efficiency"],
-    bestFor: ["Scientific research", "Video/audio processing", "Ultra-long documents", "Real-time applications"],
-    considerations: ["Newer ecosystem", "Writing quality behind leaders", "Regional availability"]
-  },
-];
+type Item = { title: string; desc: string; updated?: boolean; isNew?: boolean };
 
-const chapters = [
+const chapters: { num: number; title: string; icon: typeof BarChart3; topics: { name: string; items: Item[] }[] }[] = [
   {
     num: 16,
     title: "LLM Evaluation Metrics",
@@ -185,7 +68,7 @@ const chapters = [
         items: [
           { title: "BLEU Score (Bilingual Evaluation Understudy)", desc: "Measures n-gram overlap between generated and reference text. Originally developed for machine translation. BLEU-4 uses 1-4 grams. Range 0-1 (or 0-100%), higher is better. Example: 'The cat sat' vs 'A cat sits' scores low despite similar meaning." },
           { title: "ROUGE Scores (Recall-Oriented Understudy)", desc: "Recall-based metrics for summarization. ROUGE-1: unigram overlap (individual words). ROUGE-2: bigram overlap (word pairs). ROUGE-L: longest common subsequence. Measures how much reference content is captured, not fluency." },
-          { title: "Perplexity", desc: "Measures how well the model predicts test data. Formula: 2^(cross-entropy). Lower is better. Perplexity of 10 means the model is 'as confused as if choosing between 10 options.' GPT-2: ~35 perplexity on WikiText. Useful for comparing language models, not for task evaluation." },
+          { title: "Perplexity", desc: "Measures how well the model predicts test data. Formula: 2^(cross-entropy). Lower is better. Perplexity of 10 means the model is 'as confused as if choosing between 10 options.' Useful for comparing language models, not for task evaluation." },
           { title: "F1 Score", desc: "Harmonic mean of precision and recall for classification. F1 = 2 * (precision * recall) / (precision + recall). Balances false positives and false negatives. Range 0-1, higher is better." },
           { title: "Metric Limitations", desc: "Traditional metrics don't capture semantic equivalence. 'The dog is happy' vs 'The canine appears joyful' would score poorly on n-gram overlap. Need embedding-based or LLM-as-judge evaluation for semantic similarity." }
         ]
@@ -203,22 +86,31 @@ const chapters = [
       {
         name: "LLM-as-Judge",
         items: [
-          { title: "Concept", desc: "Use a capable LLM (GPT-5, Claude Opus 4.5) to evaluate outputs from other models. Correlates 85-95% with human judgments when properly configured." },
-          { title: "Binary vs Scaled Scoring", desc: "Binary scoring (pass/fail) is more reliable than 1-10 scales. Reduces judge variance. Use for high-volume automated evaluation." },
+          { title: "Concept", desc: "Use a capable LLM to grade outputs against a rubric. A judge is a measuring instrument: it is not trusted until it is scored against human labels on your data.", updated: true },
+          { title: "Calibration Protocol", desc: "Measure human-human agreement first; then judge-human agreement with Cohen's or Fleiss' kappa on an expert-labeled holdout, stratified by length, complexity and domain. Raw match rates overstate judge quality.", updated: true },
+          { title: "Scoring Scale", desc: "Pass/fail is simplest to calibrate. One 2026 study found a 0-5 scale gave the strongest human-LLM agreement. Pick one and calibrate it; do not switch scales silently.", updated: true },
           { title: "Pairwise Comparison", desc: "Show judge two responses, ask which is better. More reliable than pointwise scoring. Essential for A/B testing and ranking." },
-          { title: "Position Bias Mitigation", desc: "LLMs favor first or last position. Swap positions and average scores. Critical for fair comparison. Reduces bias by 15-20%." },
+          { title: "Position Bias Mitigation", desc: "Judges can favor the first or last answer. Swap positions and average. High test-retest reliability does not rule out position bias (single source, 2026).", updated: true },
           { title: "Chain-of-Thought Judging", desc: "Ask judge to explain reasoning before scoring. Improves consistency. Helps identify edge cases. More interpretable results." },
-          { title: "Multi-Judge Ensembles", desc: "Use 3+ judges and aggregate scores. Reduces individual model biases. More robust than single judge. Higher cost but higher quality." },
-          { title: "Evaluation Tools", desc: "Evidently, DeepEval, Confident AI provide pre-built LLM-as-Judge pipelines. Handle prompt templates, position swapping, score aggregation." }
+          { title: "Pin the Judge", desc: "The judge model is a dependency. Pin its version; when the judge model changes, re-calibrate before trusting its scores.", updated: true }
+        ]
+      },
+      {
+        name: "Agent and Managed Evaluation",
+        items: [
+          { title: "Trajectory metrics", desc: "For multi-step agents, score the path, not just the answer: tool-call accuracy (right tool, right arguments), trajectory match against a reference path, and steps to completion.", isNew: true },
+          { title: "Cost per successful task", desc: "Report dollars per task that passed, including retries and human review, alongside accuracy.", isNew: true },
+          { title: "Time to task completion", desc: "Set per use case; multi-step agents with thinking run seconds to minutes, so a sub-second latency target does not apply.", isNew: true },
+          { title: "Managed options", desc: "AgentCore Evaluations (GA 2026-03), Foundry evaluations (GA), and agent evaluation on Gemini Enterprise Agent Platform. Run offline on the golden set and online on sampled production traces.", isNew: true }
         ]
       },
       {
         name: "Human Evaluation",
         items: [
-          { title: "When to Use Humans", desc: "Final validation, subjective quality, catching edge cases. Gold standard but expensive and slow." },
+          { title: "When to Use Humans", desc: "Final validation, subjective quality, catching edge cases, and labeling the calibration set for any LLM judge.", updated: true },
           { title: "Annotation Guidelines", desc: "Clear, unambiguous criteria. Train annotators. Measure inter-annotator agreement." },
           { title: "A/B Testing", desc: "Show users two responses, collect preferences. Real-world validation of improvements." },
-          { title: "CSAT (Customer Satisfaction Score)", desc: "Survey metric asking users to rate satisfaction (typically 1-5 scale). Formula: (Satisfied responses / Total responses) x 100. Industry benchmark: 75-85% for good products. Track CSAT for AI-generated responses vs human responses. Use post-interaction surveys: 'How satisfied were you with this response?' Correlate with retention and NPS. Low CSAT signals quality issues requiring investigation." },
+          { title: "CSAT (Customer Satisfaction Score)", desc: "Percent satisfied: responses of 4 or 5 on a 1-5 survey, divided by all responses, times 100. Use the same definition for AI and human interactions so the comparison holds.", updated: true },
           { title: "Crowdsourcing", desc: "Scale human evaluation with platforms like Scale AI, Surge. Quality control is critical." }
         ]
       }
@@ -230,52 +122,60 @@ const chapters = [
     icon: Trophy,
     topics: [
       {
-        name: "Key Benchmarks (Dec 2025)",
+        name: `Benchmarks That Still Differentiate (as of ${EVAL_AS_OF})`,
         items: [
-          { title: "MMLU (Massive Multitask Language Understanding)", desc: "57 subjects from STEM to humanities, law, medicine, and more. Tests knowledge breadth across domains. GPT-4: 86%, GPT-5: 91.4%, Claude Opus 4.5: ~88-90%. Gold standard for general capability. Example subjects: abstract algebra, anatomy, astronomy, business ethics." },
-          { title: "HumanEval", desc: "164 Python coding problems with unit tests for verification. Measures code generation capability. GPT-4: 67%, GPT-5: ~85%, Claude Opus 4.5: ~88%. Tests function implementation from docstrings. Essential benchmark for coding assistants." },
-          { title: "GSM8K (Grade School Math)", desc: "8,500 grade school math word problems requiring multi-step reasoning. Tests basic mathematical reasoning. o1: 95%, GPT-4: ~92%. Example: 'Janet has 3 apples. She buys 5 more, then gives half to her friend. How many does she have?' Nearly saturated by frontier models." },
-          { title: "AIME (American Invitational Mathematics Examination)", desc: "Competition-level math problems requiring deep mathematical reasoning. Much harder than GSM8K. o1: 83%, GPT-4: ~15%. Tests advanced problem-solving. Only used for evaluating reasoning models." },
-          { title: "SWE-bench Verified", desc: "Real GitHub issues requiring multi-file code fixes. Most realistic coding benchmark. Claude Opus 4.5: 72.7%. Tests ability to understand codebases and implement solutions. Critical for evaluating AI coding agents." },
-          { title: "GPQA Diamond", desc: "Graduate-level science questions (physics, chemistry, biology) written by PhD students. Expert-level difficulty. Gemini 3: ~75%. Tests deep scientific understanding beyond typical benchmarks." }
+          { title: "Terminal-Bench (4.0)", desc: "Agentic tasks in a real terminal. Now a headline benchmark in frontier launches, alongside FrontierCode and CursorBench.", updated: true },
+          { title: "FrontierCode 2.0", desc: "Private benchmark that grades whether code changes are merge-worthy. Private sets resist contamination.", updated: true },
+          { title: "SWE-bench Pro", desc: "Listed as still informative in Dec 2026, while SWE-bench Verified is saturated (frontier estimated 96-97%).", updated: true },
+          { title: "OSWorld 2.x", desc: "Computer-use tasks. The OSWorld human baseline (about 72%) was passed early in 2026.", updated: true },
+          { title: "HLE-Diamond", desc: "Replaced Humanity's Last Exam in the Artificial Analysis Intelligence Index v5 (single source).", updated: true },
+          { title: "ARC-AGI-3", desc: "Still used, but reported top scores are disputed across sources; do not quote a single number.", updated: true }
         ]
       },
       {
-        name: "Specialized Benchmarks",
+        name: "Saturated Benchmarks (history, not differentiators)",
         items: [
-          { title: "BIG-Bench", desc: "200+ diverse tasks testing model capabilities. Identifies emergent abilities at scale." },
-          { title: "BBH (BIG-Bench Hard)", desc: "23 challenging tasks where LLMs previously lagged humans. Tests complex reasoning, algorithmic thinking, and multi-step logic." },
-          { title: "TruthfulQA", desc: "Tests factual accuracy and hallucination resistance. Many models score poorly on adversarial questions." },
-          { title: "HellaSwag", desc: "Commonsense reasoning about everyday situations. Tests intuitive understanding." },
-          { title: "WinoGrande", desc: "Pronoun resolution requiring world knowledge. Tests nuanced understanding." },
-          { title: "ARC", desc: "AI2 Reasoning Challenge. Science questions from standardized tests. ARC-Easy and ARC-Challenge variants." },
-          { title: "MBPP", desc: "Mostly Basic Python Problems. 974 crowd-sourced Python programming problems. Simpler than HumanEval, tests fundamental coding." },
-          { title: "ToxiGen", desc: "Measures implicit toxic language generation. 274K toxic and benign statements. Critical for safety evaluation." },
-          { title: "BOLD", desc: "Bias in Open-Ended Language Generation. Tests bias across professions, gender, race, religion. Measures fairness." }
+          { title: "MMLU (Massive Multitask Language Understanding)", desc: "57 subjects from STEM to humanities. Saturated; mirrors now exclude it from scoring. Useful only as history.", updated: true },
+          { title: "GPQA Diamond", desc: "Graduate-level science questions. Frontier models score in the low-to-mid 90s, so it no longer separates them.", updated: true },
+          { title: "HumanEval", desc: "164 Python coding problems with unit tests. An early coding benchmark; replaced in practice by agentic coding suites.", updated: true },
+          { title: "GSM8K (Grade School Math)", desc: "8,500 grade school math word problems requiring multi-step reasoning. Nearly saturated by frontier models." },
+          { title: "ARC-AGI-1", desc: "Abstract reasoning puzzles. Saturated; ARC-AGI-3 is the current version.", updated: true },
+          { title: "Older academic suites", desc: "BIG-Bench, BBH, TruthfulQA, HellaSwag, WinoGrande, MBPP, ToxiGen and BOLD (2019 to 2023) are history. They do not inform a 2026 model choice; test bias and safety on your own golden set instead.", updated: true }
         ]
       },
       {
         name: "Benchmark Limitations",
         items: [
-          { title: "Data Contamination", desc: "Training data may include benchmark test sets. Inflates scores. Hard to detect." },
-          { title: "Gaming", desc: "Models may be optimized specifically for benchmarks without genuine capability improvement." },
+          { title: "Data Contamination", desc: "Training data may include benchmark test sets. Inflates scores. The 2026 response: majority-private test sets (AA Index v5).", updated: true },
+          { title: "Vendor-Reported Numbers", desc: "A score published only by the model's vendor is a claim, not a measurement. Look for an independent run.", updated: true },
           { title: "Narrow Scope", desc: "Benchmarks test specific skills. High scores don't guarantee real-world performance." },
-          { title: "Saturation", desc: "Some benchmarks are nearly 'solved'. Need harder tests to differentiate frontier models." },
-          { title: "Recommendation", desc: "Use multiple benchmarks plus real-world evaluation. Don't rely on any single number." }
+          { title: "Saturation", desc: "MMLU, GPQA Diamond and SWE-bench Verified no longer separate frontier models. Need harder, private or agentic tests.", updated: true },
+          { title: "Recommendation", desc: "Use public benchmarks to build a shortlist, then decide on your own golden set." , updated: true }
         ]
       },
       {
         name: "Leaderboards",
         items: [
-          { title: "Hugging Face Open LLM Leaderboard", desc: "Tracks open-source models on standard benchmarks. Updated regularly. Great for model selection." },
-          { title: "LMSYS Chatbot Arena", desc: "Human preferences via blind A/B testing. ELO ratings. Closest to real user preferences." },
-          { title: "AlpacaEval", desc: "Automated evaluation for instruction-following. Fast to compute. Correlates with human judgments." },
-          { title: "MT-Bench", desc: "Multi-turn conversation evaluation. Tests conversation quality beyond single responses." }
+          { title: "Artificial Analysis Intelligence Index v5", desc: "Composite index on majority-private test sets, published 2026-10-27. Its snapshot predates Fable 5.2, GPT-6.2 and Gemini 4 Neon.", updated: true },
+          { title: "Human-preference arenas", desc: "Blind A/B votes turned into Elo-style ratings. Good signal for chat style; weak signal for enterprise tasks such as extraction or claims coding.", updated: true },
+          { title: "Health-specific suites", desc: "HealthBench (OpenAI) and MedHELM (Stanford CRFM) test clinical and health tasks; check the current version before quoting a score. They are closer to payer work than general leaderboards but still no substitute for a golden set built from your claims, policies and appeals.", isNew: true },
+          { title: "Legacy leaderboards", desc: "The Hugging Face Open LLM Leaderboard and MT-Bench (2023) rank on saturated or older tests; treat them as historical context, not a buying signal.", updated: true },
+          { title: "How to read any leaderboard", desc: "Check the snapshot date against the latest releases, whether the test set is private, and whether scores are independent or vendor-reported.", updated: true }
         ]
       }
     ]
   }
 ];
+
+function SectionTitle({ icon: Icon, children, kind = "new" }: { icon: typeof BarChart3; children: React.ReactNode; kind?: "new" | "updated" }) {
+  return (
+    <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+      <Icon className="w-5 h-5 text-violet-400" />
+      {children}
+      <NewBadge kind={kind} />
+    </CardTitle>
+  );
+}
 
 export default function GenAIEvaluation() {
   return (
@@ -283,10 +183,16 @@ export default function GenAIEvaluation() {
       <ContentPage
         badge="Part VII"
         title="Evaluation & Benchmarking"
-        description="Learn how to evaluate LLM outputs with traditional metrics, LLM-as-Judge techniques, and industry benchmarks. Understand leaderboard limitations and best practices."
+        description="How to know an LLM system is good enough to ship: golden sets, eval-gated releases, calibrated LLM judges, version pinning, and how to read 2026 benchmarks."
         gradientColors="from-violet-500 to-purple-500"
       >
         <div className="space-y-8">
+          <div className="not-prose flex flex-wrap items-center gap-3" data-testid="evaluation-refresh-strip">
+            <NewBadge kind="updated" />
+            <Badge variant="outline" className="border-violet-500/40 text-violet-300">Benchmark status as of {EVAL_AS_OF}</Badge>
+            <Link href="/genai/whats-new" className="text-sm text-cyan-400 underline">What changed in 2026</Link>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {tips.map((tip, idx) => {
               const Icon = tip.icon;
@@ -298,6 +204,7 @@ export default function GenAIEvaluation() {
                       <div>
                         <p className="font-medium text-foreground text-sm">{tip.title}</p>
                         <p className="text-muted-foreground text-xs mt-1">{tip.desc}</p>
+                        <NewBadge kind="updated" className="mt-2 text-[10px] px-1.5 py-0" />
                       </div>
                     </div>
                   </CardContent>
@@ -305,6 +212,193 @@ export default function GenAIEvaluation() {
               );
             })}
           </div>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="section-golden-set">
+            <CardHeader>
+              <SectionTitle icon={ListChecks}>Golden Sets: Your Own Benchmark</SectionTitle>
+              <CardDescription>The only evaluation that answers "is it good enough for our task" is one built from your task.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-2 text-sm text-muted-foreground">
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground mb-1">How to build one</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>Sample real inputs with a written sampling rule (cover common cases, edge cases and known failures).</li>
+                  <li>Have domain experts label expected outputs; record who labeled what.</li>
+                  <li>Measure inter-annotator agreement; low agreement means the task definition is unclear, not the model.</li>
+                  <li>Stratify by length, complexity and domain so averages cannot hide a weak segment. In a health plan, also stratify by line of business, claim type and provider specialty.</li>
+                  <li>Keep a holdout that is never used for prompt tuning.</li>
+                </ul>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground mb-1">What to measure</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>Task accuracy per stratum, against a regression floor.</li>
+                  <li>Cost and latency per item, at the effort level you will run in production.</li>
+                  <li>For RAG: faithfulness to sources and retrieval hit rate.</li>
+                  <li>For agents: task completion and steps taken, not just the final answer.</li>
+                  <li>Accuracy by demographic subgroup where lawful (see Fairness below).</li>
+                </ul>
+              </div>
+              <div className="md:col-span-2 p-3 rounded-md border border-violet-500/30 bg-background/50" data-testid="golden-set-payer-example">
+                <p className="font-medium text-foreground mb-1 flex flex-wrap items-center gap-2">Worked example: denial reason and CARC extraction from EOBs <NewBadge /></p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li><b className="text-foreground">Task:</b> from each EOB or remittance, extract the denial reason text and the Claim Adjustment Reason Code (CARC), plus any Remittance Advice Remark Code. The output schema restricts codes to the current CARC and RARC lists.</li>
+                  <li><b className="text-foreground">Sample:</b> a written rule, for example 600 documents drawn across Commercial, Medicare Advantage and Medicaid; professional, institutional and pharmacy claims; and the top provider specialties by volume, with a fixed share of scanned faxes and known hard cases.</li>
+                  <li><b className="text-foreground">Labels:</b> certified coders label every item; a second coder double-labels a sample, and Cohen's kappa is reported before any model is scored. Disagreements go to a senior coder and the rule is written down.</li>
+                  <li><b className="text-foreground">Report:</b> exact-match code accuracy and reason-text accuracy per stratum, with a regression floor on each. A good overall average with a weak Medicaid institutional stratum is a failed release.</li>
+                  <li><b className="text-foreground">Variant:</b> the same design works for matching prior-auth requests to medical policy criteria, labeled by clinical reviewers (nurses or physicians).</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="section-fairness">
+            <CardHeader>
+              <SectionTitle icon={Scale}>Fairness Stratification for Health Plans</SectionTitle>
+              <CardDescription>Averages hide harm. Report accuracy by subgroup before deployment and keep monitoring it.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-3 md:grid-cols-2 text-sm text-muted-foreground">
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Why it applies</p>
+                <p>The 2024 Section 1557 final rule includes obligations for patient-care decision support tools, including AI (single source; confirm scope with counsel). Coverage, care management and prior-auth tools are in the frame.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">What to report</p>
+                <p>Accuracy and error type by age band, sex, race and ethnicity (or a documented proxy where data is missing), and preferred language, where collecting and using the data is lawful. Add these to the length and complexity strata, not instead of them.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Sample size</p>
+                <p>Small subgroups need enough items for a stable estimate. Oversample them in the golden set and report confidence intervals, not just point values.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Gate and monitor</p>
+                <p>Set a maximum allowed gap between subgroups as part of the release floor, and recheck it on sampled production data each quarter.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="section-eval-gates">
+            <CardHeader>
+              <SectionTitle icon={ShieldCheck}>Eval-Gated Releases</SectionTitle>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground space-y-3">
+              <p>Treat every prompt, model, effort setting, retrieval or tool change as a release. It ships only if the golden set passes.</p>
+              <ol className="list-decimal pl-5 space-y-1">
+                <li><b className="text-foreground">Baseline:</b> record accuracy, cost and latency for the current version.</li>
+                <li><b className="text-foreground">Floor:</b> set a regression floor per stratum that fails the build, not a dashboard warning.</li>
+                <li><b className="text-foreground">Run in CI:</b> the eval runs automatically on every change; results are stored with the versions tested.</li>
+                <li><b className="text-foreground">Canary:</b> after the gate, ship to a slice of traffic and watch online metrics before full rollout.</li>
+                <li><b className="text-foreground">Record:</b> keep the model ID, prompt version and judge version next to each score so results can be reproduced.</li>
+              </ol>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="section-judge-calibration">
+            <CardHeader>
+              <SectionTitle icon={Scale}>LLM-as-Judge Calibration</SectionTitle>
+              <CardDescription>2026 guidance from MLflow, Microsoft Foundry and recent papers: an uncalibrated judge is an opinion, not a metric.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-3 md:grid-cols-2 text-sm text-muted-foreground">
+              {[
+                { t: "Humans first", d: "Measure human-human agreement on the same items. The judge cannot be held to a higher bar than your experts reach with each other." },
+                { t: "Chance-corrected agreement", d: "Report Cohen's kappa (two raters) or Fleiss' kappa (several). Raw agreement overstates judge quality; kappa drops well below match rates (arXiv, 2026-06)." },
+                { t: "Expert-labeled holdout", d: "Calibrate on items labeled by domain experts, stratified by length, complexity and domain, and kept out of prompt tuning." },
+                { t: "Scale choice", d: "A 0-5 scale gave the strongest human-LLM agreement in one 2026 study (arXiv, 2026-01). Pass/fail is simpler to audit." },
+                { t: "Bias checks", d: "Swap answer order in pairwise tests. High test-retest reliability does not rule out position bias (single source)." },
+                { t: "Re-calibrate on change", d: "A new judge model, rubric or domain means a new calibration run before its scores gate anything." },
+              ].map((x) => (
+                <div key={x.t} className="p-3 rounded-md border border-border/40 bg-background/50">
+                  <p className="font-medium text-foreground">{x.t}</p>
+                  <p>{x.d}</p>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="section-pinning">
+            <CardHeader>
+              <SectionTitle icon={Pin}>Model Version Pinning and Deprecation Re-validation</SectionTitle>
+              <CardDescription>Vendors retire models on a calendar. A retirement is an unplanned release unless you plan it.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm text-muted-foreground">
+              <ul className="list-disc list-inside space-y-1">
+                <li>Pin exact model IDs. Dateless Claude IDs from the 4.6 generation on are pinned snapshots, not moving aliases.</li>
+                <li>Watch for silent swaps: a deprecated model that routes to a successor changes your outputs without a code change.</li>
+                <li>Track every vendor's deprecation page; put retirement dates on the team calendar with an owner.</li>
+                <li>Re-run the golden set on the replacement well before the date; check cost and latency too, since effort defaults differ.</li>
+                <li>API changes count: Claude API version 2026-10-21 removed temperature, top_p and top_k, which breaks code that sets them.</li>
+              </ul>
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Legacy model</TableHead>
+                      <TableHead>Event</TableHead>
+                      <TableHead>Date</TableHead>
+                      <TableHead>Action</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {lifecycleExamples.map((r) => (
+                      <TableRow key={r.model}>
+                        <TableCell className="font-medium">{r.model}</TableCell>
+                        <TableCell>{r.event}</TableCell>
+                        <TableCell className="font-mono text-xs">{r.date}</TableCell>
+                        <TableCell className="text-muted-foreground">{r.action}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-benchmarks">
+            <CardHeader>
+              <SectionTitle icon={Trophy} kind="updated">Benchmarks: Saturated vs Still Informative (as of {EVAL_AS_OF})</SectionTitle>
+              <CardDescription>Older per-vendor score tables on MMLU, GPQA and SWE-bench Verified were removed: those benchmarks no longer separate frontier models.</CardDescription>
+            </CardHeader>
+            <CardContent className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Benchmarks</TableHead>
+                    <TableHead>How to use</TableHead>
+                    <TableHead>Source date</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {benchmarkStatus.map((row, idx) => (
+                    <TableRow key={idx} data-testid={`row-benchmark-${idx}`}>
+                      <TableCell className="font-medium">{row.status}</TableCell>
+                      <TableCell className="text-sm">{row.benchmarks}</TableCell>
+                      <TableCell className="text-sm text-muted-foreground">{row.useIt}</TableCell>
+                      <TableCell className="font-mono text-xs">{row.source}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="frontier-model-summary">
+            <CardHeader>
+              <SectionTitle icon={BarChart3} kind="updated">Leaderboard Snapshot and How to Read It</SectionTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-muted-foreground">
+              <p>
+                Artificial Analysis Intelligence Index v5 (published 2026-10-27): Claude Opus 5.5 58; GPT-6 Astra 57 (since superseded by GPT-6.2 Astra);
+                GPT-6.1 Sol 55 (since superseded by GPT-6.2 Sol); Gemini 4 Argon 50 (deprecated). Google later reported Gemini 4 Carbon at 59
+                <Badge variant="outline" className="ml-1 border-amber-500/50 px-1.5 py-0 text-[10px] font-normal text-amber-300">vendor-reported</Badge>.
+              </p>
+              <p>
+                The snapshot predates Claude Fable 5.2, GPT-6.2 and Gemini 4 Neon, so the current overall ranking is
+                <Badge variant="outline" className="ml-1 border-amber-500/50 px-1.5 py-0 text-[10px] font-normal text-amber-300">unverified</Badge>.
+                Use leaderboards to shortlist two or three models; decide on your golden set.
+              </p>
+            </CardContent>
+          </Card>
 
           <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-metrics">
             <CardHeader>
@@ -336,186 +430,11 @@ export default function GenAIEvaluation() {
             </CardContent>
           </Card>
 
-          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-benchmarks">
-            <CardHeader>
-              <CardTitle className="text-lg">Major Benchmark Comparison (Dec 2025)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Benchmark</TableHead>
-                    <TableHead>Tests</TableHead>
-                    <TableHead>GPT-5</TableHead>
-                    <TableHead>Claude Opus 4.5</TableHead>
-                    <TableHead>Gemini 3</TableHead>
-                    <TableHead>Difficulty</TableHead>
-                    <TableHead>Best For</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {benchmarkComparison.map((row, idx) => (
-                    <TableRow key={idx} data-testid={`row-benchmark-${idx}`}>
-                      <TableCell className="font-medium">{row.benchmark}</TableCell>
-                      <TableCell>{row.tests}</TableCell>
-                      <TableCell>{row.gpt5Score}</TableCell>
-                      <TableCell>{row.claudeOpus45Score}</TableCell>
-                      <TableCell>{row.gemini3Score}</TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="text-xs">{row.difficulty}</Badge>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground text-sm">{row.bestFor}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-
-          <Card className="border-violet-500/20 bg-violet-500/5" data-testid="frontier-model-summary">
-            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-yellow-400" />
-                Frontier Model Comparison: Which Model for Which Task?
-              </CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Based on benchmarks and user reports (Dec 2025). Each model has distinct strengths - choose based on your use case.
-              </p>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid gap-4 md:grid-cols-3">
-                {modelSummaryCards.map((card, idx) => (
-                  <div 
-                    key={idx} 
-                    className={`p-4 rounded-lg border border-${card.color}-500/30 bg-${card.color}-500/5`}
-                    data-testid={`card-model-summary-${idx}`}
-                  >
-                    <div className="flex items-center gap-2 mb-3">
-                      <Cpu className={`w-5 h-5 text-${card.color}-400`} />
-                      <div>
-                        <h4 className="font-semibold">{card.model}</h4>
-                        <p className="text-xs text-muted-foreground">{card.provider}</p>
-                      </div>
-                    </div>
-                    <div className="space-y-3">
-                      <div>
-                        <p className={`text-xs font-medium text-${card.color}-400 mb-1`}>Strengths</p>
-                        <ul className="text-xs text-muted-foreground space-y-1">
-                          {card.strengths.map((s, i) => (
-                            <li key={i} className="flex items-start gap-1">
-                              <CheckCircle2 className="w-3 h-3 mt-0.5 text-green-400 shrink-0" />
-                              <span>{s}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className={`text-xs font-medium text-${card.color}-400 mb-1`}>Best For</p>
-                        <ul className="text-xs text-muted-foreground space-y-1">
-                          {card.bestFor.map((b, i) => (
-                            <li key={i} className="flex items-start gap-1">
-                              <Zap className="w-3 h-3 mt-0.5 text-yellow-400 shrink-0" />
-                              <span>{b}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="text-xs font-medium text-muted-foreground mb-1">Considerations</p>
-                        <ul className="text-xs text-muted-foreground/70 space-y-1">
-                          {card.considerations.map((c, i) => (
-                            <li key={i} className="flex items-start gap-1">
-                              <AlertTriangle className="w-3 h-3 mt-0.5 text-amber-400/70 shrink-0" />
-                              <span>{c}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="font-semibold flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-violet-400" />
-                  Category-by-Category Breakdown
-                </h4>
-                <div className="grid gap-3">
-                  {frontierModelStrengths.map((category, idx) => {
-                    const Icon = category.icon;
-                    return (
-                      <div 
-                        key={idx} 
-                        className="p-4 rounded-lg border border-border/50 bg-background/50"
-                        data-testid={`category-${idx}`}
-                      >
-                        <div className="flex flex-col md:flex-row md:items-start gap-4">
-                          <div className="flex items-center gap-3 md:w-1/4 shrink-0">
-                            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center shrink-0">
-                              <Icon className="w-5 h-5 text-white" />
-                            </div>
-                            <div>
-                              <p className="font-medium text-sm">{category.category}</p>
-                              <p className={`text-xs ${category.leaderColor}`}>Leader: {category.leader}</p>
-                            </div>
-                          </div>
-                          <div className="flex-1">
-                            <p className="text-sm text-muted-foreground mb-2">{category.summary}</p>
-                            <div className="grid gap-1 text-xs">
-                              {category.details.map((detail, i) => (
-                                <div key={i} className="flex flex-wrap items-center gap-2">
-                                  <Badge 
-                                    className={`text-xs ${
-                                      detail.model.includes("Claude") ? "bg-orange-500/20 text-orange-300" :
-                                      detail.model.includes("GPT") || detail.model.includes("o1") ? "bg-green-500/20 text-green-300" :
-                                      "bg-blue-500/20 text-blue-300"
-                                    }`}
-                                  >
-                                    {detail.model}
-                                  </Badge>
-                                  <span className="font-mono text-muted-foreground">{detail.score}</span>
-                                  <span className="text-muted-foreground/70">({detail.benchmark})</span>
-                                  <span className="text-muted-foreground hidden md:inline">- {detail.notes}</span>
-                                </div>
-                              ))}
-                            </div>
-                            <p className="text-xs text-muted-foreground/70 mt-2 italic">
-                              User reports: {category.userReports}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="p-4 rounded-md bg-gradient-to-r from-violet-500/10 to-purple-500/10 border border-violet-500/20">
-                <p className="text-sm font-medium mb-2">Quick Decision Guide</p>
-                <div className="grid gap-2 md:grid-cols-3 text-sm text-muted-foreground">
-                  <div className="flex items-start gap-2">
-                    <Badge className="bg-orange-500/20 text-orange-300 shrink-0">Claude</Badge>
-                    <span>Coding, writing, safety-critical, agentic tasks</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <Badge className="bg-green-500/20 text-green-300 shrink-0">GPT-5</Badge>
-                    <span>General assistant, math (o1), broad knowledge, tools</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <Badge className="bg-blue-500/20 text-blue-300 shrink-0">Gemini</Badge>
-                    <span>Science, multimodal, long context, speed</span>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
           <Card className="border-violet-500/20 bg-violet-500/5" data-testid="table-evaluation-tools">
             <CardHeader>
               <CardTitle className="text-lg">LLM Evaluation Tools Comparison</CardTitle>
               <p className="text-sm text-muted-foreground mt-1">
-                Pre-built LLM-as-Judge pipelines for automated evaluation. These tools handle prompt templates, position bias mitigation, and score aggregation.
+                Pre-built LLM-as-Judge pipelines for automated evaluation. These tools handle prompt templates, position bias mitigation, and score aggregation; you still own the calibration.
               </p>
             </CardHeader>
             <CardContent>
@@ -561,8 +480,8 @@ export default function GenAIEvaluation() {
                 {chapters.map((chapter) => {
                   const Icon = chapter.icon;
                   return (
-                    <AccordionItem 
-                      key={chapter.num} 
+                    <AccordionItem
+                      key={chapter.num}
                       value={`chapter-${chapter.num}`}
                       className="border border-violet-500/20 rounded-lg px-4 bg-background/50 data-[state=open]:bg-violet-500/5"
                       data-testid={`accordion-chapter-${chapter.num}`}
@@ -584,8 +503,8 @@ export default function GenAIEvaluation() {
                       <AccordionContent className="pb-4">
                         <Accordion type="multiple" className="space-y-2 mt-2">
                           {chapter.topics.map((topic, topicIdx) => (
-                            <AccordionItem 
-                              key={topicIdx} 
+                            <AccordionItem
+                              key={topicIdx}
                               value={`topic-${chapter.num}-${topicIdx}`}
                               className="border border-border/50 rounded-md px-3 bg-muted/30"
                               data-testid={`accordion-topic-${chapter.num}-${topicIdx}`}
@@ -606,6 +525,8 @@ export default function GenAIEvaluation() {
                                       <CheckCircle2 className="w-4 h-4 text-violet-400 mt-0.5 shrink-0" />
                                       <div>
                                         <span className="font-medium text-foreground text-sm">{item.title}</span>
+                                        {item.isNew && <NewBadge className="ml-2 text-[10px] px-1.5 py-0" />}
+                                        {item.updated && <NewBadge kind="updated" className="ml-2 text-[10px] px-1.5 py-0" />}
                                         <p className="text-muted-foreground text-sm mt-1">{item.desc}</p>
                                       </div>
                                     </div>

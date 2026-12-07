@@ -3,9 +3,10 @@ import ContentPage from "@/components/ContentPage";
 import TLDRBox from "@/components/TLDRBox";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { NewBadge } from "@/components/NewBadge";
 import { 
-  Scale, BarChart3, Settings, Layers, Puzzle, 
-  AlertCircle, CheckCircle
+  Scale, BarChart3, Settings, Layers, Puzzle,
+  AlertCircle, CheckCircle, ShieldCheck, Boxes
 } from "lucide-react";
 
 interface FeatureListProps {
@@ -40,8 +41,8 @@ export default function BuyVsMake() {
   return (
     <PageLayout>
       <ContentPage
-        title="Buy vs Make Decision Framework"
-        subtitle="Strategic framework for evaluating pre-built agent platforms versus custom development, including metrics, configurability, and integration considerations."
+        title="Build, Assemble or Buy: AI Agent Decisions"
+        subtitle="How to choose between a custom build, assembling on a managed agent platform, or buying a finished product, with the health plan checks that decide most of these calls."
         badge="Decision Framework"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -49,74 +50,137 @@ export default function BuyVsMake() {
           { label: "Buy vs Make", href: "/services/buy-vs-make" },
         ]}
       >
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Rewritten for December 2026: three options instead of two, the current platform landscape and a health plan lens.</span>
+        </div>
+
         <TLDRBox points={[
-          "Pre-built agents offer 2-4 week deployment vs 3-6 months for custom development",
-          "Year 1 costs: $50K-200K (buy) vs $300K-1M+ (make) - factor in maintenance FTEs",
-          "Key metrics to evaluate: 85-95% task completion, 90-98% response accuracy, p95 latency under 3s",
-          "LLM changes have highest impact on orchestration and RAG layers - verify vendor handles regression testing",
-          "BYOC (Bring Your Own Components) support varies - vector DBs and tools are common, custom UI is limited"
+          "The 2026 choice has three options: build (your own code and harness), assemble (your agents on a managed agent platform) or buy (a finished product)",
+          "Assemble is now the default for most enterprise agents: AgentCore, Foundry Agent Service, Agent Bricks and Gemini Enterprise Agent Platform handle runtime, identity, policy and evaluation",
+          "For health plans, BAA coverage of the exact product, no-training terms, audit trail and human review of adverse determinations decide more calls than features do",
+          "Plan for model changes every 1 to 3 months; require vendor notice and regression evidence in the contract",
+          "MCP and A2A 1.0 support reduce lock-in at the tool and agent layers; ask for both"
         ]} />
 
         <section className="mb-8" data-testid="section-buy-vs-make">
           <Card className="border-purple-500/30 bg-purple-500/5 mb-8">
             <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-lg flex flex-wrap items-center gap-2">
                 <Scale className="w-5 h-5 text-purple-400" />
-                Pre-Built Agents Decision Framework
+                Build, Assemble or Buy <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
-                When evaluating pre-built agent platforms versus custom development, consider these key factors 
-                and how LLM changes impact your organization.
+                Time and cost depend on scope, data readiness and the client's review process. Estimate them per use case from a pilot; do not use generic benchmarks.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border border-border/50 rounded-lg overflow-hidden" data-testid="table-buy-vs-make">
                   <thead className="bg-purple-500/10">
                     <tr>
                       <th className="text-left py-2 px-3 font-medium">Factor</th>
-                      <th className="text-center py-2 px-3 font-medium">Buy (Pre-Built)</th>
-                      <th className="text-center py-2 px-3 font-medium">Make (Custom)</th>
-                      <th className="text-left py-2 px-3 font-medium">Decision Tip</th>
+                      <th className="text-left py-2 px-3 font-medium">Build</th>
+                      <th className="text-left py-2 px-3 font-medium">Assemble</th>
+                      <th className="text-left py-2 px-3 font-medium">Buy</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/30">
+                    {[
+                      ["What you own", "Code, harness, runtime and operations", "Agent logic, tools, prompts and evaluations; platform runs runtime, identity, memory and policy", "Configuration and data only"],
+                      ["Model changes", "You run the regression suite on every change", "You run your evaluations; platform pins and versions models", "Vendor changes models on its schedule; demand notice and evidence"],
+                      ["Fit for unique workflow", "Full", "High: custom tools behind MCP, custom policy", "Limited to vendor configuration"],
+                      ["Ongoing team", "Platform engineers plus context and evaluation engineering", "Context and evaluation engineering; small platform team", "Product owner, vendor management, evaluation"],
+                      ["Best when", "Truly unique IP, or no platform meets a control requirement", "Most enterprise agents, especially regulated ones", "Commodity task (meeting notes, knowledge search, BI questions) with a HIPAA-listed product"],
+                    ].map(([f, b, a, y]) => (
+                      <tr key={f}>
+                        <td className="py-2 px-3 font-medium text-purple-300">{f}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{b}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{a}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{y}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-emerald-500/30 bg-emerald-500/5 mb-8" data-testid="card-platform-landscape">
+            <CardHeader>
+              <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+                <Boxes className="w-5 h-5 text-emerald-400" />
+                2026 Platform Landscape <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto mb-4">
+                <table className="w-full text-sm border border-border/50 rounded-lg overflow-hidden" data-testid="table-platforms">
+                  <thead className="bg-emerald-500/10">
                     <tr>
-                      <td className="py-2 px-3 text-muted-foreground">Time to Value</td>
-                      <td className="text-center py-2 px-3 text-green-400">2-4 weeks</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">3-6 months</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Buy if POC needed in under 30 days</td>
+                      <th className="text-left py-2 px-3 font-medium">Option</th>
+                      <th className="text-left py-2 px-3 font-medium">Product</th>
+                      <th className="text-left py-2 px-3 font-medium">Status (2026-12-06)</th>
+                      <th className="text-left py-2 px-3 font-medium">PHI note</th>
                     </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/30">
+                    {[
+                      ["Assemble", "Amazon Bedrock AgentCore, including harness (config-defined agents)", "GA; harness GA 2026-06-17", "On the AWS HIPAA eligible list"],
+                      ["Assemble", "Claude Managed Agents for Amazon Bedrock", "Preview (2026-12-02)", "Not on the AWS HIPAA list; no PHI yet"],
+                      ["Assemble", "Microsoft Foundry Agent Service", "GA", "Check the Service Trust Portal appendix"],
+                      ["Assemble", "Databricks Agent Bricks", "GA status of most items not stated", "AI Functions listed for PHI; full agent platform not confirmed"],
+                      ["Assemble", "Gemini Enterprise Agent Platform (ADK, Agent Engine)", "GA", "Covered under the Google Cloud BAA; pre-GA features excluded"],
+                      ["Buy", "AWS Quick (formerly Amazon Quick)", "GA; Quick Docs and industry solutions in preview", "Listed as Amazon Quick on the AWS HIPAA list"],
+                      ["Buy", "Microsoft 365 Copilot, with Microsoft Agent 365 for agent governance", "Agent 365 cost management in preview", "Check Microsoft's HIPAA scope for each workload"],
+                      ["Buy", "Gemini Enterprise", "GA", "Covered under the Google Cloud BAA"],
+                      ["Buy", "Vertical payer vendors (prior auth, payment integrity, appeals, member service)", "Varies", "Run the health plan checks below on each vendor"],
+                    ].map(([o, prod, st, phi]) => (
+                      <tr key={prod}>
+                        <td className="py-2 px-3 font-medium text-emerald-300">{o}</td>
+                        <td className="py-2 px-3 text-muted-foreground">{prod}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{st}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{phi}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-muted-foreground">Sources: AWS HIPAA eligible services list (updated 2026-11-16), Google Cloud HIPAA page (updated 2026-11-11), Databricks HIPAA page (updated 2026-12-03), Microsoft Ignite 2026 Book of News. Bedrock Agents Classic is in maintenance; do not start new builds there.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-rose-500/30 bg-rose-500/5 mb-8" data-testid="card-health-plan-lens">
+            <CardHeader>
+              <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-rose-400" />
+                Health Plan Checks (apply to every option) <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm border border-border/50 rounded-lg overflow-hidden" data-testid="table-health-plan">
+                  <thead className="bg-rose-500/10">
                     <tr>
-                      <td className="py-2 px-3 text-muted-foreground">LLM Swap Complexity</td>
-                      <td className="text-center py-2 px-3 text-green-400">Vendor handles</td>
-                      <td className="text-center py-2 px-3 text-red-400">Full regression testing</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Buy if you expect model upgrades quarterly</td>
+                      <th className="text-left py-2 px-3 font-medium">Check</th>
+                      <th className="text-left py-2 px-3 font-medium">What to require</th>
+                      <th className="text-left py-2 px-3 font-medium">Deal breaker if</th>
                     </tr>
-                    <tr>
-                      <td className="py-2 px-3 text-muted-foreground">Total Cost (Year 1)</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">$50K-200K</td>
-                      <td className="text-center py-2 px-3 text-red-400">$300K-1M+</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Make only if unique IP is strategic</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-3 text-muted-foreground">Customization Depth</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">70-85%</td>
-                      <td className="text-center py-2 px-3 text-green-400">100%</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Make if core workflow is truly unique</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-3 text-muted-foreground">Maintenance Burden</td>
-                      <td className="text-center py-2 px-3 text-green-400">0.5 FTE</td>
-                      <td className="text-center py-2 px-3 text-red-400">2-4 FTEs</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Buy if AI/ML team is under 5 people</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 px-3 text-muted-foreground">Prompt Engineering</td>
-                      <td className="text-center py-2 px-3 text-green-400">Pre-optimized</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">Requires expertise</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Buy if no dedicated prompt engineers</td>
-                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border/30">
+                    {[
+                      ["BAA coverage", "The exact product and feature is HIPAA eligible and in BAA scope, not just the vendor or the parent service", "Preview feature, or product missing from the eligible list"],
+                      ["Data retention and training", "Written no-training terms; retention period and deletion on exit; where prompts and logs are stored", "Vendor trains on client data or cannot state retention"],
+                      ["Client TPRM and AI governance", "Vendor passes the health plan's third-party risk review and AI governance intake; SOC 2 and HITRUST evidence", "Vendor cannot complete the questionnaire or refuses audit rights"],
+                      ["Adverse determinations", "Full audit trail and a human reviewer before any prior auth or claim denial; reason codes stored", "Product issues or drafts denials with no human review step"],
+                      ["IP ownership", "For AArete: reusable accelerator (AArete owns, client licenses) or client-owned build, agreed in the SOW", "Ownership left undefined in the contract"],
+                    ].map(([c, r, d]) => (
+                      <tr key={c}>
+                        <td className="py-2 px-3 font-medium text-rose-300">{c}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{r}</td>
+                        <td className="py-2 px-3 text-xs text-muted-foreground">{d}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -127,12 +191,12 @@ export default function BuyVsMake() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-blue-400" />
-                Agent Maturity & Performance Metrics
+                Agent Maturity & Performance Metrics <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground mb-4">
-                Key metrics to evaluate when assessing pre-built agent reliability and accuracy in production deployments.
+                Set every target per use case from your golden-set baseline and current human performance. A vendor's benchmark is not your baseline.
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border border-border/50 rounded-lg overflow-hidden" data-testid="table-metrics">
@@ -140,7 +204,7 @@ export default function BuyVsMake() {
                     <tr>
                       <th className="text-left py-2 px-3 font-medium">Metric Category</th>
                       <th className="text-left py-2 px-3 font-medium">Key Metrics</th>
-                      <th className="text-center py-2 px-3 font-medium">Target Range</th>
+                      <th className="text-left py-2 px-3 font-medium">How to set the target</th>
                       <th className="text-left py-2 px-3 font-medium">Evaluation Tip</th>
                     </tr>
                   </thead>
@@ -148,37 +212,37 @@ export default function BuyVsMake() {
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">Task Completion</td>
                       <td className="py-2 px-3 text-muted-foreground">Success rate, partial completion, failure rate</td>
-                      <td className="text-center py-2 px-3 text-green-400">85-95%</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Golden set: compare with current human completion rate</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Ask for live deployment stats, not just benchmarks</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">Response Accuracy</td>
                       <td className="py-2 px-3 text-muted-foreground">Factual correctness, hallucination rate, citation accuracy</td>
-                      <td className="text-center py-2 px-3 text-green-400">90-98%</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Field-level accuracy on labeled cases; zero tolerance for wrong denials</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Request customer case studies with verified metrics</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">Latency</td>
                       <td className="py-2 px-3 text-muted-foreground">p50, p95, p99 response times</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">p95 under 3s</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Set from the workflow (member call vs batch claims review)</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Test with your data volume during evaluation</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">Tool Execution</td>
                       <td className="py-2 px-3 text-muted-foreground">Correct tool selection, parameter accuracy</td>
-                      <td className="text-center py-2 px-3 text-green-400">92-99%</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Measure on your own APIs and tool schemas</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Verify with your specific API integrations</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">User Satisfaction</td>
                       <td className="py-2 px-3 text-muted-foreground">CSAT, NPS, thumbs up/down ratio</td>
-                      <td className="text-center py-2 px-3 text-green-400">4.2+ / 5.0</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Compare with the current channel (call center, portal)</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Ask for aggregated feedback from similar industries</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-blue-300">Error Recovery</td>
                       <td className="py-2 px-3 text-muted-foreground">Self-correction rate, graceful degradation</td>
-                      <td className="text-center py-2 px-3 text-yellow-400">70-85%</td>
+                      <td className="py-2 px-3 text-xs text-foreground">Test malformed inputs, missing documents and tool outages</td>
                       <td className="py-2 px-3 text-xs text-muted-foreground">Test edge cases and malformed inputs</td>
                     </tr>
                   </tbody>
@@ -294,7 +358,7 @@ export default function BuyVsMake() {
                       <td className="py-2 px-3 font-medium text-cyan-300">Orchestration Layer</td>
                       <td className="py-2 px-3 text-muted-foreground">Internal event bus, async queues</td>
                       <td className="text-center py-2 px-3 text-red-400">High</td>
-                      <td className="py-2 px-3 text-xs text-muted-foreground">Ask about prompt regression testing when models change</td>
+                      <td className="py-2 px-3 text-xs text-muted-foreground">Require vendor notice and regression evidence before each model change</td>
                     </tr>
                     <tr>
                       <td className="py-2 px-3 font-medium text-cyan-300">Tool Execution Layer</td>
@@ -361,6 +425,18 @@ export default function BuyVsMake() {
                       <td className="py-2 px-3 text-xs text-muted-foreground">Verify embedding dimension compatibility</td>
                     </tr>
                     <tr>
+                      <td className="py-2 px-3 font-medium text-indigo-300 flex flex-wrap items-center gap-1">MCP (tools) <NewBadge /></td>
+                      <td className="text-center py-2 px-3 text-green-400">Expected</td>
+                      <td className="py-2 px-3 text-muted-foreground">MCP spec 2026-07-28 (stateless), governed by the Linux Foundation's Agentic AI Foundation</td>
+                      <td className="py-2 px-3 text-xs text-muted-foreground">Lock-in reducer: tools built once work across platforms; ask which spec version is supported</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 px-3 font-medium text-indigo-300 flex flex-wrap items-center gap-1">A2A 1.0 (agents) <NewBadge /></td>
+                      <td className="text-center py-2 px-3 text-yellow-400">Growing</td>
+                      <td className="py-2 px-3 text-muted-foreground">A2A 1.0 (March 2026), signed Agent Cards, multi-tenancy</td>
+                      <td className="py-2 px-3 text-xs text-muted-foreground">Lock-in reducer: a bought agent can hand work to your own agents across vendor lines</td>
+                    </tr>
+                    <tr>
                       <td className="py-2 px-3 font-medium text-indigo-300">Custom Tools/APIs</td>
                       <td className="text-center py-2 px-3 text-green-400">Standard</td>
                       <td className="py-2 px-3 text-muted-foreground">OpenAPI spec, custom function definitions</td>
@@ -397,6 +473,7 @@ export default function BuyVsMake() {
                   <ul className="text-xs text-muted-foreground space-y-1">
                     <li>Are internal APIs documented and accessible for custom integrations?</li>
                     <li>What is the API versioning strategy and deprecation policy?</li>
+                    <li>How much notice do we get before a model change, and what regression evidence comes with it?</li>
                     <li>Can customers subscribe to webhooks for real-time event streaming?</li>
                     <li>Is there a sandbox environment for integration testing?</li>
                   </ul>
@@ -409,33 +486,43 @@ export default function BuyVsMake() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Scale className="w-5 h-5 text-purple-400" />
-                Decision Summary
+                Decision Summary <NewBadge kind="updated" />
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-3 gap-6">
                 <div>
-                  <h4 className="font-semibold text-green-300 mb-3">Choose Buy (Pre-Built) When:</h4>
-                  <FeatureList 
+                  <h4 className="font-semibold text-green-300 mb-3">Choose Buy When:</h4>
+                  <FeatureList
                     items={[
-                      "Need POC in under 30 days",
-                      "AI/ML team is under 5 people",
-                      "Expect quarterly model upgrades",
-                      "No dedicated prompt engineers",
-                      "Standard enterprise use cases"
+                      "The task is a commodity (notes, search, BI questions)",
+                      "The exact product is HIPAA-listed and passes client TPRM",
+                      "No differentiating IP is at stake",
+                      "Vendor commits to model-change notice and regression evidence"
                     ]}
                     color="green"
                   />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-orange-300 mb-3">Choose Make (Custom) When:</h4>
-                  <FeatureList 
+                  <h4 className="font-semibold text-cyan-300 mb-3">Choose Assemble When:</h4>
+                  <FeatureList
                     items={[
-                      "Core workflow is truly unique",
-                      "Building strategic IP/competitive advantage",
-                      "Have 2-4 FTEs for ongoing maintenance",
-                      "Need 100% customization depth",
-                      "Regulatory requirements mandate full control"
+                      "The workflow is specific to the plan (claims, prior auth, payment integrity)",
+                      "You need policy outside the model, per-agent identity and evaluations under a BAA",
+                      "You want a reusable accelerator across clients",
+                      "Plan for model changes every 1 to 3 months"
+                    ]}
+                    color="cyan"
+                  />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-orange-300 mb-3">Choose Build When:</h4>
+                  <FeatureList
+                    items={[
+                      "No platform meets a control or residency requirement",
+                      "The harness itself is strategic IP",
+                      "You have platform engineers plus context and evaluation engineering",
+                      "You accept running every regression yourself"
                     ]}
                     color="orange"
                   />

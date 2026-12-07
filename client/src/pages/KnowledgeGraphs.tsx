@@ -3,61 +3,117 @@ import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
-import { Network, AlertTriangle, Eye, Shield, Brain, Database, Search, Lightbulb, BookOpen, Zap, CheckCircle, Target, Settings } from "lucide-react";
+import CodeBlock from "@/components/CodeBlock";
+import { Link } from "wouter";
+import { Network, AlertTriangle, Eye, Shield, Brain, Database, Search, Lightbulb, BookOpen, CheckCircle, Target, HeartPulse, ArrowRight } from "lucide-react";
 import TLDRBox from "@/components/TLDRBox";
+import { NewBadge } from "@/components/NewBadge";
 import ComparisonTable, { TableColumn, TableRow } from "@/components/ComparisonTable";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const kbComparisonColumns: TableColumn[] = [
-  { key: "solution", label: "Solution", sortable: true },
+const graphPlatformColumns: TableColumn[] = [
+  { key: "solution", label: "Option", sortable: true },
   { key: "type", label: "Type", type: "badge" },
-  { key: "setup", label: "Setup", type: "badge", sortable: true },
-  { key: "scalability", label: "Scalability", type: "badge", sortable: true },
-  { key: "cost", label: "Cost", sortable: true },
-  { key: "bestFor", label: "Best For" },
+  { key: "setup", label: "Build effort", type: "badge", sortable: true },
+  { key: "status", label: "Status (Dec 2026)" },
+  { key: "bestFor", label: "Use when" },
 ];
 
-const kbComparisonData: TableRow[] = [
-  { solution: "AWS Bedrock Knowledge Bases", type: "Managed", setup: "Low", scalability: "High", cost: "$0.35/1K queries", bestFor: "Production RAG, minimal ops" },
-  { solution: "Amazon Kendra", type: "Managed", setup: "Low", scalability: "High", cost: "$1.40/hr + queries", bestFor: "Enterprise search, connectors" },
-  { solution: "OpenSearch + embeddings", type: "Self-managed", setup: "Medium", scalability: "High", cost: "Instance-based", bestFor: "Hybrid search, existing AWS" },
-  { solution: "Pinecone", type: "Managed", setup: "Low", scalability: "High", cost: "$0.025/hr + storage", bestFor: "Pure vector, multi-cloud" },
-  { solution: "Weaviate", type: "Open source", setup: "Medium", scalability: "High", cost: "Self-hosted or managed", bestFor: "Multi-modal, GraphQL API" },
-  { solution: "Neptune + LangChain", type: "Hybrid", setup: "High", scalability: "High", cost: "Instance-based", bestFor: "GraphRAG, relationships" },
-  { solution: "ChromaDB", type: "Open source", setup: "Low", scalability: "Medium", cost: "Free (self-hosted)", bestFor: "Development, prototyping" },
+const graphPlatformData: TableRow[] = [
+  { solution: "Bedrock Knowledge Bases GraphRAG (Neptune Analytics)", type: "Managed", setup: "Low", status: "Documented feature; S3 data sources only; graph build not configurable", bestFor: "AWS default when documents need cross-document, multi-hop answers" },
+  { solution: "Amazon Neptune (Database or Analytics), your own pipeline", type: "Self-built", setup: "High", status: "GA; openCypher, Gremlin, SPARQL", bestFor: "You own the schema: claims, provider and policy entities from structured data" },
+  { solution: "Neo4j (self-managed or AuraDB)", type: "Self-built", setup: "High", status: "GA; check BAA coverage with the vendor", bestFor: "Multi-cloud teams with existing graph skills" },
+  { solution: "Microsoft Foundry IQ knowledge graphs", type: "Managed", setup: "Medium", status: "Preview (Ignite 2026); keep PHI off preview features", bestFor: "Microsoft 365 and SharePoint-centric clients" },
+  { solution: "Google RAG Engine / Vector Search", type: "Managed", setup: "Medium", status: "GA retrieval; no managed graph named in our sources (to confirm)", bestFor: "Gemini-first estates; pair with a graph store if multi-hop is needed" },
+  { solution: "Databricks Vector Search", type: "Managed", setup: "Medium", status: "GA; Reranker and Full-Text options", bestFor: "Lakehouse clients; model entity relationships as Delta tables under Unity Catalog" },
 ];
+
+const policyGraphQuery = `// Payment integrity: paid claim lines that billed a CPT code on a date of
+// service when NO policy version covering that code was in force, with the
+// LCDs that govern the code. openCypher (Neptune or Neo4j). Synthetic schema.
+MATCH (cl:ClaimLine {status: 'PAID'})-[:BILLED]->(c:Code {system: 'CPT'})
+OPTIONAL MATCH (p:PolicyVersion)-[:COVERS]->(c)
+  WHERE p.effectiveFrom <= cl.serviceDate AND cl.serviceDate <= p.effectiveTo
+WITH cl, c, p
+WHERE p IS NULL          // keep only lines with no version in force
+OPTIONAL MATCH (lcd:LCD)-[:GOVERNS]->(c)
+RETURN cl.id, c.code, collect(lcd.id) AS lcds
+LIMIT 100`;
 
 export default function KnowledgeGraphs() {
   return (
     <PageLayout>
       <ContentPage
-        title="Knowledge Base"
-        subtitle="Building trustworthy, explainable, and context-aware AI systems through effective knowledge management."
-        badge="Foundation for Enterprise AI"
+        title="Knowledge Graphs and GraphRAG"
+        subtitle="When a graph earns its build and maintenance cost, how to buy it, and how to apply it to health plan data."
+        badge="Retrieval Architecture"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Advanced", href: "/advanced/knowledge-graphs" },
-          { label: "Knowledge Base", href: "/advanced/knowledge-graphs" },
+          { label: "Knowledge Graphs", href: "/advanced/knowledge-graphs" },
         ]}
       >
         <TLDRBox points={[
-          "Knowledge Bases ground AI in structured, verified facts - reducing hallucinations by 40-60%",
-          "Three main types: Vector stores (semantic search), Document stores (structured retrieval), Graph databases (relationships)",
-          "Bedrock Knowledge Bases: fastest to production; Neptune: best for entity relationships",
-          "Context engineering > prompt engineering - fill the context window with the right information",
-          "85% of IT leaders cite data quality as their top AI challenge (KPMG)"
+          "The production baseline is hybrid retrieval (BM25 plus dense vectors) with a reranker. A graph is a specialized add-on, not the default",
+          "Use a graph only for multi-hop or entity-centric questions: provider-network ownership, FWA referral rings, policy-to-code lineage",
+          "Managed path on AWS: Bedrock Knowledge Bases GraphRAG on Neptune Analytics. Elsewhere: Foundry IQ knowledge graphs (preview), Google RAG Engine, Databricks Vector Search",
+          "For health plans, retrieval must enforce role and tenant entitlements and policy effective dates before anything reaches the model",
+          "Vector store, chunking, embedding and KB platform choices live on the RAG page"
         ]} />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Database className="w-6 h-6 text-blue-400" />
-            Types of Knowledge Bases
+            <Target className="w-6 h-6 text-cyan-400" />
+            Graph or Not: The Decision Rule <NewBadge />
           </h2>
-          <p className="text-muted-foreground mb-6">
-            Understanding different knowledge base architectures helps you choose the right solution for your AI applications.
-          </p>
-          
-          <div className="grid gap-6 md:grid-cols-3 mb-8">
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card className="border-blue-500/30 bg-blue-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Use hybrid retrieval when</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "The answer sits in one or a few passages",
+                  "Questions are lookups: 'what does policy X say about Y'",
+                  "Documents change often and nobody owns an ontology",
+                  "A golden question set already passes with hybrid plus reranker"
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Add a graph when</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Answers need several hops across entities (provider to group to owner to billing NPI)",
+                  "You must show the path, not just the passage (audit, SIU referrals)",
+                  "Entities need disambiguation across sources (same provider, three spellings)",
+                  "Hybrid retrieval fails the golden set on multi-hop questions specifically"
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">What the graph costs</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <FeatureList features={[
+                  "Entity and relationship extraction (an LLM pass over every document, rerun on change)",
+                  "A schema or ontology someone owns and versions",
+                  "A second store to secure, back up and keep in sync with the vector index",
+                  "Evaluation on multi-hop questions to prove the lift"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Database className="w-6 h-6 text-blue-400" />
+            Three Ways to Store Knowledge
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3 mb-6">
             <Card className="border-blue-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -67,18 +123,13 @@ export default function KnowledgeGraphs() {
                 <Badge className="w-fit bg-blue-500/20 text-blue-300">Semantic Search</Badge>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Store embeddings for similarity-based retrieval. Best for finding semantically related content.
-                </p>
                 <FeatureList features={[
-                  "Fast semantic similarity search",
-                  "Great for unstructured text",
-                  "Scales to billions of vectors",
-                  "Examples: Pinecone, OpenSearch, ChromaDB"
+                  "Similarity search over embeddings",
+                  "Pair with keyword search and a reranker",
+                  "Examples: OpenSearch, S3 Vectors, Pinecone"
                 ]} />
               </CardContent>
             </Card>
-            
             <Card className="border-green-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -88,18 +139,13 @@ export default function KnowledgeGraphs() {
                 <Badge className="w-fit bg-green-500/20 text-green-300">Structured Retrieval</Badge>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Organize documents with metadata and hierarchical structure. Best for enterprise documents.
-                </p>
                 <FeatureList features={[
-                  "Metadata filtering & facets",
-                  "Document hierarchy support",
-                  "Built-in connectors to sources",
-                  "Examples: Kendra, Bedrock KB"
+                  "Metadata filters: effective date, line of business, state",
+                  "Connectors to SharePoint, Confluence, S3",
+                  "Examples: Bedrock Managed Knowledge Base, Bedrock Knowledge Bases"
                 ]} />
               </CardContent>
             </Card>
-            
             <Card className="border-purple-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
@@ -109,14 +155,72 @@ export default function KnowledgeGraphs() {
                 <Badge className="w-fit bg-purple-500/20 text-purple-300">Relationship-Based</Badge>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  Model entities and relationships explicitly. Best for complex, interconnected data.
-                </p>
                 <FeatureList features={[
                   "Multi-hop relationship queries",
-                  "Explainable reasoning paths",
-                  "Entity disambiguation",
-                  "Examples: Neptune, Neo4j"
+                  "Traceable reasoning paths",
+                  "Examples: Amazon Neptune, Neo4j"
+                ]} />
+              </CardContent>
+            </Card>
+          </div>
+          <Card className="border-cyan-500/20 bg-cyan-500/5">
+            <CardContent className="pt-4 text-sm text-muted-foreground">
+              <strong className="text-foreground">Embeddings:</strong> choose by MTEB plus an eval on your own corpus, and confirm the model's Bedrock lifecycle status before committing. Chunking strategy and the vector store decision are on{" "}
+              <Link href="/advanced/rag" className="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1" data-testid="link-kg-rag">
+                RAG and Text-to-SQL <ArrowRight className="w-3 h-3" />
+              </Link>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <BookOpen className="w-6 h-6 text-purple-400" />
+            Graph Platform Options
+          </h2>
+          <ComparisonTable
+            title={<>Managed and self-built GraphRAG options <NewBadge kind="updated" /></>}
+            description="Status per cloud docs and the Dec 2026 cloud services review. Confirm HIPAA eligibility of each component before PHI."
+            columns={graphPlatformColumns}
+            data={graphPlatformData}
+            highlightColumn="solution"
+          />
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Network className="w-6 h-6 text-cyan-400" />
+            AWS: Managed GraphRAG vs Build Your Own <NewBadge />
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Bedrock Knowledge Bases GraphRAG</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Runs a vector search, then traverses a Neptune Analytics graph built automatically from the ingested documents to pull in linked chunks and entities.
+                </p>
+                <FeatureList features={[
+                  "Amazon S3 is the only supported data source",
+                  "Graph build is not configurable; you pick the graph construction model (choose a current one; older models move to Legacy)",
+                  "Up to 1,000 files per data source by default (raise to 10,000 on request)",
+                  "Neptune Analytics graphs do not autoscale; deleting the knowledge base does not delete the graph, so it keeps billing"
+                ]} />
+              </CardContent>
+            </Card>
+            <Card className="border-border/50">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">Your own graph on Neptune</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-3">
+                  Build the graph from structured sources you already trust (claims, provider files, policy metadata) rather than from LLM extraction over text.
+                </p>
+                <FeatureList features={[
+                  "You own the schema, so entity IDs match the claims system (NPI, TIN, CPT, policy ID)",
+                  "Agents query it through a read-only tool (openCypher), exposed via AgentCore Gateway",
+                  "Higher build cost; the right choice when the graph is a durable asset, not a retrieval trick"
                 ]} />
               </CardContent>
             </Card>
@@ -125,243 +229,165 @@ export default function KnowledgeGraphs() {
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <BookOpen className="w-6 h-6 text-purple-400" />
-            Knowledge Base Solutions Comparison
+            <HeartPulse className="w-6 h-6 text-rose-400" />
+            Health Plan Application <NewBadge />
           </h2>
-          <p className="text-muted-foreground mb-6">
-            Choose the right knowledge base infrastructure based on your use case, team capabilities, and budget.
-          </p>
-          
-          <ComparisonTable
-            title="Enterprise Knowledge Base Options"
-            description="Compare managed services vs. self-hosted solutions"
-            columns={kbComparisonColumns}
-            data={kbComparisonData}
-            highlightColumn="solution"
-          />
-          
-          <div className="mt-8">
-            <Tabs defaultValue="tips" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 h-auto gap-1" data-testid="kb-tabs">
-                <TabsTrigger value="tips" data-testid="tab-kb-tips">Best Practices</TabsTrigger>
-                <TabsTrigger value="chunking" data-testid="tab-kb-chunking">Chunking Strategies</TabsTrigger>
-                <TabsTrigger value="embedding" data-testid="tab-kb-embedding">Embedding Models</TabsTrigger>
-              </TabsList>
-              
-              <TabsContent value="tips" className="mt-4">
-                <Card className="border-green-500/20 bg-green-500/5">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <CheckCircle className="w-5 h-5 text-green-400" />
-                      Knowledge Base Best Practices
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div>
-                        <h5 className="font-medium mb-2 text-foreground">Data Preparation</h5>
-                        <FeatureList features={[
-                          "Clean and deduplicate documents before ingestion",
-                          "Preserve document structure (headings, tables)",
-                          "Include metadata (date, source, author) for filtering",
-                          "Segment by topic/domain for targeted retrieval"
-                        ]} />
-                      </div>
-                      <div>
-                        <h5 className="font-medium mb-2 text-foreground">Retrieval Optimization</h5>
-                        <FeatureList features={[
-                          "Use hybrid search (vector + keyword) for 15-25% better results",
-                          "Implement reranking for top-k refinement",
-                          "Cache frequent queries for latency reduction",
-                          "Monitor retrieval quality with human evaluation"
-                        ]} />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              
-              <TabsContent value="chunking" className="mt-4">
-                <Card className="border-blue-500/20 bg-blue-500/5">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Settings className="w-5 h-5 text-blue-400" />
-                      Chunking Strategy Guide
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid gap-4 md:grid-cols-3">
-                      <div>
-                        <Badge className="bg-blue-500/20 text-blue-300 mb-2">Fixed Size (300-500 tokens)</Badge>
-                        <p className="text-sm text-muted-foreground">Simple, fast. Best for homogeneous docs like FAQs.</p>
-                      </div>
-                      <div>
-                        <Badge className="bg-green-500/20 text-green-300 mb-2">Semantic (paragraph/section)</Badge>
-                        <p className="text-sm text-muted-foreground">Preserves meaning. Best for technical docs with clear structure.</p>
-                      </div>
-                      <div>
-                        <Badge className="bg-purple-500/20 text-purple-300 mb-2">Hierarchical (parent-child)</Badge>
-                        <p className="text-sm text-muted-foreground">Multi-level context. Best for long documents needing global context.</p>
-                      </div>
-                    </div>
-                    <Card className="mt-4 border-yellow-500/20 bg-yellow-500/5">
-                      <CardContent className="pt-4">
-                        <p className="text-sm"><strong className="text-yellow-300">Pro Tip:</strong> Use 20% overlap between chunks to preserve context at boundaries. Test chunk sizes with your actual queries.</p>
-                      </CardContent>
-                    </Card>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              
-              <TabsContent value="embedding" className="mt-4">
-                <Card className="border-cyan-500/20 bg-cyan-500/5">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <Zap className="w-5 h-5 text-cyan-400" />
-                      Embedding Model Selection
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {[
-                        { name: "Amazon Titan Embeddings v2", dims: "1024", speed: "Fast", notes: "Native Bedrock, good general purpose" },
-                        { name: "Cohere Embed v3", dims: "1024", speed: "Fast", notes: "Excellent multilingual, compression support" },
-                        { name: "OpenAI text-embedding-3-large", dims: "3072", speed: "Medium", notes: "Best quality, higher cost" },
-                        { name: "BGE-large-en", dims: "1024", speed: "Fast", notes: "Open source, self-hostable" }
-                      ].map((model) => (
-                        <div key={model.name} className="flex items-center justify-between p-3 bg-background/50 rounded-lg">
-                          <div>
-                            <p className="font-medium text-sm">{model.name}</p>
-                            <p className="text-xs text-muted-foreground">{model.notes}</p>
-                          </div>
-                          <div className="flex gap-2">
-                            <Badge variant="outline" className="text-xs">{model.dims}d</Badge>
-                            <Badge variant="outline" className="text-xs">{model.speed}</Badge>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <AlertTriangle className="w-6 h-6 text-red-400" />
-            The Four Horsemen of Enterprise AI Failure
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            The most significant barriers to successful AI adoption are not algorithmic limitations but fundamental data management challenges.
-          </p>
-          
-          <div className="grid gap-4 md:grid-cols-2">
-            <Card className="border-red-500/30 bg-red-500/5">
+          <div className="grid gap-6 md:grid-cols-3 mb-6">
+            <Card className="border-rose-500/30 bg-rose-500/5">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">AI Hallucinates</CardTitle>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-rose-400" />
+                  Permission-aware retrieval
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  LLMs can generate factually incorrect or nonsensical information. In business contexts where accuracy is paramount, this is unacceptable.
-                </p>
+                <FeatureList features={[
+                  "Filter by role and tenant (client, line of business) at query time, before ranking",
+                  "Apply HIPAA minimum necessary: member-level nodes only for roles that need them",
+                  "Pass the requesting user's identity to the tool, not a shared service role"
+                ]} />
               </CardContent>
             </Card>
-            
-            <Card className="border-orange-500/30 bg-orange-500/5">
+            <Card className="border-amber-500/30 bg-amber-500/5">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">AI is a Black Box</CardTitle>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-amber-400" />
+                  Policy freshness
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Inability to explain how models arrive at decisions makes it difficult to build trust, meet regulations, and debug failures.
-                </p>
+                <FeatureList features={[
+                  "Store every medical policy version with effective-from and effective-to dates",
+                  "Retrieve the version in force on the date of service, not the latest",
+                  "Re-index on publication; cite policy ID and version in every answer"
+                ]} />
               </CardContent>
             </Card>
-            
-            <Card className="border-yellow-500/30 bg-yellow-500/5">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg">LLMs Lack Discernment</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Standard LLMs treat all data as equal, with no built-in ability to apply privacy, security, or ethical constraints on data usage.
-                </p>
-              </CardContent>
-            </Card>
-            
             <Card className="border-purple-500/30 bg-purple-500/5">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">AI Lacks Context</CardTitle>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Network className="w-5 h-5 text-purple-400" />
+                  Where graphs pay off
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Models don't have access to the rich, interconnected enterprise context required to make nuanced and relevant decisions.
-                </p>
+                <FeatureList features={[
+                  "Payment integrity: policy to CPT/HCPCS to LCD/NCD lineage",
+                  "FWA: referral rings and shared billing entities across providers",
+                  "Provider data: ownership, group and location hierarchies"
+                ]} />
               </CardContent>
             </Card>
           </div>
-          
-          <Card className="border-border/50 mt-6">
-            <CardContent className="pt-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Badge className="bg-purple-500/20 text-purple-300">KPMG Survey</Badge>
+          <Card className="border-border/50">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg">Worked example: medical policy and coding graph for payment integrity <NewBadge kind="updated" /></CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground mb-3">
+                Nodes: medical policy versions (with effective dates), CPT/HCPCS codes, ICD-10 diagnosis codes, CMS LCDs and NCDs, and claim lines. Edges: a policy version covers a code, an LCD or NCD governs a code, a code is supported by listed diagnoses, a claim line billed a code. The question "which paid lines billed a code on a date of service when no policy version covering that code was in force, and which LCD applies" is three hops: a vector search cannot answer it reliably, a graph query can, and the path is the audit trail. An agent proposes the finding; a reviewer decides.
+              </p>
+              <p className="text-sm text-muted-foreground mb-3">
+                Get the logic right before trusting the graph: the query must test that no version was in force on the date of service. Testing that some version was out of force flags nearly every line for a code with several historical versions. A labeled set of known findings catches this kind of error before it reaches a client.
+              </p>
+              <div className="not-prose">
+                <CodeBlock code={policyGraphQuery} language="cypher" title="Policy-to-code lineage query (synthetic schema)" />
               </div>
-              <p className="text-lg font-medium">85% of IT leaders cite data quality as their top AI challenge</p>
-              <p className="text-sm text-muted-foreground mt-2">Key issues: Lack of standardization, poor data organization, inability to scale with query diversity and volume.</p>
             </CardContent>
           </Card>
         </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
-            <Network className="w-6 h-6 text-purple-400" />
-            The Solution: Knowledge Graphs
+            <AlertTriangle className="w-6 h-6 text-red-400" />
+            Why Ungrounded AI Fails in the Enterprise
           </h2>
-          <p className="text-muted-foreground mb-6">
-            Knowledge Graphs are the foundational technology to solve data challenges and enable trustworthy AI.
-          </p>
-          
-          <div className="grid gap-6 md:grid-cols-3 mb-8">
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card className="border-red-500/30 bg-red-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">It hallucinates</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Without retrieved sources, a model fills gaps with plausible text. In coverage and payment work that is unacceptable.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-orange-500/30 bg-orange-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">It cannot show its work</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Regulators and appeals reviewers need the source passage or the path, not a fluent answer.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-yellow-500/30 bg-yellow-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">It ignores entitlements</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  A model treats all context as equal. Access control has to happen in retrieval, before the model sees the data.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-purple-500/30 bg-purple-500/5">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg">It lacks context</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Models do not know the client's policies, contracts or provider network unless retrieval supplies them.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
+            <Network className="w-6 h-6 text-purple-400" />
+            What a Graph Adds <NewBadge kind="updated" />
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
             <Card className="border-green-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-green-400" />
-                  Boosts Accuracy
+                  <CheckCircle className="w-5 h-5 text-green-400" />
+                  Multi-hop answers
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  By grounding LLMs in a structured, factual knowledge base, graphs reduce hallucinations and ensure responses are based on verified information.
+                  Connects facts spread across documents or tables that no single chunk contains.
                 </p>
               </CardContent>
             </Card>
-            
             <Card className="border-blue-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Eye className="w-5 h-5 text-blue-400" />
-                  Improves Explainability
+                  Traceable paths
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Explicit relationships allow you to trace the exact data points and connections used to generate an answer, turning the "black box" transparent.
+                  The traversal is an audit trail: which entities and edges produced the answer.
                 </p>
               </CardContent>
             </Card>
-            
             <Card className="border-purple-500/30">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Database className="w-5 h-5 text-purple-400" />
-                  Future-Proofs Systems
+                  Entity resolution
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  A well-designed knowledge graph creates a flexible, extensible data foundation that adapts to new data sources and AI capabilities.
+                  One node per real provider, code or policy, even when sources spell them differently.
                 </p>
               </CardContent>
             </Card>
@@ -371,16 +397,16 @@ export default function KnowledgeGraphs() {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
             <Lightbulb className="w-6 h-6 text-orange-400" />
-            From Prompt Engineering to Context Engineering
+            Retrieval as Context Engineering <NewBadge kind="updated" />
           </h2>
           <Card className="border-orange-500/30 bg-orange-500/5">
             <CardContent className="pt-6">
               <blockquote className="text-lg italic mb-4">
                 "Context engineering is the delicate art and science of filling the context window with just the right information for the next step."
               </blockquote>
-              <p className="text-sm text-muted-foreground">— Andrej Karpathy</p>
+              <p className="text-sm text-muted-foreground">Andrej Karpathy</p>
               <p className="text-muted-foreground mt-4">
-                The key to effective AI is not just crafting the perfect prompt, but providing the LLM with the perfect context. Knowledge graphs are the ultimate tool for context engineering.
+                Retrieval decides what the model sees. Hybrid search with reranking supplies the right passages; a graph supplies the right set of connected entities when the question is about relationships. Pick the cheapest mechanism that passes your evaluation.
               </p>
             </CardContent>
           </Card>
@@ -389,95 +415,69 @@ export default function KnowledgeGraphs() {
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground flex items-center gap-2">
             <Search className="w-6 h-6 text-cyan-400" />
-            GraphRAG: Next-Generation RAG
+            GraphRAG Patterns
           </h2>
-          <p className="text-muted-foreground mb-6">
-            GraphRAG combines Retrieval-Augmented Generation with Knowledge Graphs to create superior AI systems by leveraging the rich structure of a knowledge graph for retrieval.
-          </p>
-          
           <div className="grid gap-4 md:grid-cols-3 mb-8">
             <Card className="border-border/50">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Community Summaries</CardTitle>
+                <CardTitle className="text-lg">Graph-expanded vector search</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Retrieve not just a single data point, but its surrounding community of related information for richer context.
+                  Vector search finds entry chunks, then graph traversal adds linked chunks and entities. This is how Bedrock Knowledge Bases GraphRAG works.
                 </p>
               </CardContent>
             </Card>
-            
             <Card className="border-border/50">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Graph-Enhanced Vector Search</CardTitle>
+                <CardTitle className="text-lg">Community summaries</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Combine semantic vector search with graph traversal for more relevant and contextually aware results.
+                  Pre-summarize clusters of related entities to answer broad questions across a corpus. Costly to build and refresh.
                 </p>
               </CardContent>
             </Card>
-            
             <Card className="border-border/50">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg">Dynamic Query Generation</CardTitle>
+                <CardTitle className="text-lg">Agent-written graph queries</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Allow the LLM to write its own graph queries to explore and find answers to complex, multi-hop questions.
+                  The agent writes openCypher against a known schema through a read-only tool. Validate queries and cap result size, as with Text-to-SQL.
                 </p>
               </CardContent>
             </Card>
           </div>
 
-          <h3 className="text-xl font-semibold mb-4 text-foreground">Explainability Through Dual Search</h3>
           <div className="grid gap-4 md:grid-cols-2">
             <Card className="border-border/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Network className="w-5 h-5 text-purple-400" />
-                  Explicit (Symbolic) Search
+                  Explicit (symbolic) search
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Graph exploration provides a clear, auditable trail. You can literally follow the path through the graph that led to the answer.
+                  Graph traversal gives an auditable path from question to answer.
                 </p>
               </CardContent>
             </Card>
-            
             <Card className="border-border/50">
               <CardHeader className="pb-2">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Brain className="w-5 h-5 text-blue-400" />
-                  Implicit (Sub-Symbolic) Search
+                  Implicit (semantic) search
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">
-                  Vector search (ANN) provides semantic understanding to find related concepts even without direct connections.
+                  Vector search finds related concepts without explicit links. Most production systems combine both.
                 </p>
               </CardContent>
             </Card>
           </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">AWS Neptune</h2>
-          <Card className="border-border/50">
-            <CardContent className="pt-6">
-              <p className="text-muted-foreground mb-4">
-                AWS Neptune is a fully managed graph database service that serves as the backbone for enterprise knowledge graphs.
-              </p>
-              <FeatureList features={[
-                "Fully managed graph database with high availability",
-                "Support for both property graph and RDF models",
-                "Integration with other AWS services",
-                "Neptune Analytics for graph-based ML and vector search",
-                "Ideal foundation for GraphRAG implementations"
-              ]} />
-            </CardContent>
-          </Card>
         </section>
       </ContentPage>
     </PageLayout>

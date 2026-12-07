@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAuth } from "@/contexts/AuthContext";
+import PendingApprovals from "@/components/admin/PendingApprovals";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -187,6 +188,9 @@ export default function UserManagement() {
 
   return (
     <AdminLayout title="User Management" description="Manage user accounts, roles, and permissions">
+      <div className="mb-6">
+        <PendingApprovals onChange={() => fetchUsers(pagination.page)} />
+      </div>
       {error && (
         <div className="mb-4 p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm flex justify-between items-center">
           <span>{error}</span>

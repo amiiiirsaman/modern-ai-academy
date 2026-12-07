@@ -5,95 +5,141 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { 
-  Database, CheckCircle2, ArrowLeft, Lightbulb, AlertTriangle, 
+import { NewBadge } from "@/components/NewBadge";
+import {
+  Database, CheckCircle2, ArrowLeft, Lightbulb, AlertTriangle,
   Shield, Users, ArrowRight, Layers, GitBranch, Lock,
-  Server, Workflow, Brain, Target, BarChart3, FileText
+  Server, Workflow, Brain, Target, BarChart3, FileText, HelpCircle
 } from "lucide-react";
 
 const dataQualityDimensions = [
-  { dimension: "Accuracy", description: "Does the data correctly represent reality?", example: "Customer address matches actual location", metric: "Error rate < 1%", owner: "Data Steward" },
-  { dimension: "Completeness", description: "Are all required fields populated?", example: "All customer records have email addresses", metric: "Null rate < 5%", owner: "Data Engineer" },
-  { dimension: "Consistency", description: "Is data uniform across systems?", example: "Customer ID format matches across CRM and billing", metric: "Cross-system match rate > 99%", owner: "Data Architect" },
-  { dimension: "Timeliness", description: "Is data available when needed?", example: "Sales data updated within 15 minutes", metric: "Latency < SLA threshold", owner: "Data Engineer" },
-  { dimension: "Validity", description: "Does data conform to defined formats?", example: "Dates in ISO 8601, currencies with 2 decimals", metric: "Format compliance > 99%", owner: "Data Steward" },
-  { dimension: "Uniqueness", description: "Are duplicates eliminated?", example: "One record per customer, no duplicates", metric: "Duplicate rate < 0.1%", owner: "Data Engineer" }
+  { dimension: "Accuracy", description: "Does the data correctly represent reality?", example: "Member eligibility spans match the enrollment system of record (no claims paid outside an active span)", metric: "Error rate below an agreed threshold", owner: "Data Steward" },
+  { dimension: "Completeness", description: "Are all required fields populated?", example: "Every claim line carries a diagnosis code, procedure code and rendering provider", metric: "Null rate per required field", owner: "Data Engineer" },
+  { dimension: "Consistency", description: "Is data uniform across systems?", example: "Provider NPI and taxonomy match between the claims system, the contract system and NPPES", metric: "Cross-system match rate", owner: "Data Architect" },
+  { dimension: "Timeliness", description: "Is data available when needed?", example: "Eligibility and authorization feeds land before the claims adjudication cycle that uses them", metric: "Latency against the agreed SLA", owner: "Data Engineer" },
+  { dimension: "Validity", description: "Does data conform to defined formats?", example: "ICD-10-CM, CPT/HCPCS and revenue codes are valid for the date of service", metric: "Code validity rate", owner: "Data Steward" },
+  { dimension: "Uniqueness", description: "Are duplicates eliminated?", example: "One member ID per person across plans and lines of business (no duplicate members after a merger or migration)", metric: "Duplicate member rate", owner: "Data Engineer" }
 ];
 
 const dataStackComponents = [
   {
     layer: "Data Sources",
-    description: "Where data originates",
-    tools: "SaaS apps, databases, APIs, IoT sensors, files",
-    examples: "Salesforce, SAP, PostgreSQL, Stripe",
+    description: "Structured and unstructured payer data",
+    tools: "Claims and eligibility systems, provider and contract systems, care management, EDI 837/835/278, document stores",
+    examples: "Claims, members, providers, authorizations; medical policies, provider contracts, claim attachments, appeal letters",
     icon: Server
   },
   {
-    layer: "Ingestion & ETL/ELT",
+    layer: "Ingestion and Transformation",
     description: "Moving and transforming data",
-    tools: "Fivetran, Airbyte, dbt, Apache Airflow",
-    examples: "Extract from 100+ sources, transform with SQL",
+    tools: "Fivetran, Airbyte, dbt, Apache Airflow; Textract or Bedrock Data Automation for documents",
+    examples: "ELT into the warehouse; OCR and schema-driven extraction for faxes and PDFs",
     icon: GitBranch
   },
   {
-    layer: "Data Lake / Warehouse",
-    description: "Centralized storage and analytics",
-    tools: "Snowflake, Databricks, BigQuery, Redshift",
-    examples: "Petabyte-scale storage, SQL analytics, governance",
+    layer: "Warehouse and Open Tables (lakehouse)",
+    description: "System of record plus open table formats shared across engines",
+    tools: "Snowflake, Databricks, BigQuery, Redshift; Apache Iceberg tables, Amazon S3 Tables",
+    examples: "One copy of governed data read by several engines without re-copying",
     icon: Database
   },
   {
-    layer: "Vector Database",
-    description: "Embeddings for AI/semantic search",
-    tools: "Pinecone, Weaviate, Chroma, pgvector",
-    examples: "Store embeddings for RAG, similarity search",
+    layer: "Unified Catalog and Access Policy",
+    description: "One view of what data exists, who owns it and who may read it",
+    tools: "AWS Glue Data Catalog and Lake Formation, Snowflake Horizon, Databricks Unity Catalog",
+    examples: "Glue Data Catalog can federate Snowflake Horizon for one catalog view; column and row policies follow the data",
+    icon: Lock
+  },
+  {
+    layer: "Vector and Retrieval Layer",
+    description: "Embeddings and managed retrieval for RAG and agents",
+    tools: "Amazon S3 Vectors (GA 2025-12-02), Bedrock Knowledge Bases, Bedrock Managed Knowledge Base (GA 2026-06-17), OpenSearch, pgvector, Pinecone",
+    examples: "S3 Vectors for large, low-cost stores; OpenSearch when you need high query rates or hybrid search",
     icon: Layers
   },
   {
-    layer: "Model Training & Inference",
-    description: "Where AI models are built and run",
-    tools: "AWS SageMaker, Vertex AI, Azure ML, HuggingFace",
-    examples: "Fine-tuning, inference endpoints, MLOps",
+    layer: "Model Inference and Agents",
+    description: "Where models and agents run",
+    tools: "Amazon Bedrock and Bedrock AgentCore, Amazon SageMaker AI, Gemini Enterprise Agent Platform (formerly Vertex AI), Microsoft Foundry, Databricks Model Serving",
+    examples: "Managed inference under the provider BAA, evaluation gates, agent runtime with identity and policy",
     icon: Brain
   }
 ];
 
 const raciChart = [
-  { activity: "Define AI Use Case & Requirements", cdo: "C", caio: "A", dataEng: "I", mlEng: "C", legal: "C" },
-  { activity: "Identify & Source Required Data", cdo: "A", caio: "C", dataEng: "R", mlEng: "C", legal: "I" },
-  { activity: "Assess Data Quality & Gaps", cdo: "A", caio: "I", dataEng: "R", mlEng: "C", legal: "I" },
-  { activity: "Build Data Pipelines", cdo: "C", caio: "I", dataEng: "A/R", mlEng: "C", legal: "I" },
-  { activity: "Ensure Data Privacy Compliance", cdo: "A", caio: "C", dataEng: "R", mlEng: "I", legal: "R" },
-  { activity: "Train & Validate AI Model", cdo: "I", caio: "A", dataEng: "C", mlEng: "R", legal: "I" },
-  { activity: "Deploy Model to Production", cdo: "I", caio: "A", dataEng: "C", mlEng: "R", legal: "C" },
-  { activity: "Monitor Model Performance", cdo: "C", caio: "A", dataEng: "C", mlEng: "R", legal: "I" },
-  { activity: "Govern Data Access & Security", cdo: "A", caio: "C", dataEng: "R", mlEng: "I", legal: "R" }
+  { activity: "Define AI use case, value and adoption plan", biz: "A", cdo: "C", caio: "R", dataEng: "I", mlEng: "C", legal: "C" },
+  { activity: "Identify and source required data", biz: "C", cdo: "A", caio: "C", dataEng: "R", mlEng: "C", legal: "I" },
+  { activity: "Run the data-readiness assessment", biz: "C", cdo: "A", caio: "C", dataEng: "R", mlEng: "C", legal: "I" },
+  { activity: "Build data pipelines and retrieval index", biz: "I", cdo: "C", caio: "I", dataEng: "A/R", mlEng: "C", legal: "I" },
+  { activity: "Confirm BAA, minimum necessary and de-identification", biz: "C", cdo: "A", caio: "C", dataEng: "R", mlEng: "I", legal: "R" },
+  { activity: "Build evaluation set and pass evaluation gate", biz: "C", cdo: "C", caio: "A", dataEng: "C", mlEng: "R", legal: "I" },
+  { activity: "Deploy to production", biz: "C", cdo: "I", caio: "A", dataEng: "C", mlEng: "R", legal: "C" },
+  { activity: "Monitor quality, cost and drift", biz: "I", cdo: "C", caio: "A", dataEng: "C", mlEng: "R", legal: "I" },
+  { activity: "Drive adoption and realize value", biz: "A", cdo: "I", caio: "C", dataEng: "I", mlEng: "I", legal: "I" },
+  { activity: "Govern data access and security", biz: "I", cdo: "A", caio: "C", dataEng: "R", mlEng: "I", legal: "R" }
 ];
 
+const raciColumns: { key: "biz" | "cdo" | "caio" | "dataEng" | "mlEng" | "legal"; label: string }[] = [
+  { key: "biz", label: "Business Owner" },
+  { key: "cdo", label: "CDO" },
+  { key: "caio", label: "CAIO" },
+  { key: "dataEng", label: "Data Eng" },
+  { key: "mlEng", label: "ML Eng" },
+  { key: "legal", label: "Legal / Privacy" },
+];
+
+function raciClass(value: string) {
+  if (value.includes("A")) return "bg-amber-500/20 text-amber-300";
+  if (value === "R") return "bg-green-500/20 text-green-300";
+  if (value === "C") return "bg-blue-500/20 text-blue-300";
+  return "bg-muted text-muted-foreground";
+}
+
 const cdoVsCaio = [
-  { aspect: "Primary Focus", cdo: "Data as a strategic asset", caio: "AI/ML value creation" },
-  { aspect: "Key Responsibility", cdo: "Data quality, governance, compliance", caio: "AI strategy, model performance, AI ethics" },
-  { aspect: "Success Metrics", cdo: "Data quality scores, compliance rates, data availability", caio: "AI ROI, model accuracy, AI adoption rate" },
-  { aspect: "Team Composition", cdo: "Data engineers, data stewards, governance analysts", caio: "ML engineers, data scientists, AI product managers" },
-  { aspect: "Budget Focus", cdo: "Data infrastructure, governance tools, data quality", caio: "AI platforms, compute, model development" },
+  { aspect: "Primary Focus", cdo: "Data as a strategic asset", caio: "AI value creation" },
+  { aspect: "Key Responsibility", cdo: "Data quality, governance, compliance", caio: "AI strategy, evaluation, AI risk" },
+  { aspect: "Success Metrics", cdo: "Data quality scores, compliance rates, data availability", caio: "Cost per outcome, evaluation pass rates, adoption" },
+  { aspect: "Team Composition", cdo: "Data engineers, data stewards, governance analysts", caio: "AI engineers, evaluation leads, AI product managers" },
+  { aspect: "Budget Focus", cdo: "Data infrastructure, catalog, data quality", caio: "Model and agent platforms, inference, evaluation" },
   { aspect: "Reports To", cdo: "CEO, COO, or CIO", caio: "CEO or CTO" },
-  { aspect: "Key Challenge", cdo: "Breaking down data silos, ensuring compliance", caio: "Demonstrating AI ROI, scaling AI initiatives" }
+  { aspect: "Key Challenge", cdo: "Breaking down data silos, ensuring compliance", caio: "Proving value, scaling past pilots" }
 ];
 
 const pipelineStages = [
   { stage: "Ingestion", description: "Collecting data from source systems", considerations: "Batch vs. real-time, change data capture, API rate limits", tools: "Fivetran, Airbyte, Kafka, Debezium" },
-  { stage: "Validation", description: "Checking data quality at entry", considerations: "Schema validation, null checks, range validation", tools: "Great Expectations, dbt tests, custom validators" },
+  { stage: "Validation", description: "Checking data quality at entry", considerations: "Schema validation, null checks, code validity for date of service", tools: "Great Expectations, dbt tests, custom validators" },
   { stage: "Transformation", description: "Converting data to usable format", considerations: "ELT preferred over ETL for flexibility, version control", tools: "dbt, Spark, SQL transformations" },
-  { stage: "Enrichment", description: "Adding context and derived fields", considerations: "External data sources, feature engineering, embeddings", tools: "Custom logic, ML feature stores" },
-  { stage: "Storage", description: "Persisting in appropriate systems", considerations: "Hot vs. cold storage, partitioning, indexing", tools: "Snowflake, Delta Lake, object storage" },
-  { stage: "Serving", description: "Making data available for consumption", considerations: "Latency requirements, access patterns, caching", tools: "APIs, vector DBs, feature stores" }
+  { stage: "Enrichment", description: "Adding context and derived fields", considerations: "Reference data, features, document chunking and embeddings", tools: "Custom logic, feature stores, embedding models" },
+  { stage: "Storage", description: "Persisting in appropriate systems", considerations: "Open table formats, partitioning, retention by data class", tools: "Snowflake, Iceberg on S3 Tables, Delta Lake" },
+  { stage: "Serving", description: "Making data available for consumption", considerations: "Latency, access patterns, permission-aware retrieval", tools: "APIs, vector stores, managed knowledge bases" }
 ];
 
 const governanceFramework = [
-  { pillar: "Data Ownership", description: "Clear accountability for data assets", practices: ["Assign data owners for each domain", "Define stewardship responsibilities", "Establish data councils", "Document ownership in data catalog"] },
-  { pillar: "Access Control", description: "Right data to right people", practices: ["Role-based access control (RBAC)", "Attribute-based access for sensitive data", "Regular access reviews", "Automated provisioning/de-provisioning"] },
-  { pillar: "Data Security", description: "Protecting data from threats", practices: ["Encryption at rest and in transit", "Data masking for non-production", "Audit logging", "Incident response procedures"] },
-  { pillar: "Privacy Compliance", description: "Meeting regulatory requirements", practices: ["Data classification by sensitivity", "Consent management", "Right to deletion workflows", "Cross-border transfer controls"] }
+  { pillar: "Data Ownership", description: "Clear accountability for data assets", practices: ["Assign data owners for each domain", "Define stewardship responsibilities", "Record ownership in the catalog", "Give the golden evaluation set a named owner"] },
+  { pillar: "Access Control", description: "Right data to right people and agents", practices: ["Role-based and attribute-based access", "Document ACLs carried into retrieval indexes", "Per-agent identities, least privilege", "Regular access reviews"] },
+  { pillar: "Data Security", description: "Protecting data from threats", practices: ["Encryption at rest and in transit", "Masking or tokenization outside production and before prompts", "Audit logging, including model invocation logs", "Incident response procedures"] },
+  { pillar: "AI Risk and Compliance", description: "Meeting regulatory and AI governance requirements", practices: ["Data classification by sensitivity (PHI, SUD, confidential)", "Model and use-case inventory", "Map controls to NIST AI RMF and ISO/IEC 42001", "Retention rules for prompts and outputs"] }
+];
+
+const payerDataRules = [
+  { rule: "PHI classes and minimum necessary", detail: "Classify PHI before design. HIPAA minimum necessary applies to prompts and retrieval: send the fields the task needs, not the whole record." },
+  { rule: "BAA before PHI reaches a prompt", detail: "A business associate agreement with every cloud and model provider in the path, and the specific services confirmed HIPAA eligible. Check new services (for example S3 Vectors and S3 Tables are not listed separately on the AWS HIPAA eligible list)." },
+  { rule: "De-identification", detail: "Use HIPAA Safe Harbor (remove the 18 identifiers) or Expert Determination when data leaves the PHI boundary, for example for model evaluation or vendor testing." },
+  { rule: "42 CFR Part 2", detail: "Substance-use-disorder treatment records carry stricter consent and redisclosure rules than ordinary PHI. Tag them and keep them out of general indexes unless consent supports the use." },
+  { rule: "Redact or tokenize before prompts", detail: "Replace identifiers with tokens before text reaches the model, and re-identify only inside the trusted boundary when the output needs it." },
+];
+
+const regulatoryDates = [
+  { item: "CMS-0057-F FHIR Prior Authorization, Provider Access and Payer-to-Payer APIs (MA, Medicaid, CHIP, QHP payers)", date: "Due 2027-01-01", status: "Final rule" },
+  { item: "HIPAA Security Rule update (NPRM, January 2025); would bring AI tools into the risk analysis", date: "Final action targeted July 2027", status: "Proposed, to confirm" },
+];
+
+const unstructuredRules = [
+  { topic: "Permission-aware retrieval", detail: "Carry each document's access list into the index and filter at query time. An agent or assistant must never retrieve a contract or appeal the user could not open directly." },
+  { topic: "Lineage from chunk to source", detail: "Store document ID, version and location with every chunk so each answer cites its source and a reviewer can check it." },
+  { topic: "Golden evaluation set as a governed asset", detail: "Labeled questions and expected answers with a named owner, version control, a refresh schedule and the same PHI controls as production data." },
+  { topic: "Retention for prompts and outputs", detail: "Decide how long prompts, retrieved context, outputs and model invocation logs are kept, where, and who can read them. They often contain PHI." },
+  { topic: "Freshness", detail: "Medical policies and contracts change. Re-index on change and retire superseded versions so answers do not cite last year's policy." },
 ];
 
 export default function ExecutiveDataStrategy() {
@@ -102,7 +148,7 @@ export default function ExecutiveDataStrategy() {
       <ContentPage
         badge="Book 2 - Chapter 20.5"
         title="Data Strategy & Governance for AI Leaders"
-        description="Build the data foundation that makes AI success possible—quality, pipelines, governance, and the modern data stack."
+        description="The data foundation that decides whether payer AI works: quality, PHI rules, unstructured data for RAG and agents, the 2026 data stack and who owns what."
         gradientColors="from-emerald-500 to-teal-500"
       >
         <div className="space-y-8">
@@ -131,11 +177,11 @@ export default function ExecutiveDataStrategy() {
                 <div className="flex items-start gap-4">
                   <AlertTriangle className="w-8 h-8 text-amber-400 shrink-0" />
                   <div>
-                    <h3 className="text-lg font-semibold text-foreground mb-2">Garbage In, Garbage Out (GIGO)</h3>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">Garbage In, Garbage Out</h3>
                     <p className="text-muted-foreground">
-                      The most sophisticated AI model in the world will produce garbage results if trained on garbage data. 
-                      This isn't a minor factor—it's the primary determinant of AI success. Companies often invest millions in 
-                      AI platforms while neglecting the data foundation, then wonder why their models underperform.
+                      A strong model gives poor answers on poor data. With GenAI the risk moves from training data to the
+                      documents and records you retrieve at run time: a stale medical policy or a wrong eligibility span
+                      produces a confident, wrong answer.
                     </p>
                   </div>
                 </div>
@@ -145,19 +191,19 @@ export default function ExecutiveDataStrategy() {
                 <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
                   <h4 className="font-medium text-red-400 mb-3">Poor Data = Poor AI</h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Biased training data → Biased predictions</li>
-                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Incomplete data → Gaps in model understanding</li>
-                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Outdated data → Models that don't reflect reality</li>
-                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Inconsistent data → Confused model behavior</li>
+                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Biased data: biased decisions (a Section 1557 and fairness exposure)</li>
+                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Incomplete data: gaps the model fills by guessing</li>
+                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Outdated documents: answers that cite superseded policy</li>
+                    <li className="flex items-start gap-2"><AlertTriangle className="w-3 h-3 text-red-400 mt-1 shrink-0" /> Inconsistent data: results that change by source system</li>
                   </ul>
                 </div>
                 <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
                   <h4 className="font-medium text-green-400 mb-3">Quality Data = Quality AI</h4>
                   <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Representative data → Fair, accurate predictions</li>
-                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Complete data → Comprehensive understanding</li>
-                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Fresh data → Current, relevant insights</li>
-                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Consistent data → Reliable model behavior</li>
+                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Representative data: fair, accurate results</li>
+                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Complete data: fewer unsupported answers</li>
+                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Fresh, versioned documents: answers that cite the current source</li>
+                    <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Consistent data: reliable, repeatable behavior</li>
                   </ul>
                 </div>
               </div>
@@ -165,14 +211,55 @@ export default function ExecutiveDataStrategy() {
               <div className="p-4 rounded-lg bg-background/50 border border-border">
                 <h4 className="font-medium text-foreground mb-3 flex items-center gap-2">
                   <Target className="w-4 h-4 text-emerald-400" />
-                  The Data Quality Investment Rule
+                  How Much to Budget for Data <NewBadge kind="updated" />
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  <strong>Spend at least 60% of AI project time on data preparation.</strong> This includes data discovery, 
-                  cleaning, labeling, and pipeline building. The remaining 40% goes to model development and deployment. 
-                  Companies that invert this ratio (60% on models, 40% on data) consistently underperform.
+                  Budget data readiness from a data-readiness assessment of the specific use case. There is no fixed ratio.
+                  The assessment answers: which sources the use case needs, whether you have access under a BAA, quality
+                  against the dimensions below, and what labeling the evaluation set needs.
                 </p>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-rose-500/20" data-testid="card-payer-data-rules">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Shield className="w-5 h-5 text-rose-400" />
+                Payer Data Rules <NewBadge />
+              </CardTitle>
+              <CardDescription>
+                What must be true before health plan data touches a model. Detail on data classes and trust boundaries is in{" "}
+                <Link href="/executive/tech/security#step-3" className="text-rose-400 underline">Executive Tech step 3</Link>.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-3 md:grid-cols-2">
+                {payerDataRules.map((r) => (
+                  <div key={r.rule} className="p-3 rounded-lg bg-background/50 border border-border">
+                    <h4 className="font-medium text-foreground text-sm mb-1">{r.rule}</h4>
+                    <p className="text-sm text-muted-foreground">{r.detail}</p>
+                  </div>
+                ))}
+              </div>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Regulatory date</TableHead>
+                    <TableHead>When</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {regulatoryDates.map((d) => (
+                    <TableRow key={d.item}>
+                      <TableCell className="text-sm">{d.item}</TableCell>
+                      <TableCell className="text-sm font-medium">{d.date}</TableCell>
+                      <TableCell><Badge variant="outline">{d.status}</Badge></TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </CardContent>
           </Card>
 
@@ -182,7 +269,7 @@ export default function ExecutiveDataStrategy() {
                 <BarChart3 className="w-5 h-5 text-blue-400" />
                 Section 2: Core Components of an AI Data Strategy
               </CardTitle>
-              <CardDescription>Data quality, pipelines, and governance frameworks</CardDescription>
+              <CardDescription>Data quality, pipelines, unstructured data and governance</CardDescription>
             </CardHeader>
           </Card>
 
@@ -190,9 +277,9 @@ export default function ExecutiveDataStrategy() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-blue-400" />
-                Data Quality Dimensions
+                Data Quality Dimensions <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>The six dimensions that define data quality for AI</CardDescription>
+              <CardDescription>Six dimensions, with payer examples. Target metrics are illustrative: set thresholds per use case.</CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
@@ -200,8 +287,8 @@ export default function ExecutiveDataStrategy() {
                   <TableRow>
                     <TableHead>Dimension</TableHead>
                     <TableHead>Description</TableHead>
-                    <TableHead>Example</TableHead>
-                    <TableHead>Target Metric</TableHead>
+                    <TableHead>Payer Example</TableHead>
+                    <TableHead>Metric (illustrative)</TableHead>
                     <TableHead>Owner</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -217,6 +304,29 @@ export default function ExecutiveDataStrategy() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+
+          <Card className="border-cyan-500/20" data-testid="card-unstructured-data">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <FileText className="w-5 h-5 text-cyan-400" />
+                Unstructured Data for RAG and Agents <NewBadge />
+              </CardTitle>
+              <CardDescription>
+                Most payer GenAI value sits in documents: medical policies, provider contracts, claim attachments and appeal letters.
+                They need the same governance as tables.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-3">
+                {unstructuredRules.map((r) => (
+                  <div key={r.topic} className="p-3 rounded-lg bg-background/50 border border-border">
+                    <h4 className="font-medium text-cyan-400 text-sm mb-1">{r.topic}</h4>
+                    <p className="text-sm text-muted-foreground">{r.detail}</p>
+                  </div>
+                ))}
+              </div>
             </CardContent>
           </Card>
 
@@ -256,9 +366,9 @@ export default function ExecutiveDataStrategy() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Shield className="w-5 h-5 text-blue-400" />
-                Data Governance Framework
+                Data and AI Governance Framework <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>Four pillars of effective data governance</CardDescription>
+              <CardDescription>Four pillars, including the model inventory and NIST AI RMF and ISO/IEC 42001 hooks</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2">
@@ -290,9 +400,9 @@ export default function ExecutiveDataStrategy() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Layers className="w-5 h-5 text-purple-400" />
-                Section 3: The Modern Data Stack for AI
+                Section 3: The 2026 Data Stack for AI <NewBadge kind="updated" />
               </CardTitle>
-              <CardDescription>End-to-end architecture from data sources to model inference</CardDescription>
+              <CardDescription>From payer source systems to governed retrieval and inference</CardDescription>
             </CardHeader>
           </Card>
 
@@ -328,6 +438,16 @@ export default function ExecutiveDataStrategy() {
                   );
                 })}
               </div>
+              <div className="mt-6 p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
+                <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">
+                  Reference pattern: regulated payer on AWS with Snowflake <NewBadge />
+                </h4>
+                <ul className="space-y-1 text-sm text-muted-foreground">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Snowflake stays the system of record (confirm the Snowflake BAA).</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Inference runs on Amazon Bedrock, and agents on Bedrock AgentCore, inside the AWS account under the AWS BAA.</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Shared tables land as Apache Iceberg in S3; Glue Data Catalog federates Snowflake Horizon for one catalog view.</li>
+                </ul>
+              </div>
             </CardContent>
           </Card>
 
@@ -335,7 +455,7 @@ export default function ExecutiveDataStrategy() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-amber-400" />
-                Section 4: CDO vs. CAIO—Defining Roles & Collaboration
+                Section 4: CDO vs. CAIO: Roles and Collaboration
               </CardTitle>
               <CardDescription>Understanding distinct responsibilities and effective collaboration</CardDescription>
             </CardHeader>
@@ -372,7 +492,7 @@ export default function ExecutiveDataStrategy() {
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <Target className="w-5 h-5 text-amber-400" />
-                RACI Chart: AI Project Responsibilities
+                RACI Chart: AI Project Responsibilities <NewBadge kind="updated" />
               </CardTitle>
               <CardDescription>R = Responsible, A = Accountable, C = Consulted, I = Informed</CardDescription>
             </CardHeader>
@@ -382,42 +502,20 @@ export default function ExecutiveDataStrategy() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Activity</TableHead>
-                      <TableHead className="text-center">CDO</TableHead>
-                      <TableHead className="text-center">CAIO</TableHead>
-                      <TableHead className="text-center">Data Eng</TableHead>
-                      <TableHead className="text-center">ML Eng</TableHead>
-                      <TableHead className="text-center">Legal</TableHead>
+                      {raciColumns.map((c) => (
+                        <TableHead key={c.key} className="text-center">{c.label}</TableHead>
+                      ))}
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {raciChart.map((row, idx) => (
                       <TableRow key={idx}>
                         <TableCell className="font-medium text-sm">{row.activity}</TableCell>
-                        <TableCell className="text-center">
-                          <Badge className={row.cdo === "A" ? "bg-amber-500/20 text-amber-300" : row.cdo === "R" ? "bg-green-500/20 text-green-300" : row.cdo === "C" ? "bg-blue-500/20 text-blue-300" : "bg-muted text-muted-foreground"}>
-                            {row.cdo}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-center">
-                          <Badge className={row.caio === "A" ? "bg-amber-500/20 text-amber-300" : row.caio === "R" ? "bg-green-500/20 text-green-300" : row.caio === "C" ? "bg-blue-500/20 text-blue-300" : "bg-muted text-muted-foreground"}>
-                            {row.caio}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-center">
-                          <Badge className={row.dataEng.includes("A") ? "bg-amber-500/20 text-amber-300" : row.dataEng === "R" ? "bg-green-500/20 text-green-300" : row.dataEng === "C" ? "bg-blue-500/20 text-blue-300" : "bg-muted text-muted-foreground"}>
-                            {row.dataEng}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-center">
-                          <Badge className={row.mlEng === "A" ? "bg-amber-500/20 text-amber-300" : row.mlEng === "R" ? "bg-green-500/20 text-green-300" : row.mlEng === "C" ? "bg-blue-500/20 text-blue-300" : "bg-muted text-muted-foreground"}>
-                            {row.mlEng}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-center">
-                          <Badge className={row.legal === "A" ? "bg-amber-500/20 text-amber-300" : row.legal === "R" ? "bg-green-500/20 text-green-300" : row.legal === "C" ? "bg-blue-500/20 text-blue-300" : "bg-muted text-muted-foreground"}>
-                            {row.legal}
-                          </Badge>
-                        </TableCell>
+                        {raciColumns.map((c) => (
+                          <TableCell key={c.key} className="text-center">
+                            <Badge className={raciClass(row[c.key])}>{row[c.key]}</Badge>
+                          </TableCell>
+                        ))}
                       </TableRow>
                     ))}
                   </TableBody>
@@ -429,6 +527,31 @@ export default function ExecutiveDataStrategy() {
                 <div className="flex items-center gap-2"><Badge className="bg-blue-500/20 text-blue-300">C</Badge> <span className="text-muted-foreground">Consulted (provides input)</span></div>
                 <div className="flex items-center gap-2"><Badge className="bg-muted text-muted-foreground">I</Badge> <span className="text-muted-foreground">Informed (kept in loop)</span></div>
               </div>
+              <div className="mt-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-sm text-muted-foreground">
+                <strong className="text-foreground">In a consulting engagement:</strong> the client owns the data and holds the
+                Business Owner, CDO and Legal roles. AArete acts as a business associate under the client's BAA, usually
+                Responsible for pipelines, the evaluation set and the build, never Accountable for the client's data. Agree the
+                data classes and trust boundaries before kickoff (
+                <Link href="/executive/tech/security#step-3" className="text-amber-400 underline">Executive Tech step 3</Link>).
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-emerald-500/20" data-testid="card-questions-to-ask">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <HelpCircle className="w-5 h-5 text-emerald-400" />
+                Questions to Ask Before Approving a Use Case <NewBadge />
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Has a data-readiness assessment been done for this use case, and what did it cost to close the gaps?</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Is every provider in the path under a BAA, and is the minimum necessary data defined?</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Does retrieval enforce the document's access list, and does every answer cite its source?</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> Who owns the golden evaluation set, and when was it last refreshed?</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-3 h-3 text-green-400 mt-1 shrink-0" /> How long are prompts and outputs kept, and who can read them?</li>
+              </ul>
             </CardContent>
           </Card>
 
@@ -437,13 +560,13 @@ export default function ExecutiveDataStrategy() {
               <div className="flex items-start gap-4">
                 <Lightbulb className="w-6 h-6 text-yellow-400 shrink-0" />
                 <div>
-                  <h4 className="font-medium text-foreground mb-2">Executive Takeaway</h4>
+                  <h4 className="font-medium text-foreground mb-2 flex items-center gap-2">Executive Takeaway <NewBadge kind="updated" /></h4>
                   <p className="text-sm text-muted-foreground">
-                    Data is the foundation of AI success—no amount of model sophistication can compensate for poor data quality. 
-                    Invest 60% of AI project effort in data preparation. Build robust pipelines with validation at every stage. 
-                    Establish clear governance with defined ownership, access controls, and compliance processes. Ensure your CDO 
-                    and CAIO work as partners: the CDO ensures data is available, accurate, and compliant; the CAIO transforms 
-                    that data into AI value. When these roles collaborate effectively, AI initiatives succeed.
+                    In payer AI the data questions come first and they are mostly about documents and PHI. Size data work from
+                    a readiness assessment, not a ratio. Put a BAA and minimum necessary in place before any PHI reaches a
+                    prompt. Govern unstructured sources like tables: permission-aware retrieval, lineage to source, an owned
+                    evaluation set and retention rules. Build on open tables and one catalog so data is not copied for every
+                    new model. Keep the business owner accountable for value and adoption.
                   </p>
                 </div>
               </div>

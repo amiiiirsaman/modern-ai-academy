@@ -7,15 +7,17 @@ import authRouter from "./api/auth";
 import adminUsersRouter from "./api/admin/users";
 import adminRolesRouter from "./api/admin/roles";
 import adminFinanceRouter from "./api/admin/finance";
+import pageReviewRouter from "./api/pageReview";
 import stripeRouter from "./api/stripe";
 import modulesRouter from "./api/modules";
 import progressRouter from "./api/progress";
 import assessmentsRouter from "./api/assessments";
 import certificatesRouter from "./api/certificates";
-import { testConnection } from "./db";
+import { testConnection, ensureSchema } from "./db";
+import pageMarksRouter from "./api/pageMarks";
 import 'dotenv/config';
 
-// AWS Bedrock client for Nova Pro
+// AWS Bedrock client for the assistant
 const bedrockClient = new BedrockRuntimeClient({
   region: process.env.AWS_DEFAULT_REGION || "us-east-1",
   credentials: {
@@ -24,8 +26,9 @@ const bedrockClient = new BedrockRuntimeClient({
   },
 });
 
-// Claude 3.5 Sonnet v2 model ID (cross-region inference)
-const CLAUDE_MODEL_ID = "us.anthropic.claude-3-5-sonnet-20241022-v2:0";
+// Bedrock model ID: set BEDROCK_MODEL_ID in .env (required in practice).
+// The fallback is Claude Opus 5.5 (US cross-region inference profile), the current Claude default.
+const CLAUDE_MODEL_ID = process.env.BEDROCK_MODEL_ID || "us.anthropic.claude-opus-5-5";
 
 interface ChatMessage {
   role: "user" | "assistant" | "system";
@@ -44,10 +47,29 @@ interface AgentConfig {
   };
 }
 
+// Current Claude models on Bedrock reject `temperature` (it was removed for them); omitting it is valid for every model.
+// Send it only to legacy models that still honor it.
+function inferenceFor(modelId: string, maxTokens: number, temperature: number) {
+  const isAnthropic = /anthropic\.claude/i.test(modelId);
+  const legacyClaude = /claude-3/i.test(modelId);
+  // Current Claude models always think, and thinking counts toward maxTokens: keep a floor that leaves room for the answer.
+  return isAnthropic && !legacyClaude ? { maxTokens: Math.max(maxTokens, 4096) } : { maxTokens, temperature };
+}
+
+/** Joins the text blocks of a Converse reply. With thinking on, the first block can be reasoning, not text. */
+function replyText(response: { output?: { message?: { content?: ContentBlock[] } } }): string {
+  return (response.output?.message?.content || [])
+    .map((b) => ("text" in b && typeof b.text === "string" ? b.text : ""))
+    .join("")
+    .trim();
+}
+
 const availableModels = [
-  { id: "us.anthropic.claude-3-5-sonnet-20241022-v2:0", name: "Claude 3.5 Sonnet v2", provider: "AWS Bedrock" },
-  { id: "us.anthropic.claude-3-5-haiku-20241022-v1:0", name: "Claude 3.5 Haiku", provider: "AWS Bedrock" },
-  { id: "amazon.nova-pro-v1:0", name: "Amazon Nova Pro", provider: "AWS Bedrock" },
+  ...(process.env.BEDROCK_MODEL_ID
+    ? [{ id: process.env.BEDROCK_MODEL_ID, name: "Configured model (BEDROCK_MODEL_ID)", provider: "AWS Bedrock" }]
+    : []),
+  // Claude 3.x models reached end of life on Bedrock in Sep to Nov 2026, so they are no longer offered here.
+  // To add a current model, put its Bedrock model ID from the console in BEDROCK_MODEL_ID.
 ];
 
 function applyGuardrails(content: string, guardrails: AgentConfig['guardrails']): { blocked: boolean; reason?: string } {
@@ -99,6 +121,7 @@ export async function registerRoutes(
   
   // Test database connection
   await testConnection();
+  await ensureSchema();
 
   // Health check endpoint for load balancers and container orchestration
   app.get("/api/health", async (_req, res) => {
@@ -126,6 +149,8 @@ export async function registerRoutes(
   app.use("/api/admin/users", adminUsersRouter);
   app.use("/api/admin/roles", adminRolesRouter);
   app.use("/api/admin/finance", adminFinanceRouter);
+  app.use("/api/page-review", pageReviewRouter);
+  app.use("/api/page-marks", pageMarksRouter);
 
   // Register Stripe payment routes
   app.use("/api/stripe", stripeRouter);
@@ -179,17 +204,14 @@ export async function registerRoutes(
         modelId,
         messages: bedrockMessages,
         system: [{ text: systemPrompt }],
-        inferenceConfig: {
-          maxTokens,
-          temperature,
-        },
+        inferenceConfig: inferenceFor(modelId, maxTokens, temperature),
       });
       
       const response = await bedrockClient.send(command);
       
       console.log("Bedrock response received");
       
-      const assistantMessage = response.output?.message?.content?.[0]?.text;
+      const assistantMessage = replyText(response);
       
       if (!assistantMessage) {
         console.warn("Empty response from Bedrock");
@@ -292,7 +314,7 @@ export async function registerRoutes(
 6. Note: Web search is simulated - recommend official docs for truly current information.`;
       }
       
-      const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You are connected to GPT-4o and help users learn about AI concepts.
+      const systemPrompt = `You are the AI Academy Assistant, an expert in Generative AI and Agentic AI technologies. You run on Amazon Bedrock (model ${CLAUDE_MODEL_ID}) and help users learn about AI concepts. When asked which model you are, give that Bedrock model ID; do not claim to be any other model.
 
 ${modePrompt}
 
@@ -325,15 +347,12 @@ ${context || (effectiveSourceMode === "academy-only" ? "No Academy content found
         modelId: CLAUDE_MODEL_ID,
         messages: bedrockMessages,
         system: [{ text: systemPrompt }],
-        inferenceConfig: {
-          maxTokens,
-          temperature: 0.7,
-        },
+        inferenceConfig: inferenceFor(CLAUDE_MODEL_ID, maxTokens, 0.7),
       });
 
       const response = await bedrockClient.send(command);
 
-      const answer = response.output?.message?.content?.[0]?.text || "I couldn't generate a response. Please try again.";
+      const answer = replyText(response) || "I couldn't generate a response. Please try again.";
 
       res.json({
         answer,

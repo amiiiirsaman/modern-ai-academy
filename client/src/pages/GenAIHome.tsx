@@ -5,201 +5,78 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import JumpToChapter from "@/components/JumpToChapter";
-import { 
-  Brain, Cpu, Wand2, Database, MessageSquare, Shield, 
+import { NewBadge } from "@/components/NewBadge";
+import {
+  Brain, Cpu, Wand2, Database, MessageSquare, Shield,
   TrendingUp, Zap, Code, BookOpen, ArrowRight, Sparkles,
-  Layers, Settings, BarChart3, Building2, Heart
+  Layers, Settings, BarChart3, Building2, Heart, Newspaper
 } from "lucide-react";
 
+/**
+ * One chapter list drives both the jump menu and the part cards, so the numbers cannot drift apart.
+ * Numbers match the chapter badges on the destination pages.
+ */
+const genaiChapters = [
+  { num: 1, title: "Understanding Generative AI Fundamentals", href: "/genai/fundamentals", part: "I" },
+  { num: 2, title: "Transformer Architecture Deep Dive", href: "/genai/fundamentals", part: "I" },
+  { num: 3, title: "Large Language Models (LLMs)", href: "/genai/fundamentals", part: "I" },
+  { num: 4, title: "Foundation Models Landscape", href: "/genai/models", part: "II" },
+  { num: 5, title: "Cloud Providers and AI Services", href: "/genai/models", part: "II" },
+  { num: 6, title: "LLM Parameters and Configuration", href: "/genai/working-with-llms", part: "III" },
+  { num: 7, title: "Advanced Prompt Engineering", href: "/genai/working-with-llms", part: "III" },
+  { num: 8, title: "Reasoning Models and Effort Controls", href: "/genai/models#thinking", part: "IV" },
+  { num: 9, title: "Fine-Tuning Large Language Models", href: "/genai/fine-tuning", part: "IV" },
+  { num: 10, title: "Post-Training and Alignment", href: "/genai/fine-tuning", part: "IV" },
+  { num: 11, title: "RAG Fundamentals", href: "/genai/rag", part: "V" },
+  { num: 12, title: "Advanced RAG Techniques", href: "/genai/rag", part: "V" },
+  { num: 13, title: "Knowledge Bases and Document Management", href: "/genai/rag", part: "V" },
+  { num: 14, title: "Building Chatbot Assistants", href: "/genai/chatbots", part: "VI" },
+  { num: 15, title: "Voice Assistants and Multi-Modal Interfaces", href: "/genai/chatbots", part: "VI" },
+  { num: 16, title: "LLM Evaluation Metrics", href: "/genai/evaluation", part: "VII" },
+  { num: 17, title: "LLM Benchmarks and Leaderboards", href: "/genai/evaluation", part: "VII" },
+  { num: 18, title: "Mixture of Experts (MoE)", href: "/genai/advanced", part: "VIII" },
+  { num: 19, title: "Hallucination Detection and Mitigation", href: "/genai/advanced", part: "VIII" },
+  { num: 20, title: "Diffusion Models for Image Generation", href: "/genai/advanced", part: "VIII" },
+  { num: 21, title: "Prompt Guardrails and Content Filtering", href: "/genai/safety", part: "IX" },
+  { num: 22, title: "Ethical Concerns in Generative AI", href: "/genai/safety", part: "IX" },
+  { num: 23, title: "Data Bias and Environmental Impact", href: "/genai/safety", part: "IX" },
+  { num: 24, title: "LLMOps - Operations for LLMs", href: "/genai/production", part: "X" },
+  { num: 25, title: "Scaling and Performance Optimization", href: "/genai/production", part: "X" },
+  { num: 26, title: "Building GenAI Applications", href: "/genai/implementation", part: "XI" },
+  { num: 27, title: "Integration Patterns and Best Practices", href: "/genai/implementation", part: "XI" },
+  { num: 28, title: "Enterprise AI Platforms", href: "/genai/enterprise", part: "XII" },
+  { num: 29, title: "NextGen Architectures", href: "/genai/nextgen", part: "XIII-XVI" },
+  { num: 30, title: "Generative AI Economics and Costs", href: "/genai/economics", part: "XIII-XVI" },
+  { num: 31, title: "Synthetic Data Generation", href: "/genai/emerging", part: "XIII-XVI" },
+  { num: 32, title: "Self-Adapting and Continual Learning", href: "/genai/emerging", part: "XIII-XVI" },
+  { num: 33, title: "Model Optimization, Efficiency, and Green AI", href: "/genai/emerging", part: "XIII-XVI" },
+  { num: 34, title: "Beyond Tokenizers", href: "/genai/emerging", part: "XIII-XVI" },
+  { num: 35, title: "Generative AI in Robotics", href: "/genai/applications", part: "XIII-XVI" },
+  { num: 44, title: "GenAI in Healthcare", href: "/genai/healthcare", part: "XVII" },
+];
+
+/** Jump menu: the 2026 briefing first (listed as Ch0), then every chapter. */
 const genaiChapterMap = [
-  { num: 1, title: "Understanding Generative AI Fundamentals", href: "/genai/fundamentals" },
-  { num: 2, title: "Transformer Architecture Deep Dive", href: "/genai/fundamentals" },
-  { num: 3, title: "Large Language Models (LLMs)", href: "/genai/fundamentals" },
-  { num: 4, title: "Foundation Models Landscape", href: "/genai/models" },
-  { num: 5, title: "Cloud Providers and AI Services", href: "/genai/models" },
-  { num: 6, title: "LLM Parameters and Configuration", href: "/genai/working-with-llms" },
-  { num: 7, title: "Advanced Prompt Engineering", href: "/genai/working-with-llms" },
-  { num: 8, title: "Extended Thinking and Reasoning Models", href: "/genai/fine-tuning" },
-  { num: 9, title: "Fine-Tuning Large Language Models", href: "/genai/fine-tuning" },
-  { num: 10, title: "Post-Training and Alignment", href: "/genai/fine-tuning" },
-  { num: 11, title: "RAG Fundamentals", href: "/genai/rag" },
-  { num: 12, title: "Advanced RAG Techniques", href: "/genai/rag" },
-  { num: 13, title: "Knowledge Bases and Document Management", href: "/genai/rag" },
-  { num: 14, title: "Building Chatbot Assistants", href: "/genai/chatbots" },
-  { num: 15, title: "Voice Assistants and Multi-Modal Interfaces", href: "/genai/chatbots" },
-  { num: 16, title: "LLM Evaluation Metrics", href: "/genai/evaluation" },
-  { num: 17, title: "LLM Benchmarks and Leaderboards", href: "/genai/evaluation" },
-  { num: 18, title: "Mixture of Experts (MoE)", href: "/genai/advanced" },
-  { num: 19, title: "Hallucination Detection and Mitigation", href: "/genai/advanced" },
-  { num: 20, title: "Diffusion Models for Image Generation", href: "/genai/advanced" },
-  { num: 21, title: "Prompt Guardrails and Content Filtering", href: "/genai/safety" },
-  { num: 22, title: "Ethical Concerns in Generative AI", href: "/genai/safety" },
-  { num: 23, title: "Data Bias and Environmental Impact", href: "/genai/safety" },
-  { num: 24, title: "LLMOps - Operations for LLMs", href: "/genai/production" },
-  { num: 25, title: "Scaling and Performance Optimization", href: "/genai/production" },
-  { num: 26, title: "Building GenAI Applications", href: "/genai/implementation" },
-  { num: 27, title: "Integration Patterns and Best Practices", href: "/genai/implementation" },
-  { num: 28, title: "Enterprise AI Strategy", href: "/genai/enterprise" },
-  { num: 29, title: "AI Governance and Compliance", href: "/genai/enterprise" },
-  { num: 30, title: "Next-Gen Models and Architectures", href: "/genai/nextgen" },
-  { num: 31, title: "Synthetic Data Generation", href: "/genai/emerging" },
-  { num: 32, title: "Self-Adapting and Continual Learning", href: "/genai/emerging" },
-  { num: 33, title: "Model Optimization, Efficiency, and Green AI", href: "/genai/emerging" },
-  { num: 34, title: "Beyond Tokenizers", href: "/genai/emerging" },
-  { num: 35, title: "Generative AI in Robotics", href: "/genai/applications" },
-  { num: 36, title: "GenAI in Healthcare", href: "/genai/healthcare" },
+  { num: 0, title: "What's New in 2026 (briefing)", href: "/genai/whats-new" },
+  ...genaiChapters.map(({ num, title, href }) => ({ num, title, href })),
 ];
 
 const genaiParts = [
-  {
-    part: "I",
-    title: "Foundations of Generative AI",
-    icon: Brain,
-    color: "purple",
-    chapters: [
-      { num: 1, title: "Understanding Generative AI Fundamentals", items: 210 },
-      { num: 2, title: "Transformer Architecture Deep Dive", items: 240 },
-      { num: 3, title: "Large Language Models (LLMs)", items: 170 }
-    ]
-  },
-  {
-    part: "II",
-    title: "Foundation Models & Cloud Providers",
-    icon: Layers,
-    color: "blue",
-    chapters: [
-      { num: 4, title: "Foundation Models Landscape", items: 180 },
-      { num: 5, title: "Cloud Providers and AI Services", items: 96 }
-    ]
-  },
-  {
-    part: "III",
-    title: "Working with LLMs",
-    icon: Settings,
-    color: "cyan",
-    chapters: [
-      { num: 6, title: "LLM Parameters and Configuration", items: 89 },
-      { num: 7, title: "Advanced Prompt Engineering", items: 86 }
-    ]
-  },
-  {
-    part: "IV",
-    title: "Fine-Tuning & Model Training",
-    icon: Cpu,
-    color: "orange",
-    chapters: [
-      { num: 8, title: "Extended Thinking and Reasoning Models", items: 70 },
-      { num: 9, title: "Fine-Tuning Large Language Models", items: 69 },
-      { num: 10, title: "Post-Training and Alignment", items: 49 }
-    ]
-  },
-  {
-    part: "V",
-    title: "Retrieval Augmented Generation (RAG)",
-    icon: Database,
-    color: "green",
-    chapters: [
-      { num: 11, title: "RAG Fundamentals", items: 52 },
-      { num: 12, title: "Advanced RAG Techniques", items: 25 },
-      { num: 13, title: "Knowledge Bases and Document Management", items: 23 }
-    ]
-  },
-  {
-    part: "VI",
-    title: "Chatbots & Conversational AI",
-    icon: MessageSquare,
-    color: "teal",
-    chapters: [
-      { num: 14, title: "Building Chatbot Assistants", items: 21 },
-      { num: 15, title: "Voice Assistants and Multi-Modal Interfaces", items: 20 }
-    ]
-  },
-  {
-    part: "VII",
-    title: "Evaluation & Benchmarking",
-    icon: BarChart3,
-    color: "violet",
-    chapters: [
-      { num: 16, title: "LLM Evaluation Metrics", items: 19 },
-      { num: 17, title: "LLM Benchmarks and Leaderboards", items: 47 }
-    ]
-  },
-  {
-    part: "VIII",
-    title: "Advanced Topics",
-    icon: Zap,
-    color: "amber",
-    chapters: [
-      { num: 18, title: "Mixture of Experts (MoE)", items: 29 },
-      { num: 19, title: "Hallucination Detection and Mitigation", items: 40 },
-      { num: 20, title: "Diffusion Models for Image Generation", items: 33 }
-    ]
-  },
-  {
-    part: "IX",
-    title: "Safety, Ethics & Responsible AI",
-    icon: Shield,
-    color: "red",
-    chapters: [
-      { num: 21, title: "Prompt Guardrails and Content Filtering", items: 33 },
-      { num: 22, title: "Ethical Concerns in Generative AI", items: 35 },
-      { num: 23, title: "Data Bias and Environmental Impact", items: 35 }
-    ]
-  },
-  {
-    part: "X",
-    title: "Production & Operations",
-    icon: Code,
-    color: "indigo",
-    chapters: [
-      { num: 24, title: "LLMOps - Operations for LLMs", items: 33 },
-      { num: 25, title: "Scaling and Performance Optimization", items: 33 }
-    ]
-  },
-  {
-    part: "XI",
-    title: "Practical Implementation",
-    icon: Wand2,
-    color: "pink",
-    chapters: [
-      { num: 26, title: "Building GenAI Applications", items: 30 },
-      { num: 27, title: "Integration and APIs", items: 30 }
-    ]
-  },
-  {
-    part: "XII",
-    title: "Enterprise AI Platforms",
-    icon: Building2,
-    color: "slate",
-    chapters: [
-      { num: 28, title: "Enterprise AI Platforms", items: 29 }
-    ]
-  },
-  {
-    part: "XIII-XVI",
-    title: "Emerging & Cutting-Edge",
-    icon: Sparkles,
-    color: "rose",
-    chapters: [
-      { num: 29, title: "NextGen Architectures", items: 23 },
-      { num: 30, title: "Generative AI Economics and Costs", items: 25 },
-      { num: 31, title: "Synthetic Data Generation", items: 23 },
-      { num: 32, title: "Self-Adapting and Continual Learning", items: 20 },
-      { num: 33, title: "Model Optimization, Efficiency, and Green AI", items: 32 },
-      { num: 34, title: "Beyond Tokenizers", items: 20 },
-      { num: 35, title: "Generative AI in Robotics", items: 20 }
-    ]
-  },
-  {
-    part: "XVII",
-    title: "Domain-Specific Applications",
-    icon: Heart,
-    color: "pink",
-    chapters: [
-      { num: 44, title: "GenAI in Healthcare", items: 24 }
-    ]
-  }
-];
+  { part: "I", title: "Foundations of Generative AI", icon: Brain, color: "purple" },
+  { part: "II", title: "Foundation Models & Cloud Providers", icon: Layers, color: "blue" },
+  { part: "III", title: "Working with LLMs", icon: Settings, color: "cyan" },
+  { part: "IV", title: "Reasoning, Fine-Tuning & Training", icon: Cpu, color: "orange" },
+  { part: "V", title: "Retrieval Augmented Generation (RAG)", icon: Database, color: "green" },
+  { part: "VI", title: "Chatbots & Conversational AI", icon: MessageSquare, color: "teal" },
+  { part: "VII", title: "Evaluation & Benchmarking", icon: BarChart3, color: "violet" },
+  { part: "VIII", title: "Advanced Topics", icon: Zap, color: "amber" },
+  { part: "IX", title: "Safety, Ethics & Responsible AI", icon: Shield, color: "red" },
+  { part: "X", title: "Production & Operations", icon: Code, color: "indigo" },
+  { part: "XI", title: "Practical Implementation", icon: Wand2, color: "pink" },
+  { part: "XII", title: "Enterprise AI Platforms", icon: Building2, color: "slate" },
+  { part: "XIII-XVI", title: "Emerging, Economics & Cutting-Edge", icon: Sparkles, color: "rose" },
+  { part: "XVII", title: "Domain-Specific Applications", icon: Heart, color: "pink" },
+].map((p) => ({ ...p, chapters: genaiChapters.filter((ch) => ch.part === p.part) }));
 
 const colorClasses: Record<string, { border: string; bg: string; icon: string }> = {
   purple: { border: "border-purple-500/30", bg: "bg-purple-500/10", icon: "text-purple-400" },
@@ -228,10 +105,13 @@ export default function GenAIHome() {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge className="mb-6 bg-cyan-500/20 text-cyan-300 border-cyan-500/30" data-testid="badge-genai-title">
-              <Sparkles className="w-3 h-3 mr-1" />
-              Generative AI Knowledge Base
-            </Badge>
+            <div className="mb-6 flex flex-wrap items-center justify-center gap-2">
+              <Badge className="bg-cyan-500/20 text-cyan-300 border-cyan-500/30" data-testid="badge-genai-title">
+                <Sparkles className="w-3 h-3 mr-1" />
+                Generative AI Knowledge Base
+              </Badge>
+              <NewBadge kind="updated" />
+            </div>
             
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6" data-testid="heading-genai-title">
               <span className="bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 dark:from-cyan-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
@@ -242,10 +122,10 @@ export default function GenAIHome() {
             </h1>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 flex-wrap mt-8">
-              <Link href="/genai/content">
+              <Link href="/genai/whats-new">
                 <Button size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500" data-testid="button-explore-genai">
                   <BookOpen className="w-4 h-4 mr-2" />
-                  Explore Content
+                  Start with What's New
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
@@ -260,10 +140,41 @@ export default function GenAIHome() {
         </div>
       </section>
 
+      <section className="pt-4 pb-0">
+        <div className="container mx-auto px-4">
+          <Link href="/genai/whats-new">
+            <Card
+              className="mx-auto max-w-4xl cursor-pointer border-emerald-500/40 bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 hover-elevate"
+              data-testid="card-whats-new"
+            >
+              <CardHeader className="pb-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
+                    <Newspaper className="w-5 h-5 text-white" />
+                  </div>
+                  <NewBadge />
+                  <Badge variant="outline" className="text-xs">Industry state as of 2026-12-06</Badge>
+                </div>
+                <CardTitle className="text-2xl mt-2">What changed in 2026, say it cold</CardTitle>
+                <CardDescription>
+                  Current lineup (Claude Fable 5.2 and Opus 5.5, GPT-6.2 Astra and Sol, Gemini 4 Carbon, Neon and Hydrogen, Meta Muse, Amazon Ergo),
+                  converged price tiers, effort-based thinking, EU AI Act dates, the retired names to stop saying, and lines for your next meeting.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400">
+                  Read the briefing <ArrowRight className="w-4 h-4" />
+                </span>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+      </section>
+
       <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-8" data-testid="heading-curriculum">
-            Complete GenAI Curriculum
+            Complete GenAI Curriculum <NewBadge kind="updated" />
           </h2>
           
           <div className="flex justify-center mb-8">
@@ -275,7 +186,6 @@ export default function GenAIHome() {
             {genaiParts.map((part) => {
               const colors = colorClasses[part.color];
               const Icon = part.icon;
-              const totalItems = part.chapters.reduce((a, ch) => a + ch.items, 0);
               
               return (
                 <Card 
@@ -291,13 +201,13 @@ export default function GenAIHome() {
                       <Badge variant="outline" className="text-xs">Part {part.part}</Badge>
                     </div>
                     <CardTitle className="text-lg">{part.title}</CardTitle>
-                    <CardDescription>{part.chapters.length} chapters | {totalItems} items</CardDescription>
+                    <CardDescription>{part.chapters.length} {part.chapters.length === 1 ? "chapter" : "chapters"}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-1">
                       {part.chapters.map((ch) => (
                         <li key={ch.num} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="text-xs font-mono text-muted-foreground/60 shrink-0">Ch{ch.num}</span>
+                          <span className="text-xs font-mono text-muted-foreground shrink-0">Ch{ch.num}</span>
                           <span className="line-clamp-1">{ch.title}</span>
                         </li>
                       ))}
@@ -315,11 +225,11 @@ export default function GenAIHome() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold mb-4">Ready to Dive Deeper?</h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Explore the complete GenAI curriculum with detailed content from all 36 chapters.
+            Start with the December 2026 briefing, then work through all {genaiChapters.length} chapters.
           </p>
-          <Link href="/genai/content">
+          <Link href="/genai/whats-new">
             <Button size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500" data-testid="button-view-all-content">
-              View All Content
+              Read the 2026 Briefing
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>

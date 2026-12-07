@@ -54,7 +54,7 @@ export default function ContentPage({ title, subtitle, description, badge, bread
           </div>
         )}
         
-        <div className="prose prose-invert prose-purple max-w-none" data-testid="page-content">
+        <div className="prose dark:prose-invert prose-purple max-w-none" data-testid="page-content">
           {children}
         </div>
 

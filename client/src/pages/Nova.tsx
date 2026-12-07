@@ -5,308 +5,134 @@ import { Badge } from "@/components/ui/badge";
 import FeatureList from "@/components/FeatureList";
 import CodeBlock from "@/components/CodeBlock";
 import TLDRBox from "@/components/TLDRBox";
+import { NewBadge } from "@/components/NewBadge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
-  Sparkles, Zap, Mic, Eye, Brain, TrendingUp, 
-  Hammer, Monitor, Rocket, Shield, Code, Users,
-  Clock, DollarSign, Target, CheckCircle
+  Sparkles, TrendingUp,
+  Hammer, Monitor, Rocket, Shield,
+  CheckCircle
 } from "lucide-react";
 
 export default function Nova() {
   const invokeCode = `import boto3
 
-bedrock = boto3.client(service_name='bedrock-runtime')
+# Placeholder: copy the exact model ID from the Bedrock console.
+# Nova 2 Lite is a retained Nova model; Amazon Ergo is the new open-weight option.
+MODEL_ID = "<your-nova-2-lite-or-ergo-bedrock-model-id>"
 
-response = bedrock.invoke_model(
-    modelId='amazon.nova-2-pro-v1',
-    body='{"prompt": "Analyze this quarterly report...", "max_tokens_to_sample": 500}'
+bedrock = boto3.client("bedrock-runtime")
+
+response = bedrock.converse(
+    modelId=MODEL_ID,
+    messages=[{"role": "user", "content": [{"text": "Classify this provider inquiry by topic: claim status, eligibility or prior auth..."}]}],
+    inferenceConfig={"maxTokens": 500},
 )
 
-print(response['body'].read().decode('utf-8'))`;
+print(response["output"]["message"]["content"][0]["text"])`;
 
-  const forgeCode = `# Nova Forge - Custom Model Training Pipeline
-import boto3
-from datetime import datetime
+  const actCode = `# Nova Act SDK: an agent that operates a web UI
+from nova_act import NovaAct
 
-forge_client = boto3.client('bedrock-forge')
+with NovaAct(starting_page="https://portal.example.com") as nova:
+    nova.act("Open Claim Status and look up claim CLM-0001; do not submit anything")
 
-# Create a custom training job
-training_job = forge_client.create_training_job(
-    jobName=f"my-custom-nova-{datetime.now().strftime('%Y%m%d')}",
-    baseModelId="amazon.nova-2-pro-v1",
-    trainingDataConfig={
-        "s3Uri": "s3://my-bucket/training-data/",
-        "dataType": "JSONL"
-    },
-    hyperParameters={
-        "epochs": 3,
-        "batchSize": 8,
-        "learningRate": 1e-5,
-        "warmupSteps": 100
-    },
-    preferenceTuning={
-        "enabled": True,
-        "method": "DPO",  # Direct Preference Optimization
-        "preferenceDataUri": "s3://my-bucket/preferences/"
-    },
-    outputConfig={
-        "s3Uri": "s3://my-bucket/models/output/"
-    }
-)
-
-print(f"Training job started: {training_job['jobArn']}")`;
-
-  const actCode = `# Nova Act - UI Automation Agent
-from nova_act import NovaActClient, UIAction
-import asyncio
-
-async def automate_workflow():
-    client = NovaActClient()
-    
-    # Create an automation session
-    session = await client.create_session(
-        target_url="https://app.example.com",
-        viewport={"width": 1920, "height": 1080}
-    )
-    
-    # Define the workflow using natural language
-    workflow = await session.execute_workflow(
-        instructions="""
-        1. Log into the application using test credentials
-        2. Navigate to the Reports section
-        3. Generate a Q4 Financial Report
-        4. Download the PDF and save to /reports/
-        5. Log out and close the session
-        """,
-        credentials_secret="arn:aws:secretsmanager:us-east-1:xxx:secret/app-creds"
-    )
-    
-    # Monitor execution
-    async for step in workflow.stream_progress():
-        print(f"Step {step.number}: {step.description}")
-        print(f"  Status: {step.status}")
-        if step.screenshot:
-            step.screenshot.save(f"step_{step.number}.png")
-    
-    return workflow.result
-
-# Run the automation
-result = asyncio.run(automate_workflow())`;
-
-  const kiroAgentCode = `# Kiro Autonomous Agent - Development Tasks
-from kiro import KiroAgent, TaskSpec
-import asyncio
-
-async def autonomous_development():
-    agent = KiroAgent(
-        project_path="/workspace/my-app",
-        capabilities=["code", "test", "deploy", "review"]
-    )
-    
-    # Define a complex task
-    task = TaskSpec(
-        objective="Implement user authentication with OAuth2",
-        requirements=[
-            "Support Google and GitHub providers",
-            "Store sessions in Redis",
-            "Add rate limiting to login endpoints",
-            "Write comprehensive tests",
-            "Update API documentation"
-        ],
-        constraints=[
-            "Use existing FastAPI patterns",
-            "Maintain backwards compatibility",
-            "No breaking changes to public APIs"
-        ],
-        deadline_hours=8
-    )
-    
-    # Start autonomous execution
-    execution = await agent.execute(task)
-    
-    # Monitor progress
-    async for update in execution.stream():
-        print(f"[{update.timestamp}] {update.phase}: {update.message}")
-        
-        if update.type == "code_change":
-            print(f"  Modified: {update.files_changed}")
-        elif update.type == "test_result":
-            print(f"  Tests: {update.passed}/{update.total} passed")
-        elif update.type == "review_request":
-            # Agent can request human review for critical decisions
-            approved = await get_human_approval(update.question)
-            await execution.respond(approved)
-    
-    return execution.summary
-
-result = asyncio.run(autonomous_development())`;
+# Keep each act() call small and specific; check results in code,
+# and keep credentials out of the prompt.`;
 
   return (
     <PageLayout>
       <ContentPage
-        title="Amazon Nova 2 Models"
-        subtitle="AWS's family of next-generation, proprietary foundation models designed for state-of-the-art performance with high cost-efficiency."
-        badge="re:Invent 2025 Launch"
+        title="Amazon Nova and Amazon Ergo"
+        subtitle="Amazon's own models: what survived the 2026 Nova wind-down, and Ergo, Amazon's first open-weight model (re:Invent 2026)."
+        badge="Status: Nova wind-down, Dec 2026"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services/nova" },
           { label: "Nova 2 Models", href: "/services/nova" },
         ]}
       >
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <NewBadge kind="updated" />
+          <span className="text-sm text-muted-foreground">Rewritten for the 2026 Nova wind-down and the Amazon Ergo launch (2026-12-01).</span>
+        </div>
+
         <TLDRBox points={[
-          "Nova 2 Pro outperforms GPT-4.1 in tool orchestration benchmarks",
-          "Nova Forge enables building custom frontier models with your data",
-          "Nova Act provides production-grade UI automation at scale",
-          "Frontier Agents (Kiro, Security, DevOps) work autonomously for hours/days"
+          "Amazon Ergo (2026-12-01) is Amazon's first open-weight model: agentic and software-engineering focus, on Bedrock at $1 / $3 per million input / output tokens, weights downloadable",
+          "Retained Nova products: Nova 2 Lite, Nova 2 Sonic and Nova 2.5 Sonic (speech), Nova Multimodal Embeddings, Nova Forge (custom model training) and Nova Act (UI automation, HIPAA eligible)",
+          "Retired (end of life on Bedrock): Nova Canvas, Nova Reel and Nova Sonic v1. Nova Premier and Nova Omni are reported wound down (not on the AWS EOL table). Nova Pro, Lite and Micro (v1) are still active with no EOL announced, but plan a move",
+          "AWS frontier agents changed names: AWS DevOps Agent (legacy name) is now AWS Ops Agent; AWS Security Agent (legacy) is part of AWS Continuum"
         ]} />
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground" data-testid="heading-nova-family">The Nova 2 Family</h2>
-          <p className="text-muted-foreground mb-6">
-            Amazon Nova 2 is deeply integrated into the AWS ecosystem, especially Amazon Bedrock and AgentCore, offering the tightest integration with AWS services.
-          </p>
-          
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="border-purple-500/30 bg-purple-500/5" data-testid="card-nova-pro">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">Nova 2 Pro</CardTitle>
-                    <Badge className="mt-1 bg-purple-500/20 text-purple-300">Flagship</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  State-of-the-art performance for complex reasoning and agentic tasks.
-                </p>
-                <FeatureList features={[
-                  "Outperforms GPT-4.1 in tool orchestration benchmarks",
-                  "Best-in-class for complex agentic workflows",
-                  "Optimized for multi-step reasoning",
-                  "Deep AWS service integration"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-blue-500/30 bg-blue-500/5" data-testid="card-nova-lite">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                    <Zap className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">Nova 2 Lite</CardTitle>
-                    <Badge className="mt-1 bg-blue-500/20 text-blue-300">Cost-Effective</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Fast, cost-effective workhorse for high-volume applications.
-                </p>
-                <FeatureList features={[
-                  "Designed for high-volume, cost-sensitive workloads",
-                  "Fast inference for interactive applications",
-                  "Excellent price-performance ratio",
-                  "Ideal for batch processing"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-orange-500/30 bg-orange-500/5" data-testid="card-nova-sonic">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center">
-                    <Mic className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">Nova 2 Sonic</CardTitle>
-                    <Badge className="mt-1 bg-orange-500/20 text-orange-300">Voice</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Real-time, human-like voice interactions.
-                </p>
-                <FeatureList features={[
-                  "Sub-second latency for natural conversations",
-                  "Multiple voice personas and tones",
-                  "Streaming audio input/output",
-                  "Perfect for voice assistants and call centers"
-                ]} />
-              </CardContent>
-            </Card>
-            
-            <Card className="border-cyan-500/30 bg-cyan-500/5" data-testid="card-nova-omni">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center">
-                    <Eye className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">Nova 2 Omni</CardTitle>
-                    <Badge className="mt-1 bg-cyan-500/20 text-cyan-300">Multimodal</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">
-                  True, unified multimodal understanding in a single model.
-                </p>
-                <FeatureList features={[
-                  "Unified text, image, audio, and video understanding",
-                  "Single model for all modalities",
-                  "Simplifies complex multimodal architectures",
-                  "Cross-modal reasoning capabilities"
-                ]} />
-              </CardContent>
-            </Card>
+        <section className="mb-12 rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-4" data-testid="section-ergo">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Amazon Ergo (Ergo-1.0) <NewBadge /></h2>
+          <FeatureList features={[
+            "Released 2026-12-01 at re:Invent: Amazon's open-weights agentic reasoning model for software engineering and agents",
+            "Runs managed on Bedrock (served on Trainium3) or self-hosted from downloadable weights",
+            "Bedrock price $1.00 / $3.00 per million input / output tokens; runs with Zero Data Retention and Zero Operator Access on Bedrock",
+            "Reported size about 1.1T total parameters, about 55B active (MoE); AWS has not confirmed the counts (unverified)",
+            "Where it fits: a low-cost default for coding and agent workloads where Claude-class cost is too high, and a self-hosted option when data cannot leave a facility (plan a proof of concept, not a commitment)",
+            "PHI: Bedrock is HIPAA eligible, but confirm Ergo's coverage with your AWS account team before PHI use; self-hosted weights fall under your own controls and BAA scope",
+          ]} />
+        </section>
+
+        <section className="mb-12" data-testid="section-nova-status-table">
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Nova Lineup Status <NewBadge kind="updated" /></h2>
+          <p className="text-sm text-muted-foreground mb-4">"Legacy" is a defined Bedrock lifecycle state with a published end-of-life date. Only models on the AWS Legacy or EOL tables are called legacy or retired here.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Model or product</th>
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Status (2026-12-06)</th>
+                  <th className="text-left py-2 px-3 font-semibold text-foreground">Use instead</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Nova 2 Lite", "Retained", "Current"],
+                  ["Nova 2.5 Sonic (speech-to-speech)", "Listed on Bedrock (endpoint availability page, accessed 2026-12-06)", "Current Sonic version for new voice builds"],
+                  ["Nova 2 Sonic (speech-to-speech)", "Retained", "Nova 2.5 Sonic for new builds"],
+                  ["Amazon Nova Multimodal Embeddings", "Listed on Bedrock (endpoint availability page, accessed 2026-12-06)", "Current: text, image, document, audio and video embeddings for search and RAG"],
+                  ["Nova Forge (custom model training)", "Retained", "Current"],
+                  ["Nova Act (UI automation agents)", "Retained; HIPAA eligible", "Current"],
+                  // stale-ok: status row marking Nova Premier as wound down
+                  ["Nova Premier", "Reported wound down (secondary sources; not on the AWS EOL table)", "Amazon Ergo or partner models on Bedrock"],
+                  ["Nova Canvas, Nova Reel", "Retired: end of life on Bedrock 2026-09-30", "Partner image and video models on Bedrock"],
+                  ["Nova Sonic v1", "Retired: end of life on Bedrock 2026-09-14", "Nova 2.5 Sonic"],
+                  ["Nova Omni (Nova 2 Omni)", "Reported wound down (secondary sources)", "Partner multimodal models on Bedrock"],
+                  ["Nova 2 Pro", "Not on the retained list; current status unverified", "Confirm in the Bedrock console before use"],
+                  ["Nova Pro, Nova Lite, Nova Micro (v1)", "Active on Bedrock, no EOL announced as of 2026-12-06; not on the 2026 retained list", "Plan a move to Nova 2 Lite or Amazon Ergo and watch the Bedrock model lifecycle page"],
+                ].map(([m, st, rep]) => (
+                  <tr key={m} className="border-b border-border/50">
+                    <td className="py-2 px-3 text-foreground">{m}</td>
+                    <td className="py-2 px-3 text-muted-foreground">{st}</td>
+                    <td className="py-2 px-3 text-muted-foreground">{rep}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4 text-foreground">Getting Started</h2>
           <p className="text-muted-foreground mb-6">
-            Access Nova 2 models through Amazon Bedrock. Request model access in the AWS Console, then use the Bedrock API.
+            Access retained Nova models and Amazon Ergo through Amazon Bedrock with the Converse API. Pin the exact model ID and read the model card's end-of-life date.
           </p>
           
-          <CodeBlock code={invokeCode} language="python" title="Invoking Nova 2 Pro" />
+          <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={invokeCode} language="python" title="Invoking an Amazon model on Bedrock (Converse API)" /></div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4 text-foreground">Comparison with Competitors</h2>
-          
-          <div className="space-y-4">
-            <Card className="border-border/50">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <Badge className="bg-purple-500/20 text-purple-300 shrink-0">vs. OpenAI GPT</Badge>
-                  <p className="text-muted-foreground">GPT models are known for broad general knowledge. Nova 2 Pro is specifically tuned for agentic workflows and tool orchestration with better AWS integration.</p>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="border-border/50">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <Badge className="bg-blue-500/20 text-blue-300 shrink-0">vs. Anthropic Claude</Badge>
-                  <p className="text-muted-foreground">Claude excels at long context and nuanced reasoning. Nova 2 competes on performance and cost-efficiency with native AWS ecosystem integration.</p>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="border-border/50">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <Badge className="bg-green-500/20 text-green-300 shrink-0">vs. Google Gemini</Badge>
-                  <p className="text-muted-foreground">Gemini is a strong multimodal competitor. Nova 2 Omni offers similar unified multimodal experience optimized for the AWS ecosystem.</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <h2 className="text-2xl font-bold mb-4 text-foreground flex flex-wrap items-center gap-2">Where Amazon Models Fit in December 2026 <NewBadge kind="updated" /></h2>
+          <FeatureList features={[
+            "Frontier work on Bedrock: partner models such as Claude Opus 5.5 (Anthropic's recommended default) and Claude Fable 5.2 for the hardest reasoning and long-horizon agent work",
+            "Low-cost coding and agent work, or self-hosting: Amazon Ergo ($1 / $3 on Bedrock, open weights)",
+            "Speech-to-speech: Nova 2.5 Sonic (current Sonic version; Nova 2 Sonic retained); for member calls, pair with Amazon Connect Customer and keep a human handoff",
+            "Multimodal search and RAG: Amazon Nova Multimodal Embeddings (pin the version; changing it means re-embedding)",
+            "Custom models on your data: Nova Forge",
+            "UI automation of systems without APIs: Nova Act",
+          ]} />
         </section>
 
         {/* Nova Advanced Capabilities - Tabbed Section */}
@@ -315,7 +141,7 @@ result = asyncio.run(autonomous_development())`;
             <Rocket className="w-6 h-6 text-amber-400" />
             Advanced Nova Capabilities
           </h2>
-          <Badge className="mb-4 bg-amber-500/20 text-amber-300">re:Invent 2025</Badge>
+          <Badge className="mb-4 bg-amber-500/20 text-amber-300">Launched re:Invent 2025; Forge and Act retained in 2026</Badge>
           
           <Tabs defaultValue="forge" className="mt-6">
             <TabsList className="grid w-full grid-cols-3" data-testid="tabs-nova-advanced">
@@ -341,77 +167,21 @@ result = asyncio.run(autonomous_development())`;
                       <Hammer className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-xl">Nova Forge - Build Your Own Frontier Models</CardTitle>
-                      <p className="text-sm text-muted-foreground">Industry-first open-training program</p>
+                      <CardTitle className="text-xl">Nova Forge: custom models from Nova checkpoints</CardTitle>
+                      <p className="text-sm text-muted-foreground">Retained in 2026 <NewBadge kind="updated" /></p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground mb-6">
-                    Nova Forge is a first-of-its-kind program offering the easiest and most cost-effective way to build your own frontier models. It introduces industry-first open-training models where customers can use proprietary data and preferences at every phase of model training.
+                  <p className="text-muted-foreground mb-4">
+                    Nova Forge lets you train a custom model starting from Nova checkpoints using your own data and preferences.
                   </p>
-                  
-                  <div className="grid gap-6 md:grid-cols-2 mb-6">
-                    <div>
-                      <h4 className="font-semibold mb-3 text-foreground flex items-center gap-2">
-                        <Code className="w-4 h-4 text-amber-400" />
-                        Open Training Approach
-                      </h4>
-                      <FeatureList features={[
-                        "Full control over pre-training with your data",
-                        "Custom preference alignment (RLHF/DPO)",
-                        "Domain-specific vocabulary and tokenization",
-                        "Proprietary data integration at all stages"
-                      ]} />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-3 text-foreground flex items-center gap-2">
-                        <Target className="w-4 h-4 text-amber-400" />
-                        Key Benefits
-                      </h4>
-                      <FeatureList features={[
-                        "Build models tailored to your industry",
-                        "Maintain data sovereignty and IP control",
-                        "Reduce costs vs third-party training",
-                        "Accelerate custom model development"
-                      ]} />
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-3 mb-6">
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Clock className="w-4 h-4 text-muted-foreground" />
-                          <span className="text-sm font-medium">Training Time</span>
-                        </div>
-                        <p className="text-2xl font-bold text-amber-400">Days</p>
-                        <p className="text-xs text-muted-foreground">vs weeks with alternatives</p>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <DollarSign className="w-4 h-4 text-muted-foreground" />
-                          <span className="text-sm font-medium">Cost Savings</span>
-                        </div>
-                        <p className="text-2xl font-bold text-green-400">40-60%</p>
-                        <p className="text-xs text-muted-foreground">vs external training</p>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Shield className="w-4 h-4 text-muted-foreground" />
-                          <span className="text-sm font-medium">Data Security</span>
-                        </div>
-                        <p className="text-2xl font-bold text-blue-400">100%</p>
-                        <p className="text-xs text-muted-foreground">data never leaves AWS</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  <CodeBlock code={forgeCode} language="python" title="Nova Forge Training Pipeline" />
+                  <FeatureList features={[
+                    "When it fits: a narrow, high-volume task where prompting, retrieval and a smaller model all fell short on your golden set",
+                    "When it does not: most enterprise use cases, which are solved faster with retrieval and a current model",
+                    "Cost is training plus hosting plus re-training when the base changes; budget all three",
+                    "Self-hosted fine-tuning on open weights (Amazon Ergo and others) is the main alternative"
+                  ]} />
                 </CardContent>
               </Card>
             </TabsContent>
@@ -424,76 +194,35 @@ result = asyncio.run(autonomous_development())`;
                       <Monitor className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <CardTitle className="text-xl">Nova Act - UI Automation Agents</CardTitle>
-                      <p className="text-sm text-muted-foreground">Production-grade computer-use at scale</p>
+                      <CardTitle className="text-xl">Nova Act: UI Automation Agents</CardTitle>
+                      <p className="text-sm text-muted-foreground">HIPAA eligible <NewBadge kind="updated" /></p>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-6">
-                    Nova Act enables building and managing fleets of agents for automating production UI workflows. Powered by a custom Nova computer-use model, it provides high reliability, fastest time-to-value, and ease of implementation at scale.
+                    Nova Act builds agents that operate web UIs for systems without APIs; HIPAA eligible. Use it when no API exists; when one does, call the API, which is cheaper and easier to audit.
                   </p>
                   
-                  <div className="grid gap-4 md:grid-cols-3 mb-6">
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500/20 to-cyan-500/20 flex items-center justify-center mb-3">
-                          <Users className="w-5 h-5 text-teal-400" />
-                        </div>
-                        <h4 className="font-semibold mb-2 text-foreground">Fleet Management</h4>
-                        <p className="text-sm text-muted-foreground">
-                          Build and manage fleets of UI automation agents operating across your enterprise applications.
-                        </p>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500/20 to-cyan-500/20 flex items-center justify-center mb-3">
-                          <Eye className="w-5 h-5 text-teal-400" />
-                        </div>
-                        <h4 className="font-semibold mb-2 text-foreground">Computer-Use Model</h4>
-                        <p className="text-sm text-muted-foreground">
-                          Custom Nova model trained specifically for understanding and interacting with user interfaces.
-                        </p>
-                      </CardContent>
-                    </Card>
-                    <Card className="border-border/50">
-                      <CardContent className="pt-4">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500/20 to-cyan-500/20 flex items-center justify-center mb-3">
-                          <Rocket className="w-5 h-5 text-teal-400" />
-                        </div>
-                        <h4 className="font-semibold mb-2 text-foreground">Production Scale</h4>
-                        <p className="text-sm text-muted-foreground">
-                          High reliability for production UI workflows with enterprise-grade observability and governance.
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </div>
-
                   <div className="grid gap-4 md:grid-cols-2 mb-6">
                     <div>
                       <h4 className="font-semibold mb-3 text-foreground">Use Cases</h4>
                       <FeatureList features={[
-                        "Automated testing across web applications",
-                        "Legacy system integration without APIs",
-                        "Data entry and form automation",
-                        "Cross-application workflow orchestration",
-                        "Compliance and audit automation"
+                        "Legacy portals with no API (for example provider or payer portals)",
+                        "Form entry and regression testing of web apps"
                       ]} />
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-3 text-foreground">Capabilities</h4>
+                      <h4 className="font-semibold mb-3 text-foreground">Controls to require</h4>
                       <FeatureList features={[
-                        "Natural language workflow definitions",
-                        "Visual element recognition and interaction",
-                        "Multi-step task execution with recovery",
-                        "Secure credential management",
-                        "Detailed execution logging and screenshots"
+                        "Small, checked steps rather than one long instruction",
+                        "Credentials from a secrets store, never in prompts",
+                        "Human approval before any submit or payment step"
                       ]} />
                     </div>
                   </div>
 
-                  <CodeBlock code={actCode} language="python" title="Nova Act - UI Automation Example" />
+                  <div className="not-prose [&_pre]:whitespace-pre-wrap [&_pre]:break-words"><CodeBlock code={actCode} language="python" title="Nova Act SDK (check against the current nova-act docs)" /></div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -501,7 +230,7 @@ result = asyncio.run(autonomous_development())`;
             <TabsContent value="frontier" className="mt-6">
               <div className="mb-6">
                 <p className="text-muted-foreground mb-6">
-                  Frontier agents represent a new class of autonomous, massively scalable agents that work for hours or days without requiring intervention. These agents transform the software development lifecycle.
+                  AWS frontier agents are long-running agents for development, security and operations. Two of the original three were renamed or absorbed in 2026.
                 </p>
               </div>
 
@@ -513,20 +242,18 @@ result = asyncio.run(autonomous_development())`;
                         <Sparkles className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <CardTitle className="text-lg">Kiro Autonomous Agent</CardTitle>
+                        <CardTitle className="text-lg">Kiro</CardTitle>
                         <Badge className="mt-1 bg-violet-500/20 text-violet-300">Development</Badge>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Accelerate development with a frontier agent that handles your tasks, so you can focus on what matters most.
+                      Agentic IDE and CLI for spec-driven development (requirements, design, tasks). Kiro is GA and HIPAA eligible (excludes Kiro Web); Shared Kiro Crew (re:Invent 2026) adds a team-shared agent workspace with shared memory, skills and schedules.
                     </p>
                     <FeatureList features={[
-                      "Autonomous task completion",
-                      "Multi-hour/day workflows",
-                      "Code generation and refactoring",
-                      "Deep codebase understanding"
+                      "Spec files leave an audit trail of what the agent was asked to build",
+                      "Kiro has no Python SDK; you drive it from the IDE or CLI"
                     ]} />
                   </CardContent>
                 </Card>
@@ -538,20 +265,18 @@ result = asyncio.run(autonomous_development())`;
                         <Shield className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <CardTitle className="text-lg">AWS Security Agent</CardTitle>
-                        <Badge className="mt-1 bg-red-500/20 text-red-300">Security</Badge>
+                        <CardTitle className="text-lg">AWS Security Agent (legacy name)</CardTitle>
+                        <Badge className="mt-1 bg-red-500/20 text-red-300">Now part of AWS Continuum</Badge>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Proactively secure your applications with a frontier agent that scales security expertise from design to deployment.
+                      Absorbed into AWS Continuum on 2026-06-17. At re:Invent 2026 Continuum added discovery and security of AI agents (gated preview) and continuous pentest.
                     </p>
                     <FeatureList features={[
-                      "Proactive security scanning",
-                      "Design-to-deployment coverage",
-                      "Automated vulnerability remediation",
-                      "Scales security expertise"
+                      "Agent discovery: find shadow agents in your AWS estate",
+                      "Continuous pentest; supply chain (preview)"
                     ]} />
                   </CardContent>
                 </Card>
@@ -563,20 +288,20 @@ result = asyncio.run(autonomous_development())`;
                         <TrendingUp className="w-5 h-5 text-white" />
                       </div>
                       <div>
-                        <CardTitle className="text-lg">AWS DevOps Agent</CardTitle>
-                        <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">Operations</Badge>
+                        <CardTitle className="text-lg">AWS Ops Agent</CardTitle>
+                        <Badge className="mt-1 bg-emerald-500/20 text-emerald-300">Renamed 2026-12-02</Badge>
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-4">
-                      Drive operational excellence with a frontier agent that resolves and proactively prevents incidents.
+                      Formerly AWS DevOps Agent (legacy name). Update internal docs that use the old name.
                     </p>
                     <FeatureList features={[
-                      "Incident resolution automation",
-                      "Proactive incident prevention",
-                      "Operational excellence at scale",
-                      "Continuous improvement insights"
+                      "Cross-team incident response (\"constellations\")",
+                      "Networking (preview) and FinOps",
+                      "AI workload operations",
+                      "Code-change risk analysis"
                     ]} />
                   </CardContent>
                 </Card>
@@ -584,34 +309,18 @@ result = asyncio.run(autonomous_development())`;
 
               <Card className="border-violet-500/30 bg-violet-500/5">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex flex-wrap items-center gap-2">
                     <CheckCircle className="w-5 h-5 text-violet-400" />
-                    How Frontier Agents Work
+                    What to ask before adopting a long-running agent <NewBadge kind="updated" />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid gap-4 md:grid-cols-2 mb-6">
-                    <div>
-                      <h4 className="font-semibold mb-3 text-foreground">Autonomous Execution</h4>
-                      <FeatureList features={[
-                        "Work for hours or days without human intervention",
-                        "Self-correcting with built-in error recovery",
-                        "Request human approval only for critical decisions",
-                        "Maintain context across long-running tasks"
-                      ]} />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold mb-3 text-foreground">Enterprise Integration</h4>
-                      <FeatureList features={[
-                        "Deep integration with AWS services",
-                        "IAM-based access controls and audit logs",
-                        "Secure secrets management",
-                        "Observable with CloudWatch metrics"
-                      ]} />
-                    </div>
-                  </div>
-
-                  <CodeBlock code={kiroAgentCode} language="python" title="Kiro Autonomous Agent - Development Task" />
+                  <FeatureList features={[
+                    "Which identity does it act under, and can we revoke it (IAM for agents, preview)?",
+                    "Which actions need human approval, and where is that enforced?",
+                    "Is it on the HIPAA eligible list before it touches PHI (Kiro yes, excluding Kiro Web)?",
+                    "What does a completed task cost, and who sees that number?"
+                  ]} />
                 </CardContent>
               </Card>
             </TabsContent>

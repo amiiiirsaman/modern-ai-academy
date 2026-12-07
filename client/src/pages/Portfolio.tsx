@@ -1,3 +1,4 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,14 +17,14 @@ const vendorColumns: TableColumn[] = [
 ];
 
 const vendorData: TableRow[] = [
-  { capability: "Main Platform", aws: "Amazon Bedrock", azure: "Azure AI Studio", gcp: "Vertex AI" },
-  { capability: "Agent Runtime", aws: "AgentCore", azure: "AI Studio Prompt Flow", gcp: "Vertex AI Agents" },
-  { capability: "Model Access", aws: "Bedrock (30+ models)", azure: "Azure OpenAI Service", gcp: "Model Garden (100+ models)" },
-  { capability: "Proprietary Models", aws: "Nova 2 Family", azure: "(Relies on OpenAI)", gcp: "Gemini Family" },
-  { capability: "Open Source SDK", aws: "Strands Agents", azure: "Semantic Kernel", gcp: "(Less emphasized)" },
-  { capability: "Managed RAG", aws: "Knowledge Bases", azure: "Azure AI Search", gcp: "Vertex AI Search" },
-  { capability: "Safety & Guardrails", aws: "Bedrock Guardrails", azure: "Azure AI Content Safety", gcp: "Vertex AI Safety Filters" },
-  { capability: "Custom Silicon", aws: "Trainium / Inferentia", azure: "Maia / Cobalt", gcp: "TPUs" },
+  { capability: "Main Platform", aws: "Amazon Bedrock", azure: "Microsoft Foundry", gcp: "Gemini Enterprise Agent Platform (formerly Vertex AI)" },
+  { capability: "Agent Runtime", aws: "AgentCore", azure: "Foundry Agent Service", gcp: "Agent Engine (Gemini Enterprise Agent Platform)" },
+  { capability: "Model Access", aws: "Bedrock (19 providers)", azure: "Foundry Models (11,000+ models)", gcp: "Model Garden" },
+  { capability: "Proprietary Models", aws: "Amazon Ergo (open weights), Nova 2 Lite / Sonic", azure: "MAI models (e.g., MAI Code 2) plus OpenAI", gcp: "Gemini 4 Family" },
+  { capability: "Open Source SDK", aws: "Strands Agents", azure: "Microsoft Agent Framework", gcp: "Agent Development Kit (ADK 2.0)" },
+  { capability: "Managed RAG", aws: "Bedrock Managed Knowledge Base", azure: "Foundry IQ", gcp: "RAG Engine, Vector Search" },
+  { capability: "Safety & Guardrails", aws: "Bedrock Guardrails, AgentCore Policy", azure: "Foundry safety controls", gcp: "Content security, Agent Gateway" },
+  { capability: "Custom Silicon", aws: "Trainium3", azure: "Cobalt 200", gcp: "TPUs (Ironwood)" },
   { capability: "Key Differentiator", aws: "Managed Agent Runtime", azure: "Deep OpenAI Integration", gcp: "Data & Analytics Ecosystem" },
 ];
 
@@ -35,14 +36,14 @@ const pricingColumns: TableColumn[] = [
 ];
 
 const pricingData: TableRow[] = [
-  { service: "Model Inference", provider: "Amazon Bedrock (Claude 3 Sonnet)", unit: "Per 1k input tokens", price: "$0.003" },
-  { service: "Model Inference", provider: "Amazon Bedrock (Claude 3.5 Sonnet)", unit: "Per 1k input tokens", price: "$0.003" },
-  { service: "Model Inference", provider: "Azure OpenAI (GPT-4 Turbo)", unit: "Per 1k input tokens", price: "$0.01" },
-  { service: "Model Inference", provider: "Google Vertex AI (Gemini 1.5 Pro)", unit: "Per 1k input tokens", price: "$0.00125" },
-  { service: "Model Inference", provider: "Amazon Bedrock (Nova Pro)", unit: "Per 1k input tokens", price: "$0.0008" },
+  { service: "Model Inference", provider: "Claude Opus 5.5 (Anthropic list price)", unit: "Per 1k input tokens", price: "$0.004" },
+  { service: "Model Inference", provider: "Claude Sonnet 5.5 (Anthropic list price)", unit: "Per 1k input tokens", price: "$0.002" },
+  { service: "Model Inference", provider: "GPT-6.2 Sol (OpenAI list price)", unit: "Per 1k input tokens", price: "$0.002" },
+  { service: "Model Inference", provider: "Gemini 4 Neon (Google list price)", unit: "Per 1k input tokens", price: "$0.003" },
+  { service: "Model Inference", provider: "Amazon Bedrock (Amazon Ergo)", unit: "Per 1k input tokens", price: "$0.001" },
   { service: "Vector Database", provider: "Amazon OpenSearch Serverless", unit: "Per OCU-hour", price: "$0.24" },
   { service: "Vector Database", provider: "Azure AI Search (Basic)", unit: "Per hour", price: "$0.10" },
-  { service: "Vector Database", provider: "Google Vertex AI Vector Search", unit: "Per node-hour", price: "$0.15" },
+  { service: "Vector Database", provider: "Google Vector Search (Agent Platform)", unit: "Per node-hour", price: "$0.15" },
   { service: "Agent Runtime", provider: "AWS Lambda", unit: "Per 1M requests", price: "$0.20" },
   { service: "Agent Runtime", provider: "Azure Functions", unit: "Per 1M executions", price: "$0.20" },
   { service: "Agent Runtime", provider: "Google Cloud Functions", unit: "Per 1M invocations", price: "$0.40" },
@@ -64,7 +65,7 @@ export default function Portfolio() {
       >
         <TLDRBox points={[
           "AWS leads with AgentCore serverless runtime, Bedrock model choice, and Trainium cost savings",
-          "Azure excels in Microsoft 365 integration with exclusive OpenAI GPT-4 access",
+          "Azure excels in Microsoft 365 integration and a deep OpenAI partnership",
           "GCP offers Gemini with 1M+ context and TPU custom silicon for training",
           "Databricks provides unified data + AI platform ideal for existing Spark users",
           "Choose based on existing ecosystem, model preferences, and integration needs"
@@ -115,10 +116,10 @@ export default function Portfolio() {
                     {/* Layer 3: Applications (Top - Cyan) */}
                     <div className="rounded-lg border-2 border-cyan-500/50 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 p-4">
                       <div className="text-center mb-3">
-                        <Badge className="bg-cyan-500 text-white font-bold">APPLICATIONS</Badge>
+                        <Badge className="bg-cyan-700 text-white font-bold">APPLICATIONS</Badge>
                       </div>
                       <div className="flex flex-wrap justify-center gap-2">
-                        {["Kiro", "Amazon Quick Suite", "AWS Transform", "Amazon Connect", "AWS Marketplace"].map((app) => (
+                        {["Kiro", "AWS Quick", "AWS Transform", "Amazon Connect", "AWS Marketplace"].map((app) => (
                           <Badge key={app} variant="outline" className="bg-white/10 text-cyan-200 border-cyan-400/50 px-3 py-1">
                             {app}
                           </Badge>
@@ -263,11 +264,11 @@ export default function Portfolio() {
                       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                         <div>
                           <h5 className="font-medium text-cyan-300 mb-2">Kiro</h5>
-                          <p className="text-xs text-muted-foreground">AI-powered IDE for pair programming and autonomous development. Handles up to 10 concurrent tasks.</p>
+                          <p className="text-xs text-muted-foreground">Spec-driven agentic IDE and CLI; HIPAA eligible (excludes Kiro Web). Shared Kiro Crew adds a team agent workspace.</p>
                         </div>
                         <div>
-                          <h5 className="font-medium text-cyan-300 mb-2">Amazon Quick Suite</h5>
-                          <p className="text-xs text-muted-foreground">Q Business for enterprise chat, Q Developer for code assistance. All-in-one agentic workspace.</p>
+                          <h5 className="font-medium text-cyan-300 mb-2">AWS Quick (formerly Amazon Quick Suite) <NewBadge kind="updated" /></h5>
+                          <p className="text-xs text-muted-foreground">AWS Quick for work chat and docs; Q Developer IDE plugins sunset 2027-04-30; Q Business reported closed to new customers.</p>
                         </div>
                         <div>
                           <h5 className="font-medium text-cyan-300 mb-2">AWS Transform</h5>
@@ -485,17 +486,17 @@ export default function Portfolio() {
                         <Card className="border-blue-500/30 bg-blue-500/5">
                           <CardHeader className="pb-2">
                             <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">Semantic Kernel</CardTitle>
+                              <CardTitle className="text-lg">Microsoft Agent Framework <NewBadge kind="updated" /></CardTitle>
                               <Badge className="bg-blue-500/20 text-blue-300">Open Source</Badge>
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">Microsoft's SDK for building AI agents with plugins and planners.</p>
+                            <p className="text-sm text-muted-foreground mb-4">Microsoft's agent framework. It superseded Semantic Kernel (now fixes only) and AutoGen (archived) for agent work.</p>
                             <FeatureList features={[
-                              "C#, Python, Java support",
-                              "Plugin architecture for tools",
-                              "Built-in planners for task decomposition",
-                              "Memory connectors (Qdrant, Pinecone, etc.)"
+                              "Recommended path for new Microsoft agent projects",
+                              "Tool and plugin architecture",
+                              "Multi-agent orchestration",
+                              "Migration path from the legacy Semantic Kernel and AutoGen"
                             ]} />
                           </CardContent>
                         </Card>
@@ -503,12 +504,12 @@ export default function Portfolio() {
                         <Card className="border-purple-500/30 bg-purple-500/5">
                           <CardHeader className="pb-2">
                             <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">AutoGen</CardTitle>
+                              <CardTitle className="text-lg">AutoGen (legacy) <NewBadge kind="updated" /></CardTitle>
                               <Badge className="bg-purple-500/20 text-purple-300">Multi-Agent</Badge>
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">Framework for building multi-agent conversational systems.</p>
+                            <p className="text-sm text-muted-foreground mb-4">Multi-agent conversational framework, now archived; use Microsoft Agent Framework for new work.</p>
                             <FeatureList features={[
                               "Multi-agent orchestration",
                               "Human-in-the-loop support",
@@ -521,19 +522,19 @@ export default function Portfolio() {
                     </div>
                     
                     <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">Azure AI Studio</h4>
+                      <h4 className="text-lg font-medium mb-4 text-foreground">Microsoft Foundry <NewBadge kind="updated" /></h4>
                       <Card className="border-blue-500/20 bg-blue-500/5">
                         <CardContent className="pt-6">
                           <div className="grid gap-6 md:grid-cols-2">
                             <div>
                               <h5 className="font-medium mb-3 flex items-center gap-2">
                                 <Sparkles className="w-4 h-4 text-blue-400" />
-                                Azure OpenAI Service
+                                Foundry Models
                               </h5>
                               <FeatureList features={[
-                                "GPT-4 Turbo / GPT-4o (exclusive enterprise)",
-                                "GPT-4 Vision for multimodal",
-                                "DALL-E 3 for image generation",
+                                "OpenAI models first-party in Foundry Models",
+                                "Text and image input on current OpenAI models",
+                                "OpenAI image generation models",
                                 "Whisper for speech-to-text",
                                 "Enterprise SLAs and compliance"
                               ]} />
@@ -544,10 +545,10 @@ export default function Portfolio() {
                                 Capabilities
                               </h5>
                               <FeatureList features={[
-                                "Prompt Flow: Visual agent builder",
-                                "Content Safety: Real-time moderation",
-                                "Azure AI Search: Enterprise RAG",
-                                "Fine-tuning: Custom model training"
+                                "Foundry Agent Service: managed agent runtime (GA)",
+                                "Entra Agent ID: per-agent identity",
+                                "Foundry IQ: knowledge layer for RAG",
+                                "Managed Training: SFT and RL (preview)"
                               ]} />
                             </div>
                           </div>
@@ -556,15 +557,15 @@ export default function Portfolio() {
                     </div>
                     
                     <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">AI Studio Prompt Flow</h4>
+                      <h4 className="text-lg font-medium mb-4 text-foreground flex flex-wrap items-center gap-2">Foundry Agent Service <NewBadge kind="updated" /></h4>
                       <div className="grid gap-4 md:grid-cols-3">
                         {[
-                          { title: "Visual Builder", desc: "Drag-and-drop flow design" },
-                          { title: "Evaluation", desc: "Built-in testing and metrics" },
-                          { title: "Deployment", desc: "One-click to Azure endpoints" },
-                          { title: "Variants", desc: "A/B testing for prompts" },
-                          { title: "Tracing", desc: "End-to-end request tracking" },
-                          { title: "Integration", desc: "Azure DevOps CI/CD pipelines" },
+                          { title: "Managed runtime", desc: "GA, with identity and authorization" },
+                          { title: "Evaluation", desc: "Multi-turn evaluation, production insights" },
+                          { title: "Agent Optimizer", desc: "GA in the continuous improvement loop" },
+                          { title: "Guardrails", desc: "Agent-level controls in Foundry Control Plane" },
+                          { title: "Tracing", desc: "Integrated tracing (GA)" },
+                          { title: "Foundry on AKS", desc: "Agents on your own clusters (preview)" },
                         ].map((item) => (
                           <Card key={item.title} className="border-blue-500/20 bg-blue-500/5">
                             <CardContent className="pt-4 pb-4">
@@ -646,11 +647,11 @@ export default function Portfolio() {
                       <CardHeader className="pb-2">
                         <CardTitle className="text-lg flex items-center gap-2">
                           <Database className="w-5 h-5 text-green-400" />
-                          Vertex AI
+                          Gemini Enterprise Agent Platform (formerly Vertex AI)
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">Unified ML platform for the entire ML lifecycle.</p>
+                        <p className="text-sm text-muted-foreground mb-4">Google Cloud's model and agent platform, renamed from Vertex AI on 2026-04-22.</p>
                         <FeatureList features={[
                           "AutoML: No-code model training",
                           "Custom Training: Bring your own code",
@@ -693,17 +694,17 @@ export default function Portfolio() {
                         <Card className="border-green-500/30 bg-green-500/5">
                           <CardHeader className="pb-2">
                             <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">Vertex AI Agent Builder</CardTitle>
-                              <Badge className="bg-green-500/20 text-green-300">Managed</Badge>
+                              <CardTitle className="text-lg">Agent Development Kit (ADK 2.0) <NewBadge kind="updated" /></CardTitle>
+                              <Badge className="bg-green-500/20 text-green-300">Open Source</Badge>
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">Google's managed agent development platform.</p>
+                            <p className="text-sm text-muted-foreground mb-4">Google's agent SDK; 2.0 GA for Python, Go and TypeScript with a graph-based Workflow Runtime (Java on 1.x).</p>
                             <FeatureList features={[
-                              "Conversational agents (Dialogflow CX)",
-                              "Search agents with Vertex AI Search",
-                              "Multi-turn conversation support",
-                              "Integration with Google Workspace"
+                              "Deploys to Agent Engine",
+                              "Sessions and Memory Bank",
+                              "Agent Gateway and Agent Identity",
+                              "Confirmation workflows for human approval"
                             ]} />
                           </CardContent>
                         </Card>
@@ -711,15 +712,15 @@ export default function Portfolio() {
                         <Card className="border-yellow-500/30 bg-yellow-500/5">
                           <CardHeader className="pb-2">
                             <div className="flex items-center justify-between flex-wrap gap-2">
-                              <CardTitle className="text-lg">LangChain on Vertex</CardTitle>
+                              <CardTitle className="text-lg">LangChain on Google Cloud</CardTitle>
                               <Badge className="bg-yellow-500/20 text-yellow-300">Open Source</Badge>
                             </div>
                           </CardHeader>
                           <CardContent>
-                            <p className="text-sm text-muted-foreground mb-4">Popular open-source framework with Vertex AI integration.</p>
+                            <p className="text-sm text-muted-foreground mb-4">Open-source framework (1.x) with Gemini Enterprise Agent Platform integration.</p>
                             <FeatureList features={[
                               "Native Gemini model support",
-                              "Vertex AI Vector Search integration",
+                              "Vector Search integration",
                               "Document loaders for GCS",
                               "LangGraph for agent orchestration"
                             ]} />
@@ -729,7 +730,7 @@ export default function Portfolio() {
                     </div>
                     
                     <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">Model Garden</h4>
+                      <h4 className="text-lg font-medium mb-4 text-foreground">Model Garden <NewBadge kind="updated" /></h4>
                       <Card className="border-green-500/20 bg-green-500/5">
                         <CardContent className="pt-6">
                           <div className="grid gap-6 md:grid-cols-2">
@@ -739,9 +740,9 @@ export default function Portfolio() {
                                 Gemini Family
                               </h5>
                               <FeatureList features={[
-                                "Gemini 1.5 Pro: 1M+ token context",
-                                "Gemini 1.5 Flash: Fast and cost-effective",
-                                "Gemini Ultra: Most capable model",
+                                "Gemini 4 Carbon: hardest reasoning, 1M token context",
+                                "Gemini 4 Neon (balanced) and Gemini 4 Hydrogen (fast)",
+                                "Gemini 3.8 Flash: low cost, high volume",
                                 "Native multimodal (text, image, video, audio)",
                                 "Long-context understanding"
                               ]} />
@@ -752,8 +753,8 @@ export default function Portfolio() {
                                 Capabilities
                               </h5>
                               <FeatureList features={[
-                                "100+ models in Model Garden",
-                                "Vertex AI Search: Enterprise RAG",
+                                "Gemini, Gemma and partner models in Model Garden",
+                                "RAG Engine and Vector Search",
                                 "Grounding: Reduce hallucinations",
                                 "Safety Filters: Content moderation"
                               ]} />
@@ -764,11 +765,11 @@ export default function Portfolio() {
                     </div>
                     
                     <div>
-                      <h4 className="text-lg font-medium mb-4 text-foreground">Vertex AI Agents</h4>
+                      <h4 className="text-lg font-medium mb-4 text-foreground flex flex-wrap items-center gap-2">Agent Engine (Gemini Enterprise Agent Platform) <NewBadge kind="updated" /></h4>
                       <div className="grid gap-4 md:grid-cols-3">
                         {[
-                          { title: "Reasoning Engine", desc: "Agent execution with Gemini models" },
-                          { title: "Extensions", desc: "Pre-built tools (code, search, etc.)" },
+                          { title: "Agent Engine", desc: "Managed deployment for ADK and other agents" },
+                          { title: "Agent Gateway", desc: "Governed access to tools and agents" },
                           { title: "Grounding", desc: "Connect to Google Search or data" },
                           { title: "Evaluation", desc: "Automated agent testing" },
                           { title: "Monitoring", desc: "Cloud Monitoring integration" },
@@ -955,7 +956,7 @@ export default function Portfolio() {
                               </h5>
                               <FeatureList features={[
                                 "DBRX: Databricks' open LLM",
-                                "Llama 3.1 / 3.2 (Meta)",
+                                "Llama 3.1 / 3.2 (Meta, legacy)",
                                 "Mixtral (Mistral AI)",
                                 "Pay-per-token pricing",
                                 "Optimized for Databricks workloads"
@@ -1041,7 +1042,7 @@ export default function Portfolio() {
           <TabsContent value="comparison" className="mt-6">
             <section className="mb-8">
               <ComparisonTable
-                title="Multi-Vendor AI/Agent Platform Comparison"
+                title={<>Multi-Vendor AI/Agent Platform Comparison <NewBadge kind="updated" /></>}
                 description="Head-to-head comparison of AWS, Azure, and GCP for enterprise AI and agent development"
                 columns={vendorColumns}
                 data={vendorData}
@@ -1090,7 +1091,7 @@ export default function Portfolio() {
                 <Card className="border-blue-500/20 bg-blue-500/5">
                   <CardHeader className="pb-2">
                     <div className="flex items-center justify-between flex-wrap gap-2">
-                      <CardTitle className="text-lg">Microsoft Azure</CardTitle>
+                      <CardTitle className="text-lg">Microsoft Azure <NewBadge kind="updated" /></CardTitle>
                       <Badge className="bg-blue-500/20 text-blue-300">Strong Contender</Badge>
                     </div>
                   </CardHeader>
@@ -1099,10 +1100,10 @@ export default function Portfolio() {
                       <div>
                         <h5 className="font-medium mb-2 text-green-400">Strengths</h5>
                         <FeatureList features={[
-                          "Deep OpenAI partnership (exclusive GPT-4 enterprise access)",
+                          "Deep OpenAI partnership with enterprise access to OpenAI models",
                           "Copilot integration across Microsoft 365",
                           "Strong enterprise security (Azure AD, Entra)",
-                          "Semantic Kernel agent framework"
+                          "Microsoft Agent Framework, which superseded Semantic Kernel"
                         ]} />
                       </div>
                       <div>
@@ -1132,7 +1133,7 @@ export default function Portfolio() {
                         <FeatureList features={[
                           "Gemini models with 1M+ context window",
                           "TPU custom silicon for training/inference",
-                          "Vertex AI unified ML platform",
+                          "Gemini Enterprise Agent Platform (formerly Vertex AI)",
                           "Strong research/innovation heritage"
                         ]} />
                       </div>
@@ -1175,12 +1176,12 @@ export default function Portfolio() {
                 
                 <Card className="border-blue-500/30 bg-blue-500/5">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-lg">Choose Azure When</CardTitle>
+                    <CardTitle className="text-lg">Choose Azure When <NewBadge kind="updated" /></CardTitle>
                   </CardHeader>
                   <CardContent>
                     <FeatureList features={[
                       "Already heavily invested in Microsoft 365",
-                      "Need GPT-4 with enterprise compliance",
+                      "Need OpenAI models with Azure enterprise compliance",
                       "Copilot integration is priority",
                       "Windows/Office ecosystem focus",
                       "Existing Azure security setup"
@@ -1224,7 +1225,7 @@ export default function Portfolio() {
           <TabsContent value="pricing" className="mt-6">
             <section className="mb-8">
               <ComparisonTable
-                title="Agentic AI Services Pricing Reference"
+                title={<>Agentic AI Services Pricing Reference <NewBadge kind="updated" /></>}
                 description="Example pricing for key agentic AI services across cloud providers"
                 columns={pricingColumns}
                 data={pricingData}
@@ -1245,14 +1246,14 @@ export default function Portfolio() {
                   <h4 className="font-semibold text-yellow-300 mb-3">Cost Optimization Tips</h4>
                   <div className="grid gap-4 md:grid-cols-2">
                     <FeatureList features={[
-                      "Use smaller models (Haiku, Nova Lite) for simple tasks",
-                      "Enable prompt caching for repeated queries (90% savings)",
+                      "Use smaller models (Claude Haiku 5.5, Nova 2 Lite, Amazon Ergo) for simple steps",
+                      "Prompt caching: Claude cache reads cost 0.1x input on most models; put the stable prefix first",
                       "Batch requests during off-peak hours",
                       "Use model distillation for production workloads"
                     ]} />
                     <FeatureList features={[
-                      "Consider Trainium for training (50% savings)",
-                      "Use Inferentia for inference (70% savings)",
+                      "Evaluate Trainium3 for training and inference; benchmark on your workload",
+                      "Per-team spend caps: Bedrock Gateway (gated preview)",
                       "Reserved capacity for predictable workloads",
                       "Monitor token usage with CloudWatch"
                     ]} />

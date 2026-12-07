@@ -1,6 +1,8 @@
 // AI Academy Knowledge Base for RAG
 // This contains all the content from the site organized by section and page
 
+import { refreshChunks } from "./knowledgeRefresh2026";
+
 export interface KnowledgeChunk {
   id: string;
   pageUrl: string;
@@ -98,7 +100,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Single-Agent Design",
     section: "Core Agent Concepts",
     heading: "Model Context Protocol (MCP)",
-    content: "MCP is an emerging standard for structured and scalable tool use. Benefits: Single protocol for multiple tools and services, dynamic tool discovery without hard-coded tool knowledge, two-way real-time communication, standardized interfaces for easier integration. Components: MCP Hosts (applications), MCP Clients (connections), MCP Servers (tool providers).",
+    content: "MCP (Model Context Protocol) is the standard for agent tool use. Current spec 2026-07-28 (stateless; mandatory server/discover); governed by the Agentic AI Foundation (AAIF) under the Linux Foundation since 2025-12-09. A2A 1.0 (March 2026, also in AAIF) covers agent-to-agent calls. MCP tool annotations are hints, not enforcement. Benefits: Single protocol for multiple tools and services, dynamic tool discovery without hard-coded tool knowledge, two-way real-time communication, standardized interfaces for easier integration. Components: MCP Hosts (applications), MCP Clients (connections), MCP Servers (tool providers).",
     keywords: ["mcp", "model-context-protocol", "tools", "integration", "standard"]
   },
   {
@@ -176,7 +178,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Memory Systems",
     section: "Knowledge & Memory",
     heading: "Memory Architecture",
-    content: "Memory systems enable agents to persist and recall information across sessions. Types: Short-term memory (conversation context), Long-term memory (persistent storage), Episodic memory (specific events), Semantic memory (general knowledge), Procedural memory (learned skills).",
+    content: "Memory systems enable agents to persist and recall information across sessions. Types: Short-term memory (conversation context), Long-term memory (persistent storage), Episodic memory (specific events), Semantic memory (general knowledge), Procedural memory (learned skills). Managed options: AgentCore Memory (episodic memory; Cedar-governed, tenant-partitioned access since 2026-08-28), Memory Bank on Gemini Enterprise Agent Platform. Risk: memory poisoning, where an injected instruction persists in long-term memory; validate writes and isolate by namespace.",
     keywords: ["memory", "short-term", "long-term", "episodic", "semantic"]
   },
   {
@@ -207,7 +209,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Security & Safety",
     section: "Implementation",
     heading: "AI Security Fundamentals",
-    content: "Security for AI systems includes: Input validation (prompt injection prevention), Output filtering (harmful content detection), Access control (role-based permissions), Audit logging (compliance and debugging). Guardrails: Content moderation, PII detection, topic restrictions.",
+    content: "Security for AI systems includes: Input validation (prompt injection prevention), Output filtering (harmful content detection), Access control (role-based permissions), Audit logging (compliance and debugging). Guardrails: Content moderation, PII detection, topic restrictions. For agents, use the OWASP Top 10 for Agentic Applications (2026): ASI01 Agent Goal Hijack (indirect prompt injection via email, documents, tickets) ranks first, ASI02 tool misuse, ASI10 rogue agents. Controls: least-privilege tools, policy enforced outside the model (AgentCore Policy, Cedar, GA March 2026), per-agent identity, human approval for writes.",
     keywords: ["security", "guardrails", "validation", "filtering", "audit"]
   },
   {
@@ -216,7 +218,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Security & Safety",
     section: "Implementation",
     heading: "Prompt Injection Prevention",
-    content: "Prompt injection attacks attempt to manipulate AI behavior through malicious inputs. Prevention strategies: Input sanitization, instruction hierarchy, output validation, sandboxed execution. Detection methods: Pattern matching, anomaly detection, semantic analysis.",
+    content: "Prompt injection attacks attempt to manipulate AI behavior through malicious inputs. Prevention strategies: Input sanitization, instruction hierarchy, output validation, sandboxed execution. Detection methods: Pattern matching, anomaly detection, semantic analysis. Prompt injection remains unsolved by model hardening alone: treat tool outputs and documents as untrusted data and enforce permissions outside the model.",
     keywords: ["prompt-injection", "prevention", "sanitization", "detection"]
   },
 
@@ -236,7 +238,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Testing & Evaluation",
     section: "Implementation",
     heading: "Agent Evaluation",
-    content: "Agent-specific evaluation: Task completion rate, trajectory analysis (step-by-step reasoning), tool usage accuracy, cost efficiency, latency metrics. Frameworks: AgentEval, GAIA benchmark, WebArena. Continuous evaluation: A/B testing, shadow mode deployment, regression testing.",
+    content: "Agent-specific evaluation: Task completion rate, trajectory analysis (step-by-step reasoning), tool usage accuracy, cost efficiency, latency metrics. Managed options: AgentCore Evaluations (GA 2026-03-31), Foundry evaluations. Public benchmarks still informative in Dec 2026: Terminal-Bench 4.0, SWE-bench Pro, OSWorld 2.x (SWE-bench Verified is saturated). Benchmarks rank models; gate releases on your own golden set. Validate LLM judges with Cohen's or Fleiss' kappa against human labels. Continuous evaluation: A/B testing, shadow mode deployment, regression testing.",
     keywords: ["agent-evaluation", "task-completion", "trajectory", "benchmarks"]
   },
 
@@ -247,7 +249,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Frameworks Deep Dive",
     section: "Services & Platforms",
     heading: "Agent Framework Comparison",
-    content: "Major agent frameworks: LangChain (comprehensive, modular), LangGraph (graph-based workflows), AutoGen (multi-agent conversations), CrewAI (role-based agents), Strands (AWS-native). Selection criteria: Use case complexity, cloud provider, team expertise, production requirements.",
+    content: "Major agent frameworks: LangChain (comprehensive, modular), LangGraph (graph-based workflows), Microsoft Agent Framework (successor to AutoGen, which is now legacy and archived), CrewAI (role-based agents), Strands (AWS-native). Selection criteria: Use case complexity, cloud provider, team expertise, production requirements.",
     keywords: ["langchain", "langgraph", "autogen", "crewai", "strands", "frameworks"]
   },
   {
@@ -256,7 +258,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Strands Agents",
     section: "Services & Platforms",
     heading: "Strands Agents Framework",
-    content: "Strands Agents is AWS's framework for building production agents. Features: Native Bedrock integration, built-in tool support, conversation management, streaming responses. Architecture: Agent class, tool decorators, model adapters, memory management.",
+    content: "Strands Agents is AWS's open-source agent SDK (Python v1.69.0 and TypeScript v1.26.0 as of Dec 2026; Harness SDK, Strands Shell and Strands Evals added June 2026). Deploys to AgentCore Runtime or the AgentCore harness. Multi-agent: Swarm, Graph, agents-as-tools, A2A. Features: Native Bedrock integration, built-in tool support, conversation management, streaming responses. Architecture: Agent class, tool decorators, model adapters, memory management.",
     keywords: ["strands", "aws", "bedrock", "agents", "framework"]
   },
 
@@ -267,8 +269,8 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Amazon Bedrock",
     section: "Services & Platforms",
     heading: "Bedrock Overview",
-    content: "Amazon Bedrock is a fully managed service for foundation models. Features: Multiple model providers (Anthropic, Meta, Amazon), Knowledge Bases (managed RAG), Agents (tool-calling), Guardrails (safety), Fine-tuning. Models: Claude, Llama, Titan, Stable Diffusion.",
-    keywords: ["bedrock", "aws", "foundation-models", "claude", "llama", "titan"]
+    content: "Amazon Bedrock is a fully managed service for foundation models. Features: Multiple model providers (Anthropic, OpenAI, Meta, Amazon, xAI and others), Knowledge Bases (managed RAG), AgentCore (agents), Guardrails (safety), Fine-tuning. Current models (December 2026) include Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, Amazon Ergo and Nova 2 Lite. Llama 3.x and Llama 4 are legacy on Bedrock.",
+    keywords: ["bedrock", "aws", "foundation-models", "claude", "ergo", "nova"]
   },
   {
     id: "bedrock-2",
@@ -276,7 +278,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Amazon Bedrock",
     section: "Services & Platforms",
     heading: "Bedrock Knowledge Bases",
-    content: "Bedrock Knowledge Bases provide managed RAG. Features: Automatic document chunking, embedding generation, vector storage, retrieval. Supported sources: S3 documents, web crawling, Salesforce, SharePoint. Integration: Use with agents or standalone API calls.",
+    content: "Bedrock Knowledge Bases provide managed RAG. Features: Automatic document chunking, embedding generation, vector storage, retrieval. Supported sources: S3 documents, web crawling, Salesforce, SharePoint. Integration: Use with agents or standalone API calls. For simple enterprise RAG, start with Bedrock Managed Knowledge Base (fully managed, GA 2026-06-17: six connectors, managed vector storage, Agentic Retriever). Amazon S3 Vectors (GA 2025-12) is the low-cost vector store at scale.",
     keywords: ["knowledge-bases", "rag", "s3", "crawling", "embeddings"]
   },
 
@@ -316,7 +318,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "GenAI Production",
     section: "Generative AI",
     heading: "Production Deployment",
-    content: "Production considerations for GenAI: Latency optimization (caching, batching, model selection), Cost management (token limits, tiered models), Reliability (fallbacks, retries, circuit breakers), Monitoring (token usage, latency, errors), Scaling (auto-scaling, load balancing).",
+    content: "Production considerations for GenAI: Latency optimization (caching, batching, model selection), Cost management (prompt caching, batch APIs, tiered models, per-team spend caps such as Bedrock Gateway in gated preview), Model lifecycle (pin exact model IDs, track retirement dates, re-run the golden set before switching), Reliability (fallbacks, retries, circuit breakers), Monitoring (token usage, latency, errors), Scaling (auto-scaling, load balancing).",
     keywords: ["production", "deployment", "latency", "cost", "scaling"]
   },
 
@@ -347,7 +349,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
     pageTitle: "Observability",
     section: "Operations",
     heading: "AI Observability",
-    content: "Observability for AI systems includes: Logging (inputs, outputs, decisions), Tracing (request flow, agent steps), Metrics (latency, tokens, costs, errors), Alerting (anomaly detection, thresholds). Tools: LangSmith, Phoenix, Weights & Biases, custom dashboards.",
+    content: "Observability for AI systems includes: Logging (inputs, outputs, decisions), Tracing (request flow, agent steps), Metrics (latency, tokens, costs, errors), Alerting (anomaly detection, thresholds). Tools: LangSmith, Phoenix, Weights & Biases, custom dashboards, AgentCore Observability (OpenTelemetry into CloudWatch). OpenTelemetry GenAI semantic conventions are widely emitted but still Development status.",
     keywords: ["observability", "logging", "tracing", "metrics", "alerting"]
   },
 
@@ -385,6 +387,9 @@ export const knowledgeBase: KnowledgeChunk[] = [
   }
 ];
 
+// December 2026 refresh: new and updated pages (ids prefixed "dec26-")
+knowledgeBase.push(...refreshChunks);
+
 // Simple similarity search based on keyword matching and content overlap
 export function searchKnowledge(query: string, topK: number = 5, pageContext?: string): KnowledgeChunk[] {
   const queryLower = query.toLowerCase();
@@ -417,7 +422,12 @@ export function searchKnowledge(query: string, topK: number = 5, pageContext?: s
     if (pageContext && chunk.pageUrl.includes(pageContext)) {
       score += 3;
     }
-    
+
+    // Small boost so December 2026 refresh chunks win ties
+    if (score > 0 && chunk.id.startsWith("dec26-")) {
+      score += 3;
+    }
+
     return { chunk, score };
   });
   

@@ -1,49 +1,54 @@
+import { NewBadge } from "@/components/NewBadge";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Zap, AlertTriangle, Image, CheckCircle2, Lightbulb, TrendingUp, ChevronRight, Sparkles } from "lucide-react";
+import { Zap, AlertTriangle, Image, CheckCircle2, Lightbulb, TrendingUp, ChevronRight, Sparkles, ShieldCheck } from "lucide-react";
 
 const tips = [
-  { icon: Lightbulb, title: "MoE Efficiency", desc: "Mixtral 8x7B uses 2 experts per token - 47B params but only 13B active", color: "text-amber-400" },
-  { icon: TrendingUp, title: "Hallucination Fix", desc: "RAG grounding reduces hallucinations by 40-60% on factual queries", color: "text-orange-400" },
+  { icon: Lightbulb, title: "MoE Is the Open-Weight Norm", desc: "Amazon Ergo (on Bedrock since 2026-12-01) is reported at about 1.1T total parameters with about 55B active per token", color: "text-amber-400" },
+  { icon: TrendingUp, title: "Hallucination Control", desc: "Ground answers in retrieved sources, require citations, and measure the rate on your own golden set; published reduction figures are task-specific", color: "text-orange-400" },
   { icon: AlertTriangle, title: "Memory Trade-off", desc: "MoE models need memory for ALL params even if only few are active", color: "text-red-400" },
-  { icon: Zap, title: "Image Quality", desc: "Higher classifier-free guidance = stricter prompt following but less diversity", color: "text-yellow-400" },
+  { icon: Zap, title: "Constrain the Output", desc: "Structured outputs can restrict codes to valid code sets, which removes a whole class of invented values", color: "text-yellow-400" },
 ];
 
 const moeComparison = [
-  { model: "GPT-5 (rumored)", experts: "MoE architecture", activeExperts: "2-4", totalParams: "~1T+", activeParams: "~200B", performance: "SOTA on all benchmarks" },
-  { model: "DeepSeek-V3", experts: "256 experts", activeExperts: "8", totalParams: "671B", activeParams: "37B", performance: "Best open-source, rivals GPT-4o" },
-  { model: "DeepSeek-R1", experts: "MoE-based", activeExperts: "Variable", totalParams: "671B", activeParams: "37B", performance: "Rivals o1 at 95%+ less cost" },
-  { model: "Mixtral 8x22B", experts: "8 x 22B", activeExperts: "2", totalParams: "176B", activeParams: "44B", performance: "Strong open-source leader" },
-  { model: "Mixtral 8x7B", experts: "8 x 7B", activeExperts: "2", totalParams: "47B", activeParams: "13B", performance: "Efficient, matches Llama 70B" },
+  { model: "Amazon Ergo (Ergo-1.0)", experts: "MoE", activeExperts: "Not disclosed", totalParams: "about 1.1T (reported)", activeParams: "about 55B (reported)", performance: "Open weights; on Bedrock at $1 / $3 per M tokens; parameter counts from secondary sources, not yet confirmed by AWS" },
+  { model: "Kimi K3.1 Pro (Moonshot)", experts: "MoE", activeExperts: "Not disclosed", totalParams: "2.8T", activeParams: "104B", performance: "Top open-weights model on AA Intelligence Index v5" },
+  { model: "DeepSeek V4-Pro", experts: "MoE", activeExperts: "Not disclosed", totalParams: "1.6T", activeParams: "49B", performance: "Open weights (MIT), 1M context" },
+  { model: "Mistral Large 4", experts: "MoE", activeExperts: "Not disclosed", totalParams: "about 1.05T", activeParams: "about 52B", performance: "Open weights (Oct 2026), multimodal" },
+  { model: "Muse Spark Open (Meta)", experts: "MoE", activeExperts: "Not disclosed", totalParams: "816B", activeParams: "42B", performance: "Open weights, 1M context, multimodal" },
+  { model: "Mixtral 8x7B (historical)", experts: "8 x 7B", activeExperts: "2", totalParams: "47B", activeParams: "13B", performance: "2023 reference that made top-2 routing familiar; Legacy on Bedrock, EOL 2027-03-30" },
 ];
 
 const imageModels = [
-  { model: "DALL-E 3", provider: "OpenAI", strength: "Prompt following, text", access: "API/ChatGPT", openSource: "No" },
-  { model: "Midjourney V6", provider: "Midjourney", strength: "Artistic quality", access: "Discord", openSource: "No" },
-  { model: "Stable Diffusion 3", provider: "Stability AI", strength: "Customizable, LoRAs", access: "Self-host/API", openSource: "Yes" },
-  { model: "Imagen", provider: "Google", strength: "Photorealism", access: "Vertex AI", openSource: "No" },
-  { model: "Flux", provider: "Black Forest", strength: "Quality + speed", access: "Self-host", openSource: "Yes" },
+  { model: "GPT-Image-2.6", provider: "OpenAI", strength: "OpenAI's current image model", access: "OpenAI API", openSource: "No" },
+  { model: "Nano Banana 2.1", provider: "Google", strength: "Google's current image model", access: "Gemini API, Gemini Enterprise Agent Platform", openSource: "No" },
+  { model: "Gemini Omni Flash", provider: "Google", strength: "Video generation and editing, clips up to 15 seconds", access: "Gemini API", openSource: "No" },
+  { model: "MAI Image 2.7", provider: "Microsoft", strength: "Announced at Ignite, November 2026", access: "Microsoft (availability to confirm)", openSource: "No" },
+  { model: "Sora (retired)", provider: "OpenAI", strength: "Shut down: app 2026-04-26, API 2026-09-24, no OpenAI replacement", access: "None", openSource: "No" },
 ];
 
 const hallucinationMethods = [
-  { method: "Token Uncertainty", approach: "Analyze token probabilities", detection: "Low confidence = uncertain", effectiveness: "Moderate" },
-  { method: "Self-Consistency", approach: "Generate 3-5 responses", detection: "Disagreement flags errors", effectiveness: "High" },
-  { method: "Retrieval Verification", approach: "Cross-reference sources", detection: "Flag unsupported claims", effectiveness: "High" },
-  { method: "RAG Grounding", approach: "Ground in documents", detection: "Limit to context", effectiveness: "Very High" },
-  { method: "Chain-of-Verification", approach: "Ask model to verify claims", detection: "Self-correction loop", effectiveness: "High" },
-  { method: "Span-Level Verification", approach: "Verify each claim separately", detection: "Granular fact-checking", effectiveness: "Very High" },
+  { method: "Retrieval Verification", approach: "Cross-reference each claim with the retrieved sources", detection: "Flags unsupported claims", effectiveness: "Default for grounded Q&A" },
+  { method: "Span-Level Citation Check", approach: "Require a citation per claim and verify it", detection: "Claim cites the wrong clause or none", effectiveness: "Policy and claims answers" },
+  { method: "Schema and Code-Set Validation", approach: "Structured outputs plus a lookup against valid codes", detection: "Invented or invalid codes", effectiveness: "Coding and extraction" },
+  { method: "Self-Consistency", approach: "Generate several answers and compare", detection: "Disagreement flags risk", effectiveness: "Costly; use for high-stakes items" },
+  { method: "Chain-of-Verification", approach: "Ask the model to check its own claims", detection: "Self-correction loop", effectiveness: "Helpful, not sufficient alone" },
+  { method: "Token Uncertainty", approach: "Analyze token probabilities where exposed", detection: "Low confidence signals uncertainty", effectiveness: "Weak signal; many APIs do not expose it" },
 ];
 
 const moeUseCases = [
-  { domain: "NLP/LLMs", useCase: "Multilingual, coding, conversation specialists", whenToUse: "Diverse task requirements", models: "DeepSeek-V3, Mixtral" },
-  { domain: "Recommendations", useCase: "Engagement vs satisfaction optimization", whenToUse: "Multi-objective optimization", models: "YouTube MMoE" },
+  { domain: "NLP/LLMs", useCase: "Coding, agents, multilingual work", whenToUse: "General-purpose open-weight model at lower serving cost", models: "Amazon Ergo, DeepSeek V4-Pro" },
+  { domain: "Recommendations", useCase: "Engagement vs satisfaction optimization", whenToUse: "Multi-objective optimization", models: "Multi-gate MoE (MMoE) designs" },
   { domain: "Vision", useCase: "Medical imaging, autonomous driving", whenToUse: "Domain-specific experts needed", models: "Custom MoE" },
-  { domain: "Scientific", useCase: "Chemistry, physics, reasoning tasks", whenToUse: "Expert knowledge requirements", models: "DeepSeek-R1" },
+  { domain: "Scientific", useCase: "Chemistry, physics, reasoning tasks", whenToUse: "Expert knowledge requirements", models: "DeepSeek V4-Pro, Kimi K3.1 Pro" },
 ];
+
+/** Topics rewritten in the December 2026 refresh. */
+const UPDATED_TOPICS = new Set(["MoE Architecture", "Benefits and Trade-offs", "Understanding Hallucinations", "Mitigation Strategies", "Current Models"]);
 
 const chapters = [
   {
@@ -55,29 +60,29 @@ const chapters = [
         name: "MoE Architecture",
         items: [
           { title: "Expert Networks", desc: "Multiple specialized sub-networks (experts) within the model. Each expert is a feed-forward network. Different experts handle different types of inputs." },
-          { title: "Router/Gating Network", desc: "Learns to route each token to the most relevant experts. Typically selects top-k experts (k=1 or 2). Softmax over expert scores." },
-          { title: "Sparse Activation", desc: "Only k experts active per token, not all. 10x more parameters with similar inference cost. Efficient scaling strategy." },
-          { title: "Example: Mixtral 8x7B", desc: "8 experts of 7B each, uses 2 per token. Total 47B parameters, 13B active. Matches or beats Llama 2 70B at lower cost." },
-          { title: "GPT-4 Speculation", desc: "Rumored to use 8 experts of ~220B each. Would explain massive capability jump from GPT-3.5." }
+          { title: "Router/Gating Network", desc: "Learns to route each token to the most relevant experts, usually a small top-k set. Softmax over expert scores." },
+          { title: "Sparse Activation", desc: "Only a few experts run per token, so total parameters can be many times the active parameters at similar compute per token." },
+          { title: "Example: Amazon Ergo", desc: "Amazon's first open-weight model (2026-12-01): reported at about 1.1T total and about 55B active parameters (secondary sources; AWS has not published the counts). Served on Bedrock on Trainium3 and downloadable for self-hosting." },
+          { title: "Why It Matters to a Buyer", desc: "API price tracks active parameters, so MoE models are cheap per token. Self-hosting cost tracks total parameters, because every expert must sit in GPU memory." }
         ]
       },
       {
         name: "Benefits and Trade-offs",
         items: [
-          { title: "Capacity Without Cost", desc: "More parameters = more knowledge storage. But sparse activation keeps compute manageable. Best of both worlds." },
-          { title: "Specialization", desc: "Different experts can specialize in different domains: code, math, language, reasoning. Emergent specialization during training." },
-          { title: "Memory Requirements", desc: "All experts must be in memory even if only few are active. 8x7B MoE needs memory for 47B params, not 13B." },
-          { title: "Load Balancing", desc: "Training challenge: prevent experts from becoming unused. Auxiliary loss encourages balanced expert utilization." },
-          { title: "Routing Overhead", desc: "Router computation adds latency. Marginal for large models but noticeable for small MoE variants." }
+          { title: "Capacity at Lower Compute", desc: "More parameters store more knowledge, while sparse activation keeps compute per token near that of a much smaller dense model." },
+          { title: "Specialization", desc: "Experts tend to specialize during training (code, math, languages), though the split is learned, not designed." },
+          { title: "Memory Requirements", desc: "All experts must be in memory even if only a few are active. A model of about 1T total parameters needs multi-GPU nodes even when about 50B are active." },
+          { title: "Load Balancing", desc: "Training challenge: prevent experts from going unused. An auxiliary loss encourages balanced use." },
+          { title: "Routing Overhead", desc: "Router compute is small next to memory bandwidth, which is what limits serving speed. The practical latency cost of MoE is moving expert weights, not routing." }
         ]
       },
       {
         name: "Training MoE Models",
         items: [
-          { title: "Expert Initialization", desc: "Start from pre-trained dense model, split into experts. Or train from scratch with balanced initialization." },
-          { title: "Load Balancing Loss", desc: "Additional training objective to ensure all experts are used. Prevents mode collapse to few experts." },
-          { title: "Router Temperature", desc: "Control sharpness of expert selection. Lower temp = more specialized routing. Higher temp = more expert diversity." },
-          { title: "Scaling Laws for MoE", desc: "MoE models scale differently than dense. Trade-off between expert count, size, and tokens per expert." }
+          { title: "Expert Initialization", desc: "Start from a pre-trained dense model and split it into experts, or train from scratch with balanced initialization." },
+          { title: "Load Balancing Loss", desc: "Additional training objective to ensure all experts are used. Prevents collapse onto a few experts." },
+          { title: "Router Temperature", desc: "Controls the sharpness of expert selection. Lower temperature gives more specialized routing." },
+          { title: "Scaling Laws for MoE", desc: "MoE models scale differently than dense models: trade-offs between expert count, expert size and tokens per expert." }
         ]
       }
     ]
@@ -91,10 +96,10 @@ const chapters = [
         name: "Understanding Hallucinations",
         items: [
           { title: "Definition", desc: "Generating plausible-sounding but factually incorrect or unsupported information. The model 'makes things up' confidently." },
-          { title: "Types", desc: "Factual errors (wrong dates, names), logical inconsistencies, fabricated citations, invented statistics, entity confusion." },
+          { title: "Types", desc: "Factual errors (wrong dates, names), logical inconsistencies, fabricated citations, invented statistics, invented codes, entity confusion." },
           { title: "Why It Happens", desc: "Models learn patterns, not facts. They generate likely-seeming text even without knowledge. Confident tone doesn't indicate accuracy." },
-          { title: "2025 Research", desc: "Simple prompting techniques reduce hallucinations by 50%+ on factual queries. Hybrid approaches (prompting + RAG + training) most effective. GPT-5 and Claude Opus 4.5 show significant improvements." },
-          { title: "Frequency by Model", desc: "Claude Opus 4.5: ~5% on grounded tasks. GPT-5: ~8%. Open models: 15-25%. RAG grounding reduces all models by 40-60%." }
+          { title: "What the Evidence Supports", desc: "Grounding, citation checks and constrained outputs reduce hallucination, but published reduction figures vary widely by task and dataset. Vendor claims for new models are vendor-reported. Measure the rate on your own golden set before and after each change." },
+          { title: "Frequency by Model", desc: "Rates vary by model and task: frontier models usually hallucinate less on grounded tasks than small open models. Only your own measurement tells you the rate for your use case." }
         ]
       },
       {
@@ -102,19 +107,19 @@ const chapters = [
         items: [
           { title: "Self-Consistency", desc: "Generate multiple responses, check agreement. Inconsistent answers suggest hallucination. Majority vote for final answer." },
           { title: "Retrieval Verification", desc: "Cross-reference claims against trusted knowledge base. Flag statements not supported by sources." },
-          { title: "Uncertainty Quantification", desc: "Analyze token-level probabilities. Low confidence may indicate uncertainty (but not always reliable)." },
-          { title: "Entailment Checking", desc: "Use NLI model to verify if claims are entailed by source documents. Flag contradictions and unsupported claims." },
-          { title: "LLM Fact-Checking", desc: "Use capable LLM to verify claims. Ask it to check each statement and cite sources. Meta-verification." }
+          { title: "Uncertainty Quantification", desc: "Analyze token-level probabilities where the API exposes them. Low confidence may indicate uncertainty (but not always reliable)." },
+          { title: "Entailment Checking", desc: "Use an NLI model or a calibrated LLM judge to check that each claim is supported by the source documents." },
+          { title: "LLM Fact-Checking", desc: "Use a capable model to verify claims and cite sources. Treat it as a measuring instrument that needs calibration against human labels." }
         ]
       },
       {
         name: "Mitigation Strategies",
         items: [
-          { title: "RAG Grounding", desc: "Ground responses in retrieved documents. Model can only use information from provided context. Most effective mitigation." },
-          { title: "Chain-of-Verification", desc: "After generating, ask model to verify each claim. Then revise based on verification. Self-correction loop." },
-          { title: "Constrained Decoding", desc: "Limit outputs to verified facts or structured schemas. Reduce creative latitude where accuracy matters." },
-          { title: "Confidence Calibration", desc: "Train model to express uncertainty. 'I'm not sure, but...' is better than confident wrong answers." },
-          { title: "Human-in-the-Loop", desc: "Flag uncertain responses for human review. Critical for high-stakes applications. Accept lower automation for higher accuracy." }
+          { title: "RAG Grounding", desc: "Ground responses in retrieved documents and instruct the model to answer only from them, or say it cannot." },
+          { title: "Chain-of-Verification", desc: "After generating, ask the model to verify each claim, then revise. Self-correction loop." },
+          { title: "Structured Outputs", desc: "Schema-constrained decoding is standard across vendors (at Anthropic: output_config.format with json_schema, and strict tool use). Use enums or a lookup step to restrict codes to valid sets." },
+          { title: "Abstain Instead of Guess", desc: "Instruct and reward 'I cannot find this in the source' over a confident wrong answer, and route those cases to people." },
+          { title: "Human-in-the-Loop", desc: "Flag low-confidence responses for human review. Accept lower automation for higher accuracy where stakes are high." }
         ]
       },
       {
@@ -130,45 +135,24 @@ const chapters = [
   },
   {
     num: 20,
-    title: "Diffusion Models for Image Generation",
+    title: "Image and Video Generation (Creative AI)",
     icon: Image,
     topics: [
       {
-        name: "Diffusion Fundamentals",
+        name: "Diffusion in Brief",
         items: [
-          { title: "Forward Process", desc: "Gradually add Gaussian noise to image over many steps until it becomes pure noise. Learn this noise schedule." },
-          { title: "Reverse Process", desc: "Train neural network to reverse the noising: predict the noise added at each step. Iteratively denoise to generate images." },
-          { title: "Why It Works", desc: "Easier to learn small denoising steps than generate images directly. Each step is a simpler prediction task." },
-          { title: "Advantages", desc: "High quality output, stable training (vs. GANs), controllable generation, diverse outputs." }
+          { title: "How It Works", desc: "Training adds noise to images step by step; the model learns to reverse it. Generation starts from noise and denoises, guided by the text prompt." },
+          { title: "Control", desc: "Guidance strength trades prompt fidelity for diversity. Structure controls (pose, depth, edges), inpainting and image-to-image editing are standard features." },
+          { title: "Where It Fits a Health Plan", desc: "Marketing and member-education drafts at most. Generated images of people or documents need labeling: EU AI Act Article 50 marking rules apply from 2026-08-02." }
         ]
       },
       {
-        name: "Key Models",
+        name: "Current Models",
         items: [
-          { title: "DALL-E 3", desc: "OpenAI's latest. Exceptional prompt following. Integrated with ChatGPT. Strong at text in images." },
-          { title: "Midjourney V6", desc: "Artistic quality leader. Discord-based interface. Strong aesthetics, creative styles." },
-          { title: "Stable Diffusion 3", desc: "Open source leader. Can self-host. Active community with custom models (LoRAs)." },
-          { title: "Imagen", desc: "Google's text-to-image. Strong photorealism. Available via Vertex AI." },
-          { title: "Flux", desc: "Emerging open model with excellent quality. Growing community adoption." }
-        ]
-      },
-      {
-        name: "Guidance and Control",
-        items: [
-          { title: "Text Conditioning", desc: "CLIP or T5 text encoders convert prompts to embeddings. Model conditioned on text embeddings during denoising." },
-          { title: "Classifier-Free Guidance", desc: "Amplify the influence of text conditioning. Higher guidance = stricter prompt following but less diversity." },
-          { title: "ControlNet", desc: "Add control signals: pose, depth, edges, segmentation. Generate images matching specific structures." },
-          { title: "Inpainting", desc: "Modify specific regions while keeping rest intact. Mask-based editing. Great for iterative refinement." },
-          { title: "Image-to-Image", desc: "Start from existing image, add noise, denoise with new prompt. Style transfer and variations." }
-        ]
-      },
-      {
-        name: "Practical Considerations",
-        items: [
-          { title: "Prompt Engineering", desc: "Detailed prompts yield better results. Include style, lighting, composition. Learn what models respond to." },
-          { title: "Negative Prompts", desc: "Specify what to avoid: 'blurry, low quality, watermark'. Improves output quality." },
-          { title: "Resolution and Aspect Ratio", desc: "Models trained at specific resolutions. Upscalers for higher resolution. Match aspect ratio to output use." },
-          { title: "Compute Requirements", desc: "Inference takes 10-30 seconds per image on consumer GPU. Cloud APIs remove infrastructure burden." }
+          { title: "GPT-Image-2.6", desc: "OpenAI's current image model, available through the OpenAI API. It replaced DALL-E 3, which was retired in 2026." },
+          { title: "Nano Banana 2.1", desc: "Google's image model, available through the Gemini API and Gemini Enterprise Agent Platform. It replaced Imagen 4 (shut down, legacy)." },
+          { title: "Gemini Omni Flash", desc: "Google's video generation and editing model (clips up to 15 seconds). OpenAI's Sora was retired (API shut down 2026-09-24) with no replacement." },
+          { title: "Third-Party and Open Models", desc: "Midjourney, Stability AI and Black Forest Labs (FLUX) ship new versions often; check current versions and licenses on vendor pages. Bedrock offers Stability and Luma models under the AWS account." }
         ]
       }
     ]
@@ -181,7 +165,7 @@ export default function GenAIAdvanced() {
       <ContentPage
         badge="Part VIII"
         title="Advanced GenAI Topics"
-        description="Explore cutting-edge topics including Mixture of Experts architecture, hallucination detection and mitigation, and diffusion models for image generation."
+        description="Mixture of Experts and what it means for cost, hallucination control for regulated work, and a short view of image and video generation. As of December 2026."
         gradientColors="from-amber-500 to-orange-500"
       >
         <div className="space-y-8">
@@ -206,7 +190,7 @@ export default function GenAIAdvanced() {
 
           <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-moe">
             <CardHeader>
-              <CardTitle className="text-lg">Mixture of Experts Model Comparison</CardTitle>
+              <CardTitle className="text-lg">Mixture of Experts Model Comparison <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -238,7 +222,7 @@ export default function GenAIAdvanced() {
 
           <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-moe-use-cases">
             <CardHeader>
-              <CardTitle className="text-lg">MoE Practical Use Cases</CardTitle>
+              <CardTitle className="text-lg">MoE Practical Use Cases <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -271,8 +255,8 @@ export default function GenAIAdvanced() {
                 <p className="font-medium text-foreground mt-3 mb-2">When NOT to Use MoE:</p>
                 <ul className="text-muted-foreground space-y-1">
                   <li>Memory-constrained environments (all experts must fit in memory)</li>
-                  <li>Ultra-low latency requirements (router adds overhead)</li>
-                  <li>Single-domain tasks (dense models more efficient)</li>
+                  <li>Small self-hosted footprints: a dense model of similar active size needs far less GPU memory</li>
+                  <li>Note: routing overhead is small; serving speed is bound by memory bandwidth</li>
                 </ul>
               </div>
             </CardContent>
@@ -280,7 +264,7 @@ export default function GenAIAdvanced() {
 
           <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-hallucination">
             <CardHeader>
-              <CardTitle className="text-lg">Hallucination Detection Methods</CardTitle>
+              <CardTitle className="text-lg">Hallucination Detection Methods <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -289,7 +273,7 @@ export default function GenAIAdvanced() {
                     <TableHead>Method</TableHead>
                     <TableHead>Approach</TableHead>
                     <TableHead>Detection</TableHead>
-                    <TableHead>Effectiveness</TableHead>
+                    <TableHead>Best use</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -308,9 +292,37 @@ export default function GenAIAdvanced() {
             </CardContent>
           </Card>
 
+          <Card className="border-rose-500/30 bg-rose-500/5" data-testid="card-health-plan-hallucination">
+            <CardHeader>
+              <CardTitle className="text-lg flex flex-wrap items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-rose-400" />
+                In a Health Plan: Hallucination Is the Core Risk <NewBadge />
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">Medical policy Q&amp;A, claims rationale and appeal letters all fail badly if the model invents a criterion, a code or a fact.</p>
+            </CardHeader>
+            <CardContent className="grid gap-3 md:grid-cols-2 text-sm text-muted-foreground">
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Cite the exact source</p>
+                <p>Every statement cites the specific medical policy clause, plan document section or claim line it relies on. No citation, no answer.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Constrain codes</p>
+                <p>Use structured outputs so CPT, HCPCS, ICD-10, CARC and RARC values come from the valid code sets, then check them against a lookup table.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Route low confidence to people</p>
+                <p>Missing citations, failed checks or disagreement between runs send the case to a qualified reviewer. Adverse coverage decisions always go to a licensed clinician.</p>
+              </div>
+              <div className="p-3 rounded-md border border-border/40 bg-background/50">
+                <p className="font-medium text-foreground">Log the review for audit</p>
+                <p>Store the model version, prompt version, sources cited, reviewer and outcome for each case, in BAA-covered storage, so any decision can be reconstructed.</p>
+              </div>
+            </CardContent>
+          </Card>
+
           <Card className="border-amber-500/20 bg-amber-500/5" data-testid="table-image-models">
             <CardHeader>
-              <CardTitle className="text-lg">Image Generation Models</CardTitle>
+              <CardTitle className="text-lg">Image and Video Generation Models <NewBadge kind="updated" /></CardTitle>
             </CardHeader>
             <CardContent>
               <Table>
@@ -388,6 +400,7 @@ export default function GenAIAdvanced() {
                                 <div className="flex items-center gap-2">
                                   <ChevronRight className="w-4 h-4 text-amber-400" />
                                   <span className="font-medium">{topic.name}</span>
+                                  {UPDATED_TOPICS.has(topic.name) && <NewBadge kind="updated" />}
                                   <Badge variant="outline" className="ml-2 text-xs">
                                     {topic.items.length} concepts
                                   </Badge>
