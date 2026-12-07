@@ -21,3 +21,4 @@ vite.config.ts.*
 .page-review/
 
 specs/test-context.local.md
+specs/deliveries.local.md

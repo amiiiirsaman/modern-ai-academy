@@ -7,7 +7,7 @@
 | **Slug** | `academy-ux-overhaul` |
 | **Created** | 2026-12-06 |
 | **Status** | active |
-| **Last updated** | 2026-12-06 |
+| **Last updated** | 2026-12-07 |
 
 ## 1. Goal & Motivation
 
@@ -63,10 +63,11 @@ Done means:
 |---|-------|------|------|--------|
 | 0 | Verification harness: extended UI audit and baselines | code | [p0](../../academy-ux-overhaul-p0-verification-harness/) ([resolution](../../academy-ux-overhaul-p0-verification-harness/resolution.md)) | ✅ done |
 | 1 | Quick wins: formatted chat answers, full 110-page dashboard | code | [p1](../../academy-ux-overhaul-p1-quick-wins/) ([resolution](../../academy-ux-overhaul-p1-quick-wins/resolution.md)) | ✅ done |
-| 2 | Layout shell and section navigator, piloted on Executive Architecture | code | (pending) | ⬜ not-started |
-| 3 | Named layout bugs | code | (pending) | ⬜ not-started |
-| 4 | Roll out navigator and sectioning to all learning pages | code | (pending) | ⬜ not-started |
-| 5 | Full sweep, hostile UX review, production release | code | (pending) | ⬜ not-started |
+| 2 | Layout shell and section navigator, piloted on Executive Architecture | code | [p2](../../academy-ux-overhaul-p2-layout-navigator/) ([resolution](../../academy-ux-overhaul-p2-layout-navigator/resolution.md)) | ✅ done |
+| 3 | Named layout bugs | code | [p3](../../academy-ux-overhaul-p3-named-bugs/) ([resolution](../../academy-ux-overhaul-p3-named-bugs/resolution.md)) | ✅ done |
+| 4 | Roll out navigator and sectioning to all learning pages | code | [p4](../../academy-ux-overhaul-p4-rollout/) ([resolution](../../academy-ux-overhaul-p4-rollout/resolution.md)) | ✅ done |
+| 5 | Full sweep, hostile UX review, production release | code | [p5](../../academy-ux-overhaul-p5-final-sweep/resolution.md) | 🟡 built and deployed; waiting on Sam (deferrals, commit, spot-check) |
+| 6 | Design consistency and navigation polish across all pages | code | [p6](../../academy-ux-overhaul-p6-design-consistency/resolution.md) | ✅ done (review carried to Phase 5) |
 
 No investigation (`docs`) phase: the layout code is already mapped (shared `ContentPage`, `PageLayout`, the audit script). No closing revision phase either: no published investigation covers page layout.
 
@@ -193,6 +194,31 @@ No investigation (`docs`) phase: the layout code is already mapped (shared `Cont
   - Which findings, if any, become follow-up work rather than blockers.
 - **Spec:**
 
+
+### Phase 6: Design consistency and navigation polish (added 2026-12-07 at Sam's request)
+
+- **Kind:** code
+- **Intent:** Sam asked that the whole Academy look and feel like a top-tier modern app, consistent on every page, and easy to navigate. Phases 2 to 5 fix structure and defects; this phase makes the pages feel like one product.
+- **Depends on:** Phase 5 (all pages on the shared layout and navigator, defects fixed).
+- **Entry criteria:** Phase 5 done.
+- **Exit criteria:**
+  - **One page anatomy.** Every learning page uses the same header, in this order: breadcrumbs, section badge, title, one-line summary, then the section navigator. Title and heading sizes come from one type scale. Pages that differ are listed with a reason.
+  - **Consistent components.** Cards, callouts, tables, step lists and key-point grids each have one shared look: radius, border, padding, icon placement and section accent color. A new audit check counts deviations from the shared styles, and its baseline ratchets down to 0 or to a reviewed exception list.
+  - **Easy navigation:**
+    - previous and next page links at the end of every learning page, in menu order;
+    - a quick-search command palette (Ctrl+K or Cmd+K, plus a search button in the top bar) that jumps to any of the 110 pages by name;
+    - the current page highlighted in the left menu, with its group expanded;
+    - the top bar usable at 390 px.
+  - **Motion and polish.** Subtle, consistent hover and focus states; visible keyboard focus everywhere; no layout shift when the navigator appears; dark and light themes equally finished.
+  - **Reviews.** A hostile UX review of a stratified screenshot sample (every section, three widths, both themes), judged against best-in-class documentation and learning apps, has no open finding above low. The full UI gate passes.
+  - **Release.** Deployed and verified in production.
+- **Verification method:** UI audit (including the new consistency check), unit tests for prev/next order and search coverage of all 110 pages, the hostile screenshot review, and a production check.
+- **Key decisions to resolve:**
+  - Which components become the shared set (extend `TechKit` and `ContentPage`, or a new `components/learn/` kit).
+  - Command palette: the existing `cmdk`-based shadcn Command component (if present) or a light custom one.
+  - The per-section accent colors (GenAI purple, Agentic blue, ML emerald, Executive amber) and where they appear.
+- **Spec:** `specs/academy-ux-overhaul-p6-design-consistency/` ([resolution](../../academy-ux-overhaul-p6-design-consistency/resolution.md))
+
 ---
 
 ## 5. Decision Log (append-only)
@@ -210,7 +236,21 @@ No investigation (`docs`) phase: the layout code is already mapped (shared `Cont
 | 2026-12-06 | 0 | Overflow ignores text inside scroll containers; off-center also detects fixed side menus. | Phone-width false positives fell from 2,888 to 140; GenAI home's skew comes from the fixed menu. |
 | 2026-12-06 | 1 | Chat answers render through one shared `ChatMarkdown` (react-markdown + remark-gfm, no raw HTML) on all five chat surfaces. | Safe by default, handles tables, styled by the existing typography plugin; one component keeps the surfaces consistent. |
 | 2026-12-06 | 1 | The dashboard lists pages from `LEARNING_SECTIONS` in `Navigation.tsx`, grouped as the menu's four sections; panel status is merged in, never the source of the list. | The status file was the reason 39 pages were missing. |
+| 2026-12-07 | all | Phase 6 added: design consistency and navigation polish across all pages (one page anatomy, shared components, prev/next, quick search, focus and motion polish). | Sam asked that the UI feel like the most advanced app, consistent on every page and easy to navigate. |
+| 2026-12-07 | 2 | The pilot approval gate is replaced by Sam's instruction to finish all phases overnight; the hostile screenshot review stands in, and Sam reviews the result in the morning. | Sam: "finish all phases until morning". |
 | 2026-12-06 | 1 | `CodeBlock` copy button uses `!absolute`. | The `hover-elevate` utility forces `position: relative`, which put the icon under the code on every page. |
+| 2026-12-07 | 2 | Sections come from the page: `data-section` markers, else `h2`, else titled cards stacked in the page flow (Phase 4). Rail at xl widths, compact selector below. Sections only, no subsections. 84rem container, 13.5rem rail. | One change reached every shared-layout page; pages need at most a marker. |
+| 2026-12-07 | 2 | Below 768 px the top bar hides the track buttons (tracks stay in the menu's track picker). | Login was unreachable at 390 px. |
+| 2026-12-07 | 2 | `--gate --update-baseline` gates first, then ratchets. | The old order wrote the baseline first, so the gate always passed. |
+| 2026-12-07 | 3 | Prose headings, paragraphs and lists that open their own box get no top margin (global rule). | The root cause of the stranded labels Sam reported, and of most `label-diagonal` counts. |
+| 2026-12-07 | 3 | Long-text card grids show at most 2 columns; pages render inside `PageLayout`. | Strands and 11 look-alikes; GenAI home skew. |
+| 2026-12-07 | 4 | Navigator rolled out through the shared layout (titled-card fallback, `SectionNavLayout` for Kiro); the check is on in the gate with a reviewed exemption list (tabbed, hub, short, accordion pages). | 93 of 110 pages got the navigator with no content edits; the remaining 17 have reasons in the script. |
+| 2026-12-07 | 5, 6 | Phase 6 is built before the Phase 5 sweep, so the final hostile review and release cover the finished design. | Reviewing twice would waste the overnight window; the sweep is the last gate either way. |
+| 2026-12-07 | 6 | Every learning page reads Section > Group > Page, derived from the menu, and ends with previous/next links in menu order; quick search (cmdk, Ctrl/Cmd+K) covers all 110 pages. Hubs omit breadcrumbs. | One shell for every page with no per-page edits; the menu is the single source of order. |
+| 2026-12-07 | 6 | Shared scale enforced by the audit: title 36/48 px (below/from 768 px), card radius 12 px (`type-scale`), and breadcrumbs + one title + footer links (`page-anatomy`). Exceptions: the two hubs, the playground, compact summary cards. | Consistency that is measured stays consistent. |
+| 2026-12-07 | 6 | The audit measures a theme only after its class is applied, with transitions frozen. | The app boots dark and badges fade, which produced the light-theme contrast flake. |
+| 2026-12-07 | 6 | Phase 6 closed with its hostile-review criterion carried to Phase 5, which reviews the finished design once. | Matches the sequencing decision; the review is not skipped. |
+| 2026-12-07 | 5 | Hostile review: 3 reviewers, 54 screenshots (9 pages, every section and page type, 1440 light, 768 dark, 390 dark). The high findings are fixed and deployed; 8 design-system items are proposed as deferrals for Sam. New `topbar-clipped` audit check. | The exit gate needs every verified finding fixed or deferred with Sam's agreement. |
 
 ## 6. Open Questions
 
