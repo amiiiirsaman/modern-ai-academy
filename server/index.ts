@@ -48,10 +48,14 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Rate limiting for API endpoints
+// In production the app sits behind one reverse proxy (Caddy). Trust that single hop so req.ip is the
+// visitor's address; otherwise every visitor shares the proxy's IP and one rate-limit bucket.
+if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
+
+// Rate limiting for API endpoints (a single page view makes several API calls)
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
+  max: 1000, // Limit each IP to 1000 requests per windowMs
   message: { error: 'Too many requests, please try again later.' },
   standardHeaders: true,
   legacyHeaders: false,
