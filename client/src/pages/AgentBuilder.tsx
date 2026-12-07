@@ -1,3 +1,4 @@
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
@@ -1262,7 +1263,7 @@ export default function AgentBuilder() {
                               Blocked
                             </div>
                           )}
-                          <p className="text-xs whitespace-pre-wrap">{message.content}</p>
+                          {message.role === "assistant" ? <ChatMarkdown content={message.content} className="text-xs" /> : <p className="text-xs whitespace-pre-wrap">{message.content}</p>}
                         </div>
                         {message.role === "user" && (
                           <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0">

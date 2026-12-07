@@ -1,3 +1,4 @@
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { X, Send, Sparkles, Loader2, User, Trash2 } from "lucide-react";
@@ -185,8 +186,8 @@ export default function AIChatSidebar({ isOpen, onClose }: AIChatSidebarProps) {
                     message.role === "assistant"
                       ? "bg-muted text-left"
                       : "bg-primary text-primary-foreground"
-                  }`}>
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                  }`} data-testid={message.role === "assistant" ? "chat-message-assistant" : "chat-message-user"}>
+                    {message.role === "assistant" ? <ChatMarkdown content={message.content} className="text-sm" /> : <p className="text-sm whitespace-pre-wrap">{message.content}</p>}
                   </div>
                 </div>
               </div>

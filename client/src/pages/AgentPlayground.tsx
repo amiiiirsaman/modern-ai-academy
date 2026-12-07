@@ -1,3 +1,4 @@
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
 import ContentPage from "@/components/ContentPage";
@@ -516,7 +517,7 @@ export default function AgentPlayground() {
                                 Guardrail Activated
                               </div>
                             )}
-                            <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                            {message.role === "assistant" ? <ChatMarkdown content={message.content} className="text-sm" /> : <p className="text-sm whitespace-pre-wrap">{message.content}</p>}
                             <div className="flex items-center justify-between mt-1 gap-2">
                               <p className="text-xs opacity-50">
                                 {message.timestamp.toLocaleTimeString()}

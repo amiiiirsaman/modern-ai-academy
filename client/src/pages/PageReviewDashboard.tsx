@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { pageReviewApi, type AgentPage } from "@/components/PageReviewBar";
-import { LEARNING_ROUTES } from "@/components/Navigation";
+import { LEARNING_SECTIONS } from "@/components/Navigation";
 import { fetchMarks, saveMark } from "@/lib/pageMarks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,15 +10,33 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Bot, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 
-type Row = AgentPage & { completed?: boolean; flagged?: boolean; flagNote?: string | null };
+type Row = AgentPage & { label: string; group: string; section: string; completed?: boolean; flagged?: boolean; flagNote?: string | null };
 
-const SECTIONS: { key: string; label: string; test: (r: string) => boolean }[] = [
-  { key: "exec", label: "Executive and Tech for Leaders", test: (r) => r.startsWith("/executive") },
-  { key: "genai", label: "Generative AI", test: (r) => r.startsWith("/genai") },
-  { key: "cloud", label: "Cloud services", test: (r) => /^\/services\/(bedrock|agentcore|nova|buy-vs-make|catalog|bi-tools)/.test(r) },
-  { key: "agentic", label: "Agentic AI and architecture", test: (r) => /^\/(agentic|architecture|advanced|implementation|development|operations|services|tools-comparison|applications)/.test(r) },
-  { key: "other", label: "Other", test: () => true },
-];
+// Every learning page comes from the menu (LEARNING_SECTIONS), so a page the expert panel
+// never reviewed is still listed. Panel status and the user's marks are merged in by route.
+export function buildRows(statusPages: AgentPage[], marks: { route: string; reviewed?: boolean; flagged?: boolean; flagNote?: string | null }[]): Row[] {
+  const status = new Map(statusPages.map((p) => [p.route, p]));
+  const byRoute = new Map(marks.map((m) => [m.route, m]));
+  const seen = new Set<string>();
+  const rows: Row[] = [];
+  for (const section of LEARNING_SECTIONS) {
+    for (const page of section.pages) {
+      if (seen.has(page.route)) continue;
+      seen.add(page.route);
+      const m = byRoute.get(page.route);
+      rows.push({
+        ...(status.get(page.route) ?? { route: page.route, file: "" }),
+        label: page.label,
+        group: page.group,
+        section: section.key,
+        completed: m?.reviewed,
+        flagged: m?.flagged,
+        flagNote: m?.flagNote,
+      });
+    }
+  }
+  return rows;
+}
 
 export default function PageReviewDashboard() {
   const { token, user } = useAuth();
@@ -33,12 +51,7 @@ export default function PageReviewDashboard() {
     if (!token) return;
     try {
       const [data, marks] = await Promise.all([pageReviewApi(token, "GET", "status"), fetchMarks(token)]);
-      const byRoute = new Map(marks.map((m) => [m.route, m]));
-      setRows(
-        (data.pages as AgentPage[])
-          .filter((p) => LEARNING_ROUTES.has(p.route))
-          .map((p) => ({ ...p, completed: byRoute.get(p.route)?.reviewed, flagged: byRoute.get(p.route)?.flagged, flagNote: byRoute.get(p.route)?.flagNote })),
-      );
+      setRows(buildRows(data.pages as AgentPage[], marks));
       setAgentAvailable(data.agentAvailable);
     } catch (e: any) {
       setError(e.message);
@@ -74,16 +87,13 @@ export default function PageReviewDashboard() {
 
   const grouped = useMemo(() => {
     const f = filter.toLowerCase();
-    const used = new Set<string>();
-    return SECTIONS.map((s) => {
-      const items = rows
-        .filter((r) => !r.route.startsWith("/admin") && !["/", "/login", "/register"].includes(r.route))
-        .filter((r) => !used.has(r.route) && s.test(r.route))
-        .filter((r) => !f || r.route.toLowerCase().includes(f) || r.file.toLowerCase().includes(f))
-        .sort((a, b) => a.route.localeCompare(b.route));
-      items.forEach((r) => used.add(r.route));
-      return { ...s, items };
-    });
+    return LEARNING_SECTIONS.map((sec) => ({
+      key: sec.key,
+      label: sec.label,
+      items: rows
+        .filter((r) => r.section === sec.key)
+        .filter((r) => !f || r.route.toLowerCase().includes(f) || r.label.toLowerCase().includes(f) || r.file.toLowerCase().includes(f)),
+    }));
   }, [rows, filter]);
 
   const total = grouped.reduce((n, g) => n + g.items.length, 0);
@@ -104,7 +114,7 @@ export default function PageReviewDashboard() {
         <Card><CardContent className="pt-6"><p className="text-3xl font-bold">{smePass} / {total}</p><p className="text-sm text-muted-foreground">Passed by the SME panel</p></CardContent></Card>
         <Card><CardContent className="pt-6"><p className="text-3xl font-bold">{agentAvailable ? "Ready" : "Not found"}</p><p className="text-sm text-muted-foreground">Page agent (Claude Code CLI)</p></CardContent></Card>
       </div>
-      <Input placeholder="Filter by route or file" value={filter} onChange={(e) => setFilter(e.target.value)} className="max-w-sm" />
+      <Input placeholder="Filter by page name or route" value={filter} onChange={(e) => setFilter(e.target.value)} className="max-w-sm" />
       {error && <p className="text-sm text-destructive">{error}</p>}
       {grouped.filter((g) => g.items.length).map((g) => (
         <Card key={g.key}>
@@ -118,11 +128,16 @@ export default function PageReviewDashboard() {
               const running = r.lastRun?.status === "running";
               return (
                 <div key={r.route} className="flex flex-wrap items-center gap-2 px-6 py-2 text-sm">
-                  <Link href={r.route} className="min-w-[16rem] font-medium text-primary hover:underline">{r.route}</Link>
-                  {r.sme?.verdict && (
+                  <Link href={r.route} className="min-w-[16rem] hover:underline">
+                    <span className="font-medium text-primary">{r.label}</span>
+                    <span className="ml-2 text-xs text-muted-foreground">{r.route}</span>
+                  </Link>
+                  {r.sme?.verdict ? (
                     <Badge variant="outline" className={r.sme.verdict === "PASS" ? "border-emerald-600 text-emerald-700 dark:text-emerald-400" : "border-amber-600 text-amber-700"}>
                       SME {r.sme.verdict}
                     </Badge>
+                  ) : (
+                    <Badge variant="outline" className="text-muted-foreground">Not reviewed by panel</Badge>
                   )}
                   {r.completed ? <Badge className="bg-emerald-600 text-white hover:bg-emerald-600">Reviewed</Badge> : <Badge variant="outline">Not reviewed</Badge>}
                   {r.flagged && <Badge className="bg-amber-500 text-white hover:bg-amber-500" title={r.flagNote ?? ""}>Flagged</Badge>}
@@ -137,7 +152,7 @@ export default function PageReviewDashboard() {
                       onClick={() => act("complete", { route: r.route, completed: !r.completed }, r.route)}>
                       <CheckCircle2 className="h-4 w-4" /> {r.completed ? "Unmark" : "Mark reviewed"}
                     </Button>
-                    {isSuper && <Button size="sm" variant="secondary" className="gap-1" disabled={busyRoute === r.route || running || !agentAvailable}
+                    {isSuper && <Button size="sm" variant="secondary" className="gap-1" disabled={busyRoute === r.route || running || !agentAvailable || !r.file}
                       onClick={() => act("agent", { route: r.route }, r.route)}>
                       <Bot className="h-4 w-4" /> Agent
                     </Button>}

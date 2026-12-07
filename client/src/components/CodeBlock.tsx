@@ -32,7 +32,7 @@ export default function CodeBlock({ code, language = "python", title }: CodeBloc
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-2 right-2 h-8 w-8"
+          className="!absolute top-2 right-2 h-8 w-8"
           onClick={handleCopy}
           data-testid="button-copy-code"
         >

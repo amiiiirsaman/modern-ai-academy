@@ -429,6 +429,18 @@ export const LEARNING_ROUTES: ReadonlySet<string> = new Set(
   [...agenticNavGroups, ...genaiNavGroups, ...executiveNavGroups, ...mlNavGroups].flatMap((g) => g.items.map((i) => i.href)),
 );
 
+// The four learning sections as the menu shows them, for screens that list every page.
+export const LEARNING_SECTIONS: ReadonlyArray<{ key: string; label: string; pages: ReadonlyArray<{ route: string; label: string; group: string }> }> = [
+  { key: "agentic", label: "Agentic AI", groups: agenticNavGroups },
+  { key: "genai", label: "Generative AI", groups: genaiNavGroups },
+  { key: "executive", label: "Executive", groups: executiveNavGroups },
+  { key: "ml", label: "Machine Learning", groups: mlNavGroups },
+].map(({ key, label, groups }) => ({
+  key,
+  label,
+  pages: groups.flatMap((g) => g.items.map((i) => ({ route: i.href, label: i.label, group: g.title }))),
+}));
+
 export default function Navigation({ hideSidebar = false }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { isSidebarOpen, toggleSidebar } = useSidebar();

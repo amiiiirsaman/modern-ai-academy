@@ -1,3 +1,4 @@
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { NewBadge } from "@/components/NewBadge";
 import { useState, useRef, useEffect } from "react";
 import PageLayout from "@/components/PageLayout";
@@ -364,7 +365,7 @@ export default function GenAIPlayground() {
                               Content filtered
                             </div>
                           )}
-                          <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                          {message.role === "assistant" ? <ChatMarkdown content={message.content} className="text-sm" /> : <p className="text-sm whitespace-pre-wrap">{message.content}</p>}
                         </div>
                         {message.role === "user" && (
                           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0">

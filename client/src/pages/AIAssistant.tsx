@@ -15,6 +15,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { 
   Send, RotateCcw, Bot, User, Loader2, Sparkles,
   ExternalLink, Zap, Brain, Settings2,
@@ -43,164 +44,6 @@ const sourceOptions = [
 ];
 
 const depthLabels = ["Quick", "Standard", "Deep"];
-
-function CodeBlock({ code, language }: { code: string; language?: string }) {
-  const [copied, setCopied] = useState(false);
-  
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-  
-  return (
-    <div className="my-3 rounded-md overflow-hidden bg-zinc-900 border border-zinc-700">
-      <div className="flex items-center justify-between px-4 py-2 bg-zinc-800 border-b border-zinc-700">
-        <span className="text-xs text-zinc-400 font-mono">{language || 'code'}</span>
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={handleCopy}
-          className="h-6 px-2 text-xs text-zinc-400"
-          data-testid="button-copy-code"
-        >
-          {copied ? <Check className="w-3 h-3 mr-1" /> : <Copy className="w-3 h-3 mr-1" />}
-          {copied ? 'Copied' : 'Copy'}
-        </Button>
-      </div>
-      <pre className="p-4 overflow-x-auto text-sm font-mono text-zinc-100 leading-relaxed">
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
-}
-
-function formatMarkdown(text: string): JSX.Element[] {
-  const elements: JSX.Element[] = [];
-  
-  // Split by code blocks first
-  const codeBlockRegex = /```(\w*)\n([\s\S]*?)```/g;
-  let lastIndex = 0;
-  let match;
-  let blockIndex = 0;
-  
-  while ((match = codeBlockRegex.exec(text)) !== null) {
-    // Process text before code block
-    if (match.index > lastIndex) {
-      const textBefore = text.slice(lastIndex, match.index);
-      elements.push(...formatTextLines(textBefore, blockIndex));
-    }
-    
-    // Add code block
-    const language = match[1] || 'python';
-    const code = match[2].trim();
-    elements.push(<CodeBlock key={`codeblock-${blockIndex}`} code={code} language={language} />);
-    
-    lastIndex = match.index + match[0].length;
-    blockIndex++;
-  }
-  
-  // Process remaining text after last code block
-  if (lastIndex < text.length) {
-    elements.push(...formatTextLines(text.slice(lastIndex), blockIndex));
-  }
-  
-  return elements;
-}
-
-function formatTextLines(text: string, blockOffset: number): JSX.Element[] {
-  const elements: JSX.Element[] = [];
-  const lines = text.split('\n');
-  
-  lines.forEach((line, lineIndex) => {
-    // Skip line breaks before headings and horizontal rules
-    if (lineIndex > 0 && !line.match(/^#{1,4}\s/) && !line.match(/^---+$/)) {
-      elements.push(<br key={`br-${blockOffset}-${lineIndex}`} />);
-    }
-    
-    // Handle horizontal rules
-    if (line.match(/^---+$/)) {
-      elements.push(<hr key={`hr-${blockOffset}-${lineIndex}`} className="my-3 border-border/50" />);
-      return;
-    }
-    
-    // Handle headings (check from most specific to least)
-    const h4Match = line.match(/^####\s+(.+)$/);
-    const h3Match = line.match(/^###\s+(.+)$/);
-    const h2Match = line.match(/^##\s+(.+)$/);
-    const h1Match = line.match(/^#\s+(.+)$/);
-    
-    if (h4Match) {
-      elements.push(
-        <h5 key={`h4-${blockOffset}-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
-          {h4Match[1]}
-        </h5>
-      );
-      return;
-    }
-    if (h3Match) {
-      elements.push(
-        <h4 key={`h3-${blockOffset}-${lineIndex}`} className="font-semibold text-sm mt-3 mb-1 text-purple-400">
-          {h3Match[1]}
-        </h4>
-      );
-      return;
-    }
-    if (h2Match) {
-      elements.push(
-        <h3 key={`h2-${blockOffset}-${lineIndex}`} className="font-semibold text-base mt-4 mb-2 text-purple-300">
-          {h2Match[1]}
-        </h3>
-      );
-      return;
-    }
-    if (h1Match) {
-      elements.push(
-        <h2 key={`h1-${blockOffset}-${lineIndex}`} className="font-bold text-lg mt-4 mb-2">
-          {h1Match[1]}
-        </h2>
-      );
-      return;
-    }
-    
-    let processedLine = line;
-    const parts: JSX.Element[] = [];
-    let partIndex = 0;
-    
-    let lastIdx = 0;
-    let inlineMatch;
-    
-    const combinedRegex = /(\*\*(.+?)\*\*)|(`([^`]+)`)|(\*([^*]+)\*)/g;
-    
-    while ((inlineMatch = combinedRegex.exec(processedLine)) !== null) {
-      if (inlineMatch.index > lastIdx) {
-        parts.push(<span key={`text-${blockOffset}-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIdx, inlineMatch.index)}</span>);
-      }
-      
-      if (inlineMatch[1]) {
-        parts.push(<strong key={`bold-${blockOffset}-${lineIndex}-${partIndex++}`} className="font-semibold">{inlineMatch[2]}</strong>);
-      } else if (inlineMatch[3]) {
-        parts.push(<code key={`code-${blockOffset}-${lineIndex}-${partIndex++}`} className="bg-muted-foreground/20 px-1.5 py-0.5 rounded text-sm font-mono">{inlineMatch[4]}</code>);
-      } else if (inlineMatch[5]) {
-        parts.push(<em key={`italic-${blockOffset}-${lineIndex}-${partIndex++}`} className="italic">{inlineMatch[6]}</em>);
-      }
-      
-      lastIdx = inlineMatch.index + inlineMatch[0].length;
-    }
-    
-    if (lastIdx < processedLine.length) {
-      parts.push(<span key={`text-${blockOffset}-${lineIndex}-${partIndex++}`}>{processedLine.slice(lastIdx)}</span>);
-    }
-    
-    if (parts.length === 0) {
-      parts.push(<span key={`empty-${blockOffset}-${lineIndex}`}>{line}</span>);
-    }
-    
-    elements.push(<span key={`line-${blockOffset}-${lineIndex}`}>{parts}</span>);
-  });
-  
-  return elements;
-}
 
 export default function AIAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -339,7 +182,7 @@ export default function AIAssistant() {
                       data-testid={`message-${message.role}-${idx}`}
                     >
                       <div className="text-sm sm:text-base leading-relaxed">
-                        {message.role === "assistant" ? formatMarkdown(message.content) : message.content}
+                        {message.role === "assistant" ? <ChatMarkdown content={message.content} /> : message.content}
                       </div>
                       {message.citations && message.citations.length > 0 && (
                         <div className="mt-3 pt-3 border-t border-border/30">
